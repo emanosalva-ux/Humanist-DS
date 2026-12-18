@@ -5,6 +5,24 @@ import { EaseScale, OpacityScale } from "../../docs/Scales";
 
 # Motion
 
+## Reglas de uso
+
+- Si el usuario tiene activado `prefers-reduced-motion`, los cambios son inmediatos, sin animación (`motion-reduce:`).
+- La salida de un elemento es su entrada reproducida al revés: misma duración, misma distancia y curva invertida.
+- Duraciones y curvas siempre con tokens, nunca con valores sueltos.
+- Los tokens se nombran por escala o por rol, no por componente: un drawer o un modal reutiliza los del sidebar.
+
+## Animación definida: sidebar
+
+| | Entrada | Salida |
+|---|---|---|
+| Qué se mueve | El sidebar se desplaza en horizontal (`translateX`) | Igual, en sentido contrario |
+| Distancia | El ancho del sidebar (`w-sidebar`) | El mismo |
+| Duración | `duration-300` | `duration-300` |
+| Curva | `ease-enter` (desacelera al llegar) | `ease-exit` (la de entrada al revés: acelera al irse) |
+
+El contenido del sidebar se mueve con él; no tiene fundido propio.
+
 ## Curvas
 
 `ease-enter` para elementos que aparecen; `ease-exit` para los que salen.

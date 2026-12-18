@@ -19,3 +19,10 @@
   font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
 }
 .sbdocs h2 { font-weight: 700; }
+
+/* Tablas de markdown en el MDX: mismo aspecto que la tabla de src/docs/ui.tsx. */
+.sbdocs table:not(.sb-unstyled table) { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.875rem; }
+.sbdocs table:not(.sb-unstyled table) th { background: var(--background-surface); color: var(--foreground-secondary); text-align: left; font-weight: 700; font-size: 0.75rem; padding: 0.5rem 0.75rem; border: 0; border-bottom: 1px solid var(--border-default); }
+.sbdocs table:not(.sb-unstyled table) td { padding: 0.5rem 0.75rem; border: 0; border-bottom: 1px solid var(--border-caption); color: var(--foreground-default); background: transparent; }
+.sbdocs table:not(.sb-unstyled table) tr { background: transparent; border: 0; }
+.sbdocs table:not(.sb-unstyled table) tr:nth-of-type(2n) { background: transparent; }

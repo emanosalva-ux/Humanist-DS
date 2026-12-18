@@ -37,7 +37,12 @@ const preview: Preview = {
     },
     options: {
       storySort: {
-        order: ["Foundations", ["Introducción", "Colores", "Tipografía", "Radios", "Sombras", "Layout", "Motion", "Equivalencias"]],
+        order: [
+          "Foundations",
+          ["Introducción", "Colores", "Tipografía", "Radios", "Sombras", "Layout", "Motion", "Accesibilidad", "Iconografía", "Equivalencias"],
+          "Guías",
+          ["Nomenclatura", "Contenido y tono", "Hotkeys"],
+        ],
       },
     },
     controls: { expanded: true },

@@ -21,3 +21,52 @@ también alimentan los container queries (`@md`, `@lg`). Los breakpoints son los
 sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536.
 
 <LayoutScale />
+
+## Anchos máximos de contenido
+
+| Clase | Ancho | Uso |
+|---|---|---|
+| `max-w-content-sm` | 720 | Contenido enfocado: formularios |
+| `max-w-content-md` | 832 | Contenido enfocado: menús y tablas de menos de 4 columnas (pantallas tipo menú con muchos registros que pueden seguir creciendo) |
+| `max-w-content-lg` | 1024 | Contenido amplio: dashboards, consultas y vistas con datos más densos, sin tablas de 4 o más columnas |
+| `max-w-content-full` | fluido | Contenido muy amplio: tablas de 4 o más columnas, calendarios |
+
+1. El contenido se **centra** horizontalmente; el espacio sobrante a cada lado es margen flexible.
+2. El contenido nunca se estira más allá de su ancho máximo: en pantallas más grandes solo crecen los márgenes.
+3. El ancho siempre se aplica con el token, nunca con valores fijos.
+4. Una tabla tiene entre 3 y 12 columnas, contando todas (selección y acciones incluidas).
+
+## Espaciado
+
+El espaciado (gap y padding, entre y dentro de elementos) usa la escala de Tailwind: múltiplos
+de 4 px, con clase = px ÷ 4. En Figma, `space/level-N` es el nivel ordinal de la escala y no el
+valor en px. Usa siempre un nivel de la escala, nunca un número suelto.
+
+| Figma | Valor | Clase |
+|---|---|---|
+| `space/level-1` | 4 px | `p-1` |
+| `space/level-2` | 8 px | `p-2` |
+| `space/level-3` | 12 px | `p-3` |
+| `space/level-4` | 16 px | `p-4` |
+| `space/level-5` | 20 px | `p-5` |
+| `space/level-6` | 24 px | `p-6` |
+| `space/level-7` | 32 px | `p-8` |
+| `space/level-8` | 36 px | `p-9` |
+| `space/level-9` | 40 px | `p-10` |
+| `space/level-10` | 44 px | `p-11` |
+| `space/level-11` | 48 px | `p-12` |
+| `space/level-12` | 56 px | `p-14` |
+| `space/level-13` | 64 px | `p-16` |
+| `space/level-14` | 72 px | `p-18` |
+| `space/level-15` | 80 px | `p-20` |
+
+A partir del nivel 12, cada paso suma 8 px.
+
+### Medidas (`dimension/size-N`)
+
+Anchos y altos fijos: alturas de controles, tamaños de iconos y avatares, anchos de paneles. No se
+usan para espaciado. Su numeración es propia y no coincide con la de `space`. La clase también es
+px ÷ 4: `dimension/size-6` = 16 px = `size-4`; `dimension/size-9` = 32 px = `size-8`.
+
+- ✅ Padding de un campo con `px-6 py-4`. ❌ Usar una medida como gap o padding.
+- ❌ Fijar el ancho del contenido en px sin token.

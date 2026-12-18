@@ -1,0 +1,82 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ContrastSummary } from "../../docs/Contrast";
+import { Callout } from "../../docs/ui";
+
+<Meta title="Foundations/Accesibilidad" />
+
+# Accesibilidad
+
+El sistema cumple **WCAG 2.2, nivel AA**. Estas reglas aplican a todos los componentes,
+patterns y templates; cada elemento detalla las suyas en su propia documentación.
+
+## 1. Contraste
+
+| Qué | Mínimo |
+|---|---|
+| Texto normal | 4.5:1 |
+| Texto grande (desde 18 px, o 14 px en negrita) | 3:1 |
+| Bordes, iconos y partes de controles necesarias para usarlos (borde de un campo, círculo del radio, thumb del scrollbar) | 3:1 |
+| Elementos deshabilitados | Exentos |
+
+- Se valida en los modos **claro y oscuro**.
+- Las pruebas automáticas exigen 4.5:1 a **todo** el texto, sin distinguir texto grande: es más estricto que la regla.
+- Todo token de color nuevo se comprueba con estas reglas.
+
+<ContrastSummary />
+
+## 2. Foco visible
+
+- Todo elemento interactivo muestra un indicador de foco al recibir foco con teclado, y el foco nunca queda tapado por otros elementos (barras fijas, menús).
+- **Los componentes no dibujan su propio estado de foco.** El anillo se aplica por fuera del elemento, separado 4 px por todos los lados, con el radio del elemento + 4 px para que quede concéntrico.
+- El color del anillo es `--effect-focus`: `ring-focus` para anillos y `outline-focus` para contornos. En código se aplica con `:focus-visible`.
+- Los campos de texto y `Search` tienen su propio estado `focus`: usan `ring-2 ring-focus` en lugar del anillo separado.
+
+## 3. Tamaño del área interactiva
+
+- Mínimo **24 × 24 px** por elemento interactivo.
+- El área incluye la etiqueta: en un radio o checkbox cuenta también el texto, no solo el control.
+- Si un elemento es más pequeño, debe tener al menos 24 px de separación respecto a otros elementos interactivos.
+
+## 4. Teclado
+
+- Todo se puede usar sin mouse.
+- El orden de Tab sigue el orden visual.
+- Esc cierra menús, modales y drawers, y devuelve el foco al elemento que los abrió.
+- Las flechas se mueven dentro de los componentes compuestos (grupos de radios, segmentos, menús, listas de resultados); Tab entra y sale del grupo.
+
+## 5. No depender solo del color
+
+- Los errores siempre llevan texto (helper), además del color.
+- Lo obligatorio lleva el "\*" visual y además se indica en código (`aria-required`).
+- Los estados y series de los gráficos llevan etiqueta o patrón, no solo color.
+
+## 6. Texto y zoom
+
+- La interfaz funciona con zoom al 200 % sin perder contenido ni funciones.
+- `text-xs` (12 px) solo para metadatos, helpers y contadores; nunca para texto principal.
+
+## 7. Lectores de pantalla
+
+- Todo control tiene un nombre accesible (texto visible o `aria-label`).
+- Los iconos decorativos van ocultos (`aria-hidden="true"`).
+- Las regiones de la página (landmarks: navegación, cabecera, contenido principal) las define el UI Shell.
+- Los cambios dinámicos se anuncian: resultados de búsqueda, errores de validación y toasts (`aria-live`).
+- El idioma de la página es `es`.
+
+## 8. Movimiento reducido
+
+Si el usuario tiene activado `prefers-reduced-motion`, los cambios son inmediatos, sin
+animación (variante `motion-reduce:` de Tailwind). Ver [Motion](?path=/docs/foundations-motion--docs).
+
+## 9. Cómo se verifica
+
+- Antes de publicar un componente: revisión de accesibilidad (WCAG 2.2 AA).
+- El addon de accesibilidad de Storybook revisa cada story; hoy está en modo informativo y pasará a bloqueante cuando haya componentes.
+
+<Callout title="Do / Don't">
+  <ul>
+    <li>✅ Error con borde rojo y helper con el texto del error. ❌ Indicar un error solo cambiando el color del borde.</li>
+    <li>✅ Mostrar el foco con el anillo compartido. ❌ Crear un estado de foco propio en cada componente.</li>
+    <li>❌ Áreas de click menores de 24 × 24 px sin separación suficiente.</li>
+  </ul>
+</Callout>
