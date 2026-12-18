@@ -246,7 +246,7 @@
   --background-accent-blue:           var(--palette-blue-100);
   --background-accent-yellow:         var(--palette-yellow-100);
   --background-accent-primary-solid:  var(--palette-primary-500);
-  --background-accent-green-solid:    var(--palette-green-600);
+  --background-accent-green-solid:    var(--palette-green-700);
   --background-accent-orange-solid:   var(--palette-orange-700);
   --background-accent-gray-solid:     var(--palette-neutral-600);
   --background-accent-red-solid:      var(--palette-red-700);
@@ -261,10 +261,10 @@
   --background-feedback-warning:        var(--palette-yellow-100);
   --background-feedback-error:          var(--palette-red-100);
   --background-feedback-info:           var(--palette-blue-100);
-  --background-feedback-success-solid:  var(--palette-green-600);
+  --background-feedback-success-solid:  var(--palette-green-700);
   --background-feedback-warning-solid:  var(--palette-yellow-600);
   --background-feedback-error-solid:    var(--palette-red-600);
-  --background-feedback-info-solid:     var(--palette-blue-600);
+  --background-feedback-info-solid:     var(--palette-blue-700);
 
   /* · Acciones (botones, ítems interactivos) */
   --background-action-base-solid:             var(--palette-primary-600);
@@ -286,17 +286,17 @@
   --foreground-heading:      var(--palette-neutral-950);
   --foreground-default:      var(--palette-neutral-850);
   --foreground-secondary:    var(--palette-neutral-700);
-  --foreground-caption:      var(--palette-neutral-500);
-  --foreground-placeholder:  var(--palette-neutral-400);
+  --foreground-caption:      var(--palette-neutral-600);
+  --foreground-placeholder:  var(--palette-neutral-500);
 
   /* · Feedback */
   --foreground-feedback-error:       var(--palette-red-700);
-  --foreground-feedback-success:     var(--palette-green-600);
-  --foreground-feedback-warning:     var(--palette-yellow-600);
-  --foreground-feedback-info:        var(--palette-blue-600);
+  --foreground-feedback-success:     var(--palette-green-700);
+  --foreground-feedback-warning:     var(--palette-yellow-800);
+  --foreground-feedback-info:        var(--palette-blue-700);
   --foreground-feedback-on-error:    var(--palette-red-50);
   --foreground-feedback-on-success:  var(--palette-green-50);
-  --foreground-feedback-on-warning:  var(--palette-yellow-50);
+  --foreground-feedback-on-warning:  var(--palette-yellow-950);
   --foreground-feedback-on-info:     var(--palette-blue-50);
 
   /* · Acentos */
@@ -324,11 +324,11 @@
   --foreground-action-on-base:        var(--palette-primary-50);
   --foreground-action-disabled:       var(--palette-neutral-400);
   --foreground-action-on-disabled:    var(--palette-neutral-500);
-  --foreground-action-link:           var(--palette-blue-600);
+  --foreground-action-link:           var(--palette-blue-700);
   --foreground-action-destructive:    var(--palette-red-700);
 
   /* · Sobre fondos de color */
-  --foreground-on-color-base:       var(--palette-neutral-10);
+  --foreground-on-color-default:    var(--palette-neutral-10);
   --foreground-on-color-secondary:  var(--palette-neutral-100);
   --foreground-on-color-caption:    var(--palette-neutral-300);
 
@@ -367,26 +367,26 @@
      2.4 Chart
      Series de gráficos. Iguales en ambos modos salvo la escala primary.
      ---------------------------------------------------------------------- */
-  --chart-primary:            color-mix(in srgb, var(--palette-primary-300) 45%, transparent);
-  --chart-primary-1:          var(--palette-primary-400);
-  --chart-primary-2:          var(--palette-primary-500);
-  --chart-primary-3:          var(--palette-primary-600);
-  --chart-primary-4:          var(--palette-primary-700);
-  --chart-primary-5:          var(--palette-primary-800);
-  --chart-primary-6:          var(--palette-primary-900);
-  --chart-primary-active:     var(--palette-primary-500);
-  --chart-green:              var(--palette-green-200);
-  --chart-green-active:       var(--palette-green-500);
-  --chart-orange:             var(--palette-orange-200);
-  --chart-orange-active:      var(--palette-orange-400);
-  --chart-red:                var(--palette-red-200);
-  --chart-red-active:         var(--palette-red-400);
-  --chart-gray:               var(--palette-neutral-300);
-  --chart-gray-active:        var(--palette-neutral-500);
-  --chart-purple:             var(--palette-purple-200);
-  --chart-purple-active:      var(--palette-purple-500);
-  --chart-light-blue:         var(--palette-blue-200);
-  --chart-light-blue-active:  var(--palette-blue-500);
+  --chart-primary:         color-mix(in srgb, var(--palette-primary-300) 45%, transparent);
+  --chart-primary-1:       var(--palette-primary-400);
+  --chart-primary-2:       var(--palette-primary-500);
+  --chart-primary-3:       var(--palette-primary-600);
+  --chart-primary-4:       var(--palette-primary-700);
+  --chart-primary-5:       var(--palette-primary-800);
+  --chart-primary-6:       var(--palette-primary-900);
+  --chart-primary-active:  var(--palette-primary-500);
+  --chart-green:           var(--palette-green-200);
+  --chart-green-active:    var(--palette-green-500);
+  --chart-orange:          var(--palette-orange-200);
+  --chart-orange-active:   var(--palette-orange-400);
+  --chart-red:             var(--palette-red-200);
+  --chart-red-active:      var(--palette-red-400);
+  --chart-gray:            var(--palette-neutral-300);
+  --chart-gray-active:     var(--palette-neutral-500);
+  --chart-purple:          var(--palette-purple-200);
+  --chart-purple-active:   var(--palette-purple-500);
+  --chart-blue:            var(--palette-blue-200);
+  --chart-blue-active:     var(--palette-blue-500);
 
   /* -------------------------------------------------------------------------
      2.5 Effect
@@ -395,7 +395,7 @@
   --effect-shadow-subtle:   color-mix(in srgb, var(--palette-neutral-950) 5%, transparent);
   --effect-shadow-default:  color-mix(in srgb, var(--palette-neutral-950) 10%, transparent);
   --effect-shadow-strong:   color-mix(in srgb, var(--palette-neutral-950) 15%, transparent);
-  --effect-focus:           var(--palette-primary-200);
+  --effect-focus:           var(--palette-primary-500);
 }
 
 
@@ -447,10 +447,10 @@
   --background-feedback-warning:        var(--palette-yellow-900);
   --background-feedback-error:          var(--palette-red-900);
   --background-feedback-info:           var(--palette-blue-900);
-  --background-feedback-success-solid:  var(--palette-green-600);
+  --background-feedback-success-solid:  var(--palette-green-700);
   --background-feedback-warning-solid:  var(--palette-yellow-600);
   --background-feedback-error-solid:    var(--palette-red-600);
-  --background-feedback-info-solid:     var(--palette-blue-600);
+  --background-feedback-info-solid:     var(--palette-blue-700);
 
   /* · Acciones (botones, ítems interactivos) */
   --background-action-base-solid:             var(--palette-primary-600);
@@ -472,29 +472,29 @@
   --foreground-heading:      var(--palette-neutral-10);
   --foreground-default:      var(--palette-neutral-100);
   --foreground-secondary:    var(--palette-neutral-300);
-  --foreground-caption:      var(--palette-neutral-500);
-  --foreground-placeholder:  var(--palette-neutral-600);
+  --foreground-caption:      var(--palette-neutral-400);
+  --foreground-placeholder:  var(--palette-neutral-400);
 
   /* · Feedback */
-  --foreground-feedback-error:       var(--palette-red-700);
-  --foreground-feedback-success:     var(--palette-green-600);
-  --foreground-feedback-warning:     var(--palette-yellow-600);
-  --foreground-feedback-info:        var(--palette-blue-600);
+  --foreground-feedback-error:       var(--palette-red-400);
+  --foreground-feedback-success:     var(--palette-green-400);
+  --foreground-feedback-warning:     var(--palette-yellow-400);
+  --foreground-feedback-info:        var(--palette-blue-400);
   --foreground-feedback-on-error:    var(--palette-red-50);
   --foreground-feedback-on-success:  var(--palette-green-50);
-  --foreground-feedback-on-warning:  var(--palette-yellow-50);
+  --foreground-feedback-on-warning:  var(--palette-yellow-950);
   --foreground-feedback-on-info:     var(--palette-blue-50);
 
   /* · Acentos */
-  --foreground-accent-primary:     var(--palette-primary-400);
+  --foreground-accent-primary:     var(--palette-primary-300);
   --foreground-accent-green:       var(--palette-green-300);
   --foreground-accent-orange:      var(--palette-orange-300);
-  --foreground-accent-gray:        var(--palette-neutral-300);
+  --foreground-accent-gray:        var(--palette-neutral-200);
   --foreground-accent-red:         var(--palette-red-200);
   --foreground-accent-purple:      var(--palette-purple-300);
   --foreground-accent-blue:        var(--palette-blue-300);
   --foreground-accent-yellow:      var(--palette-yellow-200);
-  --foreground-accent-on-primary:  var(--palette-primary-900);
+  --foreground-accent-on-primary:  var(--palette-primary-50);
   --foreground-accent-on-green:    var(--palette-green-900);
   --foreground-accent-on-orange:   var(--palette-orange-900);
   --foreground-accent-on-gray:     var(--palette-neutral-950);
@@ -514,7 +514,7 @@
   --foreground-action-destructive:    var(--palette-red-400);
 
   /* · Sobre fondos de color */
-  --foreground-on-color-base:       var(--palette-neutral-10);
+  --foreground-on-color-default:    var(--palette-neutral-10);
   --foreground-on-color-secondary:  var(--palette-neutral-100);
   --foreground-on-color-caption:    var(--palette-neutral-300);
 
@@ -540,7 +540,7 @@
   --border-accent-yellow:   var(--palette-yellow-800);
 
   /* · Feedback */
-  --border-feedback-error:    var(--palette-red-700);
+  --border-feedback-error:    var(--palette-red-400);
   --border-feedback-success:  var(--palette-green-600);
 
   /* · Acciones */
@@ -553,26 +553,26 @@
      3.4 Chart
      Series de gráficos. Iguales en ambos modos salvo la escala primary.
      ---------------------------------------------------------------------- */
-  --chart-primary:            color-mix(in srgb, var(--palette-primary-300) 45%, transparent);
-  --chart-primary-1:          var(--palette-primary-200);
-  --chart-primary-2:          var(--palette-primary-300);
-  --chart-primary-3:          var(--palette-primary-400);
-  --chart-primary-4:          var(--palette-primary-500);
-  --chart-primary-5:          var(--palette-primary-600);
-  --chart-primary-6:          var(--palette-primary-700);
-  --chart-primary-active:     var(--palette-primary-500);
-  --chart-green:              var(--palette-green-200);
-  --chart-green-active:       var(--palette-green-500);
-  --chart-orange:             var(--palette-orange-200);
-  --chart-orange-active:      var(--palette-orange-400);
-  --chart-red:                var(--palette-red-200);
-  --chart-red-active:         var(--palette-red-400);
-  --chart-gray:               var(--palette-neutral-300);
-  --chart-gray-active:        var(--palette-neutral-500);
-  --chart-purple:             var(--palette-purple-200);
-  --chart-purple-active:      var(--palette-purple-500);
-  --chart-light-blue:         var(--palette-blue-200);
-  --chart-light-blue-active:  var(--palette-blue-500);
+  --chart-primary:         color-mix(in srgb, var(--palette-primary-300) 45%, transparent);
+  --chart-primary-1:       var(--palette-primary-200);
+  --chart-primary-2:       var(--palette-primary-300);
+  --chart-primary-3:       var(--palette-primary-400);
+  --chart-primary-4:       var(--palette-primary-500);
+  --chart-primary-5:       var(--palette-primary-600);
+  --chart-primary-6:       var(--palette-primary-700);
+  --chart-primary-active:  var(--palette-primary-500);
+  --chart-green:           var(--palette-green-200);
+  --chart-green-active:    var(--palette-green-500);
+  --chart-orange:          var(--palette-orange-200);
+  --chart-orange-active:   var(--palette-orange-400);
+  --chart-red:             var(--palette-red-200);
+  --chart-red-active:      var(--palette-red-400);
+  --chart-gray:            var(--palette-neutral-300);
+  --chart-gray-active:     var(--palette-neutral-500);
+  --chart-purple:          var(--palette-purple-200);
+  --chart-purple-active:   var(--palette-purple-500);
+  --chart-blue:            var(--palette-blue-200);
+  --chart-blue-active:     var(--palette-blue-500);
 
   /* -------------------------------------------------------------------------
      3.5 Effect
@@ -581,7 +581,7 @@
   --effect-shadow-subtle:   color-mix(in srgb, var(--palette-neutral-1000) 10%, transparent);
   --effect-shadow-default:  color-mix(in srgb, var(--palette-neutral-1000) 15%, transparent);
   --effect-shadow-strong:   color-mix(in srgb, var(--palette-neutral-1000) 20%, transparent);
-  --effect-focus:           var(--palette-primary-600);
+  --effect-focus:           var(--palette-primary-400);
 }
 
 
@@ -713,7 +713,7 @@
   --text-color-action-destructive:    var(--foreground-action-destructive);
 
   /* · Sobre fondos de color */
-  --text-color-on-color-base:       var(--foreground-on-color-base);
+  --text-color-on-color-default:    var(--foreground-on-color-default);
   --text-color-on-color-secondary:  var(--foreground-on-color-secondary);
   --text-color-on-color-caption:    var(--foreground-on-color-caption);
 
@@ -751,8 +751,7 @@
   /* -------------------------------------------------------------------------
      4.5 Foco → ring-* · outline-*
      Equivalente al effect style focus/ring de Figma: ring-2 ring-focus.
-     PENDIENTE: el contraste del foco es bajo (1.35 claro / 2.07 oscuro);
-     se corrige en la fase de Storybook.
+     Contraste mínimo 3:1 contra página y surface en ambos modos.
      ---------------------------------------------------------------------- */
   --ring-color-focus:    var(--effect-focus);
   --outline-color-focus: var(--effect-focus);
@@ -763,26 +762,26 @@
      necesita el mismo color en fill, stroke, bg y text.
      Ej.: fill-chart-green, stroke-chart-primary-3, bg-chart-red.
      ---------------------------------------------------------------------- */
-  --color-chart-primary:            var(--chart-primary);
-  --color-chart-primary-1:          var(--chart-primary-1);
-  --color-chart-primary-2:          var(--chart-primary-2);
-  --color-chart-primary-3:          var(--chart-primary-3);
-  --color-chart-primary-4:          var(--chart-primary-4);
-  --color-chart-primary-5:          var(--chart-primary-5);
-  --color-chart-primary-6:          var(--chart-primary-6);
-  --color-chart-primary-active:     var(--chart-primary-active);
-  --color-chart-green:              var(--chart-green);
-  --color-chart-green-active:       var(--chart-green-active);
-  --color-chart-orange:             var(--chart-orange);
-  --color-chart-orange-active:      var(--chart-orange-active);
-  --color-chart-red:                var(--chart-red);
-  --color-chart-red-active:         var(--chart-red-active);
-  --color-chart-gray:               var(--chart-gray);
-  --color-chart-gray-active:        var(--chart-gray-active);
-  --color-chart-purple:             var(--chart-purple);
-  --color-chart-purple-active:      var(--chart-purple-active);
-  --color-chart-light-blue:         var(--chart-light-blue);
-  --color-chart-light-blue-active:  var(--chart-light-blue-active);
+  --color-chart-primary:         var(--chart-primary);
+  --color-chart-primary-1:       var(--chart-primary-1);
+  --color-chart-primary-2:       var(--chart-primary-2);
+  --color-chart-primary-3:       var(--chart-primary-3);
+  --color-chart-primary-4:       var(--chart-primary-4);
+  --color-chart-primary-5:       var(--chart-primary-5);
+  --color-chart-primary-6:       var(--chart-primary-6);
+  --color-chart-primary-active:  var(--chart-primary-active);
+  --color-chart-green:           var(--chart-green);
+  --color-chart-green-active:    var(--chart-green-active);
+  --color-chart-orange:          var(--chart-orange);
+  --color-chart-orange-active:   var(--chart-orange-active);
+  --color-chart-red:             var(--chart-red);
+  --color-chart-red-active:      var(--chart-red-active);
+  --color-chart-gray:            var(--chart-gray);
+  --color-chart-gray-active:     var(--chart-gray-active);
+  --color-chart-purple:          var(--chart-purple);
+  --color-chart-purple-active:   var(--chart-purple-active);
+  --color-chart-blue:            var(--chart-blue);
+  --color-chart-blue-active:     var(--chart-blue-active);
 
   /* -------------------------------------------------------------------------
      4.7 Sombras (elevación) → shadow-*

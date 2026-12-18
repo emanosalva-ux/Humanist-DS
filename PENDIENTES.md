@@ -18,26 +18,14 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
       de texto. Hoy se aplica a mano con `space-y-*`. Decidir si hace falta
       una utilidad tipo `prose`.
 
-### Contraste (WCAG AA)
-21 de 43 pares revisados fallan en al menos un modo. Corregir en la fase
-de Storybook, con tests automáticos.
-- [ ] **Anillo de foco** (lo más crítico): 1.35 en claro / 2.07 en oscuro.
-      Decidir también si se conserva el desenfoque de 2px de Figma
-      (`ring-2` no lo tiene).
-- [ ] **Texto de feedback** no cambia en modo oscuro (error en oscuro: 2.13
-      sobre la página). En claro: warning 2.89, success 3.69, info 3.98.
-- [ ] **Blanco sobre feedback sólido:** success 3.43, warning 2.77, info 3.68.
-- [ ] **Caption** en oscuro: 3.71.
-- [ ] **Placeholder:** 3.20 en claro / 2.64 en oscuro.
-- [ ] **Link** en claro: 3.98.
-- [ ] **Acentos en oscuro:** primary 4.40, gray 4.18, on-primary 3.27.
-- [ ] **on-green** en claro: 3.43.
+### Tipografía
+- [ ] **Peso 900 (`font-black`).** Manrope solo llega hasta 800; el 900 no
+      existe en la fuente. Propuesta: quitarlo del sistema (Figma y código).
 
-### Nombres
-- [ ] `foreground/on-color/base` sigue llamándose `base`; el resto del sistema
-      usa `default`. Decidir si se renombra (`text-on-color-default`).
-- [ ] `chart/light-blue` y `chart/light-blue-active` conservan `light-blue`,
-      mientras que los acentos ya usan `blue`. Decidir si se unifica.
+### Contraste (WCAG AA)
+- [ ] Verificar en Storybook, con tests automáticos, los pares corregidos el
+      18-12-2026 (ver "Completado") y los bordes de acento en modo oscuro,
+      que no se revisaron.
 
 ---
 
@@ -97,6 +85,12 @@ de Storybook, con tests automáticos.
       `surface-2`, alias rotos corregidos). · 12-2026
 - [x] Colección `layout` con escala nominal: `content`, `sidebar`, `panel`. · 12-2026
 - [x] `theme.css` generado desde Figma y verificado con Tailwind 4. · 18-12-2026
+- [x] Contraste corregido en `theme.css` y en Figma (texto y bordes de
+      feedback en oscuro, fondos sólidos success/info, texto oscuro sobre
+      warning, caption, placeholder, link, acentos primary/gray/on-primary en
+      oscuro y anillo de foco, ahora sin desenfoque). · 18-12-2026
+- [x] Renombres: `on-color/base` → `on-color/default`, `chart/light-blue` →
+      `chart/blue` (y su `-active`). · 18-12-2026
 
 ## Descartado
 
