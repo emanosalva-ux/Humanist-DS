@@ -1,0 +1,51 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ColorCategory } from "../../docs/Colors";
+import { Callout } from "../../docs/ui";
+
+<Meta title="Foundations/Colores" />
+
+# Colores
+
+Cada fila muestra el token resuelto en **claro** y **oscuro**, con su valor y el
+primitivo del que sale. Las clases son las que se usan en código.
+
+Los colores se aplican según la propiedad: `bg-*` para fondos, `text-*` para
+texto e íconos (que usan `currentColor`), `border-*` y `divide-*` para bordes,
+`ring-focus` para el anillo de foco. Los gráficos son la excepción: `chart-*`
+sirve en `fill`, `stroke`, `bg` y `text`.
+
+## Fondos
+
+<ColorCategory
+  category="background"
+  notes={{
+    action: (
+      <Callout title="secondary-hover y secondary-small coinciden a propósito">
+        <p>
+          <code>action-secondary-hover</code> y <code>action-secondary-small</code> tienen el mismo valor
+          en ambos modos, y no es un duplicado. Uno es para una <strong>superficie amplia</strong> (filas,
+          ítems de menú) y el otro para una <strong>superficie pequeña</strong> (botones compactos).
+        </p>
+        <p>No los unifiques: pueden divergir si el diseño de una de las dos superficies cambia.</p>
+      </Callout>
+    ),
+  }}
+/>
+
+## Texto e íconos
+
+<ColorCategory category="foreground" />
+
+## Bordes
+
+<ColorCategory category="border" />
+
+## Gráficos
+
+Iguales en ambos modos salvo la escala `primary`.
+
+<ColorCategory category="chart" />
+
+## Efectos
+
+<ColorCategory category="effect" />

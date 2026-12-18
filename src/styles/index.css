@@ -1,0 +1,10 @@
+/* CSS de entrada de la app y de Storybook. */
+@import "tailwindcss";
+@import "./fonts.css";
+@import "./theme.css";
+
+@layer base {
+  body {
+    @apply bg-page-1 text-default font-sans;
+  }
+}

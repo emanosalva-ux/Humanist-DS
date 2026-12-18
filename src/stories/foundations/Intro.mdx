@@ -1,0 +1,30 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Introducción" />
+
+# Humanist DS
+
+`src/styles/theme.css` es la **fuente de verdad** de los tokens. Estas páginas
+se generan leyendo ese archivo: si un token cambia allí, cambia aquí sin tocar
+la documentación.
+
+- **Colores:** valor en claro y oscuro de cada token, agrupados por rol.
+- **Tipografía:** escala, pesos y su versión Mobile.
+- **Radios, Sombras, Layout, Motion:** el resto de tokens del tema.
+- **Equivalencias:** del nombre en Figma a la variable CSS y la clase de Tailwind.
+
+## Modo claro y oscuro
+
+Usa el selector de la barra superior. Cambia `data-theme` en `<html>`; la
+variante `dark:` de Tailwind responde a ese atributo, no a la preferencia del
+sistema. Cada color de estas páginas se muestra en ambos modos a la vez.
+
+## Arquitectura de tokens
+
+1. **Primitivos** (prefijo `palette`): la paleta cruda. No generan clases y nunca se
+   usan directo en un componente.
+2. **Semánticos** por modo (`--background-*`, `--foreground-*`, `--border-*`,
+   `--chart-*`, `--effect-*`): los roles, con un valor para claro y otro para oscuro.
+3. **Tema de Tailwind** (`@theme`): conecta cada rol con su clase (`bg-surface`,
+   `text-heading`, `border-default`…). Cada color vive en el namespace de **una**
+   propiedad: `bg-surface` existe, `text-surface` no.

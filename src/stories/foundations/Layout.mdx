@@ -1,0 +1,23 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { LayoutScale } from "../../docs/Scales";
+import { Callout } from "../../docs/ui";
+
+<Meta title="Foundations/Layout" />
+
+# Layout
+
+Anchos que decide quien arma la pantalla, con escala nominal. Ej.:
+`max-w-content-md`, `w-sidebar`, `w-dialog`, `max-w-popover`.
+
+<Callout title="Anchos propios de un componente">
+  <p>
+    Card/Panel (312), Tooltip (280), Contextual Menu (240) o Date Picker (256) **no** son tokens de
+    layout: van dentro del componente con la escala numérica (<code>w-78</code>).
+  </p>
+</Callout>
+
+Se conservan los contenedores por defecto de Tailwind (`max-w-md`…) porque
+también alimentan los container queries (`@md`, `@lg`). Los breakpoints son los de Tailwind:
+sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536.
+
+<LayoutScale />

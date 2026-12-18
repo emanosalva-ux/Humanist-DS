@@ -28,6 +28,7 @@
        4. Colores y sombras ..... bg-*, text-*, border-*, ring-*, shadow-*
        5. Tipografía, forma,
           movimiento y layout ... text-*, font-*, rounded-*, ease-*, w-*
+          5.9 Mobile ........... Tamaños y pesos de texto bajo 640px.
      Complementos
        6. Utilidades propias .... Lo que Tailwind no genera solo.
        7. Referencia ............ Tokens de Figma que ya cubre Tailwind por
@@ -358,7 +359,7 @@
   --border-feedback-success:  var(--palette-green-600);
 
   /* · Acciones */
-  --border-action-default:          var(--palette-neutral-400);
+  --border-action-default:          var(--palette-neutral-500);
   --border-action-secondary:        var(--palette-neutral-300);
   --border-action-secondary-hover:  var(--palette-neutral-400);
   --border-action-primary-hover:    var(--palette-primary-600);
@@ -530,14 +531,14 @@
   --border-on-color:   var(--palette-neutral-950);
 
   /* · Acentos */
-  --border-accent-primary:  var(--palette-primary-500);
+  --border-accent-primary:  var(--palette-primary-400);
   --border-accent-green:    var(--palette-green-600);
-  --border-accent-orange:   var(--palette-orange-700);
-  --border-accent-gray:     var(--palette-neutral-600);
-  --border-accent-red:      var(--palette-red-700);
-  --border-accent-purple:   var(--palette-purple-700);
-  --border-accent-blue:     var(--palette-blue-700);
-  --border-accent-yellow:   var(--palette-yellow-800);
+  --border-accent-orange:   var(--palette-orange-400);
+  --border-accent-gray:     var(--palette-neutral-400);
+  --border-accent-red:      var(--palette-red-400);
+  --border-accent-purple:   var(--palette-purple-400);
+  --border-accent-blue:     var(--palette-blue-400);
+  --border-accent-yellow:   var(--palette-yellow-400);
 
   /* · Feedback */
   --border-feedback-error:    var(--palette-red-400);
@@ -812,8 +813,8 @@
 
   /* -------------------------------------------------------------------------
      5.1 Familia tipográfica → font-sans
-     Es la fuente por defecto del documento. La carga de Manrope (@font-face
-     o Google Fonts) va en la app, no aquí.
+     Es la fuente por defecto del documento. La carga de Manrope va en la app
+     (en este repo: src/styles/fonts.css, fuente variable 200–800), no aquí.
      ---------------------------------------------------------------------- */
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
 
@@ -827,7 +828,7 @@
      Nota: el tamaño base se llama md (16px), no base como en Tailwind.
      Párrafos: Figma define un espacio entre párrafos (12/16/20/24px según
      tamaño); en código se aplica con mb-* o space-y-* en el contenedor.
-     PENDIENTE: el modo Mobile de tipografía aún no está definido.
+     Mobile: bajo 640px los tamaños y pesos se sobrescriben en la 5.9.
      ---------------------------------------------------------------------- */
   --text-*: initial;
 
@@ -881,13 +882,13 @@
   --text-h1:                   1.5rem;
   --text-h1--line-height:      2rem;
   --text-h1--letter-spacing:   -0.0063em;
-  --text-h1--font-weight:      700;
+  --text-h1--font-weight:      var(--font-weight-bold);
 
   /* · heading/H2 · 20/28px bold */
   --text-h2:                   1.25rem;
   --text-h2--line-height:      1.75rem;
   --text-h2--letter-spacing:   -0.0052em;
-  --text-h2--font-weight:      700;
+  --text-h2--font-weight:      var(--font-weight-bold);
 
   /* -------------------------------------------------------------------------
      5.4 Pesos → font-normal … font-extrabold
@@ -959,6 +960,59 @@
 
   /* · Alto máximo del dialog → max-h-dialog (ver sección 6) */
   --dialog-max-height:       52rem;    /* 832px */
+}
+
+
+/* ===========================================================================
+   5.9 TIPOGRAFÍA MOBILE (bajo el breakpoint sm, 640px)
+   ===========================================================================
+   Desktop es el valor por defecto (sección 5.2). Aquí solo se sobrescriben
+   las variables que cambian en pantallas pequeñas; las clases son las mismas
+   (text-xl, font-medium, text-h1…).
+
+   Criterio:
+     · xs, sm y md no cambian. Los 16px de md evitan el zoom automático de
+       iOS en los inputs.
+     · Del lg en adelante el tamaño baja. Los interlineados siguen siendo
+       múltiplos de 4px.
+     · El tracking está en em, así que escala solo.
+     · Pesos intermedios de Figma (450/550/650/750). Requieren una fuente
+       variable (ver src/styles/fonts.css). extrabold no cambia.
+   ======================================================================== */
+
+@media (width < 40rem) {
+  :root {
+    /* · lg · 18/28px */
+    --text-lg:                   1.125rem;
+    /* · xl · 20/28px */
+    --text-xl:                   1.25rem;
+    --text-xl--line-height:      1.75rem;
+    /* · 2xl · 24/32px */
+    --text-2xl:                  1.5rem;
+    --text-2xl--line-height:     2rem;
+    /* · 3xl · 28/36px */
+    --text-3xl:                  1.75rem;
+    --text-3xl--line-height:     2.25rem;
+    /* · 4xl · 32/40px */
+    --text-4xl:                  2rem;
+    --text-4xl--line-height:     2.5rem;
+    /* · 5xl · 36/44px */
+    --text-5xl:                  2.25rem;
+    --text-5xl--line-height:     2.75rem;
+
+    /* · heading/H1 · 22/28px */
+    --text-h1:                   1.375rem;
+    --text-h1--line-height:      1.75rem;
+    /* · heading/H2 · 18/24px */
+    --text-h2:                   1.125rem;
+    --text-h2--line-height:      1.5rem;
+
+    /* · Pesos */
+    --font-weight-normal:        450;
+    --font-weight-medium:        550;
+    --font-weight-semibold:      650;
+    --font-weight-bold:          750;
+  }
 }
 
 

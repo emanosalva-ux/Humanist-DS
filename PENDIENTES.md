@@ -11,22 +11,36 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
 ## 1. Tokens
 
 ### Por definir
-- [ ] **Tipografía Mobile.** El modo Mobile de la colección `typography` no
-      está trabajado (interlineados distintos y pesos 450/550/650/750).
-      Al definirlo, agregarlo en la sección 5.2 de `theme.css`.
+- [x] **Tipografía Mobile** definida en `theme.css` (sección 5.9, bajo 640px).
+      18-12-2026. Falta replicarla en el modo Mobile de la colección
+      `typography` de Figma (ver sección 2).
 - [ ] **Espacio entre párrafos.** Figma define 12/16/20/24px según el tamaño
       de texto. Hoy se aplica a mano con `space-y-*`. Decidir si hace falta
       una utilidad tipo `prose`.
 
 ### Contraste (WCAG AA)
-- [ ] Verificar en Storybook, con tests automáticos, los pares corregidos el
-      18-12-2026 (ver "Completado") y los bordes de acento en modo oscuro,
-      que no se revisaron.
+- [x] Tests automáticos de contraste (`src/tokens/contrast-pairs.ts`, `npm test`)
+      sobre texto (4.5:1) y bordes funcionales/foco (3:1), en ambos modos.
+      18-12-2026.
+- [x] Bordes de acento en oscuro y `border-action-default` en claro corregidos.
+      18-12-2026.
+- [ ] **Fallos conocidos por decidir** (registrados como `known` en
+      `contrast-pairs.ts`; el test avisa cuando se arreglen):
+      - `foreground-placeholder` (claro) sobre `page-2` 4.38:1 y `surface`
+        4.27:1. Subirlo a neutral-600 lo iguala con `caption`.
+      - `foreground-accent-green` sobre `accent-green-alpha` (claro, sobre
+        `surface`) 4.26:1.
+      - `foreground-on-color-caption` sobre `action-base-solid` 3.77:1 en
+        ambos modos (`on-color-*` no cambia entre modos).
+- [ ] **Confirmar sobre qué fondos va `foreground-on-color-*`.** Se asumió
+      `action-base-solid`; si se usa sobre otros, agregar los pares.
 
 ---
 
 ## 2. Figma
 
+- [ ] **Replicar en Figma los cambios de esta etapa:** `border/action/default`
+      (claro), `border/accent/*` (oscuro) y el modo Mobile de `typography`.
 - [ ] **Publicar la librería** para que los archivos que la usan reciban los
       cambios de esta etapa (renombres, colección `layout`, vínculos nuevos).
       Lo hace el equipo de diseño desde el archivo.
@@ -40,17 +54,26 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
 
 ## 3. Storybook
 
-- [ ] Configurar Storybook 10 con React, Vite, Tailwind 4 y `theme.css`.
-- [ ] Selector de modo claro/oscuro en la barra (`data-theme`).
-- [ ] Páginas de tokens generadas automáticamente desde `theme.css`:
-      colores por grupo (con su valor en cada modo), tipografía, radios,
-      sombras y layout.
-- [ ] Tests de contraste automáticos (ver sección 1).
-- [ ] Nota en la página de colores: `action/secondary-hover` y
-      `action/secondary-small` tienen el mismo valor a propósito (superficie
-      amplia vs. pequeña). No son un duplicado.
-- [ ] Cargar la fuente Manrope (@font-face o Google Fonts) en Storybook y en
-      la app.
+- [x] Storybook 11 con React, Vite 8, Tailwind 4 y `theme.css`. 18-12-2026
+      (se eligió la 11 en lugar de la 10, que ya no es la última).
+- [x] Selector de modo claro/oscuro en la barra (`data-theme`), también en las
+      páginas de documentación. 18-12-2026
+- [x] Páginas de tokens generadas desde `theme.css`: colores, tipografía,
+      radios, sombras, layout y motion. 18-12-2026
+- [x] Nota en Colores: `secondary-hover` y `secondary-small` coinciden a
+      propósito. 18-12-2026
+- [x] Manrope variable (200–800) autoalojada, `src/styles/fonts.css`. 18-12-2026
+- [x] `addon-a11y` y `addon-vitest` instalados (`npm run test:stories`, requiere
+      `npx playwright install chromium`). Falta activar `a11y.test: "error"`
+      cuando haya componentes. 18-12-2026
+- [x] Tests: ningún `--palette-` fuera de `theme.css`; las utilidades de
+      Humanist compilan con el reset de `--color-*`. 18-12-2026
+- [x] Workflow de GitHub Pages (`.github/workflows/storybook.yml`). 18-12-2026
+- [ ] **Activar Pages:** Settings → Pages → Source: "GitHub Actions". Se publica
+      al hacer push a `main`: https://emanosalva-ux.github.io/Humanist-DS/
+- [ ] **Tabla de equivalencias:** completar `src/tokens/figma-map.json` con los
+      nombres de Figma (la página Foundations/Equivalencias ya existe). Al
+      terminar, activar `STRICT_FIGMA_MAP=1` en CI.
 
 ---
 
@@ -92,6 +115,9 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
       veían. · 18-12-2026
 
 ## Descartado
+
+- Despliegue de Pages desde la rama de trabajo (`workflow_dispatch`): solo se
+  publica desde `main`.
 
 - Escala por tallas (`panel-xs…xl`) para layout: se eligió la escala nominal.
 - Token `card/rail`: el ancho de Card/Panel es propio del componente.

@@ -1,0 +1,19 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { EquivalenceTable, TailwindReference } from "../../docs/Equivalences";
+
+<Meta title="Foundations/Equivalencias" />
+
+# Equivalencias Figma → código
+
+Tabla para traducir un token de Figma a su variable CSS y su clase de Tailwind.
+Los valores salen de `theme.css`; el nombre de Figma sale de
+`src/tokens/figma-map.json`.
+
+<EquivalenceTable />
+
+## Cubiertos por Tailwind
+
+Estos tokens de Figma no tienen variable propia en `theme.css`: coinciden con
+las clases por defecto de Tailwind.
+
+<TailwindReference />

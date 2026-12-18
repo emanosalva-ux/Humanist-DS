@@ -1,0 +1,37 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { TypeScale, WeightScale, FontFamily } from "../../docs/Scales";
+
+<Meta title="Foundations/Tipografía" />
+
+# Tipografía
+
+Familia **Manrope** (variable, 200–800). El tamaño incluye interlineado y
+tracking (`text-sm`); el peso va aparte (`font-medium`). Los títulos son un
+estilo completo en una sola clase: `text-h1`, `text-h2`. El tamaño de 16px se
+llama `md`, no `base`.
+
+<FontFamily />
+
+## Escala
+
+Bajo 640px (breakpoint `sm`) los tamaños de lg en adelante bajan. `xs`, `sm` y
+`md` no cambian: los 16px de `md` evitan el zoom automático de iOS en inputs.
+La muestra usa el valor de desktop. Para ver Mobile en real, abre la story
+**Foundations/Tipografía Mobile** con el viewport de la barra.
+
+<TypeScale />
+
+## Pesos
+
+Mobile usa pesos intermedios (450/550/650/750), posibles porque Manrope se
+carga como fuente variable. `font-medium` vale 500 en desktop y 550 en mobile.
+
+<WeightScale />
+
+## Ejemplos
+
+```html
+<h1 class="text-h1 text-heading">Título</h1>
+<p class="text-md font-medium text-default">Cuerpo</p>
+<small class="text-xs text-caption">Pie</small>
+```
