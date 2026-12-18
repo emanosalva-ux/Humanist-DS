@@ -4,7 +4,6 @@ Registro de lo que falta por hacer o decidir. Marca `[x]` al completar y
 agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
 
 > Fuente de verdad de los tokens: `src/styles/theme.css`.
-> Los tokens de Figma están congelados desde el 18-12-2026.
 
 ---
 
@@ -12,11 +11,7 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
 
 ### Por definir
 - [x] **Tipografía Mobile** definida en `theme.css` (sección 5.9, bajo 640px).
-      18-12-2026. Falta replicarla en el modo Mobile de la colección
-      `typography` de Figma (ver sección 2).
-- [ ] **Espacio entre párrafos.** Figma define 12/16/20/24px según el tamaño
-      de texto. Hoy se aplica a mano con `space-y-*`. Decidir si hace falta
-      una utilidad tipo `prose`.
+      18-12-2026.
 
 ### Contraste (WCAG AA)
 - [x] Tests automáticos de contraste (`src/tokens/contrast-pairs.ts`, `npm test`)
@@ -37,25 +32,7 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
 
 ---
 
-## 2. Figma
-
-- [x] **Replicar en Figma los cambios de esta etapa:** `border/action/default`
-      (claro), `border/accent/*` (oscuro) y el modo Mobile de `typography`.
-      · 18-12-2026. En Mobile se sobrescribieron `size/lg…5xlg` y todos los
-      `line-height/*` (antes: xsm 14, md 22, lg 24… no coincidían con
-      `theme.css`). Los pesos Mobile (450/550/650/750) ya estaban.
-- [ ] **Publicar la librería** para que los archivos que la usan reciban los
-      cambios de esta etapa (renombres, colección `layout`, vínculos nuevos).
-      Lo hace el equipo de diseño desde el archivo.
-- [ ] **Página Foundations:** la documentación está escrita a mano y
-      desactualizada (mostraba tokens que ya no existen). Reemplazarla por
-      las páginas de tokens de Storybook.
-- [ ] **Playground:** 5 frames de Sidebar desvinculados del componente y una
-      instancia huérfana (Calendar/Day). Limpiar o ignorar.
-
----
-
-## 3. Storybook
+## 2. Storybook
 
 - [x] Storybook 11 con React, Vite 8, Tailwind 4 y `theme.css`. 18-12-2026
       (se eligió la 11 en lugar de la 10, que ya no es la última).
@@ -94,23 +71,14 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
 
 ---
 
-## 4. Componentes
+## 3. Componentes
 
-- [ ] **Chart:** implementar los patrones `chart/pattern/primary-1…6`
-      (paint styles de Figma).
+- [ ] **Chart:** implementar los patrones de las series `chart-primary-1…6`.
 - [ ] **Skeleton:** implementar el gradiente `Skeleton Loading`.
-- [ ] Al construir cada componente, revisar en Figma que no tenga valores
-      escritos a mano en lugar de variables.
 - [ ] Recordatorio de criterio: los anchos propios de un componente
       (Card/Panel 312, Tooltip 280, Contextual Menu 240, Date Picker 256)
       van dentro del componente con la escala numérica (`w-78`), no en
       `layout`.
-
----
-
-## 5. Después
-
-- [ ] Migración de Figma a Paper (Paper lee las variables CSS de `theme.css`).
 
 ---
 
