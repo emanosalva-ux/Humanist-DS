@@ -18,10 +18,6 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
       de texto. Hoy se aplica a mano con `space-y-*`. Decidir si hace falta
       una utilidad tipo `prose`.
 
-### Tipografía
-- [ ] **Peso 900 (`font-black`).** Manrope solo llega hasta 800; el 900 no
-      existe en la fuente. Propuesta: quitarlo del sistema (Figma y código).
-
 ### Contraste (WCAG AA)
 - [ ] Verificar en Storybook, con tests automáticos, los pares corregidos el
       18-12-2026 (ver "Completado") y los bordes de acento en modo oscuro,
@@ -91,6 +87,9 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
       oscuro y anillo de foco, ahora sin desenfoque). · 18-12-2026
 - [x] Renombres: `on-color/base` → `on-color/default`, `chart/light-blue` →
       `chart/blue` (y su `-active`). · 18-12-2026
+- [x] Peso 900 eliminado (Manrope llega hasta 800). En Figma, `heading/.XXL`
+      y los títulos de portada pasaron a `weight/bold`, que es como ya se
+      veían. · 18-12-2026
 
 ## Descartado
 

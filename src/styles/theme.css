@@ -890,9 +890,10 @@
   --text-h2--font-weight:      700;
 
   /* -------------------------------------------------------------------------
-     5.4 Pesos → font-normal … font-black
+     5.4 Pesos → font-normal … font-extrabold
      Mismos valores que Tailwind. Figma "regular" = font-normal.
-     Se quitan thin, extralight y light porque no están en el sistema.
+     Se quitan thin, extralight y light (no están en el sistema) y black
+     (900), porque Manrope solo llega hasta 800.
      ---------------------------------------------------------------------- */
   --font-weight-*: initial;
   --font-weight-normal:        400;
@@ -900,7 +901,6 @@
   --font-weight-semibold:      600;
   --font-weight-bold:          700;
   --font-weight-extrabold:     800;
-  --font-weight-black:         900;
 
   /* -------------------------------------------------------------------------
      5.5 Radios → rounded-xs … rounded-xl
