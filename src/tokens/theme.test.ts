@@ -51,12 +51,13 @@ describe("reglas del sistema", () => {
         if (["node_modules", "storybook-static", ".git", "dist"].includes(entry)) continue;
         const path = join(dir, entry);
         if (statSync(path).isDirectory()) walk(path);
-        else if (/\.(css|tsx?|mdx|html|json)$/.test(entry) && path !== THEME_PATH && !entry.endsWith(".test.ts")) {
+        else if (/\.(css|tsx?|mdx|html|json)$/.test(entry) && path !== THEME_PATH && !entry.endsWith(".test.ts") && !path.endsWith("docs/Palette.tsx")) {
           if (readFileSync(path, "utf8").includes("--palette-")) offenders.push(relative(ROOT, path));
         }
       }
     };
-    // El parser (src/tokens) es infraestructura y sí lee primitivos; el resto no.
+    // El parser (src/tokens) y la página de la paleta (src/docs/Palette.tsx) leen primitivos para
+    // documentarlos; ningún componente ni story los usa para pintar.
     for (const dir of ["src/components", "src/docs", "src/stories", ".storybook"]) {
       try { walk(join(ROOT, dir)); } catch { /* la carpeta puede no existir aún */ }
     }

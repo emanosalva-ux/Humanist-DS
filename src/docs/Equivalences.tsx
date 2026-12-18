@@ -123,12 +123,6 @@ export function EquivalenceTable() {
 
 /** Tokens de Figma que cubre Tailwind por defecto (sección 7 de theme.css). */
 export function TailwindReference() {
-  const spacing: Array<[string, string, string]> = [
-    ["level-1", "4px", "p-1"], ["level-2", "8px", "p-2"], ["level-3", "12px", "p-3"], ["level-4", "16px", "p-4"],
-    ["level-5", "20px", "p-5"], ["level-6", "24px", "p-6"], ["level-7", "32px", "p-8"], ["level-8", "36px", "p-9"],
-    ["level-9", "40px", "p-10"], ["level-11", "48px", "p-12"], ["level-13", "64px", "p-16"], ["size-46", "312px", "w-78"],
-    ["scale/25", "2px", "gap-0.5"],
-  ];
   const border: Array<[string, string, string]> = [
     ["border/width/sm", "1px", "border"], ["border/width/md", "2px", "border-2"],
     ["border/width/lg", "4px", "border-4"], ["border/width/xlg", "8px", "border-8"],
@@ -156,7 +150,6 @@ export function TailwindReference() {
   );
   return (
     <div className="sb-unstyled">
-      <Block title="Spacing y dimensiones (múltiplos de 4px: clase = px ÷ 4)" rows={spacing} />
       <Block title="Grosor de borde" rows={border} />
       <Block title="Duraciones" rows={duration} />
     </div>

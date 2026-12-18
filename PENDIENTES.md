@@ -76,14 +76,17 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
       al hacer push a `main`: https://emanosalva-ux.github.io/Humanist-DS/
 - [x] **Tabla de equivalencias:** `src/tokens/figma-map.json` completo (164
       tokens) y `STRICT_FIGMA_MAP=1` activo en CI. · 18-12-2026
+- [x] **Páginas Paleta y Espaciado** (espaciado = escala de Tailwind, sin tokens
+      nuevos; los anchos de pantalla de Figma son tamaños de lienzo, no se documentan).
+      · 18-12-2026
 - [x] **Guías de la documentación en Storybook** (color, tipografía, forma,
       elevación, espaciado, motion, accesibilidad, iconografía en Foundations;
       nomenclatura, contenido y hotkeys en Guías). Siempre con nombres de código.
       · 18-12-2026
 - [ ] **Sin equivalente en código, no documentado aún:** text styles
       (`heading/*`, `body/*`, tamaños display), `paragraph-spacing`, duraciones
-      como tokens propios (hoy son clases `duration-*` de Tailwind), anchos de
-      pantalla (`screens`: 1280/1440/1920) y las piezas de sombra (`effects/blur|spread|offset`).
+      como tokens propios (hoy son clases `duration-*` de Tailwind), y las piezas
+      de sombra (`effects/blur|spread|offset`).
 - [ ] **Corregir los `.md` originales** donde difieren del código:
       `surface-1/2` → `surface`; `foreground/base` y `border/base` → `default`;
       `-event` → `-hover`; `light-blue` → `blue`; colección `breakpoints` →
