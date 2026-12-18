@@ -93,7 +93,7 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
       (no 850/800); foco = `effect-focus` (no `border/action/primary-event`);
       clases `text-heading-h1`, `p-level-N`, `shadow-focus-ring`,
       `var(--hs-motion-…)` no existen; `border/caption` figura como par pendiente
-      pero está exento por decorativo (decidir).
+      pero está exento por decorativo (decidido: exento, 18-12-2026).
 - [ ] **Nombres de Figma que difieren de la guía:** `effects/color/*` (la guía
       dice `effects/shadow/color/*`).
 
