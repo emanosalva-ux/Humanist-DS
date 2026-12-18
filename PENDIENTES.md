@@ -96,6 +96,11 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
       pero está exento por decorativo (decidir).
 - [ ] **Nombres de Figma que difieren de la guía:** `effects/color/*` (la guía
       dice `effects/shadow/color/*`).
+
+---
+
+## 4. Componentes
+
 - [ ] **Chart:** implementar los patrones `chart/pattern/primary-1…6`
       (paint styles de Figma).
 - [ ] **Skeleton:** implementar el gradiente `Skeleton Loading`.
