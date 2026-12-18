@@ -39,7 +39,7 @@ Se repite en `background`, `foreground` y `border`:
 | `accent` | Color de categoría o etiquetado, sin significado de estado (badges, tags, avatares) |
 | `feedback` | Estados del sistema: `success`, `warning`, `error`, `info` |
 | `action` | Elementos interactivos: botones, links, controles |
-| `on-color` | Contenido sobre fondos oscuros o saturados |
+| `on-color` | Contenido sobre fondos de color sólidos o saturados |
 
 Nombres de acento: `primary`, `green`, `orange`, `gray`, `red`, `purple`, `blue`, `yellow`.
 
@@ -72,7 +72,7 @@ Nombres de acento: `primary`, `green`, `orange`, `gray`, `red`, `purple`, `blue`
 - `feedback-<estado>`: mensajes de estado sobre fondo neutro. `feedback-on-<estado>`: texto sobre el fondo **sólido** del estado.
 - `accent-<color>`: texto de categoría. `accent-on-<color>`: texto sobre fondo de acento sólido.
 - `action-*`: `on-base`, `default`, `primary`, `primary-hover`, `link`, `destructive`, `disabled` (texto de controles deshabilitados) y `on-disabled` (texto sobre `background-disabled`).
-- `on-color-*`: `default`, `secondary`, `caption` sobre fondos oscuros o de marca.
+- `on-color-*`: `default`, `secondary`, `caption`. Van sobre fondos de color **sólidos o saturados** (p. ej. `background-action-base-solid`), nunca sobre superficies neutras ni fondos `-alpha`. No cambian entre modos claro y oscuro, por eso el fondo debe mantenerse oscuro en ambos. Sobre fondos de acento o feedback con su propio texto, usa `accent-on-<color>` / `feedback-on-<estado>`.
 
 **Bordes (`--border-*`)**
 

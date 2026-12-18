@@ -95,9 +95,10 @@ add("foreground-action-primary-hover", BASES, "text");
 add("foreground-action-destructive", ["background-action-destructive", "background-action-destructive-hover"], "text");
 
 // ── Texto sobre fondos de color ───────────────────────────────────────────
-// SUPUESTO por confirmar: on-color-* es el texto claro que va sobre el fondo
-// de marca (action-base-solid). Los fondos *-solid de acento ya tienen su
-// propio texto (accent-on-*), así que no se miden con estos.
+// REGLA (confirmada): on-color-* va sobre fondos de color sólidos o saturados,
+// y no cambia entre modos. Se mide contra el fondo de marca (action-base-solid).
+// Los fondos *-solid de acento y feedback ya tienen su propio texto
+// (accent-on-*, feedback-on-*), así que no se miden con estos.
 add(
   "foreground-on-color-default",
   ["background-action-base-solid"],

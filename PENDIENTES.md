@@ -27,8 +27,9 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
         `surface`) 4.26:1.
       - `foreground-on-color-caption` sobre `action-base-solid` 3.77:1 en
         ambos modos (`on-color-*` no cambia entre modos).
-- [ ] **Confirmar sobre qué fondos va `foreground-on-color-*`.** Se asumió
-      `action-base-solid`; si se usa sobre otros, agregar los pares.
+- [x] **Fondos de `foreground-on-color-*`:** van sobre colores sólidos o
+      saturados (`action-base-solid`); documentado en Foundations/Colores.
+      · 18-12-2026
 
 ---
 
