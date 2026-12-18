@@ -39,8 +39,11 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
 
 ## 2. Figma
 
-- [ ] **Replicar en Figma los cambios de esta etapa:** `border/action/default`
+- [x] **Replicar en Figma los cambios de esta etapa:** `border/action/default`
       (claro), `border/accent/*` (oscuro) y el modo Mobile de `typography`.
+      · 18-12-2026. En Mobile se sobrescribieron `size/lg…5xlg` y todos los
+      `line-height/*` (antes: xsm 14, md 22, lg 24… no coincidían con
+      `theme.css`). Los pesos Mobile (450/550/650/750) ya estaban.
 - [ ] **Publicar la librería** para que los archivos que la usan reciban los
       cambios de esta etapa (renombres, colección `layout`, vínculos nuevos).
       Lo hace el equipo de diseño desde el archivo.
