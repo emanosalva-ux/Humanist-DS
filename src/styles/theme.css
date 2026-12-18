@@ -1,0 +1,1017 @@
+/* ==========================================================================
+   HUMANIST DESIGN SYSTEM · theme.css
+   ==========================================================================
+
+   Fuente de verdad de los tokens de Humanist. Se generó a partir de las
+   variables de Figma (archivo "Humanist - DS"). Desde ahora los cambios se
+   hacen AQUÍ; Figma deja de ser la fuente de verdad.
+
+   CÓMO SE USA
+   En el CSS principal de la app o de Storybook:
+
+       @import "tailwindcss";
+       @import "./theme.css";
+
+   Modo oscuro: agregar data-theme="dark" en <html> (o en cualquier
+   contenedor). data-theme="light" fuerza el modo claro dentro de un
+   contenedor oscuro. La variante `dark:` de Tailwind responde a ese atributo.
+
+   ESTRUCTURA
+       0. Modo oscuro ........... Configura la variante dark:.
+     Capa 1 · Primitivos
+       1. Primitivos ............ Paleta cruda. NO genera clases: no se usa
+                                  directo en componentes.
+     Capa 2 · Semánticos (roles con un valor por modo)
+       2. Modo claro
+       3. Modo oscuro
+     Capa 3 · Tema de Tailwind (conecta los roles con las clases)
+       4. Colores y sombras ..... bg-*, text-*, border-*, ring-*, shadow-*
+       5. Tipografía, forma,
+          movimiento y layout ... text-*, font-*, rounded-*, ease-*, w-*
+     Complementos
+       6. Utilidades propias .... Lo que Tailwind no genera solo.
+       7. Referencia ............ Tokens de Figma que ya cubre Tailwind por
+                                  defecto (spacing, bordes, duraciones…).
+
+   CÓMO AGREGAR UN TOKEN
+     · Color nuevo: definirlo en la sección 2 (modo claro) Y en la 3
+       (modo oscuro), apuntando a un primitivo, y mapearlo en la 4 a su clase.
+     · Si el color no existe en la paleta, agregarlo primero en la sección 1.
+     · Nunca usar un primitivo directo en un componente.
+
+   CONVENCIONES DE NOMBRE (Figma → código)
+     color/background/surface        → bg-surface
+     color/foreground/heading        → text-heading
+     color/border/default            → border-default
+     color/chart/green               → bg-chart-green, fill-chart-green…
+     layout/panel/dialog             → w-dialog, max-w-dialog
+     Tamaños de Figma "xsm / xlg / 2xlg" → xs / xl / 2xl (como Tailwind).
+   ========================================================================== */
+
+
+/* ===========================================================================
+   0. MODO OSCURO
+   ===========================================================================
+   Hace que `dark:` responda a data-theme="dark" en lugar de a la
+   preferencia del sistema operativo.
+   ======================================================================== */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+
+/* ===========================================================================
+   1. PRIMITIVOS
+   ===========================================================================
+   Paleta base. Variables CSS normales (fuera de @theme), así que NO
+   generan clases como bg-primary-600. Solo se usan para definir los
+   tokens semánticos de las secciones 2 y 3.
+
+   Opacidades y escala numérica de Figma (.primitives/opacity, scale) no
+   se declaran: las opacidades se aplican con color-mix() en los
+   semánticos y la escala la cubre el spacing de Tailwind (ver 7.1).
+   ======================================================================== */
+
+:root {
+
+  /* -------------------------------------------------------------------------
+     1.1 Primary
+     Color de marca.
+     ---------------------------------------------------------------------- */
+  --palette-primary-50:    #fafbfc;
+  --palette-primary-100:   #e8edf1;
+  --palette-primary-200:   #d3dce5;
+  --palette-primary-300:   #a5b8c9;
+  --palette-primary-400:   #7995af;
+  --palette-primary-500:   #4c7194;
+  --palette-primary-600:   #1f4e79;
+  --palette-primary-700:   #193e61;
+  --palette-primary-800:   #132f49;
+  --palette-primary-900:   #0c1f30;
+
+  /* -------------------------------------------------------------------------
+     1.2 Neutral
+     Grises: fondos, texto y bordes.
+     ---------------------------------------------------------------------- */
+  --palette-neutral-10:    #fcfcfc;
+  --palette-neutral-40:    #f3f4f5;
+  --palette-neutral-50:    #f0f1f2;
+  --palette-neutral-100:   #e2e3e6;
+  --palette-neutral-200:   #c4c7cd;
+  --palette-neutral-300:   #a7abb4;
+  --palette-neutral-400:   #898e9a;
+  --palette-neutral-500:   #6b7281;
+  --palette-neutral-600:   #565b67;
+  --palette-neutral-700:   #41454e;
+  --palette-neutral-800:   #2b2e34;
+  --palette-neutral-850:   #202226;
+  --palette-neutral-900:   #16171a;
+  --palette-neutral-950:   #0b0c0d;
+  --palette-neutral-1000:  #040405;
+
+  /* -------------------------------------------------------------------------
+     1.3 Orange
+     Acento y feedback.
+     ---------------------------------------------------------------------- */
+  --palette-orange-50:     #fff0e5;
+  --palette-orange-100:    #ffe2cd;
+  --palette-orange-200:    #ffc399;
+  --palette-orange-300:    #ffa667;
+  --palette-orange-400:    #ff8733;
+  --palette-orange-500:    #ff6900;
+  --palette-orange-600:    #cc5400;
+  --palette-orange-700:    #9a3f00;
+  --palette-orange-800:    #662a00;
+  --palette-orange-850:    #4c1f00;
+  --palette-orange-900:    #341500;
+  --palette-orange-950:    #1a0b00;
+
+  /* -------------------------------------------------------------------------
+     1.4 Yellow
+     Acento y feedback.
+     ---------------------------------------------------------------------- */
+  --palette-yellow-50:     #fdf7e5;
+  --palette-yellow-100:    #fcf0cd;
+  --palette-yellow-200:    #f9e099;
+  --palette-yellow-300:    #f5d067;
+  --palette-yellow-400:    #f2c133;
+  --palette-yellow-500:    #efb100;
+  --palette-yellow-600:    #bf8e00;
+  --palette-yellow-700:    #906b00;
+  --palette-yellow-800:    #604700;
+  --palette-yellow-850:    #473500;
+  --palette-yellow-900:    #312400;
+  --palette-yellow-950:    #181200;
+
+  /* -------------------------------------------------------------------------
+     1.5 Green
+     Acento y feedback.
+     ---------------------------------------------------------------------- */
+  --palette-green-50:      #e5f8f2;
+  --palette-green-100:     #cdf2e5;
+  --palette-green-200:     #99e4cb;
+  --palette-green-300:     #67d7b1;
+  --palette-green-400:     #33c997;
+  --palette-green-500:     #00bc7d;
+  --palette-green-600:     #009664;
+  --palette-green-700:     #00714b;
+  --palette-green-800:     #004b32;
+  --palette-green-850:     #003825;
+  --palette-green-900:     #002619;
+  --palette-green-950:     #00130d;
+
+  /* -------------------------------------------------------------------------
+     1.6 Blue
+     Acento y feedback.
+     ---------------------------------------------------------------------- */
+  --palette-blue-50:       #e5f6fe;
+  --palette-blue-100:      #cdeefd;
+  --palette-blue-200:      #99dbfb;
+  --palette-blue-300:      #67caf8;
+  --palette-blue-400:      #33b8f6;
+  --palette-blue-500:      #00a6f4;
+  --palette-blue-600:      #0085c3;
+  --palette-blue-700:      #006493;
+  --palette-blue-800:      #004262;
+  --palette-blue-850:      #003149;
+  --palette-blue-900:      #002232;
+  --palette-blue-950:      #001119;
+
+  /* -------------------------------------------------------------------------
+     1.7 Purple
+     Acento y feedback.
+     ---------------------------------------------------------------------- */
+  --palette-purple-50:     #efefff;
+  --palette-purple-100:    #e0e0ff;
+  --palette-purple-200:    #c0bfff;
+  --palette-purple-300:    #a1a0ff;
+  --palette-purple-400:    #817fff;
+  --palette-purple-500:    #615fff;
+  --palette-purple-600:    #4e4ccc;
+  --palette-purple-700:    #3b399a;
+  --palette-purple-800:    #272666;
+  --palette-purple-850:    #1d1c4c;
+  --palette-purple-900:    #141334;
+  --palette-purple-950:    #0a0a1a;
+
+  /* -------------------------------------------------------------------------
+     1.8 Red
+     Acento y feedback.
+     ---------------------------------------------------------------------- */
+  --palette-red-50:        #ffe8ec;
+  --palette-red-100:       #ffd3db;
+  --palette-red-200:       #ffa6b5;
+  --palette-red-300:       #ff7a90;
+  --palette-red-400:       #ff4d6a;
+  --palette-red-500:       #ff2045;
+  --palette-red-600:       #cc1a37;
+  --palette-red-700:       #9a132a;
+  --palette-red-800:       #660d1c;
+  --palette-red-850:       #4c0a15;
+  --palette-red-900:       #34060e;
+  --palette-red-950:       #1a0307;
+}
+
+
+/* ===========================================================================
+   2. SEMÁNTICOS · MODO CLARO
+   ===========================================================================
+   Valor de cada rol en modo claro. Es el modo por defecto (:root).
+   Para cambiar un color en un modo, se edita aquí y no en el componente.
+   ======================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* -------------------------------------------------------------------------
+     2.1 Background
+     Fondos: página, superficies, acentos, feedback y acciones.
+     ---------------------------------------------------------------------- */
+
+  /* · Página y superficies */
+  --background-page-1:    var(--palette-neutral-10);
+  --background-page-2:    var(--palette-neutral-40);
+  --background-surface:   var(--palette-neutral-50);
+  --background-raised:    var(--palette-neutral-10);
+  --background-disabled:  var(--palette-neutral-100);
+  --background-overlay:   color-mix(in srgb, var(--palette-neutral-950) 30%, transparent);
+
+  /* · Acentos (badges, tags, avatares…) */
+  --background-accent-primary:        var(--palette-primary-200);
+  --background-accent-green:          var(--palette-green-100);
+  --background-accent-orange:         var(--palette-orange-100);
+  --background-accent-gray:           var(--palette-neutral-100);
+  --background-accent-red:            var(--palette-red-100);
+  --background-accent-purple:         var(--palette-purple-100);
+  --background-accent-blue:           var(--palette-blue-100);
+  --background-accent-yellow:         var(--palette-yellow-100);
+  --background-accent-primary-solid:  var(--palette-primary-500);
+  --background-accent-green-solid:    var(--palette-green-600);
+  --background-accent-orange-solid:   var(--palette-orange-700);
+  --background-accent-gray-solid:     var(--palette-neutral-600);
+  --background-accent-red-solid:      var(--palette-red-700);
+  --background-accent-purple-solid:   var(--palette-purple-700);
+  --background-accent-blue-solid:     var(--palette-blue-700);
+  --background-accent-yellow-solid:   var(--palette-yellow-800);
+  --background-accent-green-alpha:    color-mix(in srgb, var(--palette-green-600) 20%, transparent);
+  --background-accent-gray-alpha:     color-mix(in srgb, var(--palette-neutral-600) 20%, transparent);
+
+  /* · Feedback (alertas, toasts, validación) */
+  --background-feedback-success:        var(--palette-green-100);
+  --background-feedback-warning:        var(--palette-yellow-100);
+  --background-feedback-error:          var(--palette-red-100);
+  --background-feedback-info:           var(--palette-blue-100);
+  --background-feedback-success-solid:  var(--palette-green-600);
+  --background-feedback-warning-solid:  var(--palette-yellow-600);
+  --background-feedback-error-solid:    var(--palette-red-600);
+  --background-feedback-info-solid:     var(--palette-blue-600);
+
+  /* · Acciones (botones, ítems interactivos) */
+  --background-action-base-solid:             var(--palette-primary-600);
+  --background-action-base-solid-hover:       var(--palette-primary-700);
+  --background-action-primary-hover:          var(--palette-primary-100);
+  --background-action-primary-small-hover:    var(--palette-primary-200);
+  --background-action-secondary-hover:        var(--palette-neutral-50);
+  --background-action-secondary-small:        var(--palette-neutral-50);
+  --background-action-secondary-small-hover:  var(--palette-neutral-100);
+  --background-action-destructive:            var(--palette-red-50);
+  --background-action-destructive-hover:      var(--palette-red-100);
+
+  /* -------------------------------------------------------------------------
+     2.2 Foreground
+     Texto e íconos.
+     ---------------------------------------------------------------------- */
+
+  /* · Jerarquía de texto */
+  --foreground-heading:      var(--palette-neutral-950);
+  --foreground-default:      var(--palette-neutral-850);
+  --foreground-secondary:    var(--palette-neutral-700);
+  --foreground-caption:      var(--palette-neutral-500);
+  --foreground-placeholder:  var(--palette-neutral-400);
+
+  /* · Feedback */
+  --foreground-feedback-error:       var(--palette-red-700);
+  --foreground-feedback-success:     var(--palette-green-600);
+  --foreground-feedback-warning:     var(--palette-yellow-600);
+  --foreground-feedback-info:        var(--palette-blue-600);
+  --foreground-feedback-on-error:    var(--palette-red-50);
+  --foreground-feedback-on-success:  var(--palette-green-50);
+  --foreground-feedback-on-warning:  var(--palette-yellow-50);
+  --foreground-feedback-on-info:     var(--palette-blue-50);
+
+  /* · Acentos */
+  --foreground-accent-primary:     var(--palette-primary-600);
+  --foreground-accent-green:       var(--palette-green-700);
+  --foreground-accent-orange:      var(--palette-orange-700);
+  --foreground-accent-gray:        var(--palette-neutral-600);
+  --foreground-accent-red:         var(--palette-red-700);
+  --foreground-accent-purple:      var(--palette-purple-700);
+  --foreground-accent-blue:        var(--palette-blue-700);
+  --foreground-accent-yellow:      var(--palette-yellow-800);
+  --foreground-accent-on-primary:  var(--palette-primary-50);
+  --foreground-accent-on-green:    var(--palette-green-50);
+  --foreground-accent-on-orange:   var(--palette-orange-50);
+  --foreground-accent-on-gray:     var(--palette-neutral-100);
+  --foreground-accent-on-red:      var(--palette-red-50);
+  --foreground-accent-on-purple:   var(--palette-purple-50);
+  --foreground-accent-on-blue:     var(--palette-blue-50);
+  --foreground-accent-on-yellow:   var(--palette-yellow-50);
+
+  /* · Acciones */
+  --foreground-action-default:        var(--palette-neutral-850);
+  --foreground-action-primary:        var(--palette-neutral-600);
+  --foreground-action-primary-hover:  var(--palette-primary-600);
+  --foreground-action-on-base:        var(--palette-primary-50);
+  --foreground-action-disabled:       var(--palette-neutral-400);
+  --foreground-action-on-disabled:    var(--palette-neutral-500);
+  --foreground-action-link:           var(--palette-blue-600);
+  --foreground-action-destructive:    var(--palette-red-700);
+
+  /* · Sobre fondos de color */
+  --foreground-on-color-base:       var(--palette-neutral-10);
+  --foreground-on-color-secondary:  var(--palette-neutral-100);
+  --foreground-on-color-caption:    var(--palette-neutral-300);
+
+  /* -------------------------------------------------------------------------
+     2.3 Border
+     Bordes y divisores.
+     ---------------------------------------------------------------------- */
+
+  /* · Generales */
+  --border-default:    var(--palette-neutral-200);
+  --border-secondary:  var(--palette-neutral-300);
+  --border-caption:    var(--palette-neutral-100);
+  --border-on-color:   var(--palette-neutral-10);
+
+  /* · Acentos */
+  --border-accent-primary:  var(--palette-primary-600);
+  --border-accent-green:    var(--palette-green-600);
+  --border-accent-orange:   var(--palette-orange-700);
+  --border-accent-gray:     var(--palette-neutral-600);
+  --border-accent-red:      var(--palette-red-700);
+  --border-accent-purple:   var(--palette-purple-700);
+  --border-accent-blue:     var(--palette-blue-700);
+  --border-accent-yellow:   var(--palette-yellow-800);
+
+  /* · Feedback */
+  --border-feedback-error:    var(--palette-red-700);
+  --border-feedback-success:  var(--palette-green-600);
+
+  /* · Acciones */
+  --border-action-default:          var(--palette-neutral-400);
+  --border-action-secondary:        var(--palette-neutral-300);
+  --border-action-secondary-hover:  var(--palette-neutral-400);
+  --border-action-primary-hover:    var(--palette-primary-600);
+
+  /* -------------------------------------------------------------------------
+     2.4 Chart
+     Series de gráficos. Iguales en ambos modos salvo la escala primary.
+     ---------------------------------------------------------------------- */
+  --chart-primary:            color-mix(in srgb, var(--palette-primary-300) 45%, transparent);
+  --chart-primary-1:          var(--palette-primary-400);
+  --chart-primary-2:          var(--palette-primary-500);
+  --chart-primary-3:          var(--palette-primary-600);
+  --chart-primary-4:          var(--palette-primary-700);
+  --chart-primary-5:          var(--palette-primary-800);
+  --chart-primary-6:          var(--palette-primary-900);
+  --chart-primary-active:     var(--palette-primary-500);
+  --chart-green:              var(--palette-green-200);
+  --chart-green-active:       var(--palette-green-500);
+  --chart-orange:             var(--palette-orange-200);
+  --chart-orange-active:      var(--palette-orange-400);
+  --chart-red:                var(--palette-red-200);
+  --chart-red-active:         var(--palette-red-400);
+  --chart-gray:               var(--palette-neutral-300);
+  --chart-gray-active:        var(--palette-neutral-500);
+  --chart-purple:             var(--palette-purple-200);
+  --chart-purple-active:      var(--palette-purple-500);
+  --chart-light-blue:         var(--palette-blue-200);
+  --chart-light-blue-active:  var(--palette-blue-500);
+
+  /* -------------------------------------------------------------------------
+     2.5 Effect
+     Colores de sombras y del anillo de foco.
+     ---------------------------------------------------------------------- */
+  --effect-shadow-subtle:   color-mix(in srgb, var(--palette-neutral-950) 5%, transparent);
+  --effect-shadow-default:  color-mix(in srgb, var(--palette-neutral-950) 10%, transparent);
+  --effect-shadow-strong:   color-mix(in srgb, var(--palette-neutral-950) 15%, transparent);
+  --effect-focus:           var(--palette-primary-200);
+}
+
+
+/* ===========================================================================
+   3. SEMÁNTICOS · MODO OSCURO
+   ===========================================================================
+   Mismos roles que la sección 2, con su valor en modo oscuro.
+   Cada token de la sección 2 debe tener su par aquí.
+   ======================================================================== */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* -------------------------------------------------------------------------
+     3.1 Background
+     Fondos: página, superficies, acentos, feedback y acciones.
+     ---------------------------------------------------------------------- */
+
+  /* · Página y superficies */
+  --background-page-1:    var(--palette-neutral-900);
+  --background-page-2:    var(--palette-neutral-950);
+  --background-surface:   var(--palette-neutral-850);
+  --background-raised:    var(--palette-neutral-950);
+  --background-disabled:  var(--palette-neutral-700);
+  --background-overlay:   color-mix(in srgb, var(--palette-neutral-1000) 60%, transparent);
+
+  /* · Acentos (badges, tags, avatares…) */
+  --background-accent-primary:        var(--palette-primary-800);
+  --background-accent-green:          var(--palette-green-900);
+  --background-accent-orange:         var(--palette-orange-900);
+  --background-accent-gray:           var(--palette-neutral-700);
+  --background-accent-red:            var(--palette-red-900);
+  --background-accent-purple:         var(--palette-purple-900);
+  --background-accent-blue:           var(--palette-blue-900);
+  --background-accent-yellow:         var(--palette-yellow-900);
+  --background-accent-primary-solid:  var(--palette-primary-500);
+  --background-accent-green-solid:    var(--palette-green-400);
+  --background-accent-orange-solid:   var(--palette-orange-300);
+  --background-accent-gray-solid:     var(--palette-neutral-400);
+  --background-accent-red-solid:      var(--palette-red-300);
+  --background-accent-purple-solid:   var(--palette-purple-300);
+  --background-accent-blue-solid:     var(--palette-blue-300);
+  --background-accent-yellow-solid:   var(--palette-yellow-200);
+  --background-accent-green-alpha:    color-mix(in srgb, var(--palette-green-400) 20%, transparent);
+  --background-accent-gray-alpha:     color-mix(in srgb, var(--palette-neutral-400) 20%, transparent);
+
+  /* · Feedback (alertas, toasts, validación) */
+  --background-feedback-success:        var(--palette-green-900);
+  --background-feedback-warning:        var(--palette-yellow-900);
+  --background-feedback-error:          var(--palette-red-900);
+  --background-feedback-info:           var(--palette-blue-900);
+  --background-feedback-success-solid:  var(--palette-green-600);
+  --background-feedback-warning-solid:  var(--palette-yellow-600);
+  --background-feedback-error-solid:    var(--palette-red-600);
+  --background-feedback-info-solid:     var(--palette-blue-600);
+
+  /* · Acciones (botones, ítems interactivos) */
+  --background-action-base-solid:             var(--palette-primary-600);
+  --background-action-base-solid-hover:       var(--palette-primary-700);
+  --background-action-primary-hover:          var(--palette-primary-800);
+  --background-action-primary-small-hover:    var(--palette-primary-700);
+  --background-action-secondary-hover:        var(--palette-neutral-850);
+  --background-action-secondary-small:        var(--palette-neutral-850);
+  --background-action-secondary-small-hover:  var(--palette-neutral-700);
+  --background-action-destructive:            var(--palette-red-950);
+  --background-action-destructive-hover:      var(--palette-red-900);
+
+  /* -------------------------------------------------------------------------
+     3.2 Foreground
+     Texto e íconos.
+     ---------------------------------------------------------------------- */
+
+  /* · Jerarquía de texto */
+  --foreground-heading:      var(--palette-neutral-10);
+  --foreground-default:      var(--palette-neutral-100);
+  --foreground-secondary:    var(--palette-neutral-300);
+  --foreground-caption:      var(--palette-neutral-500);
+  --foreground-placeholder:  var(--palette-neutral-600);
+
+  /* · Feedback */
+  --foreground-feedback-error:       var(--palette-red-700);
+  --foreground-feedback-success:     var(--palette-green-600);
+  --foreground-feedback-warning:     var(--palette-yellow-600);
+  --foreground-feedback-info:        var(--palette-blue-600);
+  --foreground-feedback-on-error:    var(--palette-red-50);
+  --foreground-feedback-on-success:  var(--palette-green-50);
+  --foreground-feedback-on-warning:  var(--palette-yellow-50);
+  --foreground-feedback-on-info:     var(--palette-blue-50);
+
+  /* · Acentos */
+  --foreground-accent-primary:     var(--palette-primary-400);
+  --foreground-accent-green:       var(--palette-green-300);
+  --foreground-accent-orange:      var(--palette-orange-300);
+  --foreground-accent-gray:        var(--palette-neutral-300);
+  --foreground-accent-red:         var(--palette-red-200);
+  --foreground-accent-purple:      var(--palette-purple-300);
+  --foreground-accent-blue:        var(--palette-blue-300);
+  --foreground-accent-yellow:      var(--palette-yellow-200);
+  --foreground-accent-on-primary:  var(--palette-primary-900);
+  --foreground-accent-on-green:    var(--palette-green-900);
+  --foreground-accent-on-orange:   var(--palette-orange-900);
+  --foreground-accent-on-gray:     var(--palette-neutral-950);
+  --foreground-accent-on-red:      var(--palette-red-900);
+  --foreground-accent-on-purple:   var(--palette-purple-900);
+  --foreground-accent-on-blue:     var(--palette-blue-900);
+  --foreground-accent-on-yellow:   var(--palette-yellow-900);
+
+  /* · Acciones */
+  --foreground-action-default:        var(--palette-neutral-200);
+  --foreground-action-primary:        var(--palette-neutral-400);
+  --foreground-action-primary-hover:  var(--palette-primary-200);
+  --foreground-action-on-base:        var(--palette-primary-50);
+  --foreground-action-disabled:       var(--palette-neutral-600);
+  --foreground-action-on-disabled:    var(--palette-neutral-500);
+  --foreground-action-link:           var(--palette-blue-400);
+  --foreground-action-destructive:    var(--palette-red-400);
+
+  /* · Sobre fondos de color */
+  --foreground-on-color-base:       var(--palette-neutral-10);
+  --foreground-on-color-secondary:  var(--palette-neutral-100);
+  --foreground-on-color-caption:    var(--palette-neutral-300);
+
+  /* -------------------------------------------------------------------------
+     3.3 Border
+     Bordes y divisores.
+     ---------------------------------------------------------------------- */
+
+  /* · Generales */
+  --border-default:    var(--palette-neutral-600);
+  --border-secondary:  var(--palette-neutral-500);
+  --border-caption:    var(--palette-neutral-800);
+  --border-on-color:   var(--palette-neutral-950);
+
+  /* · Acentos */
+  --border-accent-primary:  var(--palette-primary-500);
+  --border-accent-green:    var(--palette-green-600);
+  --border-accent-orange:   var(--palette-orange-700);
+  --border-accent-gray:     var(--palette-neutral-600);
+  --border-accent-red:      var(--palette-red-700);
+  --border-accent-purple:   var(--palette-purple-700);
+  --border-accent-blue:     var(--palette-blue-700);
+  --border-accent-yellow:   var(--palette-yellow-800);
+
+  /* · Feedback */
+  --border-feedback-error:    var(--palette-red-700);
+  --border-feedback-success:  var(--palette-green-600);
+
+  /* · Acciones */
+  --border-action-default:          var(--palette-neutral-400);
+  --border-action-secondary:        var(--palette-neutral-300);
+  --border-action-secondary-hover:  var(--palette-neutral-400);
+  --border-action-primary-hover:    var(--palette-primary-600);
+
+  /* -------------------------------------------------------------------------
+     3.4 Chart
+     Series de gráficos. Iguales en ambos modos salvo la escala primary.
+     ---------------------------------------------------------------------- */
+  --chart-primary:            color-mix(in srgb, var(--palette-primary-300) 45%, transparent);
+  --chart-primary-1:          var(--palette-primary-200);
+  --chart-primary-2:          var(--palette-primary-300);
+  --chart-primary-3:          var(--palette-primary-400);
+  --chart-primary-4:          var(--palette-primary-500);
+  --chart-primary-5:          var(--palette-primary-600);
+  --chart-primary-6:          var(--palette-primary-700);
+  --chart-primary-active:     var(--palette-primary-500);
+  --chart-green:              var(--palette-green-200);
+  --chart-green-active:       var(--palette-green-500);
+  --chart-orange:             var(--palette-orange-200);
+  --chart-orange-active:      var(--palette-orange-400);
+  --chart-red:                var(--palette-red-200);
+  --chart-red-active:         var(--palette-red-400);
+  --chart-gray:               var(--palette-neutral-300);
+  --chart-gray-active:        var(--palette-neutral-500);
+  --chart-purple:             var(--palette-purple-200);
+  --chart-purple-active:      var(--palette-purple-500);
+  --chart-light-blue:         var(--palette-blue-200);
+  --chart-light-blue-active:  var(--palette-blue-500);
+
+  /* -------------------------------------------------------------------------
+     3.5 Effect
+     Colores de sombras y del anillo de foco.
+     ---------------------------------------------------------------------- */
+  --effect-shadow-subtle:   color-mix(in srgb, var(--palette-neutral-1000) 10%, transparent);
+  --effect-shadow-default:  color-mix(in srgb, var(--palette-neutral-1000) 15%, transparent);
+  --effect-shadow-strong:   color-mix(in srgb, var(--palette-neutral-1000) 20%, transparent);
+  --effect-focus:           var(--palette-primary-600);
+}
+
+
+/* ===========================================================================
+   4. TEMA DE TAILWIND · COLORES Y SOMBRAS
+   ===========================================================================
+   @theme inline: la clase usa la variable semántica directamente, así
+   cambia sola entre modos. Cada grupo usa el namespace de UNA propiedad:
+   bg-surface existe, pero text-surface no. Esto evita combinaciones sin
+   sentido y reduce las opciones que ve un dev (o una IA) al autocompletar.
+
+   La opacidad funciona igual que en Tailwind: bg-surface/50.
+   ======================================================================== */
+
+@theme inline {
+
+  /* -------------------------------------------------------------------------
+     4.1 Reset
+     Quita la paleta por defecto de Tailwind (bg-red-500, text-gray-700…)
+     y sus sombras. Solo existen las clases de Humanist.
+     ---------------------------------------------------------------------- */
+  --color-*: initial;
+  --shadow-*: initial;
+
+  /* -------------------------------------------------------------------------
+     4.2 Background → bg-*
+     Ej.: bg-page-1, bg-surface, bg-accent-green, bg-action-base-solid.
+     ---------------------------------------------------------------------- */
+
+  /* · Página y superficies */
+  --background-color-page-1:    var(--background-page-1);
+  --background-color-page-2:    var(--background-page-2);
+  --background-color-surface:   var(--background-surface);
+  --background-color-raised:    var(--background-raised);
+  --background-color-disabled:  var(--background-disabled);
+  --background-color-overlay:   var(--background-overlay);
+
+  /* · Acentos (badges, tags, avatares…) */
+  --background-color-accent-primary:        var(--background-accent-primary);
+  --background-color-accent-green:          var(--background-accent-green);
+  --background-color-accent-orange:         var(--background-accent-orange);
+  --background-color-accent-gray:           var(--background-accent-gray);
+  --background-color-accent-red:            var(--background-accent-red);
+  --background-color-accent-purple:         var(--background-accent-purple);
+  --background-color-accent-blue:           var(--background-accent-blue);
+  --background-color-accent-yellow:         var(--background-accent-yellow);
+  --background-color-accent-primary-solid:  var(--background-accent-primary-solid);
+  --background-color-accent-green-solid:    var(--background-accent-green-solid);
+  --background-color-accent-orange-solid:   var(--background-accent-orange-solid);
+  --background-color-accent-gray-solid:     var(--background-accent-gray-solid);
+  --background-color-accent-red-solid:      var(--background-accent-red-solid);
+  --background-color-accent-purple-solid:   var(--background-accent-purple-solid);
+  --background-color-accent-blue-solid:     var(--background-accent-blue-solid);
+  --background-color-accent-yellow-solid:   var(--background-accent-yellow-solid);
+  --background-color-accent-green-alpha:    var(--background-accent-green-alpha);
+  --background-color-accent-gray-alpha:     var(--background-accent-gray-alpha);
+
+  /* · Feedback (alertas, toasts, validación) */
+  --background-color-feedback-success:        var(--background-feedback-success);
+  --background-color-feedback-warning:        var(--background-feedback-warning);
+  --background-color-feedback-error:          var(--background-feedback-error);
+  --background-color-feedback-info:           var(--background-feedback-info);
+  --background-color-feedback-success-solid:  var(--background-feedback-success-solid);
+  --background-color-feedback-warning-solid:  var(--background-feedback-warning-solid);
+  --background-color-feedback-error-solid:    var(--background-feedback-error-solid);
+  --background-color-feedback-info-solid:     var(--background-feedback-info-solid);
+
+  /* · Acciones (botones, ítems interactivos) */
+  --background-color-action-base-solid:             var(--background-action-base-solid);
+  --background-color-action-base-solid-hover:       var(--background-action-base-solid-hover);
+  --background-color-action-primary-hover:          var(--background-action-primary-hover);
+  --background-color-action-primary-small-hover:    var(--background-action-primary-small-hover);
+  --background-color-action-secondary-hover:        var(--background-action-secondary-hover);
+  --background-color-action-secondary-small:        var(--background-action-secondary-small);
+  --background-color-action-secondary-small-hover:  var(--background-action-secondary-small-hover);
+  --background-color-action-destructive:            var(--background-action-destructive);
+  --background-color-action-destructive-hover:      var(--background-action-destructive-hover);
+
+  /* -------------------------------------------------------------------------
+     4.3 Foreground → text-*
+     Ej.: text-heading, text-default, text-action-link.
+     Íconos: usan currentColor, así que se colorean con text-*.
+     Placeholder: placeholder:text-placeholder.
+     ---------------------------------------------------------------------- */
+
+  /* · Jerarquía de texto */
+  --text-color-heading:      var(--foreground-heading);
+  --text-color-default:      var(--foreground-default);
+  --text-color-secondary:    var(--foreground-secondary);
+  --text-color-caption:      var(--foreground-caption);
+  --text-color-placeholder:  var(--foreground-placeholder);
+
+  /* · Feedback */
+  --text-color-feedback-error:       var(--foreground-feedback-error);
+  --text-color-feedback-success:     var(--foreground-feedback-success);
+  --text-color-feedback-warning:     var(--foreground-feedback-warning);
+  --text-color-feedback-info:        var(--foreground-feedback-info);
+  --text-color-feedback-on-error:    var(--foreground-feedback-on-error);
+  --text-color-feedback-on-success:  var(--foreground-feedback-on-success);
+  --text-color-feedback-on-warning:  var(--foreground-feedback-on-warning);
+  --text-color-feedback-on-info:     var(--foreground-feedback-on-info);
+
+  /* · Acentos */
+  --text-color-accent-primary:     var(--foreground-accent-primary);
+  --text-color-accent-green:       var(--foreground-accent-green);
+  --text-color-accent-orange:      var(--foreground-accent-orange);
+  --text-color-accent-gray:        var(--foreground-accent-gray);
+  --text-color-accent-red:         var(--foreground-accent-red);
+  --text-color-accent-purple:      var(--foreground-accent-purple);
+  --text-color-accent-blue:        var(--foreground-accent-blue);
+  --text-color-accent-yellow:      var(--foreground-accent-yellow);
+  --text-color-accent-on-primary:  var(--foreground-accent-on-primary);
+  --text-color-accent-on-green:    var(--foreground-accent-on-green);
+  --text-color-accent-on-orange:   var(--foreground-accent-on-orange);
+  --text-color-accent-on-gray:     var(--foreground-accent-on-gray);
+  --text-color-accent-on-red:      var(--foreground-accent-on-red);
+  --text-color-accent-on-purple:   var(--foreground-accent-on-purple);
+  --text-color-accent-on-blue:     var(--foreground-accent-on-blue);
+  --text-color-accent-on-yellow:   var(--foreground-accent-on-yellow);
+
+  /* · Acciones */
+  --text-color-action-default:        var(--foreground-action-default);
+  --text-color-action-primary:        var(--foreground-action-primary);
+  --text-color-action-primary-hover:  var(--foreground-action-primary-hover);
+  --text-color-action-on-base:        var(--foreground-action-on-base);
+  --text-color-action-disabled:       var(--foreground-action-disabled);
+  --text-color-action-on-disabled:    var(--foreground-action-on-disabled);
+  --text-color-action-link:           var(--foreground-action-link);
+  --text-color-action-destructive:    var(--foreground-action-destructive);
+
+  /* · Sobre fondos de color */
+  --text-color-on-color-base:       var(--foreground-on-color-base);
+  --text-color-on-color-secondary:  var(--foreground-on-color-secondary);
+  --text-color-on-color-caption:    var(--foreground-on-color-caption);
+
+  /* -------------------------------------------------------------------------
+     4.4 Border → border-* · divide-*
+     Ej.: border-default, divide-default, border-feedback-error.
+     ---------------------------------------------------------------------- */
+
+  /* · Generales */
+  --border-color-default:    var(--border-default);
+  --border-color-secondary:  var(--border-secondary);
+  --border-color-caption:    var(--border-caption);
+  --border-color-on-color:   var(--border-on-color);
+
+  /* · Acentos */
+  --border-color-accent-primary:  var(--border-accent-primary);
+  --border-color-accent-green:    var(--border-accent-green);
+  --border-color-accent-orange:   var(--border-accent-orange);
+  --border-color-accent-gray:     var(--border-accent-gray);
+  --border-color-accent-red:      var(--border-accent-red);
+  --border-color-accent-purple:   var(--border-accent-purple);
+  --border-color-accent-blue:     var(--border-accent-blue);
+  --border-color-accent-yellow:   var(--border-accent-yellow);
+
+  /* · Feedback */
+  --border-color-feedback-error:    var(--border-feedback-error);
+  --border-color-feedback-success:  var(--border-feedback-success);
+
+  /* · Acciones */
+  --border-color-action-default:          var(--border-action-default);
+  --border-color-action-secondary:        var(--border-action-secondary);
+  --border-color-action-secondary-hover:  var(--border-action-secondary-hover);
+  --border-color-action-primary-hover:    var(--border-action-primary-hover);
+
+  /* -------------------------------------------------------------------------
+     4.5 Foco → ring-* · outline-*
+     Equivalente al effect style focus/ring de Figma: ring-2 ring-focus.
+     PENDIENTE: el contraste del foco es bajo (1.35 claro / 2.07 oscuro);
+     se corrige en la fase de Storybook.
+     ---------------------------------------------------------------------- */
+  --ring-color-focus:    var(--effect-focus);
+  --outline-color-focus: var(--effect-focus);
+
+  /* -------------------------------------------------------------------------
+     4.6 Chart → todas las propiedades de color
+     Único grupo con namespace general (--color-*), porque un gráfico
+     necesita el mismo color en fill, stroke, bg y text.
+     Ej.: fill-chart-green, stroke-chart-primary-3, bg-chart-red.
+     ---------------------------------------------------------------------- */
+  --color-chart-primary:            var(--chart-primary);
+  --color-chart-primary-1:          var(--chart-primary-1);
+  --color-chart-primary-2:          var(--chart-primary-2);
+  --color-chart-primary-3:          var(--chart-primary-3);
+  --color-chart-primary-4:          var(--chart-primary-4);
+  --color-chart-primary-5:          var(--chart-primary-5);
+  --color-chart-primary-6:          var(--chart-primary-6);
+  --color-chart-primary-active:     var(--chart-primary-active);
+  --color-chart-green:              var(--chart-green);
+  --color-chart-green-active:       var(--chart-green-active);
+  --color-chart-orange:             var(--chart-orange);
+  --color-chart-orange-active:      var(--chart-orange-active);
+  --color-chart-red:                var(--chart-red);
+  --color-chart-red-active:         var(--chart-red-active);
+  --color-chart-gray:               var(--chart-gray);
+  --color-chart-gray-active:        var(--chart-gray-active);
+  --color-chart-purple:             var(--chart-purple);
+  --color-chart-purple-active:      var(--chart-purple-active);
+  --color-chart-light-blue:         var(--chart-light-blue);
+  --color-chart-light-blue-active:  var(--chart-light-blue-active);
+
+  /* -------------------------------------------------------------------------
+     4.7 Sombras (elevación) → shadow-*
+     Effect styles elevation/1–4 de Figma. El color cambia por modo
+     (--effect-shadow-*). Ej.: shadow-elevation-2.
+     ---------------------------------------------------------------------- */
+  --shadow-elevation-1:      0 2px 2px 0 var(--effect-shadow-subtle);
+  --shadow-elevation-2:      0 2px 2px 0 var(--effect-shadow-subtle),
+                             0 8px 16px -4px var(--effect-shadow-default);
+  --shadow-elevation-3:      0 4px 8px -2px var(--effect-shadow-subtle),
+                             0 12px 16px -4px var(--effect-shadow-default);
+  --shadow-elevation-3-left: -4px 0 8px 0 var(--effect-shadow-subtle),
+                             -16px 0 32px -8px var(--effect-shadow-default);
+  --shadow-elevation-4:      0 8px 16px -4px var(--effect-shadow-subtle),
+                             0 24px 48px -8px var(--effect-shadow-strong);
+}
+
+
+/* ===========================================================================
+   5. TEMA DE TAILWIND · TIPOGRAFÍA, FORMA, MOVIMIENTO Y LAYOUT
+   ===========================================================================
+   @theme normal: valores fijos que no cambian por modo. Además de las
+   clases, Tailwind expone cada valor como variable CSS (var(--radius-lg))
+   para usarlo en CSS propio de un componente.
+   ======================================================================== */
+
+@theme {
+
+  /* -------------------------------------------------------------------------
+     5.1 Familia tipográfica → font-sans
+     Es la fuente por defecto del documento. La carga de Manrope (@font-face
+     o Google Fonts) va en la app, no aquí.
+     ---------------------------------------------------------------------- */
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  /* -------------------------------------------------------------------------
+     5.2 Tamaños de texto → text-xs … text-5xl
+     Cada tamaño incluye su line-height y, del xs al lg, el letter-spacing
+     de los estilos body de Figma. El peso va aparte con font-*:
+       body/md/semibold → text-md font-semibold
+       body/sm/medium   → text-sm font-medium
+       … Underline      → agregar la clase underline
+     Nota: el tamaño base se llama md (16px), no base como en Tailwind.
+     Párrafos: Figma define un espacio entre párrafos (12/16/20/24px según
+     tamaño); en código se aplica con mb-* o space-y-* en el contenedor.
+     PENDIENTE: el modo Mobile de tipografía aún no está definido.
+     ---------------------------------------------------------------------- */
+  --text-*: initial;
+
+  /* · xs · 12/16px */
+  --text-xs:                   0.75rem;
+  --text-xs--line-height:      1rem;
+  --text-xs--letter-spacing:   0.02em;
+
+  /* · sm · 14/20px */
+  --text-sm:                   0.875rem;
+  --text-sm--line-height:      1.25rem;
+  --text-sm--letter-spacing:   0.0155em;
+
+  /* · md · 16/24px */
+  --text-md:                   1rem;
+  --text-md--line-height:      1.5rem;
+  --text-md--letter-spacing:   0.007em;
+
+  /* · lg · 20/28px */
+  --text-lg:                   1.25rem;
+  --text-lg--line-height:      1.75rem;
+  --text-lg--letter-spacing:   -0.0004em;
+
+  /* · xl · 24/32px */
+  --text-xl:                   1.5rem;
+  --text-xl--line-height:      2rem;
+
+  /* · 2xl · 28/40px */
+  --text-2xl:                  1.75rem;
+  --text-2xl--line-height:     2.5rem;
+
+  /* · 3xl · 32/48px */
+  --text-3xl:                  2rem;
+  --text-3xl--line-height:     3rem;
+
+  /* · 4xl · 40/56px */
+  --text-4xl:                  2.5rem;
+  --text-4xl--line-height:     3.5rem;
+
+  /* · 5xl · 48/64px */
+  --text-5xl:                  3rem;
+  --text-5xl--line-height:     4rem;
+
+  /* -------------------------------------------------------------------------
+     5.3 Estilos de título → text-h1 · text-h2
+     Un estilo completo en una sola clase: tamaño, interlineado, tracking y
+     peso. Los estilos .XXL / .XL / .LG de Figma son internos y no se migran.
+     ---------------------------------------------------------------------- */
+
+  /* · heading/H1 · 24/32px bold */
+  --text-h1:                   1.5rem;
+  --text-h1--line-height:      2rem;
+  --text-h1--letter-spacing:   -0.0063em;
+  --text-h1--font-weight:      700;
+
+  /* · heading/H2 · 20/28px bold */
+  --text-h2:                   1.25rem;
+  --text-h2--line-height:      1.75rem;
+  --text-h2--letter-spacing:   -0.0052em;
+  --text-h2--font-weight:      700;
+
+  /* -------------------------------------------------------------------------
+     5.4 Pesos → font-normal … font-black
+     Mismos valores que Tailwind. Figma "regular" = font-normal.
+     Se quitan thin, extralight y light porque no están en el sistema.
+     ---------------------------------------------------------------------- */
+  --font-weight-*: initial;
+  --font-weight-normal:        400;
+  --font-weight-medium:        500;
+  --font-weight-semibold:      600;
+  --font-weight-bold:          700;
+  --font-weight-extrabold:     800;
+  --font-weight-black:         900;
+
+  /* -------------------------------------------------------------------------
+     5.5 Radios → rounded-xs … rounded-xl
+     Escala de Humanist, distinta a la de Tailwind (rounded-lg = 16px).
+     rounded-none y rounded-full siguen funcionando igual.
+     ---------------------------------------------------------------------- */
+  --radius-*: initial;
+  --radius-xs:     0.25rem;  /* 4px · border/radius/xsm */
+  --radius-sm:     0.5rem;   /* 8px · border/radius/sm */
+  --radius-md:     0.75rem;  /* 12px · border/radius/md */
+  --radius-lg:     1rem;     /* 16px · border/radius/lg */
+  --radius-xl:     1.25rem;  /* 20px · border/radius/xlg */
+
+  /* -------------------------------------------------------------------------
+     5.6 Movimiento → ease-enter · ease-exit
+     Curvas de Figma (motion/easing). Las duraciones usan las clases de
+     Tailwind (ver sección 7.3).
+     ---------------------------------------------------------------------- */
+  --ease-*: initial;
+  --ease-enter: cubic-bezier(0, 0, 0.35, 1);   /* elementos que aparecen */
+  --ease-exit:  cubic-bezier(0.65, 0, 1, 1);   /* elementos que salen */
+
+  /* -------------------------------------------------------------------------
+     5.7 Opacidad → opacity-disabled
+     Opacidad de elementos deshabilitados (opacity/disabled en Figma).
+     ---------------------------------------------------------------------- */
+  --opacity-disabled: 35%;
+
+  /* -------------------------------------------------------------------------
+     5.8 Layout → w-* · max-w-* · min-w-*
+     Anchos que decide quien arma la pantalla (colección layout de Figma).
+     Ej.: max-w-content-md, w-sidebar, w-dialog, max-w-popover.
+     Los anchos propios de un componente (Card/Panel 312, Tooltip 280…) NO
+     van aquí: usan la escala numérica (w-78) dentro del componente.
+     Se conservan los contenedores por defecto de Tailwind (max-w-md…)
+     porque también alimentan los container queries (@md, @lg).
+     ---------------------------------------------------------------------- */
+
+  /* · Contenido de la página (layout/content) */
+  --container-content-sm:    45rem;    /* 720px */
+  --container-content-md:    52rem;    /* 832px */
+  --container-content-lg:    64rem;    /* 1024px */
+  --container-content-full:  100%;     /* fluido */
+
+  /* · Columnas del marco (layout/sidebar) */
+  --container-sidebar:       18rem;    /* 288px */
+  --container-sidebar-wide:  20rem;    /* 320px */
+
+  /* · Overlays y paneles (layout/panel) */
+  --container-popover:       20rem;    /* 320px */
+  --container-popover-wide:  31.5rem;  /* 504px */
+  --container-sheet:         22rem;    /* 352px */
+  --container-sheet-wide:    30.5rem;  /* 488px */
+  --container-dialog:        32rem;    /* 512px */
+  --container-toast:         28rem;    /* 448px */
+
+  /* · Alto máximo del dialog → max-h-dialog (ver sección 6) */
+  --dialog-max-height:       52rem;    /* 832px */
+}
+
+
+/* ===========================================================================
+   6. UTILIDADES PROPIAS
+   ===========================================================================
+   Casos que Tailwind no genera a partir del tema.
+   ======================================================================== */
+
+/* Alto máximo del dialog. Tailwind no crea alturas desde --container-*. */
+@utility max-h-dialog {
+  max-height: var(--dialog-max-height);
+}
+
+/* Grosor de trazo de íconos (border/icon/base en Figma). */
+@utility stroke-icon {
+  stroke-width: 1.5;
+}
+
+
+/* ===========================================================================
+   7. REFERENCIA · TOKENS CUBIERTOS POR TAILWIND
+   ===========================================================================
+   Estos tokens de Figma NO necesitan código: coinciden con las clases por
+   defecto de Tailwind. La tabla sirve para traducir de Figma a código.
+
+   7.1 SPACING (spacing/level-N) Y DIMENSIONES (dimension/size-N)
+       Todo es múltiplo de 4px, así que usa la escala numérica de Tailwind
+       (1 unidad = 4px). Fórmula: clase = px / 4.
+         level-1  =  4px → p-1      level-7  = 32px → p-8
+         level-2  =  8px → p-2      level-8  = 36px → p-9
+         level-3  = 12px → p-3      level-9  = 40px → p-10
+         level-4  = 16px → p-4      level-11 = 48px → p-12
+         level-5  = 20px → p-5      level-13 = 64px → p-16
+         level-6  = 24px → p-6      size-46  = 312px → w-78
+       2px (scale/25) → 0.5 · ej.: gap-0.5
+
+   7.2 GROSOR DE BORDE (border/width)
+         sm = 1px → border      lg  = 4px → border-4
+         md = 2px → border-2    xlg = 8px → border-8
+
+   7.3 DURACIONES (motion/duration)
+         level-1 = duration-100    level-4 = duration-300
+         level-2 = duration-150    level-5 = duration-400
+         level-3 = duration-200
+
+   7.4 BREAKPOINTS
+         Los de Tailwind: sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536.
+         La colección screens de Figma (1440 / 1920 / 1280 / 393) define
+         tamaños de frame para diseñar, no breakpoints de código.
+
+   7.5 FUERA DE ESTE ARCHIVO
+         Patrones de gráficos (chart/pattern/*) y el gradiente de skeleton
+         son estilos de componente: se implementan en cada componente.
+   ======================================================================== */
