@@ -86,15 +86,11 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
 - [x] **Duraciones:** se quedan como clases `duration-*` de Tailwind (confirmado).
       · 18-12-2026
 - [x] **Text styles:** no hacen falta tokens nuevos; se componen con `text-*` +
-      `font-*` y están en Foundations/Tipografía y `docs-adaptados/typography.md`.
+      `font-*` y están en Foundations/Tipografía.
       · 18-12-2026
-- [x] **Guías adaptadas al sistema de tokens de código** (solo nombres de
-      `theme.css`): `docs-adaptados/` con color, tipografía, forma, elevación,
-      espaciado, motion, accesibilidad, iconografía y nomenclatura. `content.md`
-      y `hotkeys.md` no tenían nada que cambiar. Reemplazan a los originales.
-      · 18-12-2026
-- [ ] **Sustituir los `.md` originales** por los de `docs-adaptados/` en el repo
-      donde viven (en este repo no están).
+- [x] **Guías de diseño pasadas a Storybook, con nombres de código.** Storybook
+      es la única fuente: no hay copia en Markdown. Los `.md` originales (en otro
+      repo) quedan obsoletos y se pueden retirar. · 18-12-2026
 
 ---
 

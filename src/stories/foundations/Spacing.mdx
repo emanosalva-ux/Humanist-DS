@@ -1,5 +1,5 @@
 import { Meta } from "@storybook/addon-docs/blocks";
-import { SpaceScale, DimensionScale } from "../../docs/Spacing";
+import { Scale } from "../../docs/Spacing";
 import { Callout } from "../../docs/ui";
 
 <Meta title="Foundations/Espaciado" />
@@ -10,32 +10,30 @@ import { Callout } from "../../docs/ui";
   <p>
     El espaciado y las medidas **no tienen variables propias** en <code>theme.css</code>: se usa la escala por defecto de
     Tailwind, múltiplos de 4 px. La clase es <strong>px ÷ 4</strong>: 16 px = <code>p-4</code>, 32 px = <code>p-8</code>.
+    1 px es <code>px</code> y 2 px es <code>0.5</code>.
   </p>
-  <p>
-    Las tablas de abajo traducen los nombres de Figma (<code>space/level-N</code>, <code>dimension/size-N</code>) a esa
-    escala. Un test comprueba que todas las clases se generan con el tema de Humanist.
-  </p>
+  <p>Un test comprueba que todas las clases de la tabla se generan con el tema de Humanist.</p>
 </Callout>
 
-## Espaciado: `space/level-N`
+## Dónde se usa
 
-Espacio **entre** y **dentro** de elementos: gap y padding. `N` es el nivel ordinal de la escala, no el valor en px.
-Usa siempre un nivel de la escala, nunca un número suelto.
-
-- Del nivel 1 al 6 suma 4 px por paso; del 7 al 11, 4 px por paso desde 32; desde el 12, 8 px por paso, hasta el nivel 85 (640 px).
-- ✅ Padding de un campo con `px-6 py-4`. ❌ Usar una medida como gap o padding.
-- Se aplica con cualquier utilidad de espacio: `p-4`, `gap-6`, `m-8`, `space-y-3`…
-
-<SpaceScale />
-
-## Medidas: `dimension/size-N`
-
-Anchos y altos fijos: alturas de controles, tamaños de iconos y avatares, anchos de paneles, anchos máximos de contenido.
-No se usan para espaciado. Su numeración es propia y empieza en `size-1` = 1 px, así que no coincide con la de `space`
-(`dimension/size-6` = 16 px, `space/level-6` = 24 px).
-
-- Se aplican con `w-*`, `h-*`, `size-*`, `max-w-*`, etc. 1 px es `px` (`w-px`) y 2 px es `0.5`.
+- **Espaciado** (gap y padding, entre y dentro de elementos): `p-*`, `gap-*`, `m-*`, `space-x-*`, `space-y-*`.
+  Usa siempre un valor de la escala, nunca un número suelto. ✅ Padding de un campo con `px-6 py-4`.
+- **Medidas** (anchos y altos fijos: controles, iconos, avatares, paneles): `w-*`, `h-*`, `size-*`, `max-w-*`.
+  No se usan para espaciado. ✅ Icono de 16 px con `size-4`.
 - Los anchos de layout con nombre (`w-sidebar`, `max-w-content-md`…) sí son tokens propios: ver [Layout](?path=/docs/foundations-layout--docs).
-- El valor `full` de Figma (9999) corresponde a `rounded-full`.
 
-<DimensionScale />
+### Excepciones
+
+Únicos valores de espaciado fuera de la escala. Si aparece otra, se añade aquí.
+
+| Dónde | Valor | Por qué |
+|---|---|---|
+| `Avatar Group` · slot `avatars` | −12 px (`-space-x-3`) | Superposición de los avatares; la escala de espaciado no tiene valores negativos |
+
+## Escala
+
+Del 4 a 80 px el espaciado más habitual es: 4, 8, 12, 16, 20, 24, 32, 36, 40, 44, 48, 56, 64, 72 y 80 px. A partir de 56 px,
+cada paso suma 8 px.
+
+<Scale />

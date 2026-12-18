@@ -1,37 +1,24 @@
 import { useMemo } from "react";
-import { dimensionSizes, spaceLevels, type Step } from "../tokens/scales";
+import { dimensionSizes } from "../tokens/scales";
 import { Code, Table, Td } from "./ui";
 
-function StepTable({ steps, prefix, bars }: { steps: Step[]; prefix: string; bars?: boolean }) {
+/** Escala de Tailwind (px ÷ 4) con las medidas que usa el sistema. */
+export function Scale() {
+  const steps = useMemo(dimensionSizes, []);
   const max = Math.max(...steps.map((s) => s.px));
   return (
-    <Table head={["Figma", "Valor", "Clase", ...(bars ? [""] : [])]}>
+    <Table head={["Valor", "Clase", ""]}>
       {steps.map((s) => (
-        <tr key={s.figma}>
-          <Td className="whitespace-nowrap">{s.figma}</Td>
+        <tr key={s.px}>
           <Td className="whitespace-nowrap">{s.px} px</Td>
           <Td className="whitespace-nowrap">
-            <Code>{`${prefix}-${s.cls}`}</Code>
+            <Code>{`p-${s.cls}`}</Code> <Code>{`w-${s.cls}`}</Code>
           </Td>
-          {bars && (
-            <Td className="w-full">
-              <div className="h-3 rounded-xs bg-accent-primary-solid" style={{ width: `${(s.px / max) * 100}%`, minWidth: 2 }} />
-            </Td>
-          )}
+          <Td className="w-full">
+            <div className="h-3 rounded-xs bg-accent-primary-solid" style={{ width: `${(s.px / max) * 100}%`, minWidth: 2 }} />
+          </Td>
         </tr>
       ))}
     </Table>
   );
-}
-
-/** space/level-N → clase de Tailwind (px ÷ 4). */
-export function SpaceScale() {
-  const steps = useMemo(spaceLevels, []);
-  return <StepTable steps={steps} prefix="p" bars />;
-}
-
-/** dimension/size-N → clase de Tailwind (px ÷ 4). */
-export function DimensionScale() {
-  const steps = useMemo(dimensionSizes, []);
-  return <StepTable steps={steps} prefix="w" />;
 }

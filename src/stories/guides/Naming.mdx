@@ -85,14 +85,13 @@ Nombres que describen la pieza, en minúscula con guiones: `container`, `label`,
 
 ## 5. Tokens
 
-Los nombres de los tokens son los de **código**. El nombre en Figma se deriva quitando el prefijo
-`color/` y cambiando `/` por `-`: `color/background/surface` ↔ `--background-surface`. La tabla completa está en
-Foundations/Equivalencias.
+Los tokens se nombran en `src/styles/theme.css` y esos nombres son los que se usan en diseño y en código.
 
-- Formato general: `grupo-propiedad-rol-variante` (`--background-action-base-solid-hover`).
-- **Sufijo `-hover`:** estado de interacción de un control (ver Foundations/Colores).
-- **Escalas:** la tipografía y los radios usan tallas de camisa (`xs · sm · md · lg · xl · 2xl…`). El espaciado y las medidas usan la escala numérica de Tailwind.
-- Los nombres de token no cambian sin aprobación: las variables solo se renombran, no se eliminan, y crear una nueva requiere aprobación.
+- Formato general: `grupo-propiedad-rol-variante`, como variable CSS (`--background-action-base-solid-hover`) y su clase de Tailwind (`bg-action-base-solid-hover`).
+- **Sufijo `-hover`:** estado de interacción de un control. Ejemplo: `--background-action-base-solid-hover`.
+- **Espaciado y medidas:** no tienen tokens propios; se usa la escala de Tailwind en múltiplos de 4 px (`p-4`, `gap-6`, `size-8`). Ver Foundations/Espaciado.
+- **Escalas:** la tipografía y los radios usan tallas de camisa (`xs · sm · md · lg · xl · 2xl…`). Las sombras se nombran por nivel (`elevation-1…4`).
+- Los nombres de token no cambian sin aprobación: los tokens solo se renombran, no se eliminan, y crear uno nuevo requiere aprobación.
 
 ## 6. Cambios en Figma: cómo aplicarlos
 
