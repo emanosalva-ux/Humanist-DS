@@ -82,9 +82,8 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
       · 18-12-2026
 - [ ] **Sin equivalente en código, no documentado aún:** text styles
       (`heading/*`, `body/*`, tamaños display), `paragraph-spacing`, duraciones
-      como tokens propios (hoy son clases `duration-*` de Tailwind), grosor de
-      trazo de iconos (`border/icon/base`), anchos de pantalla (`screens`:
-      1280/1440/1920) y las piezas de sombra (`effects/blur|spread|offset`).
+      como tokens propios (hoy son clases `duration-*` de Tailwind), anchos de
+      pantalla (`screens`: 1280/1440/1920) y las piezas de sombra (`effects/blur|spread|offset`).
 - [ ] **Corregir los `.md` originales** donde difieren del código:
       `surface-1/2` → `surface`; `foreground/base` y `border/base` → `default`;
       `-event` → `-hover`; `light-blue` → `blue`; colección `breakpoints` →
