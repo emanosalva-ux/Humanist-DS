@@ -83,21 +83,18 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
       elevación, espaciado, motion, accesibilidad, iconografía en Foundations;
       nomenclatura, contenido y hotkeys en Guías). Siempre con nombres de código.
       · 18-12-2026
-- [ ] **Sin equivalente en código, no documentado aún:** text styles
-      (`heading/*`, `body/*`, tamaños display), `paragraph-spacing`, duraciones
-      como tokens propios (hoy son clases `duration-*` de Tailwind), y las piezas
-      de sombra (`effects/blur|spread|offset`).
-- [ ] **Corregir los `.md` originales** donde difieren del código:
-      `surface-1/2` → `surface`; `foreground/base` y `border/base` → `default`;
-      `-event` → `-hover`; `light-blue` → `blue`; colección `breakpoints` →
-      `typography`; peso `black` (eliminado); paleta de 19 tonos → los 8 que
-      existen; en oscuro `page-1` = neutral-900 y `surface` = neutral-850
-      (no 850/800); foco = `effect-focus` (no `border/action/primary-event`);
-      clases `text-heading-h1`, `p-level-N`, `shadow-focus-ring`,
-      `var(--hs-motion-…)` no existen; `border/caption` figura como par pendiente
-      pero está exento por decorativo (decidido: exento, 18-12-2026).
-- [ ] **Nombres de Figma que difieren de la guía:** `effects/color/*` (la guía
-      dice `effects/shadow/color/*`).
+- [x] **Duraciones:** se quedan como clases `duration-*` de Tailwind (confirmado).
+      · 18-12-2026
+- [x] **Text styles:** no hacen falta tokens nuevos; se componen con `text-*` +
+      `font-*` y están en Foundations/Tipografía y `docs-adaptados/typography.md`.
+      · 18-12-2026
+- [x] **Guías adaptadas al sistema de tokens de código** (solo nombres de
+      `theme.css`): `docs-adaptados/` con color, tipografía, forma, elevación,
+      espaciado, motion, accesibilidad, iconografía y nomenclatura. `content.md`
+      y `hotkeys.md` no tenían nada que cambiar. Reemplazan a los originales.
+      · 18-12-2026
+- [ ] **Sustituir los `.md` originales** por los de `docs-adaptados/` en el repo
+      donde viven (en este repo no están).
 
 ---
 
