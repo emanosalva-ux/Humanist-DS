@@ -21,7 +21,7 @@ describe("edición de theme.css", () => {
     expect(b.filter((l, i) => l !== a[i])).toHaveLength(1);
   });
 
-  it("aplica varios cambios de una vez, en claro y oscuro", () => {
+  it("aplica varios cambios de una vez, en light y dark", () => {
     const next = applyTokenChanges(themeSource, [
       { mode: "light", name: "--foreground-heading", value: "var(--palette-neutral-950)" },
       { mode: "dark", name: "--foreground-heading", value: "var(--palette-neutral-10)" },

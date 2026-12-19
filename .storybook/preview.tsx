@@ -9,7 +9,7 @@ import "./docs.css";
  * documentación de Foundations) no pasan por decoradores, así que se escucha
  * el global `theme` en el canal y se escribe data-theme en <html> también ahí.
  */
-const MODES: Record<string, "light" | "dark"> = { Claro: "light", Oscuro: "dark" };
+const MODES: Record<string, "light" | "dark"> = { Light: "light", Dark: "dark" };
 const syncTheme = (payload?: { globals?: { theme?: string } }) => {
   const mode = MODES[payload?.globals?.theme ?? ""];
   if (mode) document.documentElement.dataset.theme = mode;
@@ -20,10 +20,10 @@ channel.on("globalsUpdated", syncTheme);
 
 const preview: Preview = {
   decorators: [
-    // Selector claro/oscuro en la barra: escribe data-theme en <html>.
+    // Selector light/dark en la barra: escribe data-theme en <html>.
     withThemeByDataAttribute({
-      themes: { Claro: "light", Oscuro: "dark" },
-      defaultTheme: "Claro",
+      themes: { Light: "light", Dark: "dark" },
+      defaultTheme: "Light",
       attributeName: "data-theme",
     }),
   ],

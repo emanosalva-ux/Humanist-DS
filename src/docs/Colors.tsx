@@ -78,7 +78,7 @@ function ModeCell({ token, mode }: { token: SemanticToken; mode: Mode }) {
   );
 }
 
-/** Todos los tokens de una categoría, agrupados, con su valor en claro y oscuro. */
+/** Todos los tokens de una categoría, agrupados, con su valor en light y dark. */
 export function ColorCategory({
   category,
   groups: only,
@@ -99,7 +99,7 @@ export function ColorCategory({
         <section key={group} className="mt-8">
           <h3 className="mb-1 text-base font-bold text-heading">{groupTitle(category, group)}</h3>
           {notes[group]}
-          <Table head={["Clase", "Claro", "Oscuro"]}>
+          <Table head={["Clase", "Light", "Dark"]}>
             {tokens.map((t) => (
               <tr key={t.name}>
                 <Td>
