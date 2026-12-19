@@ -1,18 +1,16 @@
 import { Meta } from "@storybook/addon-docs/blocks";
-import { ShadowScale, ShadowDefinitions } from "../../docs/Scales";
+import { ShadowScale } from "../../docs/Scales";
 
 <Meta title="Foundations/Shadows" />
 
 # Shadows
 
 Cuatro niveles de elevación, de menor a mayor: `shadow-xs`, `shadow-sm`, `shadow-md` y `shadow-lg`, más
-`shadow-md-left` (la de `md` proyectada hacia la izquierda). Los nombres son los de Tailwind; las medidas
-(desplazamiento, desenfoque y expansión) salen de la escala, y el color de la sombra cambia por modo
-(`--effect-shadow-*`), así que la misma clase sirve en claro y oscuro. Ej.: `shadow-md`.
+`shadow-md-left` (la de `md` proyectada hacia la izquierda). Los nombres son los de Tailwind y la misma clase sirve en
+claro y oscuro. Ej.: `shadow-md`. La definición de cada sombra está en [Equivalences](?path=/docs/tokens-equivalences--docs),
+y cómo añadir un nivel nuevo en [How to add a token](?path=/docs/guides-how-to-add-a-token--docs).
 
 <ShadowScale />
-
-<ShadowDefinitions />
 
 ## Cuándo usar cada nivel
 
@@ -27,13 +25,6 @@ El nombre es por nivel, no por componente: un componente nuevo usa un nivel que 
 | `shadow-lg` | Modales y diálogos |
 
 - El foco no es elevación: va con `ring-focus` (ver Foundations/Accessibility).
-- Cada sombra combina `--effect-shadow-subtle`, `--effect-shadow-default` y `--effect-shadow-strong`, que cambian por modo.
-
-### Añadir una sombra
-
-1. Busca primero un nivel que ya exista. Si el componente se parece a otro con el mismo nivel, reutilízalo.
-2. Un nivel nuevo solo entra si queda claramente entre dos existentes o por encima de `lg`.
-3. Sus medidas deben ser pasos de la escala. No crees una sombra con el nombre de un componente.
 
 ### Superficies
 

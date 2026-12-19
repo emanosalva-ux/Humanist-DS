@@ -19,6 +19,15 @@ comprueba que no exista ya uno que sirva: busca por valor o por clase en [Equiva
 Espaciado, radio, sombra o ancho: usa un paso de la escala (`--scale-N`). Si no existe el paso, añádelo en la sección 1 y
 justifica por qué. El espaciado es una lista cerrada, así que añadir un paso es una decisión de diseño, no un detalle.
 
+## Una sombra nueva
+
+Una sombra es una medida compuesta: sus desplazamientos, desenfoques y expansiones son pasos de la escala, y su color
+viene de `--effect-shadow-subtle`, `-default` o `-strong`, que cambian por modo.
+
+1. Busca primero un nivel que ya exista. Si el componente se parece a otro con el mismo nivel, reutilízalo.
+2. Un nivel nuevo solo entra si queda claramente entre dos existentes o por encima de `lg`.
+3. Sus medidas deben ser pasos de la escala. No crees una sombra con el nombre de un componente.
+
 ## Los nombres
 
 Sigue [Naming](?path=/docs/tokens-naming--docs). Donde Tailwind tiene un nombre equivalente, se usa el de Tailwind.

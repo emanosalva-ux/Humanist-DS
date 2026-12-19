@@ -1,4 +1,4 @@
-import { model, px, resolve } from "./model";
+import { model, px } from "./model";
 import { scaleStep } from "../tokens/parse-theme";
 import { LAYOUT_USAGE } from "../tokens/layout-usage";
 import { Code, Table, Td } from "./ui";
@@ -44,21 +44,6 @@ export function ShadowScale() {
         </div>
       ))}
     </div>
-  );
-}
-
-export function ShadowDefinitions() {
-  return (
-    <Table head={["Clase", "Definición"]}>
-      {model.shadows.map((s) => (
-        <tr key={s.name}>
-          <Td>
-            <Code>shadow-{s.name}</Code>
-          </Td>
-          <Td className="font-mono text-xs">{resolve(s.value)}</Td>
-        </tr>
-      ))}
-    </Table>
   );
 }
 
