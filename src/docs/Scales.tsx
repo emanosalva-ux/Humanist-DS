@@ -77,22 +77,21 @@ export function LayoutScale() {
       {groups.map((g) => (
         <section key={g.title} className="mt-6">
           <h3 className="mb-2 text-base font-bold text-heading">{g.title}</h3>
-          <Table head={["Token", "Valor", "Escala", "Clase", "Uso"]}>
+          <Table head={["Clase", "Valor", "", "Uso"]}>
             {g.items.map((c) => {
               const fluid = c.value.endsWith("%");
               const w = fluid ? max : Number.parseFloat(px(c.value));
               return (
                 <tr key={c.name}>
-                  <Td className="whitespace-nowrap font-medium">--container-{c.name}</Td>
-                  <Td className="whitespace-nowrap">{fluid ? "fluido (100%)" : `${px(c.value)} · scale-${scaleStep(c.value)}`}</Td>
-                  <Td className="w-[10rem]">
-                    <div className="h-3 rounded-xs bg-accent-primary-solid" style={{ width: `${Math.min(100, (w / max) * 100)}%` }} />
-                  </Td>
                   <Td>
                     <span className="flex flex-wrap gap-1 whitespace-nowrap">
                       <Code>{g.util}-{c.name}</Code>
                       {g.min && <Code>min-w-{c.name}</Code>}
                     </span>
+                  </Td>
+                  <Td className="whitespace-nowrap">{fluid ? "fluido (100%)" : px(c.value)}</Td>
+                  <Td className="w-[10rem]">
+                    <div className="h-3 rounded-xs bg-accent-primary-solid" style={{ width: `${Math.min(100, (w / max) * 100)}%` }} />
                   </Td>
                   <Td className="min-w-[14rem] text-xs">{LAYOUT_USAGE[c.name]}</Td>
                 </tr>
@@ -103,15 +102,12 @@ export function LayoutScale() {
       ))}
       <section className="mt-6">
         <h3 className="mb-2 text-base font-bold text-heading">Alto máximo de un overlay</h3>
-        <Table head={["Variable", "Valor", "Clase", "Uso"]}>
+        <Table head={["Clase", "Valor", "Uso"]}>
           <tr>
-            <Td>--overlay-max-height</Td>
-            <Td>
-              {px(model.raw.theme["--overlay-max-height"])} · scale-{scaleStep(model.raw.theme["--overlay-max-height"] ?? "")}
-            </Td>
             <Td>
               <Code>max-h-overlay</Code>
             </Td>
+            <Td>{px(model.raw.theme["--overlay-max-height"])}</Td>
             <Td className="text-xs">{LAYOUT_USAGE["overlay-max-height"]}</Td>
           </tr>
         </Table>

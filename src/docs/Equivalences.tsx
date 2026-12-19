@@ -53,7 +53,7 @@ function buildRows(): Row[] {
       section: "Layout",
       cssVar: c.name === "overlay-max-height" ? "--overlay-max-height" : `--container-${c.name}`,
       classes: c.name === "overlay-max-height" ? ["max-h-overlay"] : [`w-${c.name}`, `max-w-${c.name}`],
-      light: c.value.endsWith("%") ? "100%" : px(c.value),
+      light: c.value.endsWith("%") ? "100%" : [px(c.value), step(c.value)].filter(Boolean).join(" · "),
     });
   }
   return rows;
