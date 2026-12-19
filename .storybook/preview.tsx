@@ -35,16 +35,6 @@ const preview: Preview = {
         desktop: { name: "Desktop · 1280", styles: { width: "1280px", height: "800px" } },
       },
     },
-    options: {
-      storySort: {
-        order: [
-          "Foundations",
-          ["Introducción", "Paleta", "Escala", "Colores", "Opacidad", "Tipografía", "Radios", "Sombras", "Espaciado", "Layout", "Motion", "Accesibilidad", "Iconografía", "Equivalencias"],
-          "Guías",
-          ["Nomenclatura", "Contenido y tono", "Hotkeys"],
-        ],
-      },
-    },
     controls: { expanded: true },
     a11y: { test: "todo" },
   },
