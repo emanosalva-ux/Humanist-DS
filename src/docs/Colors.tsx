@@ -22,21 +22,41 @@ const GROUP_TITLES: Record<string, Record<string, string>> = {
 const groupTitle = (category: Category, group: string) =>
   GROUP_TITLES[category]?.[group] ?? group.charAt(0).toUpperCase() + group.slice(1);
 
+/**
+ * Fondo sólido sobre el que va un token `on-*`. Es el mismo par que verifica
+ * contrast-pairs.ts: accent-on-<x> → accent-<x>-solid, feedback-on-<x> →
+ * feedback-<x>-solid, action-on-base → action-base-solid, on-color-* →
+ * action-base-solid y action-on-disabled → disabled.
+ */
+function solidBackgroundFor(name: string): string | undefined {
+  const m = name.match(/^(?:foreground|border)-(accent|feedback)-on-(.+)$/);
+  if (m) return `--background-${m[1]}-${m[2]}-solid`;
+  if (name === "foreground-action-on-base") return "--background-action-base-solid";
+  if (name === "foreground-action-on-disabled") return "--background-disabled";
+  if (/^(foreground|border)-on-color(-|$)/.test(name)) return "--background-action-base-solid";
+  return undefined;
+}
+
 /** Vista previa del token, pintada con el CSS real dentro de un ámbito data-theme. */
 function Preview({ token }: { token: SemanticToken }) {
   const v = `var(${token.cssVar})`;
   const checker = "repeating-conic-gradient(var(--border-caption) 0% 25%, var(--background-page-1) 0% 50%) 50% / 10px 10px";
   const box: CSSProperties = { width: 56, height: 36 };
+  const solid = solidBackgroundFor(token.name);
+  const surface: CSSProperties = solid ? { background: `var(${solid})` } : {};
 
   if (token.category === "foreground") {
     return (
-      <div className="flex items-center justify-center rounded-sm border border-caption bg-page-1 text-base font-bold" style={{ ...box, color: v }}>
+      <div
+        className={`flex items-center justify-center rounded-sm border border-caption text-base font-bold ${solid ? "" : "bg-page-1"}`}
+        style={{ ...box, ...surface, color: v }}
+      >
         Aa
       </div>
     );
   }
   if (token.category === "border") {
-    return <div className="rounded-sm bg-page-1" style={{ ...box, border: `2px solid ${v}` }} />;
+    return <div className={`rounded-sm ${solid ? "" : "bg-page-1"}`} style={{ ...box, ...surface, border: `2px solid ${v}` }} />;
   }
   if (token.name === "effect-focus") {
     return <div className="rounded-sm bg-page-1" style={{ ...box, boxShadow: `0 0 0 2px var(--background-page-1), 0 0 0 4px ${v}` }} />;
