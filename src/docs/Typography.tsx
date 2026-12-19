@@ -44,7 +44,7 @@ function Segmented({ mode, onChange }: { mode: Mode; onChange: (m: Mode) => void
   );
 }
 
-function Row({ t, mode, variant, first = true }: { t: Style; mode: Mode; variant?: TypeVariant; first?: boolean }) {
+function Row({ t, mode, variant }: { t: Style; mode: Mode; variant?: TypeVariant }) {
   const v = valuesFor(t, mode);
   const titulo = TITLES.has(t.name);
   const w = variant ? model.weights.find((x) => x.name === variant.weight) : undefined;
@@ -71,7 +71,7 @@ function Row({ t, mode, variant, first = true }: { t: Style; mode: Mode; variant
       <td className="whitespace-nowrap px-4 py-4 align-middle text-secondary">{px(v.lineHeight)}</td>
       <td className="whitespace-nowrap px-4 py-4 align-middle text-secondary">{tracking(v.letterSpacing)}</td>
       {titulo && <td className="whitespace-nowrap px-4 py-4 align-middle text-secondary">{weightOf(t)}</td>}
-      <td className="px-4 py-4 align-middle text-secondary">{first ? TYPE_USAGE[t.name] : null}</td>
+      <td className="px-4 py-4 align-middle text-secondary">{TYPE_USAGE[t.name]}</td>
     </tr>
   );
 }
@@ -99,7 +99,7 @@ function Group({ title, note, styles, mode }: { title: string; note: string; sty
               const variants = TYPE_VARIANTS[t.name];
               return variants
                 ? variants.map((v, i) => (
-                    <Row key={`${t.name}-${i}`} t={t} mode={mode} variant={v} first={i === 0} />
+                    <Row key={`${t.name}-${i}`} t={t} mode={mode} variant={v} />
                   ))
                 : [<Row key={t.name} t={t} mode={mode} />];
             })}
@@ -126,7 +126,7 @@ export function TypeScale() {
       />
       <Group
         title="Tamaños"
-        note="Tamaño, interlineado y tracking van juntos; cada tamaño se muestra con todas las combinaciones de peso que existen. Underline no forma parte de ningún estilo: se añade aparte."
+        note="Tamaño, interlineado y tracking van juntos; el uso de un tamaño aplica a todos sus pesos: lo que cambia entre ellos es el énfasis. Underline no forma parte de ningún estilo: se añade aparte."
         styles={sizes}
         mode={mode}
       />
