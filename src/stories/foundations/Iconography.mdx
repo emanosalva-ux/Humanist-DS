@@ -1,5 +1,4 @@
 import { Meta } from "@storybook/addon-docs/blocks";
-import { Callout } from "../../docs/ui";
 
 <Meta title="Foundations/Iconografía" />
 
@@ -16,14 +15,7 @@ framework del proyecto (por ejemplo `lucide-react`) y se busca el icono por su n
 
 ## Reglas de uso
 
-- **Trazo:** todos los iconos usan la clase `stroke-icon` (1.5 px); no se cambia a mano.
+- **Trazo:** todos los iconos usan 1.5 px (la utilidad `stroke-icon`), y no se cambia a mano. Lucide trae 2 px por defecto; el cambio se hace **una sola vez para todos**: una regla global en `src/styles/index.css` aplica `stroke-icon` a todo `svg.lucide`, así que ningún componente tiene que pasar el grosor. Para cambiar el grosor de todo el sistema se edita solo `stroke-icon` en `theme.css`.
 - **Color:** iconos y textos comparten tokens (`text-*`, que usan `currentColor`). Un icono junto a un texto usa el mismo token que el texto, salvo que el componente indique otro.
 - **Tamaño:** el más habitual es 16 px (`size-4`); en algunos componentes se usa 20 px (`size-5`).
 - En los componentes, los iconos intercambiables se exponen como una propiedad de intercambio, normalmente junto a un booleano `show…` (ver Guías/Nomenclatura).
-
-<Callout title="Do / Don't">
-  <ul>
-    <li>✅ Icono de 16 px con el grosor de trazo del sistema.</li>
-    <li>❌ Cambiar el grosor del trazo de un icono a mano.</li>
-  </ul>
-</Callout>
