@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { model, themeSource } from "./load-theme.node";
 import { BORDER_WIDTHS, scaleSteps, SPACING_PX, spacingSteps, twSuffix } from "./scales";
 import { resolveScale, scaleStep } from "./parse-theme";
+import { LAYOUT_USAGE } from "./layout-usage";
 
 const STYLES = fileURLToPath(new URL("../styles/", import.meta.url));
 
@@ -53,6 +54,10 @@ describe("las medidas semánticas referencian la escala", () => {
 
   it("layout (salvo el fluido)", () => {
     for (const c of model.containers.filter((x) => x.value !== "100%")) exists(c.value);
+  });
+
+  it("todo token de layout tiene su uso documentado, y no hay usos huérfanos", () => {
+    expect(Object.keys(LAYOUT_USAGE).sort()).toEqual(model.containers.map((c) => c.name).sort());
   });
 
   it("sombras: toda medida es 0 o un paso de la escala", () => {

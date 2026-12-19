@@ -1,5 +1,6 @@
 import { model, px, resolve } from "./model";
 import { scaleStep } from "../tokens/parse-theme";
+import { LAYOUT_USAGE } from "../tokens/layout-usage";
 import { Code, Table, Td } from "./ui";
 
 /* ── Tipografía ──────────────────────────────────────────────────────────── */
@@ -157,7 +158,7 @@ export function LayoutScale() {
       {groups.map((g) => (
         <section key={g.title} className="mt-6">
           <h3 className="mb-2 text-base font-bold text-heading">{g.title}</h3>
-          <Table head={["Token", "Valor", "Escala", "Clase"]}>
+          <Table head={["Token", "Valor", "Escala", "Clase", "Uso"]}>
             {g.items.map((c) => {
               const fluid = c.value.endsWith("%");
               const w = fluid ? max : Number.parseFloat(px(c.value));
@@ -165,15 +166,16 @@ export function LayoutScale() {
                 <tr key={c.name}>
                   <Td className="whitespace-nowrap font-medium">--container-{c.name}</Td>
                   <Td className="whitespace-nowrap">{fluid ? "fluido (100%)" : `${px(c.value)} · scale-${scaleStep(c.value)}`}</Td>
-                  <Td className="w-[18rem]">
+                  <Td className="w-[10rem]">
                     <div className="h-3 rounded-xs bg-accent-primary-solid" style={{ width: `${Math.min(100, (w / max) * 100)}%` }} />
                   </Td>
                   <Td>
-                    <span className="flex flex-wrap gap-1">
+                    <span className="flex flex-wrap gap-1 whitespace-nowrap">
                       <Code>{g.util}-{c.name}</Code>
                       {g.min && <Code>min-w-{c.name}</Code>}
                     </span>
                   </Td>
+                  <Td className="min-w-[14rem] text-xs">{LAYOUT_USAGE[c.name]}</Td>
                 </tr>
               );
             })}
@@ -182,7 +184,7 @@ export function LayoutScale() {
       ))}
       <section className="mt-6">
         <h3 className="mb-2 text-base font-bold text-heading">Alto máximo de un overlay</h3>
-        <Table head={["Variable", "Valor", "Clase"]}>
+        <Table head={["Variable", "Valor", "Clase", "Uso"]}>
           <tr>
             <Td>--overlay-max-height</Td>
             <Td>
@@ -191,6 +193,7 @@ export function LayoutScale() {
             <Td>
               <Code>max-h-overlay</Code>
             </Td>
+            <Td className="text-xs">{LAYOUT_USAGE["overlay-max-height"]}</Td>
           </tr>
         </Table>
       </section>
