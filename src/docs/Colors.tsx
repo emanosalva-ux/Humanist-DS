@@ -100,7 +100,7 @@ export function ColorCategory({
         <section key={group} className="mt-8">
           <h3 className="mb-1 text-base font-bold text-heading">{groupTitle(category, group)}</h3>
           {notes[group]}
-          <Table head={["Clase", "Token", "Claro", "Oscuro"]}>
+          <Table head={["Clase", "Claro", "Oscuro"]}>
             {tokens.map((t) => (
               <tr key={t.name}>
                 <Td>
@@ -114,7 +114,6 @@ export function ColorCategory({
                     <span className="text-caption">—</span>
                   )}
                 </Td>
-                <Td className="whitespace-nowrap text-caption">{t.cssVar}</Td>
                 <Td className="w-64">
                   <ModeCell token={t} mode="light" />
                 </Td>
