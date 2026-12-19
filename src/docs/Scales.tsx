@@ -142,17 +142,13 @@ const alphaStep = (v: string) => v.match(/^var\(--alpha-(\d+)\)$/)?.[1];
 
 export function OpacityScale() {
   return (
-    <Table head={["Variable", "Valor", "Clase", "Muestra"]}>
+    <Table head={["Clase", "Valor", "Muestra"]}>
       {model.opacity.map((o) => (
         <tr key={o.name}>
-          <Td>--opacity-{o.name}</Td>
-          <Td>
-            {model.alpha[alphaStep(o.value) ?? ""] ?? o.value}
-            <span className="text-xs text-caption"> · alpha-{alphaStep(o.value)}</span>
-          </Td>
           <Td>
             <Code>opacity-{o.name}</Code>
           </Td>
+          <Td>{model.alpha[alphaStep(o.value) ?? ""] ?? o.value}</Td>
           <Td>
             <span className="rounded-sm bg-action-base-solid px-3 py-1 text-sm font-medium text-action-on-base" style={{ opacity: o.value }}>
               Deshabilitado

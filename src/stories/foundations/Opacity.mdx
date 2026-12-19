@@ -5,8 +5,8 @@ import { OpacityScale } from "../../docs/Scales";
 
 # Opacity
 
-Hoy hay un solo token semántico: `opacity-disabled`, para los elementos deshabilitados. Apunta a un paso de la opacidad
-primitiva (`alpha-35`), que se ve en la página [Scale](?path=/docs/tokens-scale--docs).
+Hoy hay una sola clase: `opacity-disabled`, para los elementos deshabilitados. La variable y el paso de opacidad al que
+apunta están en [Equivalences](?path=/docs/tokens-equivalences--docs).
 
 <OpacityScale />
 
@@ -15,9 +15,9 @@ primitiva (`alpha-35`), que se ve en la página [Scale](?path=/docs/tokens-scale
 - `opacity-disabled` es solo para elementos deshabilitados. No se usa para atenuar contenido por estética ni para
   transiciones (para eso, ver [Motion](?path=/docs/foundations-motion--docs)).
 - Los elementos deshabilitados están exentos de contraste (ver [Accessibility](?path=/docs/foundations-accessibility--docs)).
-- Un valor de opacidad nuevo se añade como token semántico que apunta a un paso de `alpha-N`, nunca como `opacity-[0.4]`.
+- Nunca valores sueltos como `opacity-[0.4]`. Si hace falta otra opacidad, se pide como token nuevo ([How to add a token](?path=/docs/guides-how-to-add-a-token--docs)).
 
 ## Transparencia en colores
 
-Los rellenos translúcidos de gráficos (`chart-*-alpha`) y las sombras no usan esta clase: definen su alpha
-dentro del color con `color-mix()`, también apuntando a un paso de `alpha-N`.
+Los rellenos translúcidos de gráficos (`chart-*-alpha`) y las sombras no usan esta clase: su transparencia va dentro del
+color, ver [Color tokens](?path=/docs/tokens-color-tokens--docs).

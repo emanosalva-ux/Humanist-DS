@@ -47,7 +47,7 @@ function buildRows(): Row[] {
     rows.push({ section: "Spacing", cssVar: `--spacing-${s.name}`, classes: [`p-${s.name.replace("_", ".")}`, `w-${s.name.replace("_", ".")}`, `size-${s.name.replace("_", ".")}`], light: `${px(s.value)} · ${step(s.value) ?? ""}`.replace(/ · $/, "") });
   for (const s of model.shadows) rows.push({ section: "Shadows", cssVar: `--shadow-${s.name}`, classes: [`shadow-${s.name}`], light: resolve(s.value) });
   for (const e of model.ease) rows.push({ section: "Motion", cssVar: `--ease-${e.name}`, classes: [`ease-${e.name}`], light: e.value });
-  for (const o of model.opacity) rows.push({ section: "Opacity", cssVar: `--opacity-${o.name}`, classes: [`opacity-${o.name}`], light: o.value });
+  for (const o of model.opacity) rows.push({ section: "Opacity", cssVar: `--opacity-${o.name}`, classes: [`opacity-${o.name}`], light: [model.alpha[step(o.value)?.replace("alpha-", "") ?? ""] ?? o.value, step(o.value)].filter(Boolean).join(" · ") });
   for (const c of model.containers) {
     rows.push({
       section: "Layout",
