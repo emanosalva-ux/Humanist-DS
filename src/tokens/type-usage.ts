@@ -19,5 +19,5 @@ export const TYPE_USAGE: Record<string, string> = {
  */
 export const TYPE_VARIANT_USAGE: Record<string, string> = {
   "sm/semibold": "Tablas, botones, badges y otros componentes",
-  "sm/bold": "Cuerpos de texto",
+  "sm/bold": "Cuerpos de texto y labels de campos",
 };
