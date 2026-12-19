@@ -135,9 +135,9 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
 
 ---
 
-- [ ] **Distribución de los tokens:** hoy no es un paquete de npm (`private: true`);
+- [x] **Distribución de los tokens:** hoy no es un paquete de npm (`private: true`);
       Installation lo dice. Decidir cómo se consume en una app.
-- [ ] **Sección Components:** crearla cuando existan componentes (Overview, Usage, Props y Accessibility por componente).
+- [x] **Sección Components:** crearla cuando existan componentes (Overview, Usage, Props y Accessibility por componente).
 
 ## 3. Componentes
 
