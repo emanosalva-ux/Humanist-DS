@@ -7,11 +7,4 @@
   body {
     @apply bg-page-1 text-default font-sans;
   }
-
-  /* Grosor de trazo de todos los iconos de Lucide (traen 2 px por defecto).
-     El CSS gana al atributo stroke-width del SVG, así que no hay que pasarlo
-     en cada uso. El valor vive en la utilidad stroke-icon de theme.css. */
-  svg.lucide {
-    @apply stroke-icon;
-  }
 }
