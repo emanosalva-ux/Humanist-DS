@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { model, px } from "./model";
-import { TYPE_USAGE } from "../tokens/type-usage";
+import { TYPE_USAGE, TYPE_VARIANT_USAGE } from "../tokens/type-usage";
 import { TYPE_VARIANTS, variantClasses, type TypeVariant } from "../tokens/type-variants";
 import { Code } from "./ui";
 
@@ -71,7 +71,7 @@ function Row({ t, mode, variant }: { t: Style; mode: Mode; variant?: TypeVariant
       <td className="whitespace-nowrap px-4 py-4 align-middle text-secondary">{px(v.lineHeight)}</td>
       <td className="whitespace-nowrap px-4 py-4 align-middle text-secondary">{tracking(v.letterSpacing)}</td>
       {titulo && <td className="whitespace-nowrap px-4 py-4 align-middle text-secondary">{weightOf(t)}</td>}
-      <td className="px-4 py-4 align-middle text-secondary">{TYPE_USAGE[t.name]}</td>
+      <td className="px-4 py-4 align-middle text-secondary">{(variant && TYPE_VARIANT_USAGE[`${t.name}/${variant.weight}`]) || TYPE_USAGE[t.name]}</td>
     </tr>
   );
 }
@@ -126,7 +126,7 @@ export function TypeScale() {
       />
       <Group
         title="Tamaños"
-        note="Tamaño, interlineado y tracking van juntos; el uso de un tamaño aplica a todos sus pesos: lo que cambia entre ellos es el énfasis. Underline no forma parte de ningún estilo: se añade aparte."
+        note="Tamaño, interlineado y tracking van juntos; el uso de un tamaño aplica a todos sus pesos (lo que cambia es el énfasis), salvo donde se indica otro. Underline no forma parte de ningún estilo: se añade aparte."
         styles={sizes}
         mode={mode}
       />

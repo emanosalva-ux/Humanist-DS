@@ -5,7 +5,7 @@ import { model, themeSource } from "./load-theme.node";
 import { BORDER_WIDTHS, scaleSteps, SPACING_PX, spacingSteps, twSuffix } from "./scales";
 import { resolveScale, scaleStep } from "./parse-theme";
 import { LAYOUT_USAGE } from "./layout-usage";
-import { TYPE_USAGE } from "./type-usage";
+import { TYPE_USAGE, TYPE_VARIANT_USAGE } from "./type-usage";
 import { TYPE_VARIANTS } from "./type-variants";
 
 const STYLES = fileURLToPath(new URL("../styles/", import.meta.url));
@@ -66,6 +66,11 @@ describe("las medidas semánticas referencian la escala", () => {
       expect(model.text.map((x) => x.name), size).toContain(size);
       for (const v of list) expect(model.weights.map((w) => w.name), `${size}/${v.weight}`).toContain(v.weight);
     }
+  });
+
+  it("los usos propios de una variante apuntan a variantes que existen", () => {
+    const all = Object.entries(TYPE_VARIANTS).flatMap(([size, l]) => l.map((v) => `${size}/${v.weight}`));
+    for (const k of Object.keys(TYPE_VARIANT_USAGE)) expect(all, k).toContain(k);
   });
 
   it("todo estilo de texto tiene su uso documentado", () => {

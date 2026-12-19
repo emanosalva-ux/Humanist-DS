@@ -11,3 +11,13 @@ export const TYPE_USAGE: Record<string, string> = {
   h1: "Título de pantalla",
   h2: "Título de sección",
 };
+
+/**
+ * Uso propio de una variante de peso, cuando difiere del uso general de su
+ * tamaño. Clave: `<tamaño>/<peso>`. Sin entrada, la variante hereda el uso del
+ * tamaño (el peso solo cambia el énfasis).
+ */
+export const TYPE_VARIANT_USAGE: Record<string, string> = {
+  "sm/semibold": "Tablas, botones, badges y otros componentes",
+  "sm/bold": "Cuerpos de texto",
+};
