@@ -38,12 +38,22 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
       vecinas. · 19-12-2026
 - [x] **Bordes:** nombres de Tailwind (`border`, `border-2`…); la relación con
       la escala se documenta, sin test (Tailwind fija el valor). · 19-12-2026
-- [ ] **Uso de `sidebar-wide`:** se usa para un componente específico; definir
-      cuál y actualizar su texto en `src/tokens/layout-usage.ts` (hoy dice
-      solo "Columna lateral ancha").
-- [ ] **Tokens de layout y tamaños propios de componentes:** decidir en la fase
-      de componentes qué talla de overlay usa cada uno (guía en Layout) y qué
+- [x] **Uso de `sidebar-wide`:** definido por regla, no por componente: solo
+      cuando el contenido de la columna no cabe en `sidebar` sin truncarse ni
+      partirse en dos líneas. Reglas en Foundations/Layout ("Reglas de las
+      columnas") y texto en `src/tokens/layout-usage.ts`. Texto mío: pendiente
+      de tu revisión. · 19-12-2026
+- [ ] **Reglas de las tallas de overlay:** escribir el criterio que decide la
+      talla (`overlay-xs…lg`) por contenido y comportamiento (cantidad de
+      contenido, si bloquea la página, si es transitorio), no una lista de qué
+      componente usa cuál. Hoy `layout-usage.ts` las describe por tipo de
+      componente.
+- [ ] **Anchos propios de componentes:** decidir en la fase de componentes qué
       anchos propios (Card/Panel 312, Tooltip 280…) se tokenizan.
+
+> **Criterio para los usos:** el uso de un token se documenta como regla
+> (cuándo aplica), no como lista de componentes. Los componentes se citan solo
+> como ejemplo.
 
 ### Contraste (WCAG AA)
 - [x] Tests automáticos de contraste (`src/tokens/contrast-pairs.ts`, `npm test`)

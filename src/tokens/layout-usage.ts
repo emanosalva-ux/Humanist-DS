@@ -2,6 +2,9 @@
  * Para qué sirve cada token de layout. La documentación lo muestra como una
  * columna de la tabla generada, y un test exige que todo token de layout
  * tenga su uso (un token sin uso no debería existir).
+ *
+ * El uso se escribe como regla (cuándo aplica), no como lista de componentes:
+ * así sigue siendo válido cuando aparezcan componentes nuevos.
  */
 export const LAYOUT_USAGE: Record<string, string> = {
   "content-sm": "Contenido enfocado: formularios",
@@ -10,7 +13,8 @@ export const LAYOUT_USAGE: Record<string, string> = {
   "content-lg": "Contenido amplio: dashboards, consultas y vistas con datos más densos, sin tablas de 4 o más columnas",
   "content-full": "Contenido muy amplio: tablas de 4 o más columnas, calendarios",
   sidebar: "Columna lateral del marco de la aplicación",
-  "sidebar-wide": "Columna lateral ancha",
+  "sidebar-wide":
+    "Columna lateral cuyo contenido no cabe en sidebar sin truncarse ni partirse en dos líneas (etiquetas largas, filtros, campos de formulario). Por defecto, sidebar",
   "overlay-xs": "Popovers y menús amplios",
   "overlay-sm": "Sheets (paneles laterales)",
   "overlay-md": "Toasts",

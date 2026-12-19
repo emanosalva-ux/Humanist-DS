@@ -34,3 +34,10 @@ La variable CSS y el paso de la escala de cada ancho están en [Equivalences](?p
 2. El contenido nunca se estira más allá de su ancho máximo: en pantallas más grandes solo crecen los márgenes.
 3. El ancho siempre se aplica con su clase (`max-w-content-md`), nunca con valores fijos.
 4. Una tabla tiene entre 3 y 12 columnas, contando todas (selección y acciones incluidas).
+
+## Reglas de las columnas
+
+1. La columna lateral usa `w-sidebar` por defecto.
+2. `w-sidebar-wide` solo se usa cuando el contenido de la columna no cabe en `w-sidebar` sin truncarse ni partirse en dos líneas: etiquetas largas, filtros o campos de formulario.
+3. Una pantalla usa un solo ancho de columna lateral; no se mezclan `w-sidebar` y `w-sidebar-wide` en la misma vista.
+4. Si el contenido tampoco cabe en `w-sidebar-wide`, no se crea un ancho nuevo: se revisa el contenido (abreviar, agrupar) o se pasa a un overlay.
