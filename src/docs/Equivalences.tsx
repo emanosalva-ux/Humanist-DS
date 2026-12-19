@@ -14,6 +14,9 @@ interface Row {
   swatch?: { light: string; dark: string };
 }
 
+/** Paso de la escala o de la opacidad al que apunta un token (por ejemplo `scale-16`). */
+const step = (raw: string) => raw.match(/var\(--((?:scale|alpha)-\w+)\)/)?.[1];
+
 function buildRows(): Row[] {
   const rows: Row[] = [];
   for (const t of model.tokens) {
@@ -41,7 +44,7 @@ function buildRows(): Row[] {
   }
   for (const r of model.radii) rows.push({ section: "Radius", cssVar: `--radius-${r.name}`, classes: [`rounded-${r.name}`], light: px(r.value) });
   for (const s of model.spacing.filter((x) => x.name !== "0"))
-    rows.push({ section: "Spacing", cssVar: `--spacing-${s.name}`, classes: [`p-${s.name.replace("_", ".")}`, `w-${s.name.replace("_", ".")}`, `size-${s.name.replace("_", ".")}`], light: px(s.value) });
+    rows.push({ section: "Spacing", cssVar: `--spacing-${s.name}`, classes: [`p-${s.name.replace("_", ".")}`, `w-${s.name.replace("_", ".")}`, `size-${s.name.replace("_", ".")}`], light: `${px(s.value)} · ${step(s.value) ?? ""}`.replace(/ · $/, "") });
   for (const s of model.shadows) rows.push({ section: "Shadows", cssVar: `--shadow-${s.name}`, classes: [`shadow-${s.name}`], light: resolve(s.value) });
   for (const e of model.ease) rows.push({ section: "Motion", cssVar: `--ease-${e.name}`, classes: [`ease-${e.name}`], light: e.value });
   for (const o of model.opacity) rows.push({ section: "Opacity", cssVar: `--opacity-${o.name}`, classes: [`opacity-${o.name}`], light: o.value });

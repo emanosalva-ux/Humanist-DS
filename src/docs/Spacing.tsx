@@ -1,12 +1,12 @@
 import { model, px } from "./model";
 import { Code, Table, Td } from "./ui";
 
-/** Espaciado y tamaños fijos: los pasos de `--spacing-*` con la escala a la que apuntan. */
+/** Espaciado y tamaños fijos: valor y clases de cada paso de `--spacing-*`. */
 export function SpacingScale() {
   const steps = model.spacing.filter((s) => s.name !== "0");
   const max = Math.max(...steps.map((s) => Number.parseFloat(px(s.value))));
   return (
-    <Table head={["Valor", "Clase", "Escala", ""]}>
+    <Table head={["Valor", "Clase", ""]}>
       {steps.map((s) => {
         const cls = s.name.replace("_", ".");
         const value = Number.parseFloat(px(s.value));
@@ -18,7 +18,6 @@ export function SpacingScale() {
                 <Code>{`p-${cls}`}</Code> <Code>{`gap-${cls}`}</Code> <Code>{`w-${cls}`}</Code> <Code>{`size-${cls}`}</Code>
               </span>
             </Td>
-            <Td className="whitespace-nowrap">scale-{value}</Td>
             <Td className="w-full">
               <div className="h-3 rounded-xs bg-accent-primary-solid" style={{ width: `${(value / max) * 100}%`, minWidth: 2 }} />
             </Td>
