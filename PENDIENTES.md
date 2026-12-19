@@ -27,6 +27,9 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
       vecinas. · 19-12-2026
 - [x] **Bordes:** nombres de Tailwind (`border`, `border-2`…); la relación con
       la escala se documenta, sin test (Tailwind fija el valor). · 19-12-2026
+- [ ] **Uso de `sidebar-wide`:** se usa para un componente específico; definir
+      cuál y actualizar su texto en `src/tokens/layout-usage.ts` (hoy dice
+      solo "Columna lateral ancha").
 - [ ] **Tokens de layout y tamaños propios de componentes:** decidir en la fase
       de componentes qué talla de overlay usa cada uno (guía en Layout) y qué
       anchos propios (Card/Panel 312, Tooltip 280…) se tokenizan.
