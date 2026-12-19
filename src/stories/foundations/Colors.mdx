@@ -60,7 +60,8 @@ Nombres de acento: `primary`, `green`, `orange`, `gray`, `red`, `purple`, `blue`
 **Fondos (`--background-*`)**
 
 - `page-1` es el lienzo; `page-2` es solo para el fondo del frame del UI Shell. Sobre `page-2` solo van `foreground-action-default` y `foreground-action-primary-hover`.
-- `surface` es la capa de contenido; `raised` es para elementos elevados (modales, menús).
+- `surface` es la capa de contenido.
+- `raised` es el fondo de los elementos elevados sobre la página (menús desplegables, popovers, modales, toasts). Siempre va acompañado de una sombra (`bg-raised shadow-sm`…`shadow-lg`, ver [Sombras](?path=/docs/foundations-sombras--docs)): la elevación se expresa con fondo + sombra, no con uno solo.
 - `overlay` es el velo detrás de modales y drawers; `disabled` es para controles deshabilitados.
 - `accent-<color>` · `-solid`: fondos de categoría (suave o fuerte). Los fondos translúcidos no son de texto: son `chart-*-alpha`.
 - `feedback-<estado>`: fondo suave de alertas, toasts y banners; `feedback-<estado>-solid`: fondo fuerte del estado.

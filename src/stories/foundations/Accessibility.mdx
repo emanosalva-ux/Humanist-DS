@@ -1,6 +1,5 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { ContrastSummary } from "../../docs/Contrast";
-import { Callout } from "../../docs/ui";
 
 <Meta title="Foundations/Accesibilidad" />
 
@@ -72,11 +71,3 @@ animación (variante `motion-reduce:` de Tailwind). Ver [Motion](?path=/docs/fou
 
 - Antes de publicar un componente: revisión de accesibilidad (WCAG 2.2 AA).
 - El addon de accesibilidad de Storybook revisa cada story; hoy está en modo informativo y pasará a bloqueante cuando haya componentes.
-
-<Callout title="Do / Don't">
-  <ul>
-    <li>✅ Error con borde rojo y helper con el texto del error. ❌ Indicar un error solo cambiando el color del borde.</li>
-    <li>✅ Mostrar el foco con el anillo compartido. ❌ Crear un estado de foco propio en cada componente.</li>
-    <li>❌ Áreas de click menores de 24 × 24 px sin separación suficiente.</li>
-  </ul>
-</Callout>
