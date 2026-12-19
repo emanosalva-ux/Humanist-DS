@@ -59,7 +59,7 @@ describe("reglas del sistema", () => {
         if (["node_modules", "storybook-static", ".git", "dist"].includes(entry)) continue;
         const path = join(dir, entry);
         if (statSync(path).isDirectory()) walk(path);
-        else if (/\.(css|tsx?|mdx|html|json)$/.test(entry) && path !== THEME_PATH && !entry.endsWith(".test.ts") && !PRIMITIVE_DOCS.some((f) => path.endsWith(f))) {
+        else if (/\.(css|tsx?|mdx|html|json)$/.test(entry) && path !== THEME_PATH && !entry.endsWith(".test.ts") && !PRIMITIVE_DOCS.some((f) => path.replaceAll("\\", "/").endsWith(f))) {
           if (/--(palette|scale|alpha)-/.test(readFileSync(path, "utf8"))) offenders.push(relative(ROOT, path));
         }
       }
