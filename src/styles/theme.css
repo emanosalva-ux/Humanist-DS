@@ -1217,8 +1217,9 @@
      · Del lg en adelante el tamaño baja. Los interlineados siguen siendo
        múltiplos de 4px.
      · El tracking está en em, así que escala solo.
-     · Pesos intermedios de Figma (450/550/650/750). Requieren una fuente
-       variable (ver src/styles/fonts.css). extrabold no cambia.
+     · Los pesos no cambian: Mobile usa los mismos valores que Desktop
+       (400/500/600/700/800), para que medium/regular y bold/semibold se
+       distingan igual en pantallas pequeñas.
    ======================================================================== */
 
 @media (width < 40rem) {
@@ -1232,12 +1233,6 @@
     /* · heading/H2 · 18/24px */
     --text-h2:                   1.125rem;
     --text-h2--line-height:      1.5rem;
-
-    /* · Pesos */
-    --font-weight-normal:        450;
-    --font-weight-medium:        550;
-    --font-weight-semibold:      650;
-    --font-weight-bold:          750;
   }
 }
 

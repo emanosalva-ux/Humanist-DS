@@ -1,7 +1,7 @@
 /* Manrope variable (200–800), autoalojada desde @fontsource-variable/manrope.
    Se declara con el nombre "Manrope" para que coincida con --font-sans de
-   theme.css. Al ser variable, admite los pesos intermedios de Mobile
-   (450/550/650/750). Solo se cargan los subconjuntos latin y latin-ext. */
+   theme.css. Al ser variable, un solo archivo cubre todos los pesos.
+   Solo se cargan los subconjuntos latin y latin-ext. */
 
 @font-face {
   font-family: "Manrope";

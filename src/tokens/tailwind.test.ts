@@ -44,7 +44,8 @@ describe("theme.css compila con Tailwind", () => {
     const out = await build(["text-lg", "text-h1", "font-medium"]);
     expect(out).toMatch(/font-size:\s*var\(--text-lg\)/);
     expect(out).toMatch(/@media \(width < 40rem\)/);
-    expect(out).toMatch(/--font-weight-medium:\s*550/);
+    expect(out).toMatch(/--font-weight-medium:\s*500/);
+    expect(out).not.toMatch(/--font-weight-medium:\s*550/);
     expect(out).toMatch(/--text-h1--font-weight:\s*var\(--font-weight-bold\)/);
   });
 });

@@ -38,12 +38,11 @@ describe("parser de theme.css", () => {
     ]);
   });
 
-  it("Mobile sobrescribe tamaños y pesos, y xs/sm/base quedan iguales", () => {
+  it("Mobile sobrescribe tamaños (no pesos), y xs/sm/base quedan iguales", () => {
     const byName = Object.fromEntries(model.text.map((t) => [t.name, t]));
     for (const n of ["xs", "sm", "base"]) expect(byName[n]!.mobile).toBeUndefined();
     for (const n of ["lg", "h1", "h2"]) expect(byName[n]!.mobile?.size).toBeTruthy();
-    expect(model.weights.find((w) => w.name === "medium")!.mobile).toBe("550");
-    expect(model.weights.find((w) => w.name === "extrabold")!.mobile).toBeUndefined();
+    for (const w of model.weights) expect(w.mobile, `font-${w.name}`).toBeUndefined();
   });
 });
 
