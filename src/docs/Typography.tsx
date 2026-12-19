@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { model, px } from "./model";
 import { TYPE_USAGE } from "../tokens/type-usage";
+import { TYPE_VARIANTS, variantClasses, type TypeVariant } from "../tokens/type-variants";
 import { Code } from "./ui";
 
 /* Todo sale de theme.css (vía `model`); aquí no hay valores copiados a mano. */
@@ -43,22 +44,25 @@ function Segmented({ mode, onChange }: { mode: Mode; onChange: (m: Mode) => void
   );
 }
 
-function Row({ t, mode }: { t: Style; mode: Mode }) {
+function Row({ t, mode, variant, first = true }: { t: Style; mode: Mode; variant?: TypeVariant; first?: boolean }) {
   const v = valuesFor(t, mode);
   const titulo = TITLES.has(t.name);
+  const w = variant ? model.weights.find((x) => x.name === variant.weight) : undefined;
+  const weight = variant ? Number((mode === "mobile" ? w?.mobile : undefined) ?? w?.value ?? 400) : weightOf(t);
   return (
     <tr>
       <td className="whitespace-nowrap px-4 py-4 align-middle">
-        <Code>text-{t.name}</Code>
+        <Code>{variant ? variantClasses(t.name, variant) : `text-${t.name}`}</Code>
       </td>
       <td className="px-4 py-4 align-middle">
         <div
-          className="text-heading"
+          className="whitespace-nowrap text-heading"
           style={{
             fontSize: v.size,
             lineHeight: v.lineHeight,
             letterSpacing: v.letterSpacing,
-            fontWeight: titulo ? weightOf(t) : 400,
+            fontWeight: weight,
+            textDecoration: variant?.underline ? "underline" : undefined,
           }}
         >
           Diseño con criterio
@@ -68,7 +72,7 @@ function Row({ t, mode }: { t: Style; mode: Mode }) {
       <td className="whitespace-nowrap px-4 py-4 align-middle text-secondary">{px(v.lineHeight)}</td>
       <td className="whitespace-nowrap px-4 py-4 align-middle text-secondary">{tracking(v.letterSpacing)}</td>
       {titulo && <td className="whitespace-nowrap px-4 py-4 align-middle text-secondary">{weightOf(t)}</td>}
-      <td className="px-4 py-4 align-middle text-secondary">{TYPE_USAGE[t.name]}</td>
+      <td className="px-4 py-4 align-middle text-secondary">{first ? TYPE_USAGE[t.name] : null}</td>
     </tr>
   );
 }
@@ -92,9 +96,14 @@ function Group({ title, note, styles, mode }: { title: string; note: string; sty
             </tr>
           </thead>
           <tbody className="divide-y divide-caption">
-            {styles.map((t) => (
-              <Row key={t.name} t={t} mode={mode} />
-            ))}
+            {styles.flatMap((t) => {
+              const variants = TYPE_VARIANTS[t.name];
+              return variants
+                ? variants.map((v, i) => (
+                    <Row key={`${t.name}-${i}`} t={t} mode={mode} variant={v} first={i === 0} />
+                  ))
+                : [<Row key={t.name} t={t} mode={mode} />];
+            })}
           </tbody>
         </table>
       </div>
@@ -118,7 +127,7 @@ export function TypeScale() {
       />
       <Group
         title="Tamaños"
-        note="Tamaño, interlineado y tracking van juntos; el peso se añade aparte (font-*). La muestra usa peso regular."
+        note="Tamaño, interlineado y tracking van juntos; cada tamaño se muestra con todas las combinaciones de peso que existen (y underline donde aplica)."
         styles={sizes}
         mode={mode}
       />

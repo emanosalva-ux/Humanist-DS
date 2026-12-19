@@ -6,6 +6,7 @@ import { BORDER_WIDTHS, scaleSteps, SPACING_PX, spacingSteps, twSuffix } from ".
 import { resolveScale, scaleStep } from "./parse-theme";
 import { LAYOUT_USAGE } from "./layout-usage";
 import { TYPE_USAGE } from "./type-usage";
+import { TYPE_VARIANTS } from "./type-variants";
 
 const STYLES = fileURLToPath(new URL("../styles/", import.meta.url));
 
@@ -60,6 +61,13 @@ describe("las medidas semánticas referencian la escala", () => {
   it("todo token de layout tiene su uso documentado, y no hay usos huérfanos", () => {
     expect(Object.keys(LAYOUT_USAGE).sort()).toEqual(model.containers.map((c) => c.name).sort());
   });
+  it("las variantes de texto apuntan a tamaños y pesos que existen", () => {
+    for (const [size, list] of Object.entries(TYPE_VARIANTS)) {
+      expect(model.text.map((x) => x.name), size).toContain(size);
+      for (const v of list) expect(model.weights.map((w) => w.name), `${size}/${v.weight}`).toContain(v.weight);
+    }
+  });
+
   it("todo estilo de texto tiene su uso documentado", () => {
     expect(Object.keys(TYPE_USAGE).sort()).toEqual(model.text.map((t) => t.name).sort());
   });
