@@ -112,8 +112,8 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
 - [x] Tests: ningún `--palette-` fuera de `theme.css`; las utilidades de
       Humanist compilan con el reset de `--color-*`. 18-12-2026
 - [x] Workflow de GitHub Pages (`.github/workflows/storybook.yml`). 18-12-2026
-- [ ] **Activar Pages:** Settings → Pages → Source: "GitHub Actions". Se publica
-      al hacer push a `main`: https://emanosalva-ux.github.io/Humanist-DS/
+- [x] **Activar Pages:** Source "GitHub Actions". Se publica en cada push a
+      `main`: https://emanosalva-ux.github.io/Humanist-DS/ · 19-12-2026
 - [x] **Tabla de equivalencias:** variable CSS ↔ clase ↔ valor, generada de
       `theme.css`. (El mapa con nombres de Figma y `STRICT_FIGMA_MAP` se
       retiraron el 19-12-2026.)
