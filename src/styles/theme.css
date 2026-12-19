@@ -645,7 +645,7 @@
   --background-page-1:    var(--palette-neutral-900);
   --background-page-2:    var(--palette-neutral-950);
   --background-surface:   var(--palette-neutral-850);
-  --background-raised:    var(--palette-neutral-950);
+  --background-raised:    var(--palette-neutral-900);
   --background-disabled:  var(--palette-neutral-700);
   --background-overlay:   color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-60), transparent);
 

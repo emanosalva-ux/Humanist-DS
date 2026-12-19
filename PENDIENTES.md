@@ -60,6 +60,9 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
 - [x] **`page-2`:** solo lleva `foreground-action-default` y
       `foreground-action-primary-hover`; el resto del texto se mide sobre
       `page-1`, `surface` y `raised`. · 19-12-2026
+- [x] **`background-raised` en oscuro:** pasó de neutral-950 a neutral-900, el mismo
+      color que `page-1`, como ya ocurría en claro. Lo separa de la página la
+      sombra, no el fondo. · 19-12-2026
 - [x] **`foreground-on-color-caption`:** pasó de neutral-300 (3.77:1 sobre
       `action-base-solid`) a neutral-200 (5.09:1), el color que se probó en
       Figma (#C4C7CC). Ya no quedan fallos de contraste conocidos. · 19-12-2026
