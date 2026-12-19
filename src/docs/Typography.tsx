@@ -62,7 +62,6 @@ function Row({ t, mode, variant, first = true }: { t: Style; mode: Mode; variant
             lineHeight: v.lineHeight,
             letterSpacing: v.letterSpacing,
             fontWeight: weight,
-            textDecoration: variant?.underline ? "underline" : undefined,
           }}
         >
           Diseño con criterio
@@ -127,7 +126,7 @@ export function TypeScale() {
       />
       <Group
         title="Tamaños"
-        note="Tamaño, interlineado y tracking van juntos; cada tamaño se muestra con todas las combinaciones de peso que existen (y underline donde aplica)."
+        note="Tamaño, interlineado y tracking van juntos; cada tamaño se muestra con todas las combinaciones de peso que existen. Underline no forma parte de ningún estilo: se añade aparte."
         styles={sizes}
         mode={mode}
       />
