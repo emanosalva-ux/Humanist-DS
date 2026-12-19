@@ -55,8 +55,8 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
       Radius, Motion (la animación del sidebar pasa a "entrada desde un
       borde"), Accessibility (foco de campos, Esc) y `type-usage.ts`. Texto mío:
       pendiente de tu revisión. · 19-12-2026
-- [x] **Sufijo `-small`:** aplica a componentes de 24 px de alto o menos
-      (`h-6`); por encima, el token sin sufijo. Documentado en Color tokens.
+- [x] **Sufijo `-small`:** aplica a componentes de 24 px o menos de alto
+      o de ancho (basta una); si ambas medidas superan 24 px, el token sin sufijo. Documentado en Color tokens.
       · 19-12-2026
 
 > **Criterio para los usos:** el uso de un token se documenta como regla

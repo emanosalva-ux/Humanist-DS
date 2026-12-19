@@ -61,7 +61,7 @@ Nombres de acento: `primary`, `green`, `orange`, `gray`, `red`, `purple`, `blue`
 | `-hover` | Estado de interacción de un control | `background-action-base-solid-hover` |
 | `-active` | Serie seleccionada o destacada en gráficos | `chart-green-active` |
 | `on-<x>` | Contenido que va encima del fondo `<x>` | `foreground-accent-on-green` |
-| `-small` | Variante para componentes de 24 px de alto o menos (`h-6`). Por encima de 24 px se usa el token sin sufijo | `background-action-secondary-small` |
+| `-small` | Variante para componentes de 24 px o menos de alto **o** de ancho (basta con una de las dos medidas). Si ambas superan 24 px, se usa el token sin sufijo | `background-action-secondary-small` |
 | `-1`, `-2`… | Niveles jerárquicos dentro de un rol | `page-1`, `page-2`, `chart-primary-3` |
 
 Los `-alpha` y los `--effect-shadow-*` definen su transparencia dentro del color con `color-mix()`, apuntando a un paso de
