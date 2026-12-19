@@ -1,48 +1,49 @@
 import { Meta } from "@storybook/addon-docs/blocks";
-import { TypeScale, WeightScale, FontFamily } from "../../docs/Scales";
+import { TypeScale, TypeSummary, WeightBand, ReadingSamples } from "../../docs/Typography";
 
 <Meta title="Foundations/Tipografía" />
 
 # Tipografía
 
-Familia **Manrope** (variable, 200–800). El tamaño incluye interlineado y
-tracking (`text-sm`); el peso va aparte (`font-medium`). Los títulos son un
-estilo completo en una sola clase: `text-h1`, `text-h2`. El tamaño de 16px es
-`text-base`, como en Tailwind. No existe el peso 900: Manrope llega hasta 800.
+Estilos de texto de **Manrope**, la familia del sistema. El tamaño incluye
+interlineado y tracking (`text-sm`); el peso va aparte (`font-medium`). Los
+títulos son la excepción: un estilo completo en una sola clase (`text-h1`,
+`text-h2`).
 
-<FontFamily />
-
-## Escala
-
-Bajo 640px (breakpoint `sm`) los tamaños de lg en adelante bajan. `xs`, `sm` y
-`base` no cambian: los 16px de `base` evitan el zoom automático de iOS en inputs.
-La muestra usa el valor de desktop. Para ver Mobile en real, abre la story
-**Foundations/Tipografía Mobile** con el viewport de la barra.
-
-<TypeScale />
+<TypeSummary />
 
 ## Pesos
 
-Mobile usa pesos intermedios (450/550/650/750), posibles porque Manrope se
-carga como fuente variable. `font-medium` vale 500 en desktop y 550 en mobile.
+Manrope se carga como fuente variable (200–800), por eso Mobile puede usar pesos
+intermedios (450/550/650/750). No existe el peso 900: llega hasta 800.
 
-<WeightScale />
+<WeightBand />
 
-## Cuándo usar cada tamaño
+## Escala
 
-| Clase | Uso |
-|---|---|
-| `text-base` | Cuerpo por defecto |
-| `text-sm` | Interfaz densa: tablas, labels, campos |
-| `text-xs` | Captions, helpers y metadatos. Nunca para texto principal |
-| `text-lg` | Texto destacado |
-| `text-3xl`, `text-4xl`, `text-5xl` | Tamaños display: cifras destacadas, portadas |
-| `text-h1`, `text-h2` | Títulos de pantalla y de sección |
+Bajo 640px (breakpoint `sm`) los tamaños de `lg` en adelante bajan; `xs`, `sm` y
+`base` no cambian, y los 16px de `base` evitan el zoom automático de iOS en
+inputs. Usa el conmutador para ver los valores de cada modo. Para verlo aplicado
+en real, abre la story **Foundations/Tipografía Mobile** con el viewport de la barra.
 
-Combina siempre el tamaño con su interlineado: ya viene incluido en la clase `text-*`.
-Las etiquetas de un campo van en `text-sm font-bold`. Para links se añade `underline`.
+<TypeScale />
 
-## Ejemplos
+Las variantes subrayadas no son estilos aparte: se obtienen con `underline` sobre
+el estilo base (`text-base font-semibold underline`).
+
+## Lectura en contexto
+
+Un párrafo largo por tamaño, con una frase en negrita, para juzgar ritmo de
+lectura e interlineado. Usa las clases reales, así que responde al ancho de la
+ventana.
+
+<ReadingSamples />
+
+## Reglas de uso
+
+- Combina siempre el tamaño con su interlineado: ya viene incluido en `text-*`.
+- Las etiquetas de un campo van en `text-sm font-bold`; los links añaden `underline`.
+- `text-xs` solo para metadatos, helpers y contadores; nunca para texto principal.
 
 ```html
 <h1 class="text-h1 text-heading">Título</h1>

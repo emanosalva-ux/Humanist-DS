@@ -5,6 +5,7 @@ import { model, themeSource } from "./load-theme.node";
 import { BORDER_WIDTHS, scaleSteps, SPACING_PX, spacingSteps, twSuffix } from "./scales";
 import { resolveScale, scaleStep } from "./parse-theme";
 import { LAYOUT_USAGE } from "./layout-usage";
+import { TYPE_USAGE } from "./type-usage";
 
 const STYLES = fileURLToPath(new URL("../styles/", import.meta.url));
 
@@ -58,6 +59,9 @@ describe("las medidas semánticas referencian la escala", () => {
 
   it("todo token de layout tiene su uso documentado, y no hay usos huérfanos", () => {
     expect(Object.keys(LAYOUT_USAGE).sort()).toEqual(model.containers.map((c) => c.name).sort());
+  });
+  it("todo estilo de texto tiene su uso documentado", () => {
+    expect(Object.keys(TYPE_USAGE).sort()).toEqual(model.text.map((t) => t.name).sort());
   });
 
   it("sombras: toda medida es 0 o un paso de la escala", () => {

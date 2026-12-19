@@ -10,6 +10,9 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
 ## 1. Tokens
 
 ### Por definir
+- [x] **Página de Tipografía rediseñada:** resumen, pesos, tabla con muestra real y
+      conmutador Desktop/Mobile (títulos aparte), párrafos de lectura. Los usos
+      (`src/tokens/type-usage.ts`) son texto mío: pendiente de tu revisión. · 19-12-2026
 - [x] **Tipografía Mobile** definida en `theme.css` (sección 5.9, bajo 640px).
       18-12-2026.
 - [x] **Capa de primitivos de medida y opacidad:** `--scale-*` (1 a 1440, más
