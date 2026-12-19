@@ -107,8 +107,8 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
       propósito. 18-12-2026
 - [x] Manrope variable (200–800) autoalojada, `src/styles/fonts.css`. 18-12-2026
 - [x] `addon-a11y` y `addon-vitest` instalados (`npm run test:stories`, requiere
-      `npx playwright install chromium`). Falta activar `a11y.test: "error"`
-      cuando haya componentes. 18-12-2026
+      `npx playwright install chromium`). La activación de `a11y.test: "error"`
+      está en Componentes. 18-12-2026
 - [x] Tests: ningún `--palette-` fuera de `theme.css`; las utilidades de
       Humanist compilan con el reset de `--color-*`. 18-12-2026
 - [x] Workflow de GitHub Pages (`.github/workflows/storybook.yml`). 18-12-2026
@@ -133,20 +133,22 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
       es la única fuente: no hay copia en Markdown. Los `.md` originales (en otro
       repo) quedan obsoletos y se pueden retirar. · 18-12-2026
 
----
-
-- [x] **Distribución de los tokens:** hoy no es un paquete de npm (`private: true`);
+- [ ] **Distribución de los tokens:** hoy no es un paquete de npm (`private: true`);
       Installation lo dice. Decidir cómo se consume en una app.
-- [x] **Sección Components:** crearla cuando existan componentes (Overview, Usage, Props y Accessibility por componente).
+
+---
 
 ## 3. Componentes
 
+- [ ] **Sección Components en Storybook:** crearla cuando exista el primer
+      componente (Overview, Usage, Props y Accessibility por componente).
+- [ ] **Activar `a11y.test: "error"`** en Storybook cuando haya componentes.
 - [ ] **Chart:** implementar los patrones de las series `chart-primary-1…6`.
 - [ ] **Skeleton:** implementar el gradiente `Skeleton Loading`.
-- [ ] Recordatorio de criterio: los anchos propios de un componente
-      (Card/Panel 312, Tooltip 280, Contextual Menu 240, Date Picker 256)
-      no van en `layout`. No caben en la lista de espaciado (máx. 96 px):
-      se resuelven al construir el componente.
+> **Criterio:** los anchos propios de un componente (Card/Panel 312,
+> Tooltip 280, Contextual Menu 240, Date Picker 256) no van en `layout`. No
+> caben en la lista de espaciado (máx. 96 px): se resuelven al construir el
+> componente. La decisión de cuáles se tokenizan está en Tokens.
 
 ---
 
