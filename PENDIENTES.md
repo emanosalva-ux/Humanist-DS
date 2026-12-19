@@ -63,6 +63,11 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
 - [x] **`background-raised` en oscuro:** pasó de neutral-950 a neutral-900, el mismo
       color que `page-1`, como ya ocurría en claro. Lo separa de la página la
       sombra, no el fondo. · 19-12-2026
+- [x] **Sombras más marcadas:** `--effect-shadow-*` subieron de opacidad. Claro:
+      10 / 15 / 25 % (antes 5 / 10 / 15). Oscuro: 40 / 60 / 80 % (antes
+      10 / 15 / 20), porque con `raised` igual a `page-1` la sombra es lo
+      único que lo separa de la página. La tabla de Opacidad en Scale ahora
+      lee quién usa cada paso de `theme.css`. · 19-12-2026
 - [x] **`foreground-on-color-caption`:** pasó de neutral-300 (3.77:1 sobre
       `action-base-solid`) a neutral-200 (5.09:1), el color que se probó en
       Figma (#C4C7CC). Ya no quedan fallos de contraste conocidos. · 19-12-2026

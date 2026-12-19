@@ -50,15 +50,36 @@ export function PrimitiveScale() {
 
 /** Opacidad primitiva. */
 export function AlphaScale() {
+  // Quién usa cada paso, leído de theme.css: tokens semánticos (en cualquiera de los dos modos) y tokens de opacidad.
+  const use = new Map<string, string[]>();
+  const add = (v: string, user: string) => {
+    for (const m of v.matchAll(/var\(--alpha-(\d+)\)/g)) use.set(m[1]!, [...(use.get(m[1]!) ?? []), user]);
+  };
+  for (const t of model.tokens) {
+    add(t.light, t.cssVar);
+    add(t.dark, t.cssVar);
+  }
+  for (const o of model.opacity) add(o.value, `--opacity-${o.name}`);
   return (
     <Table head={["Paso", "Valor", "Lo usan"]}>
       {Object.entries(model.alpha).map(([step, value]) => {
-        const users = [`--opacity-disabled`, `alphas de color-mix()`].filter((_, i) => (i === 0 ? step === "35" : ["5", "10", "20"].includes(step)));
+        const users = [...new Set(use.get(step) ?? [])];
         return (
           <tr key={step}>
             <Td className="font-medium">alpha-{step}</Td>
             <Td>{value}</Td>
-            <Td>{users.length ? users.map((u) => <Code key={u}>{u}</Code>) : <span className="text-caption">—</span>}</Td>
+            <Td>
+              {users.length ? (
+                <span className="flex flex-wrap gap-1">
+                  {users.slice(0, 4).map((u) => (
+                    <Code key={u}>{u}</Code>
+                  ))}
+                  {users.length > 4 && <span className="text-xs text-caption">+{users.length - 4}</span>}
+                </span>
+              ) : (
+                <span className="text-caption">—</span>
+              )}
+            </Td>
           </tr>
         );
       })}

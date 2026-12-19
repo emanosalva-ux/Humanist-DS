@@ -619,9 +619,9 @@
      2.5 Effect
      Colores de sombras y del anillo de foco.
      ---------------------------------------------------------------------- */
-  --effect-shadow-subtle:   color-mix(in srgb, var(--palette-neutral-950) var(--alpha-5), transparent);
-  --effect-shadow-default:  color-mix(in srgb, var(--palette-neutral-950) var(--alpha-10), transparent);
-  --effect-shadow-strong:   color-mix(in srgb, var(--palette-neutral-950) var(--alpha-15), transparent);
+  --effect-shadow-subtle:   color-mix(in srgb, var(--palette-neutral-950) var(--alpha-10), transparent);
+  --effect-shadow-default:  color-mix(in srgb, var(--palette-neutral-950) var(--alpha-15), transparent);
+  --effect-shadow-strong:   color-mix(in srgb, var(--palette-neutral-950) var(--alpha-25), transparent);
   --effect-focus:           var(--palette-primary-500);
 }
 
@@ -805,9 +805,9 @@
      3.5 Effect
      Colores de sombras y del anillo de foco.
      ---------------------------------------------------------------------- */
-  --effect-shadow-subtle:   color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-10), transparent);
-  --effect-shadow-default:  color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-15), transparent);
-  --effect-shadow-strong:   color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-20), transparent);
+  --effect-shadow-subtle:   color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-40), transparent);
+  --effect-shadow-default:  color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-60), transparent);
+  --effect-shadow-strong:   color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-80), transparent);
   --effect-focus:           var(--palette-primary-400);
 }
 
