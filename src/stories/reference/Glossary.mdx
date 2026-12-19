@@ -1,0 +1,34 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Reference/Glossary" />
+
+# Glossary
+
+Los términos clave de la wiki, con su definición en español. Ver la regla de idioma en
+[Language](?path=/docs/getting-started-language--docs).
+
+| Término | Definición |
+|---|---|
+| **Token** | Una decisión de diseño guardada como variable (un color, un tamaño, una sombra). |
+| **Primitive** | Token de la capa base: la paleta, la escala de medidas y la opacidad. No genera clases y no se usa directo en un componente. |
+| **Semantic token** | Token con un rol (`background-surface`, `foreground-heading`), con un valor para cada modo. Es el que usan los componentes. |
+| **Foreground** | Los tokens de color de texto e iconos. Comparten token porque los iconos usan `currentColor`. |
+| **Background** | Los tokens de color de fondo. |
+| **Border** | Los tokens de color de borde, y también los grosores de borde. |
+| **Chart** | Los tokens de color para gráficos. Solo se usan ahí. |
+| **Effect** | Tokens de efectos que no son un fondo ni un texto: el anillo de foco y el color de las sombras. |
+| **Surface** | La capa de contenido de la página (`background-surface`). |
+| **Raised** | El fondo de los elementos elevados sobre la página: menús, popovers, modales, toasts. Va con una sombra. |
+| **On-color** | Tokens de texto y borde para ir sobre fondos de color sólidos o saturados. No cambian entre modos. |
+| **Scale** | La lista de medidas primitivas (`scale-N`, de 0 a 1440 px) de la que salen espaciado, radios, sombras y anchos. |
+| **Spacing** | La lista cerrada de espaciados y tamaños fijos, de 2 a 96 px, con la numeración de Tailwind. |
+| **Layout** | Los anchos con nombre: del contenido de la página y de los overlays. |
+| **Overlay** | Capa flotante sobre la página: menú, popover, sheet, toast o modal. También es el velo (`background-overlay`) detrás de modales y drawers. |
+| **Shadows** | Las sombras del sistema (`shadow-xs` a `shadow-lg`). Expresan elevación junto con `raised`. |
+| **Elevation** | El concepto de que un elemento está por encima de otro. Se expresa con `raised` y una sombra. |
+| **Opacity** | La opacidad. Las variantes translúcidas de color se escriben con `color-mix` y un paso de la escala `alpha`. |
+| **Contrast** | La relación de luminancia entre un texto o borde y su fondo. El sistema cumple WCAG 2.2 AA: 4.5:1 para texto y 3:1 para elementos de interfaz. |
+| **Focus ring** | El anillo que marca el elemento con foco de teclado. Se aplica por fuera del elemento y usa `effect-focus`. |
+| **UI Shell** | El marco de la aplicación: cabecera, barra lateral y área principal. |
+| **Breakpoint** | El ancho de pantalla en el que cambia el diseño. Bajo `sm` (640 px) se aplica la tipografía Mobile. |
+| **Utility** | Una clase de Tailwind que aplica un solo estilo (`p-4`, `text-heading`). |

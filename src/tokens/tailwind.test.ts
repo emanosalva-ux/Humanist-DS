@@ -50,3 +50,13 @@ describe("theme.css compila con Tailwind", () => {
   });
 });
 void dirname; void resolve; void readFileSync;
+
+describe("los ejemplos de la documentación usan clases que existen", () => {
+  it("Quick start", async () => {
+    const mdx = readFileSync(fileURLToPath(new URL("../stories/getting-started/QuickStart.mdx", import.meta.url)), "utf8");
+    const classes = [...mdx.matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1]!.split(/\s+/));
+    expect(classes.length).toBeGreaterThan(5);
+    const out = await build(classes);
+    for (const c of classes) expect(out, `falta .${c}`).toContain(`.${c}`);
+  });
+});

@@ -1,0 +1,23 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Reference/Changelog" />
+
+# Changelog
+
+Los cambios relevantes del sistema, de lo más reciente a lo más antiguo. El detalle completo está en el historial de git.
+
+## 19 de diciembre de 2026
+
+- **Escala primitiva:** `--scale-*` (0 a 1440 px) y `--alpha-*` (0 a 100) como capa base de medidas y opacidad.
+- **Espaciado cerrado:** 17 pasos, de 2 a 96 px, con la numeración de Tailwind.
+- **Nombres de Tailwind:** `shadow-xs` a `shadow-lg`, `ease-out` y `ease-in`, `text-base`, `rounded-full`.
+- **Layout en dos marcos:** página (`content-*`, `sidebar*`) y overlays (`overlay-*`, `max-h-overlay`).
+- **Tipografía:** solo los tamaños que tienen estilo (`xs`, `sm`, `base`, `lg`, `h1`, `h2`); Mobile usa los mismos pesos que Desktop.
+- **Contraste:** `foreground-placeholder` a neutral-600, `on-color-caption` a neutral-200; los fondos translúcidos de acento pasan a `chart-*-alpha`.
+- **Iconografía:** sin token de trazo; los iconos usan el grosor por defecto de Lucide.
+- **Documentación:** la wiki se reorganiza en Getting started, Foundations, Tokens, Guides y Reference, con los términos clave en inglés.
+
+## 18 de diciembre de 2026
+
+- **Primera versión de los tokens** en `theme.css` (Tailwind v4) y de la documentación en Storybook, con pruebas automáticas de contraste.
+- **Guías:** nomenclatura, contenido y tono, y hotkeys.

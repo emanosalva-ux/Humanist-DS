@@ -57,7 +57,7 @@ Nombres de acento: `primary`, `green`, `orange`, `gray`, `red`, `purple`, `blue`
 
 ### Qué hay en cada categoría
 
-**Fondos (`--background-*`)**
+**Background (`--background-*`)**
 
 - `page-1` es el lienzo; `page-2` es solo para el fondo del frame del UI Shell. Sobre `page-2` solo van `foreground-action-default` y `foreground-action-primary-hover`.
 - `surface` es la capa de contenido.
@@ -67,7 +67,7 @@ Nombres de acento: `primary`, `green`, `orange`, `gray`, `red`, `purple`, `blue`
 - `feedback-<estado>`: fondo suave de alertas, toasts y banners; `feedback-<estado>-solid`: fondo fuerte del estado.
 - `action-*`: botones y controles. `base-solid` es el CTA principal. Los botones `primary` y `secondary` no tienen fondo en reposo: solo existe su token `-hover`.
 
-**Texto e iconos (`--foreground-*`)** — textos e iconos comparten token.
+**Foreground (`--foreground-*`)** — textos e iconos comparten token.
 
 - Raíz: jerarquía de lectura `heading` > `default` > `secondary` > `caption`; además `placeholder`, que solo va sobre `background-surface` y cumple el contraste de texto (WCAG no exime al placeholder).
 - `feedback-<estado>`: mensajes de estado sobre fondo neutro. `feedback-on-<estado>`: texto sobre el fondo **sólido** del estado.
@@ -75,13 +75,13 @@ Nombres de acento: `primary`, `green`, `orange`, `gray`, `red`, `purple`, `blue`
 - `action-*`: `on-base`, `default`, `primary`, `primary-hover`, `link`, `destructive`, `disabled` (texto de controles deshabilitados) y `on-disabled` (texto sobre `background-disabled`).
 - `on-color-*`: `default`, `secondary`, `caption`. Van sobre fondos de color **sólidos o saturados** (p. ej. `background-action-base-solid`), nunca sobre superficies neutras ni fondos `-alpha`. No cambian entre modos claro y oscuro, por eso el fondo debe mantenerse oscuro en ambos. Sobre fondos de acento o feedback con su propio texto, usa `accent-on-<color>` / `feedback-on-<estado>`.
 
-**Bordes (`--border-*`)**
+**Border (`--border-*`)**
 
 - Raíz: `default` (divisores y contornos), `secondary` (más contraste), `caption` (sutil), `on-color`.
 - `accent-<color>`: contorno de elementos de categoría. `feedback-<estado>`: inputs con error, alertas con borde.
 - `action-*`: bordes de controles en reposo y en `-hover`.
 
-**Gráficos (`--chart-*`)**
+**Chart (`--chart-*`)**
 
 - `<color>`: serie en reposo. `<color>-active`: serie resaltada.
 - `primary-1 … primary-6`: escala secuencial de marca (de claro a oscuro).
@@ -89,7 +89,7 @@ Nombres de acento: `primary`, `green`, `orange`, `gray`, `red`, `purple`, `blue`
 
 **Modo oscuro:** las superficies se invierten. En oscuro, `page-1` usa neutral-900, `surface` usa neutral-850 y `raised` usa neutral-950.
 
-## Fondos
+## Background
 
 <ColorCategory
   category="background"
@@ -107,20 +107,20 @@ Nombres de acento: `primary`, `green`, `orange`, `gray`, `red`, `purple`, `blue`
   }}
 />
 
-## Texto e íconos
+## Foreground
 
 <ColorCategory category="foreground" />
 
-## Bordes
+## Border
 
 <ColorCategory category="border" />
 
-## Gráficos
+## Chart
 
 Iguales en ambos modos salvo la escala `primary`.
 
 <ColorCategory category="chart" />
 
-## Efectos
+## Effect
 
 <ColorCategory category="effect" />

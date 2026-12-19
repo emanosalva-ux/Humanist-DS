@@ -1,0 +1,39 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guides/How to add a token" />
+
+# How to add a token
+
+Un token nuevo se define en un solo sitio, `src/styles/theme.css`, y la documentación lo recoge sola. Antes de crear uno,
+comprueba que no exista ya uno que sirva: busca por valor o por clase en [Equivalences](?path=/docs/tokens-equivalences--docs).
+
+## Un color nuevo
+
+1. **Primitivo.** Si el color no está en la paleta, añádelo primero en la sección 1 de `theme.css` (ver [Palette](?path=/docs/tokens-palette--docs)).
+2. **Semantic token.** Defínelo en la sección 2 (modo claro) **y** en la 3 (modo oscuro), apuntando a un primitivo. Nunca un valor suelto.
+3. **Clase.** Mapéalo en la sección 4 a su clase de Tailwind, con el namespace de una sola propiedad (`bg-*`, `text-*` o `border-*`).
+4. **Contraste.** Si es un `--foreground-*` o un `--border-*`, regístralo en `src/tokens/contrast-pairs.ts` con el fondo sobre el que va, o como exento con su motivo. Un test falla si falta.
+
+## Una medida nueva
+
+Espaciado, radio, sombra o ancho: usa un paso de la escala (`--scale-N`). Si no existe el paso, añádelo en la sección 1 y
+justifica por qué. El espaciado es una lista cerrada, así que añadir un paso es una decisión de diseño, no un detalle.
+
+## Los nombres
+
+Sigue [Naming](?path=/docs/tokens-naming--docs). Donde Tailwind tiene un nombre equivalente, se usa el de Tailwind.
+
+## Verificar
+
+```bash
+npm test          # contraste, escala, referencias y compilación con Tailwind
+npm run typecheck
+```
+
+Los tests comprueban, entre otras cosas, que ningún componente use un primitivo directo, que toda medida sea un paso de la
+escala y que cada token de layout o de texto tenga su uso documentado en `src/tokens/layout-usage.ts` o `type-usage.ts`.
+
+## Documentar
+
+Las páginas de [Foundations](?path=/docs/foundations-colors--docs) se generan desde `theme.css`: no hay que editarlas para que
+aparezca el token. Sí hay que escribir, si aplica, su uso y su regla. Y registra el cambio en `PENDIENTES.md`.

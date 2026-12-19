@@ -1,0 +1,22 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guides/Dark mode" />
+
+# Dark mode
+
+El modo se controla con el atributo `data-theme` en `<html>`, o en cualquier contenedor:
+
+```html
+<html data-theme="dark">
+```
+
+- **No sigue la preferencia del sistema operativo.** La variante `dark:` de Tailwind responde al atributo, no a `prefers-color-scheme`. Si se quiere respetar la preferencia del usuario, es la aplicación quien debe poner el atributo.
+- **Un contenedor puede cambiar de modo.** `data-theme="light"` fuerza el modo claro dentro de una zona oscura, y al revés.
+- **Cada token semántico tiene un valor por modo.** Se definen en `theme.css`: sección 2 para claro y sección 3 para oscuro. Los componentes no escriben condiciones: usan `bg-surface` y el color cambia solo.
+- **Los `on-color` no cambian entre modos.** Van sobre fondos sólidos o saturados que tampoco cambian de oscuridad. Ver [Colors](?path=/docs/foundations-colors--docs).
+- **El contraste se valida en ambos modos.** Ver [Accessibility](?path=/docs/foundations-accessibility--docs).
+
+## En esta documentación
+
+Usa el selector de la barra superior de Storybook. Cada color de las páginas de [Colors](?path=/docs/foundations-colors--docs) se muestra
+en claro y oscuro a la vez, con independencia del selector.

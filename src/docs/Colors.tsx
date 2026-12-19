@@ -5,11 +5,11 @@ import { model } from "./model";
 import { Code, Table, Td } from "./ui";
 
 const CATEGORY_TITLES: Record<Category, string> = {
-  background: "Fondos",
-  foreground: "Texto e íconos",
-  border: "Bordes",
-  chart: "Gráficos",
-  effect: "Efectos",
+  background: "Background",
+  foreground: "Foreground",
+  border: "Border",
+  chart: "Chart",
+  effect: "Effect",
 };
 
 const GROUP_TITLES: Record<string, Record<string, string>> = {

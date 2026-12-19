@@ -4,32 +4,40 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # Humanist DS
 
-`src/styles/theme.css` es la **fuente de verdad** de los tokens. Estas páginas
-se generan leyendo ese archivo: si un token cambia allí, cambia aquí sin tocar
-la documentación.
+Humanist DS es el sistema de diseño de Humanist. Vive en código: los **tokens** (colores,
+tipografía, espaciado, sombras…) están definidos en un solo archivo, `src/styles/theme.css`, y esta wiki se
+genera leyéndolo. Si un token cambia allí, cambia aquí sin tocar la documentación.
 
-- **Colores:** valor en claro y oscuro de cada token, agrupados por rol.
-- **Opacidad:** el token de elementos deshabilitados y su regla de uso.
-- **Paleta y Escala:** los primitivos: los colores, las medidas (1 a 1440 px) y la opacidad.
-- **Tipografía:** escala, pesos y su versión Mobile.
-- **Espaciado:** la numeración de Tailwind (px ÷ 4), en una lista cerrada de 2 a 96 px.
-- **Radios, Sombras, Layout, Motion:** el resto de tokens del tema, con sus reglas de uso.
-- **Accesibilidad e Iconografía:** reglas transversales y contraste verificado.
-- **Guías:** nomenclatura, contenido y tono, y hotkeys.
-- **Equivalencias:** buscador de tokens por variable CSS, clase o valor.
+Esta wiki no es solo un catálogo de componentes: explica cómo está pensado el sistema, qué decisiones hay detrás
+y cómo usarlo bien.
+
+## Por dónde empezar
+
+| Si quieres… | Ve a |
+|---|---|
+| Ejecutar la documentación o usar los tokens en una app | [Installation](?path=/docs/getting-started-installation--docs) |
+| Ver un ejemplo mínimo funcionando | [Quick start](?path=/docs/getting-started-quick-start--docs) |
+| Entender cómo se organizan los tokens | [Overview](?path=/docs/tokens-overview--docs) |
+| Saber qué color, tamaño o sombra usar | [Foundations](?path=/docs/foundations-colors--docs) |
+| Buscar un token por su clase, variable o valor | [Equivalences](?path=/docs/tokens-equivalences--docs) |
+| Escribir textos de interfaz | [Writing](?path=/docs/guides-writing--docs) |
+| Entender un término | [Glossary](?path=/docs/reference-glossary--docs) |
+
+## Cómo está organizada
+
+- **Getting started:** esta sección. Cómo empezar y cómo leer la wiki.
+- **Foundations:** los conceptos de diseño y sus reglas de uso: Colors, Typography, Spacing, Layout, Border, Radius, Shadows, Motion, Opacity, Iconography y Accessibility.
+- **Tokens:** la capa de referencia: cómo se organizan (Overview), los primitivos (Palette y Scale), la convención de nombres (Naming) y la búsqueda (Equivalences).
+- **Guides:** guías prácticas: Writing, Hotkeys, cómo añadir un token y el modo oscuro.
+- **Reference:** el Glossary, la verificación de utilidades y el Changelog.
+- **Components:** llegará cuando haya componentes. Hoy el sistema documenta solo tokens y reglas.
 
 ## Modo claro y oscuro
 
-Usa el selector de la barra superior. Cambia `data-theme` en `<html>`; la
-variante `dark:` de Tailwind responde a ese atributo, no a la preferencia del
-sistema. Cada color de estas páginas se muestra en ambos modos a la vez.
+Usa el selector de la barra superior. Cada color de estas páginas se muestra en ambos modos a la vez. Cómo funciona
+está en [Dark mode](?path=/docs/guides-dark-mode--docs).
 
-## Arquitectura de tokens
+## Idioma de la documentación
 
-1. **Primitivos** (`palette`, `scale`, `alpha`): la paleta, las medidas y la opacidad. No generan clases y nunca se
-   usan directo en un componente.
-2. **Semánticos** por modo (`--background-*`, `--foreground-*`, `--border-*`,
-   `--chart-*`, `--effect-*`): los roles, con un valor para claro y otro para oscuro.
-3. **Tema de Tailwind** (`@theme`): conecta cada rol con su clase (`bg-surface`,
-   `text-heading`, `border-default`…). Cada color vive en el namespace de **una**
-   propiedad: `bg-surface` existe, `text-surface` no.
+Los términos clave van en inglés (`Spacing`, `Border`, `foreground`) y las explicaciones en español. Está explicado en
+[Language](?path=/docs/getting-started-language--docs).

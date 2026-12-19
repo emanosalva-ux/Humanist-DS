@@ -1,0 +1,34 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Tokens/Overview" />
+
+# Overview
+
+Los tokens son las decisiones de diseño guardadas como variables. `src/styles/theme.css` es su **fuente de verdad**: las
+páginas de esta wiki se generan leyendo ese archivo.
+
+## Arquitectura
+
+Hay tres capas, de la más básica a la más concreta:
+
+1. **Primitives** (`palette`, `scale`, `alpha`): la paleta, las medidas y la opacidad. No generan clases y nunca se
+   usan directo en un componente. Ver [Palette](?path=/docs/tokens-palette--docs) y [Scale](?path=/docs/tokens-scale--docs).
+2. **Semantic tokens** por modo (`--background-*`, `--foreground-*`, `--border-*`, `--chart-*`, `--effect-*`): los
+   roles, con un valor para claro y otro para oscuro. Ver [Colors](?path=/docs/foundations-colors--docs).
+3. **Tema de Tailwind** (`@theme`): conecta cada rol con su clase (`bg-surface`, `text-heading`, `border-default`…).
+   Cada color vive en el namespace de **una** propiedad: `bg-surface` existe, `text-surface` no.
+
+Los componentes solo usan la capa 3. Cambiar un primitivo cambia todo lo que depende de él; cambiar un token
+semántico cambia solo ese rol.
+
+## Qué hay fuera de las tres capas
+
+Los grosores de borde, las duraciones y los breakpoints son valores de Tailwind sin variable propia: la documentación los
+recoge como referencia (ver [Border](?path=/docs/foundations-border--docs) y [Motion](?path=/docs/foundations-motion--docs)).
+
+## Reglas
+
+- Los cambios de tokens se hacen en `theme.css`; los primitivos nunca se usan fuera de él.
+- Un `--foreground-*` o `--border-*` nuevo se registra en `src/tokens/contrast-pairs.ts`, con su fondo o como exento con motivo.
+- Los nombres siguen la convención de [Naming](?path=/docs/tokens-naming--docs). Donde Tailwind tiene un nombre equivalente, se usa el de Tailwind.
+- Cómo añadir un token paso a paso: [How to add a token](?path=/docs/guides-how-to-add-a-token--docs).

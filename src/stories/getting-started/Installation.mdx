@@ -1,0 +1,49 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout } from "../../docs/ui";
+
+<Meta title="Getting started/Installation" />
+
+# Installation
+
+Hay dos cosas que se pueden hacer: ejecutar esta documentación y usar los tokens en una aplicación.
+
+## Ejecutar la documentación
+
+Requiere Node 22.12 o superior.
+
+```bash
+npm install
+npm run storybook        # http://localhost:6006
+```
+
+Otros comandos:
+
+```bash
+npm test                 # tokens y contraste WCAG (sin navegador)
+npm run typecheck        # TypeScript
+npm run build-storybook  # genera storybook-static/
+```
+
+La versión publicada está en GitHub Pages y se actualiza con cada push a `main`.
+
+## Usar los tokens en una aplicación
+
+Los tokens son CSS de Tailwind v4 (CSS-first). El punto de entrada es `src/styles/index.css`, que importa, en este orden,
+Tailwind, la fuente y los tokens:
+
+```css
+@import "tailwindcss";
+@import "./fonts.css";
+@import "./theme.css";
+```
+
+1. **Tailwind v4.** Instala `tailwindcss` y su integración con tu empaquetador (por ejemplo `@tailwindcss/vite`).
+2. **Fuente.** Instala `@fontsource-variable/manrope`. `fonts.css` apunta a los archivos de ese paquete; ajusta la ruta si tu proyecto no tiene la misma estructura.
+3. **Tokens.** Importa `theme.css` después de Tailwind. Desde ahí funcionan clases como `bg-surface`, `text-heading` o `p-4`.
+4. **Modo.** Pon `data-theme="light"` o `data-theme="dark"` en `<html>`. Ver [Dark mode](?path=/docs/guides-dark-mode--docs).
+
+<Callout title="Todavía no es un paquete">
+  <p>Humanist DS aún no se publica como paquete de npm: hoy se consume copiando o enlazando estos archivos. Cómo se distribuye es una decisión pendiente.</p>
+</Callout>
+
+Siguiente paso: el [Quick start](?path=/docs/getting-started-quick-start--docs).

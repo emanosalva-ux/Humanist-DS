@@ -1,0 +1,33 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Getting started/Language" />
+
+# Language
+
+La documentación mezcla dos idiomas a propósito: **los términos clave van en inglés y las explicaciones en español.**
+Así los nombres que ves en la wiki son los mismos que escribes en el código y en el diseño, y la descripción se lee
+en el idioma del equipo.
+
+## La regla
+
+| Va en inglés | Va en español |
+|---|---|
+| Títulos de página y de sección que nombran un concepto: `Colors`, `Spacing`, `Border`, `Getting started` | Las explicaciones, las reglas y los ejemplos en prosa |
+| Nombres de tokens, clases y variables: `background`, `foreground`, `text-heading`, `--spacing-4` | Títulos de sección que describen una acción: «Reglas de uso», «Cuándo usar cada tamaño» |
+| Términos de diseño que el equipo usa tal cual: `token`, `primitive`, `semantic`, `layout`, `overlay` | Los textos de interfaz de la aplicación (ver [Writing](?path=/docs/guides-writing--docs)) |
+
+## Cómo escribirlo
+
+- **Nombres de código:** siempre en formato de código y tal como están en `theme.css`. Si el nombre en un diseño o en un documento difiere del de código, gana el de código.
+- **Títulos de página:** en inglés y con mayúscula solo en la primera palabra (`Getting started`, `How to add a token`).
+- **Primera aparición de un término:** en negrita o en código, con su explicación en español al lado. Los términos están definidos en el [Glossary](?path=/docs/reference-glossary--docs).
+- **No traducir un término clave a medias.** Se escribe «un `token` semántico», no «un símbolo semántico».
+- **Los textos de interfaz** que se muestran al usuario final **no** siguen esta regla: van en español.
+
+## Ejemplos
+
+| ✅ Así | ❌ No así |
+|---|---|
+| La página `Spacing` define la lista cerrada de espaciados. | La página de Espaciado define el listado cerrado de espacios. |
+| Los tokens `foreground` se usan sobre un `background` con contraste suficiente. | Los tokens de texto se usan sobre un fondo con contraste suficiente. |
+| Un `overlay` es una capa flotante: menú, modal o toast. | Un solapamiento es una capa flotante. |

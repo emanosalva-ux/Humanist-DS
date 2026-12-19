@@ -6,7 +6,7 @@ import { model, THEME_PATH } from "./load-theme.node";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 /** Páginas y componentes que documentan los primitivos y por eso los nombran. */
-const PRIMITIVE_DOCS = ["docs/Palette.tsx", "docs/Scale.tsx", "docs/Scales.tsx", "docs/model.ts", "foundations/Scale.mdx"];
+const PRIMITIVE_DOCS = ["docs/Palette.tsx", "docs/Scale.tsx", "docs/Scales.tsx", "docs/model.ts", "tokens/Scale.mdx", "guides/AddToken.mdx"];
 
 describe("parser de theme.css", () => {
   it("lee la paleta y los tokens semánticos", () => {
