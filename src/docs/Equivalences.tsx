@@ -44,7 +44,7 @@ function buildRows(): Row[] {
     rows.push({ section: "Espaciado", cssVar: `--spacing-${s.name}`, classes: [`p-${s.name.replace("_", ".")}`, `w-${s.name.replace("_", ".")}`, `size-${s.name.replace("_", ".")}`], light: px(s.value) });
   for (const s of model.shadows) rows.push({ section: "Sombras", cssVar: `--shadow-${s.name}`, classes: [`shadow-${s.name}`], light: resolve(s.value) });
   for (const e of model.ease) rows.push({ section: "Motion", cssVar: `--ease-${e.name}`, classes: [`ease-${e.name}`], light: e.value });
-  for (const o of model.opacity) rows.push({ section: "Motion", cssVar: `--opacity-${o.name}`, classes: [`opacity-${o.name}`], light: o.value });
+  for (const o of model.opacity) rows.push({ section: "Opacidad", cssVar: `--opacity-${o.name}`, classes: [`opacity-${o.name}`], light: o.value });
   for (const c of model.containers) {
     rows.push({
       section: "Layout",

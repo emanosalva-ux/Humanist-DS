@@ -1156,13 +1156,6 @@
   --ease-in:  cubic-bezier(0.65, 0, 1, 1);   /* elementos que salen */
 
   /* -------------------------------------------------------------------------
-     5.7 Opacidad → opacity-disabled
-     Opacidad de elementos deshabilitados. Referencia un paso de la
-     opacidad primitiva (--alpha-N).
-     ---------------------------------------------------------------------- */
-  --opacity-disabled: var(--alpha-35);
-
-  /* -------------------------------------------------------------------------
      5.8 Layout → w-* · max-w-* · min-w-* · max-h-overlay
      Anchos que decide quien arma la pantalla, en dos marcos. Cada valor
      referencia un paso de la escala. Se nombran por rol (o por talla), no
@@ -1219,6 +1212,13 @@
   --spacing-18:   var(--scale-72);    /* 72px */
   --spacing-20:   var(--scale-80);    /* 80px */
   --spacing-24:   var(--scale-96);    /* 96px */
+
+  /* -------------------------------------------------------------------------
+     5.11 Opacidad → opacity-disabled
+     Opacidad de elementos deshabilitados. Referencia un paso de la
+     opacidad primitiva (--alpha-N).
+     ---------------------------------------------------------------------- */
+  --opacity-disabled: var(--alpha-35);
 }
 
 

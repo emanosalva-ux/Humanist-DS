@@ -1,0 +1,23 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { OpacityScale } from "../../docs/Scales";
+
+<Meta title="Foundations/Opacidad" />
+
+# Opacidad
+
+Hoy hay un solo token semántico: `opacity-disabled`, para los elementos deshabilitados. Apunta a un paso de la opacidad
+primitiva (`alpha-35`), que se ve en la página [Escala](?path=/docs/foundations-escala--docs).
+
+<OpacityScale />
+
+## Reglas de uso
+
+- `opacity-disabled` es solo para elementos deshabilitados. No se usa para atenuar contenido por estética ni para
+  transiciones (para eso, ver [Motion](?path=/docs/foundations-motion--docs)).
+- Los elementos deshabilitados están exentos de contraste (ver [Accesibilidad](?path=/docs/foundations-accesibilidad--docs)).
+- Un valor de opacidad nuevo se añade como token semántico que apunta a un paso de `alpha-N`, nunca como `opacity-[0.4]`.
+
+## Transparencia en colores
+
+Los fondos de acento con transparencia (`background-accent-*-alpha`) y las sombras no usan esta clase: definen su alpha
+dentro del color con `color-mix()`, también apuntando a un paso de `alpha-N`.
