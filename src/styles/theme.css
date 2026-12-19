@@ -1283,5 +1283,5 @@
    7.5 FUERA DE ESTE ARCHIVO
          Patrones de gráficos (chart/pattern/*) y el gradiente de skeleton
          son estilos de componente: se implementan en cada componente. El
-         skeleton está en src/components/Skeleton y usa background-loading*.
+         skeleton usa background-loading*; ver Guides/Skeleton loading.
    ======================================================================== */

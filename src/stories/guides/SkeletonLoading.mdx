@@ -1,0 +1,133 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guides/Skeleton loading" />
+
+# Skeleton loading
+
+Un skeleton es un bloque que ocupa el lugar de un contenido que aún no ha llegado y reproduce su forma. Una franja de brillo lo recorre mientras carga.
+
+Esta guía es la especificación del patrón. El componente se construirá en la fase de componentes siguiendo estas reglas; hasta entonces, cualquier implementación las sigue igual.
+
+<div style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "352px", padding: "24px", borderRadius: "12px", background: "var(--background-surface)" }} aria-hidden="true">
+  {["100%", "100%", "66%"].map((w, i) => (
+    <div key={i} style={{ height: "16px", width: w, borderRadius: "4px", backgroundColor: "var(--background-loading)", backgroundImage: "linear-gradient(90deg, transparent 30%, var(--background-loading-highlight) 50%, transparent 70%)", backgroundSize: "200% 100%", backgroundRepeat: "no-repeat", backgroundPosition: "70% 0" }} />
+  ))}
+</div>
+
+*Muestra estática, con la franja detenida a mitad de recorrido. Cambia de modo en la barra para verlo en oscuro.*
+
+## Tokens
+
+| Token | Clase | Uso |
+|---|---|---|
+| `background-loading` | `bg-loading` | Color base del bloque |
+| `background-loading-highlight` | `bg-loading-highlight` | Franja de brillo. Siempre más clara que la base, en claro y en oscuro |
+
+- Solo se usan semantic tokens: nada de paleta. Así el skeleton cambia de modo sin código propio.
+- Va sobre `page-1`, `surface` o `raised`, y nunca lleva texto encima.
+- Un test garantiza en ambos modos que la franja es más clara que la base y que la base se distingue de `page-1`, `surface` y `raised` (≥ 1,1:1).
+
+## Cuándo usarlo
+
+- **Sí:** cargas de datos en las que se conoce la forma del contenido (tarjetas, listas, tablas, perfiles, gráficos).
+- **No:** controles cuyo contenido es estático (botón, campo, checkbox, tabs): su etiqueta llega con el código y no carga.
+- **No:** acciones puntuales (guardar, enviar): van con un indicador de progreso en el propio control.
+- **No:** contenido de forma desconocida: va un indicador de progreso.
+
+## Comportamiento
+
+| Regla | Valor | Por qué |
+|---|---|---|
+| **Retardo de entrada** | No se muestra antes de 300 ms | Una carga rápida que enseña skeleton parpadea, y se percibe más lenta que no enseñar nada |
+| **Tiempo mínimo visible** | Si llega a verse, se mantiene 500 ms | Un skeleton que aparece y desaparece en un instante es otro parpadeo |
+| **Espacio reservado** | Durante el retardo, la zona ya ocupa su alto, sin verse | El contenido no empuja al resto del layout al llegar |
+| **Salida** | El contenido sustituye al skeleton en el mismo espacio, sin fundido | El skeleton tiene la forma del contenido: el cambio es directo |
+| **Sin final** | Si la carga falla, se sustituye por un estado de error; si no hay datos, por un estado vacío | Un skeleton infinito dice "cargando" cuando ya no es verdad |
+| **Sin interacción** | Nada dentro se puede pulsar ni enfocar | No hay nada que hacer hasta que llegue el contenido |
+| **Movimiento reducido** | Sin franja, bloque estático con el color base | WCAG 2.3.3 |
+
+## Forma
+
+- El skeleton copia la **estructura** del contenido final, no cada píxel: columnas, avatar sí o no, número aproximado de líneas.
+- **Número de elementos:** el esperado si se conoce; si no, 3 a 5 filas. Nunca tantos como para hacer scroll.
+- **Lo que no carga no es skeleton:** la cabecera de una tabla, el título de la página o la navegación se muestran reales.
+- **Texto:** cada línea ocupa el alto de línea de su estilo de texto y la barra, el tamaño de la letra. Así el bloque mide lo mismo que el párrafo final. La última línea ocupa dos tercios.
+
+| Estilo | Alto de fila | Alto de barra |
+|---|---|---|
+| `text-xs` | 16 px | `h-3` (12 px) |
+| `text-sm` | 20 px | `h-3` (12 px) |
+| `text-base` | 24 px | `h-4` (16 px) |
+| `text-lg` | 28 px | `h-5` (20 px) |
+
+- **Formas y radio:**
+  - Línea de texto: `rounded-xs`.
+  - Imagen, gráfico, tarjeta o control: `rounded-sm`, como los controles.
+  - Avatar o icono: `rounded-full`.
+- **Tamaño:** con las clases de Humanist (`h-*`, `size-*`, fracciones `w-1/2` y anchos de layout `max-w-overlay-*`), nunca con valores sueltos.
+
+### Recetas
+
+- **Lista:** avatar `rounded-full` y dos líneas (título en `text-sm`, detalle en `text-xs`) por fila; 3 a 5 filas.
+- **Tabla:** cabecera real; en cada celda, una línea con el ancho aproximado de su columna. La columna numérica se alinea a la derecha, como el dato final.
+- **Página (primera carga):** navegación y título reales; solo carga el contenido, con la estructura de sus tarjetas y bloques.
+
+## Motion
+
+- Un barrido dura **1600 ms** con `ease-in-out`, en bucle. Es un bucle de carga, no una transición: por eso no usa la escala `duration-*` ni `ease-out`/`ease-in` (ver la excepción en [Motion](?path=/docs/foundations-motion--docs)).
+- La franja va de izquierda a derecha y entra y sale por completo del bloque.
+- **Sincronía:** todos los bloques de la página barren a la vez, aunque se monten en momentos distintos. Cada bloque se desfasa según el reloj de la página (`animation-delay` negativo igual a `performance.now() % 1600`).
+
+## Accessibility
+
+- Los bloques son decorativos (`aria-hidden="true"`): el lector de pantalla no recorre bloques vacíos.
+- Cada zona que carga es una región `role="status"` con un texto oculto, concreto si se puede ("Cargando mensajes"): la carga se anuncia una sola vez, de forma no intrusiva. Durante el retardo de 300 ms no se anuncia.
+- La región `status` **no** lleva `aria-busy`. En una región viva, `aria-busy="true"` hace que el lector espere y silencia el aviso. `aria-busy` va en la zona que recibe el contenido final, mientras carga.
+- Cuando llega el contenido, el skeleton desaparece y el contenido ocupa su lugar sin mover el foco.
+- La franja no transmite información, así que no se mide su contraste.
+
+## Especificación para implementar
+
+### Piezas previstas
+
+No habrá un skeleton por componente (`CardSkeleton`, `TableSkeleton`…). Un componente que carga datos tendrá un estado `loading` que compone su skeleton por dentro, sobre su propio layout, para que la forma no se desincronice.
+
+| Pieza | Qué es |
+|---|---|
+| `Skeleton` | Primitivo con tres formas: texto, bloque y círculo |
+| `SkeletonText` | Preset de párrafo: número de líneas, la última más corta y alto de línea por estilo |
+| `SkeletonGroup` | Región `role="status"` que anuncia la carga; en fase de retardo reserva el espacio sin verse ni anunciarse |
+| `useSkeleton(loading)` | Aplica el retardo y el tiempo mínimo. Devuelve `"pending"`, `"skeleton"` o `"content"` |
+
+Un preset solo existe si aporta una regla, no una forma: un avatar es el primitivo en círculo y no necesita pieza propia.
+
+### Gradiente
+
+```css
+.skeleton {
+  background-color: var(--background-loading);
+  background-image: linear-gradient(
+    90deg,
+    transparent 30%,
+    var(--background-loading-highlight) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;   /* franja = 0,8 × el ancho del bloque */
+  background-repeat: no-repeat;
+  animation: skeleton-sweep 1600ms ease-in-out infinite;
+}
+
+@keyframes skeleton-sweep {
+  from { background-position: 140% 0; }   /* franja fuera, a la izquierda */
+  to   { background-position: -40% 0; }   /* franja fuera, a la derecha */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; background-image: none; }
+}
+```
+
+### Al construirlo
+
+- Si una forma trae un alto o un radio por defecto, el que se pase por clase debe sustituirlo, no convivir con él: con `h-4` y `h-3` a la vez gana el que Tailwind ordena después, no el que se pidió.
+- Tests: los altos de `SkeletonText` por estilo, una carga de menos de 300 ms que nunca muestra skeleton y una lenta que lo muestra, lo anuncia y lo sustituye.
