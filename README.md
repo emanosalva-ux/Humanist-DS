@@ -17,11 +17,12 @@ npm run build-storybook  # storybook-static/
 
 - `src/styles/theme.css` — tokens. `index.css` es el CSS de entrada (Tailwind + fuente + tokens).
 - `src/tokens/` — parser de `theme.css`, cálculo de contraste y sus tests. Lo usan la documentación y los tests.
-- `src/docs/` + `src/stories/foundations/` — páginas Foundations, generadas desde `theme.css`.
-- `src/stories/guides/` — guías (nomenclatura, contenido y tono, hotkeys).
+- `src/docs/` — componentes de la documentación, generados desde `theme.css`.
+- `src/stories/` — la wiki, por secciones: `getting-started/`, `foundations/`, `tokens/`, `guides/` y `reference/`.
 - `PENDIENTES.md` — registro de pendientes.
 
 ## Reglas
 
 - Los cambios de tokens se hacen en `theme.css`; los primitivos (`--palette-*`, `--scale-*`, `--alpha-*`) nunca se usan fuera de él.
 - Un `--foreground-*` o `--border-*` nuevo debe agregarse a `src/tokens/contrast-pairs.ts` (con su fondo, o como exento con motivo).
+- Idioma de la documentación: los términos clave en inglés y las explicaciones en español (ver Getting started / Language en Storybook).

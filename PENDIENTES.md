@@ -16,6 +16,11 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
 - [x] **Tipografía reducida a los estilos que existen:** `text-xs/sm/base/lg` y
       `text-h1/h2`. Se quitaron `text-xl … text-5xl` (sin estilo de diseño); se
       añaden cuando exista su estilo.  · 19-12-2026
+- [x] **Wiki reorganizada** en Getting started, Foundations, Tokens, Guides y Reference
+      (Border y Radius separados; títulos en inglés; Glossary, Changelog, Installation,
+      Quick start, Language, Overview, How to add a token y Dark mode). Textos escritos
+      por mí que conviene que revises: reglas de Border, Installation, Glossary y
+      Changelog. · 19-12-2026
 - [x] **Tipografía Mobile** definida en `theme.css` (sección 5.9, bajo 640px).
       18-12-2026.
 - [x] **Capa de primitivos de medida y opacidad:** `--scale-*` (1 a 1440, más
@@ -145,3 +150,7 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
   a los nombres de Tailwind.
 - Test de anchos de borde contra la escala: Tailwind los fija, solo se documenta.
 - Token `card/rail`: el ancho de Card/Panel es propio del componente.
+
+- [ ] **Distribución de los tokens:** hoy no es un paquete de npm (`private: true`);
+      Installation lo dice. Decidir cómo se consume en una app.
+- [ ] **Sección Components:** crearla cuando existan componentes (Overview, Usage, Props y Accessibility por componente).
