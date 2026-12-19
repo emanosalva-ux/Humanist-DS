@@ -14,8 +14,11 @@
 .sbdocs hr { border-color: var(--border-caption); }
 .sbdocs pre { background-color: var(--background-surface); }
 
-/* Tipografía de la documentación = la del sistema. */
-.sbdocs.sbdocs-wrapper, .sbdocs h1, .sbdocs h2, .sbdocs h3, .sbdocs h4, .sbdocs p, .sbdocs li {
+/* Tipografía de la documentación = la del sistema (Manrope). Storybook trae
+   Nunito Sans en tablas, listas, botones y bloques; se fuerza en todo menos en
+   el código, que mantiene su monoespaciada. */
+.sbdocs.sbdocs-wrapper,
+.sbdocs :not(code, pre, pre *, code *) {
   font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
 }
 .sbdocs h2 { font-weight: 700; }
