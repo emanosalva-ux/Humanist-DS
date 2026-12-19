@@ -40,14 +40,19 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
       18-12-2026.
 - [x] Bordes de acento en oscuro y `border-action-default` en claro corregidos.
       18-12-2026.
-- [ ] **Fallos conocidos por decidir** (registrados como `known` en
-      `contrast-pairs.ts`; el test avisa cuando se arreglen):
-      - `foreground-placeholder` (claro) sobre `page-2` 4.38:1 y `surface`
-        4.27:1. Subirlo a neutral-600 lo iguala con `caption`.
-      - `foreground-accent-green` sobre `accent-green-alpha` (claro, sobre
-        `surface`) 4.26:1.
-      - `foreground-on-color-caption` sobre `action-base-solid` 3.77:1 en
-        ambos modos (`on-color-*` no cambia entre modos).
+- [x] **Placeholder:** no está exento de contraste (WCAG 1.4.3). Solo va sobre
+      `surface`; en claro pasó de neutral-500 (4.27:1) a neutral-600 (6.01:1),
+      igual que `caption`. · 19-12-2026
+- [x] **Alphas de acento:** `background-accent-green/gray-alpha` pasaron a
+      `chart-green-alpha` y `chart-gray-alpha` (solo son rellenos de gráficos),
+      y su par de contraste con texto dejó de aplicar. · 19-12-2026
+- [x] **`page-2`:** solo lleva `foreground-action-default` y
+      `foreground-action-primary-hover`; el resto del texto se mide sobre
+      `page-1`, `surface` y `raised`. · 19-12-2026
+- [ ] **Fallo conocido por decidir** (registrado como `known` en
+      `contrast-pairs.ts`; el test avisa cuando se arregle):
+      - `foreground-on-color-caption` (neutral-300) sobre `action-base-solid`
+        3.77:1 en ambos modos (`on-color-*` no cambia entre modos).
 - [x] **Fondos de `foreground-on-color-*`:** van sobre colores sólidos o
       saturados (`action-base-solid`); documentado en Foundations/Colores.
       · 18-12-2026

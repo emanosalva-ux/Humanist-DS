@@ -480,8 +480,6 @@
   --background-accent-purple-solid:   var(--palette-purple-700);
   --background-accent-blue-solid:     var(--palette-blue-700);
   --background-accent-yellow-solid:   var(--palette-yellow-800);
-  --background-accent-green-alpha:    color-mix(in srgb, var(--palette-green-600) var(--alpha-20), transparent);
-  --background-accent-gray-alpha:     color-mix(in srgb, var(--palette-neutral-600) var(--alpha-20), transparent);
 
   /* · Feedback (alertas, toasts, validación) */
   --background-feedback-success:        var(--palette-green-100);
@@ -514,7 +512,7 @@
   --foreground-default:      var(--palette-neutral-850);
   --foreground-secondary:    var(--palette-neutral-700);
   --foreground-caption:      var(--palette-neutral-600);
-  --foreground-placeholder:  var(--palette-neutral-500);
+  --foreground-placeholder:  var(--palette-neutral-600);
 
   /* · Feedback */
   --foreground-feedback-error:       var(--palette-red-700);
@@ -604,12 +602,14 @@
   --chart-primary-active:  var(--palette-primary-500);
   --chart-green:           var(--palette-green-200);
   --chart-green-active:    var(--palette-green-500);
+  --chart-green-alpha:     color-mix(in srgb, var(--palette-green-600) var(--alpha-20), transparent);
   --chart-orange:          var(--palette-orange-200);
   --chart-orange-active:   var(--palette-orange-400);
   --chart-red:             var(--palette-red-200);
   --chart-red-active:      var(--palette-red-400);
   --chart-gray:            var(--palette-neutral-300);
   --chart-gray-active:     var(--palette-neutral-500);
+  --chart-gray-alpha:      color-mix(in srgb, var(--palette-neutral-600) var(--alpha-20), transparent);
   --chart-purple:          var(--palette-purple-200);
   --chart-purple-active:   var(--palette-purple-500);
   --chart-blue:            var(--palette-blue-200);
@@ -666,8 +666,6 @@
   --background-accent-purple-solid:   var(--palette-purple-300);
   --background-accent-blue-solid:     var(--palette-blue-300);
   --background-accent-yellow-solid:   var(--palette-yellow-200);
-  --background-accent-green-alpha:    color-mix(in srgb, var(--palette-green-400) var(--alpha-20), transparent);
-  --background-accent-gray-alpha:     color-mix(in srgb, var(--palette-neutral-400) var(--alpha-20), transparent);
 
   /* · Feedback (alertas, toasts, validación) */
   --background-feedback-success:        var(--palette-green-900);
@@ -790,12 +788,14 @@
   --chart-primary-active:  var(--palette-primary-500);
   --chart-green:           var(--palette-green-200);
   --chart-green-active:    var(--palette-green-500);
+  --chart-green-alpha:     color-mix(in srgb, var(--palette-green-400) var(--alpha-20), transparent);
   --chart-orange:          var(--palette-orange-200);
   --chart-orange-active:   var(--palette-orange-400);
   --chart-red:             var(--palette-red-200);
   --chart-red-active:      var(--palette-red-400);
   --chart-gray:            var(--palette-neutral-300);
   --chart-gray-active:     var(--palette-neutral-500);
+  --chart-gray-alpha:      color-mix(in srgb, var(--palette-neutral-400) var(--alpha-20), transparent);
   --chart-purple:          var(--palette-purple-200);
   --chart-purple-active:   var(--palette-purple-500);
   --chart-blue:            var(--palette-blue-200);
@@ -863,8 +863,6 @@
   --background-color-accent-purple-solid:   var(--background-accent-purple-solid);
   --background-color-accent-blue-solid:     var(--background-accent-blue-solid);
   --background-color-accent-yellow-solid:   var(--background-accent-yellow-solid);
-  --background-color-accent-green-alpha:    var(--background-accent-green-alpha);
-  --background-color-accent-gray-alpha:     var(--background-accent-gray-alpha);
 
   /* · Feedback (alertas, toasts, validación) */
   --background-color-feedback-success:        var(--background-feedback-success);
@@ -999,12 +997,14 @@
   --color-chart-primary-active:  var(--chart-primary-active);
   --color-chart-green:           var(--chart-green);
   --color-chart-green-active:    var(--chart-green-active);
+  --color-chart-green-alpha:     var(--chart-green-alpha);
   --color-chart-orange:          var(--chart-orange);
   --color-chart-orange-active:   var(--chart-orange-active);
   --color-chart-red:             var(--chart-red);
   --color-chart-red-active:      var(--chart-red-active);
   --color-chart-gray:            var(--chart-gray);
   --color-chart-gray-active:     var(--chart-gray-active);
+  --color-chart-gray-alpha:      var(--chart-gray-alpha);
   --color-chart-purple:          var(--chart-purple);
   --color-chart-purple-active:   var(--chart-purple-active);
   --color-chart-blue:            var(--chart-blue);

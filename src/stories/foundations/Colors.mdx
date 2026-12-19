@@ -48,7 +48,7 @@ Nombres de acento: `primary`, `green`, `orange`, `gray`, `red`, `purple`, `blue`
 | Sufijo / prefijo | Significado | Ejemplo |
 |---|---|---|
 | `-solid` | Versión fuerte del fondo de acento | `background-accent-green-solid` |
-| `-alpha` | Versión con transparencia | `background-accent-gray-alpha` |
+| `-alpha` | Versión con transparencia, para rellenos de gráficos | `chart-gray-alpha` |
 | `-hover` | Estado de interacción de un control | `background-action-base-solid-hover` |
 | `-active` | Serie seleccionada o destacada en gráficos | `chart-green-active` |
 | `on-<x>` | Contenido que va encima del fondo `<x>` | `foreground-accent-on-green` |
@@ -59,16 +59,16 @@ Nombres de acento: `primary`, `green`, `orange`, `gray`, `red`, `purple`, `blue`
 
 **Fondos (`--background-*`)**
 
-- `page-1` es el lienzo; `page-2` es solo para el fondo del frame del UI Shell.
+- `page-1` es el lienzo; `page-2` es solo para el fondo del frame del UI Shell. Sobre `page-2` solo van `foreground-action-default` y `foreground-action-primary-hover`.
 - `surface` es la capa de contenido; `raised` es para elementos elevados (modales, menús).
 - `overlay` es el velo detrás de modales y drawers; `disabled` es para controles deshabilitados.
-- `accent-<color>` · `-solid` · `-alpha`: fondos de categoría (suave, fuerte o translúcido).
+- `accent-<color>` · `-solid`: fondos de categoría (suave o fuerte). Los fondos translúcidos no son de texto: son `chart-*-alpha`.
 - `feedback-<estado>`: fondo suave de alertas, toasts y banners; `feedback-<estado>-solid`: fondo fuerte del estado.
 - `action-*`: botones y controles. `base-solid` es el CTA principal. Los botones `primary` y `secondary` no tienen fondo en reposo: solo existe su token `-hover`.
 
 **Texto e iconos (`--foreground-*`)** — textos e iconos comparten token.
 
-- Raíz: jerarquía de lectura `heading` > `default` > `secondary` > `caption`; además `placeholder`.
+- Raíz: jerarquía de lectura `heading` > `default` > `secondary` > `caption`; además `placeholder`, que solo va sobre `background-surface` y cumple el contraste de texto (WCAG no exime al placeholder).
 - `feedback-<estado>`: mensajes de estado sobre fondo neutro. `feedback-on-<estado>`: texto sobre el fondo **sólido** del estado.
 - `accent-<color>`: texto de categoría. `accent-on-<color>`: texto sobre fondo de acento sólido.
 - `action-*`: `on-base`, `default`, `primary`, `primary-hover`, `link`, `destructive`, `disabled` (texto de controles deshabilitados) y `on-disabled` (texto sobre `background-disabled`).
