@@ -87,35 +87,9 @@ Nombres que describen la pieza, en minúscula con guiones: `container`, `label`,
 
 Los tokens se nombran en `src/styles/theme.css` y esos nombres son los que se usan en diseño y en código.
 
+- Los grupos y sufijos (`accent`, `feedback`, `-solid`, `on-<x>`…) están en [Semantics](?path=/docs/tokens-semantics--docs).
 - Formato general: `grupo-propiedad-rol-variante`, como variable CSS (`--background-action-base-solid-hover`) y su clase de Tailwind (`bg-action-base-solid-hover`).
-### Grupos
-
-Se repiten en `background`, `foreground` y `border`:
-
-| Grupo | Para qué sirve |
-|---|---|
-| *(raíz)* | Estructura neutra de la interfaz (page, surface, default, heading…) |
-| `accent` | Color de categoría o etiquetado, sin significado de estado (badges, tags, avatares) |
-| `feedback` | Estados del sistema: `success`, `warning`, `error`, `info` |
-| `action` | Elementos interactivos: botones, links, controles |
-| `on-color` | Contenido sobre fondos de color sólidos o saturados |
-
-Nombres de acento: `primary`, `green`, `orange`, `gray`, `red`, `purple`, `blue`, `yellow`.
-
-### Sufijos y prefijos
-
-| Sufijo / prefijo | Significado | Ejemplo |
-|---|---|---|
-| `-solid` | Versión fuerte del fondo de acento | `background-accent-green-solid` |
-| `-alpha` | Versión con transparencia, para rellenos de gráficos | `chart-gray-alpha` |
-| `-hover` | Estado de interacción de un control | `background-action-base-solid-hover` |
-| `-active` | Serie seleccionada o destacada en gráficos | `chart-green-active` |
-| `on-<x>` | Contenido que va encima del fondo `<x>` | `foreground-accent-on-green` |
-| `-small` | Variante para componentes pequeños | `background-action-secondary-small` |
-| `-1`, `-2`… | Niveles jerárquicos dentro de un rol | `page-1`, `page-2`, `chart-primary-3` |
-
-### Otras reglas
-
+- **Sufijo `-hover`:** estado de interacción de un control. Ejemplo: `--background-action-base-solid-hover`.
 - **Espaciado y tamaños fijos:** usan la numeración de Tailwind (`p-4`, `gap-6`, `size-8`) con una lista cerrada de pasos de 2 a 96 px. Ver Foundations/Spacing.
 - **Layout:** se nombra por rol (`content-md`, `sidebar`) o por talla (`overlay-md`), nunca por componente.
 - **Escalas:** la tipografía, los radios y las sombras usan los nombres de Tailwind (`xs · sm · base · lg`). El easing es `ease-out` (lo que aparece) y `ease-in` (lo que sale).

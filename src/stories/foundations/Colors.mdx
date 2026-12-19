@@ -1,18 +1,15 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { ColorCategory } from "../../docs/Colors";
-import { Callout } from "../../docs/ui";
 
 <Meta title="Foundations/Colors" />
 
 # Colors
 
-Esta página documenta las **clases** de color: lo que se escribe en código y lo que se elige en diseño. Cada clase
-nace de un semantic token (`--background-*`, `--foreground-*`, `--border-*`, `--chart-*`, `--effect-*`), que tiene un
-valor para claro y otro para oscuro. Cómo se construyen los tokens, sus capas y su nomenclatura está en
-[Overview](?path=/docs/tokens-overview--docs) y [Naming](?path=/docs/tokens-naming--docs).
+Las **clases** de color: lo que se escribe en código y lo que se elige en diseño. Cada clase nace de un semantic token;
+qué significa cada token y cuándo usarlo está en [Semantics](?path=/docs/tokens-semantics--docs).
 
-Cada fila muestra la clase y cómo se ve en **claro** y **oscuro**. Para buscar el token (variable CSS) detrás de una
-clase, usa [Equivalences](?path=/docs/tokens-equivalences--docs).
+Cada fila muestra la clase y cómo se ve en **claro** y **oscuro**. La relación de cada clase con su token y su
+primitivo está en [Equivalences](?path=/docs/tokens-equivalences--docs).
 
 ## Cómo se aplican
 
@@ -29,82 +26,29 @@ Cada color vive en el namespace de **una** propiedad: `bg-surface` existe, `text
 ## Reglas de uso
 
 1. **Usa siempre la clase de un semantic token.** Los primitivos de [Palette](?path=/docs/tokens-palette--docs) no generan clases y nunca se usan directo (un test lo verifica).
-2. **Elige por su función, no por su color.** Un texto de error usa `text-feedback-error`, no "rojo 700".
-3. **Respeta el par fondo/contenido.** Sobre un fondo `accent-<x>` o `*-solid`, el texto o icono es el `on-<x>` correspondiente.
-4. **Valida en claro y oscuro.** Todo token semántico debe funcionar en los dos modos.
-5. Si no existe una clase para tu caso, no la inventes: propón el token para la librería ([How to add a token](?path=/docs/guides-how-to-add-a-token--docs)).
-
-### Cómo elegir el grupo
-
-| Si el color comunica… | Grupo |
-|---|---|
-| Estructura neutra de la interfaz (page, surface, heading…) | *(raíz)*: `bg-surface`, `text-heading` |
-| Una categoría o etiqueta, sin significado de estado (badges, tags, avatares) | `accent` |
-| Un estado del sistema: `success`, `warning`, `error`, `info` | `feedback` |
-| Un elemento interactivo: botones, links, controles | `action` |
-| Contenido sobre un fondo de color sólido o saturado | `on-color` |
-
-El detalle de grupos y sufijos (`-solid`, `-alpha`, `-hover`, `on-<x>`…) está en [Naming](?path=/docs/tokens-naming--docs).
-
-### Qué hay en cada categoría
-
-**Background (`bg-*`)**
-
-- `page-1` es el lienzo; `page-2` es solo para el fondo del frame del UI Shell. Sobre `page-2` solo van `foreground-action-default` y `foreground-action-primary-hover`.
-- `surface` es la capa de contenido.
-- `raised` es el fondo de los elementos elevados sobre la página (menús desplegables, popovers, modales, toasts). Siempre va acompañado de una sombra (`bg-raised shadow-sm`…`shadow-lg`, ver [Shadows](?path=/docs/foundations-shadows--docs)): la elevación se expresa con fondo + sombra, no con uno solo.
-- `overlay` es el velo detrás de modales y drawers; `disabled` es para controles deshabilitados.
-- `accent-<color>` · `-solid`: fondos de categoría (suave o fuerte). Los fondos translúcidos no son de texto: son `chart-*-alpha`.
-- `feedback-<estado>`: fondo suave de alertas, toasts y banners; `feedback-<estado>-solid`: fondo fuerte del estado.
-- `action-*`: botones y controles. `base-solid` es el CTA principal. Los botones `primary` y `secondary` no tienen fondo en reposo: solo existe su token `-hover`.
-
-**Foreground (`text-*`)** — textos e iconos comparten token.
-
-- Raíz: jerarquía de lectura `heading` > `default` > `secondary` > `caption`; además `placeholder`, que solo va sobre `background-surface` y cumple el contraste de texto (WCAG no exime al placeholder).
-- `feedback-<estado>`: mensajes de estado sobre fondo neutro. `feedback-on-<estado>`: texto sobre el fondo **sólido** del estado.
-- `accent-<color>`: texto de categoría. `accent-on-<color>`: texto sobre fondo de acento sólido.
-- `action-*`: `on-base`, `default`, `primary`, `primary-hover`, `link`, `destructive`, `disabled` (texto de controles deshabilitados) y `on-disabled` (texto sobre `background-disabled`).
-- `on-color-*`: `default`, `secondary`, `caption`. Van sobre fondos de color **sólidos o saturados** (p. ej. `background-action-base-solid`), nunca sobre superficies neutras ni fondos `-alpha`. No cambian entre modos claro y oscuro, por eso el fondo debe mantenerse oscuro en ambos. Sobre fondos de acento o feedback con su propio texto, usa `accent-on-<color>` / `feedback-on-<estado>`.
-
-**Border (`border-*`, `divide-*`)**
-
-- Raíz: `default` (divisores y contornos), `secondary` (más contraste), `caption` (sutil), `on-color`.
-- `accent-<color>`: contorno de elementos de categoría. `feedback-<estado>`: inputs con error, alertas con borde.
-- `action-*`: bordes de controles en reposo y en `-hover`.
-
-**Chart (`chart-*`)**
-
-- `<color>`: serie en reposo. `<color>-active`: serie resaltada.
-- `primary-1 … primary-6`: escala secuencial de marca (de claro a oscuro).
-- En gráficos solo se usan estos tokens; no se reutilizan los de `background` o `feedback`.
+2. Si no existe una clase para tu caso, no la inventes: propón el token ([How to add a token](?path=/docs/guides-how-to-add-a-token--docs)).
 
 ## Background
 
-<ColorCategory
-  category="background"
-  notes={{
-    action: (
-      <Callout title="secondary-hover y secondary-small coinciden a propósito">
-        <p>
-          <code>action-secondary-hover</code> y <code>action-secondary-small</code> tienen el mismo valor
-          en ambos modos, y no es un duplicado. Uno es para una <strong>superficie amplia</strong> (filas,
-          ítems de menú) y el otro para una <strong>superficie pequeña</strong> (botones compactos).
-        </p>
-        <p>No los unifiques: pueden divergir si el diseño de una de las dos superficies cambia.</p>
-      </Callout>
-    ),
-  }}
-/>
+Cuándo usar cada una: [Semantics › Background](?path=/docs/tokens-semantics--docs).
+
+<ColorCategory category="background" />
 
 ## Foreground
+
+Cuándo usar cada una: [Semantics › Foreground](?path=/docs/tokens-semantics--docs).
 
 <ColorCategory category="foreground" />
 
 ## Border
 
+Cuándo usar cada una: [Semantics › Border](?path=/docs/tokens-semantics--docs).
+
 <ColorCategory category="border" />
 
 ## Chart
+
+Cuándo usar cada una: [Semantics › Chart](?path=/docs/tokens-semantics--docs).
 
 Iguales en ambos modos salvo la escala `primary`.
 

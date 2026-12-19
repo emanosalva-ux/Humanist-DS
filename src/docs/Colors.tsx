@@ -73,7 +73,6 @@ function ModeCell({ token, mode }: { token: SemanticToken; mode: Mode }) {
       <Preview token={token} />
       <div className="min-w-0 text-xs leading-4">
         <div className="font-bold text-heading">{color.label}</div>
-        <div className="text-caption">{color.primitive ?? "—"}</div>
       </div>
     </div>
   );

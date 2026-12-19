@@ -1,0 +1,88 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import { Callout } from "../../docs/ui";
+
+<Meta title="Tokens/Semantics" />
+
+# Semantics
+
+Qué significa cada semantic token y cuándo se usa. Es la capa de roles de [Overview](?path=/docs/tokens-overview--docs):
+cada token tiene un valor para claro y otro para oscuro y llega a los componentes a través de una clase. Las clases
+están en [Colors](?path=/docs/foundations-colors--docs), la relación token ↔ clase ↔ valor en
+[Equivalences](?path=/docs/tokens-equivalences--docs) y los primitivos a los que apuntan en [Palette](?path=/docs/tokens-palette--docs).
+
+## Reglas de uso
+
+1. **Elige el token por su función, no por su color.** Un texto de error usa `foreground-feedback-error`, no "rojo 700".
+2. **Respeta el par fondo/contenido.** Sobre un fondo `accent-<x>` o `*-solid`, el texto o icono es el `on-<x>` correspondiente.
+3. **Valida en claro y oscuro.** Todo token semántico debe funcionar en los dos modos (ver [Dark mode](?path=/docs/guides-dark-mode--docs)).
+4. Si no existe un token para tu caso, no lo inventes: propónlo para la librería ([How to add a token](?path=/docs/guides-how-to-add-a-token--docs)).
+
+## Grupos
+
+Los grupos se repiten en `background`, `foreground` y `border`. Para elegir, pregúntate qué comunica el color:
+
+| Grupo | Para qué sirve |
+|---|---|
+| *(raíz)* | Estructura neutra de la interfaz (page, surface, default, heading…) |
+| `accent` | Color de categoría o etiquetado, sin significado de estado (badges, tags, avatares) |
+| `feedback` | Estados del sistema: `success`, `warning`, `error`, `info` |
+| `action` | Elementos interactivos: botones, links, controles |
+| `on-color` | Contenido sobre fondos de color sólidos o saturados |
+
+Nombres de acento: `primary`, `green`, `orange`, `gray`, `red`, `purple`, `blue`, `yellow`.
+
+## Sufijos y prefijos
+
+| Sufijo / prefijo | Significado | Ejemplo |
+|---|---|---|
+| `-solid` | Versión fuerte del fondo de acento | `background-accent-green-solid` |
+| `-alpha` | Versión con transparencia, para rellenos de gráficos | `chart-gray-alpha` |
+| `-hover` | Estado de interacción de un control | `background-action-base-solid-hover` |
+| `-active` | Serie seleccionada o destacada en gráficos | `chart-green-active` |
+| `on-<x>` | Contenido que va encima del fondo `<x>` | `foreground-accent-on-green` |
+| `-small` | Variante para componentes pequeños | `background-action-secondary-small` |
+| `-1`, `-2`… | Niveles jerárquicos dentro de un rol | `page-1`, `page-2`, `chart-primary-3` |
+
+## Qué hay en cada categoría
+
+### Background (`--background-*`)
+
+- `page-1` es el lienzo; `page-2` es solo para el fondo del frame del UI Shell. Sobre `page-2` solo van `foreground-action-default` y `foreground-action-primary-hover`.
+- `surface` es la capa de contenido.
+- `raised` es el fondo de los elementos elevados sobre la página (menús desplegables, popovers, modales, toasts). Siempre va acompañado de una sombra (`bg-raised shadow-sm`…`shadow-lg`, ver [Shadows](?path=/docs/foundations-shadows--docs)): la elevación se expresa con fondo + sombra, no con uno solo.
+- `overlay` es el velo detrás de modales y drawers; `disabled` es para controles deshabilitados.
+- `accent-<color>` · `-solid`: fondos de categoría (suave o fuerte). Los fondos translúcidos no son de texto: son `chart-*-alpha`.
+- `feedback-<estado>`: fondo suave de alertas, toasts y banners; `feedback-<estado>-solid`: fondo fuerte del estado.
+- `action-*`: botones y controles. `base-solid` es el CTA principal. Los botones `primary` y `secondary` no tienen fondo en reposo: solo existe su token `-hover`.
+
+<Callout title="secondary-hover y secondary-small coinciden a propósito">
+  <p>
+    <code>action-secondary-hover</code> y <code>action-secondary-small</code> tienen el mismo valor
+    en ambos modos, y no es un duplicado. Uno es para una <strong>superficie amplia</strong> (filas,
+    ítems de menú) y el otro para una <strong>superficie pequeña</strong> (botones compactos).
+  </p>
+  <p>No los unifiques: pueden divergir si el diseño de una de las dos superficies cambia.</p>
+</Callout>
+
+### Foreground (`--foreground-*`)
+
+Textos e iconos comparten token.
+
+- Raíz: jerarquía de lectura `heading` > `default` > `secondary` > `caption`; además `placeholder`, que solo va sobre `background-surface` y cumple el contraste de texto (WCAG no exime al placeholder).
+- `feedback-<estado>`: mensajes de estado sobre fondo neutro. `feedback-on-<estado>`: texto sobre el fondo **sólido** del estado.
+- `accent-<color>`: texto de categoría. `accent-on-<color>`: texto sobre fondo de acento sólido.
+- `action-*`: `on-base`, `default`, `primary`, `primary-hover`, `link`, `destructive`, `disabled` (texto de controles deshabilitados) y `on-disabled` (texto sobre `background-disabled`).
+- `on-color-*`: `default`, `secondary`, `caption`. Van sobre fondos de color **sólidos o saturados** (p. ej. `background-action-base-solid`), nunca sobre superficies neutras ni fondos `-alpha`. No cambian entre modos claro y oscuro, por eso el fondo debe mantenerse oscuro en ambos. Sobre fondos de acento o feedback con su propio texto, usa `accent-on-<color>` / `feedback-on-<estado>`.
+
+### Border (`--border-*`)
+
+- Raíz: `default` (divisores y contornos), `secondary` (más contraste), `caption` (sutil), `on-color`.
+- `accent-<color>`: contorno de elementos de categoría. `feedback-<estado>`: inputs con error, alertas con borde.
+- `action-*`: bordes de controles en reposo y en `-hover`.
+
+### Chart (`--chart-*`)
+
+- `<color>`: serie en reposo. `<color>-active`: serie resaltada.
+- `primary-1 … primary-6`: escala secuencial de marca (de claro a oscuro).
+- En gráficos solo se usan estos tokens; no se reutilizan los de `background` o `feedback`.
