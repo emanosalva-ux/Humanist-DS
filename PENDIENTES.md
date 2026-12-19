@@ -109,6 +109,10 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
 
 ---
 
+- [ ] **Distribución de los tokens:** hoy no es un paquete de npm (`private: true`);
+      Installation lo dice. Decidir cómo se consume en una app.
+- [ ] **Sección Components:** crearla cuando existan componentes (Overview, Usage, Props y Accessibility por componente).
+
 ## 3. Componentes
 
 - [ ] **Chart:** implementar los patrones de las series `chart-primary-1…6`.
@@ -150,7 +154,3 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
   a los nombres de Tailwind.
 - Test de anchos de borde contra la escala: Tailwind los fija, solo se documenta.
 - Token `card/rail`: el ancho de Card/Panel es propio del componente.
-
-- [ ] **Distribución de los tokens:** hoy no es un paquete de npm (`private: true`);
-      Installation lo dice. Decidir cómo se consume en una app.
-- [ ] **Sección Components:** crearla cuando existan componentes (Overview, Usage, Props y Accessibility por componente).
