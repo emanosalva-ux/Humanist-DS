@@ -16,10 +16,25 @@ Hay tres capas, de la más básica a la más concreta:
 2. **Semantic tokens** por modo (`--background-*`, `--foreground-*`, `--border-*`, `--chart-*`, `--effect-*`): los
    roles, con un valor para claro y otro para oscuro. Ver [Colors](?path=/docs/foundations-colors--docs).
 3. **Tema de Tailwind** (`@theme`): conecta cada rol con su clase (`bg-surface`, `text-heading`, `border-default`…).
-   Cada color vive en el namespace de **una** propiedad: `bg-surface` existe, `text-surface` no.
+   Cada color vive en el namespace de **una** propiedad: `bg-surface` existe, `text-surface` no. La capa 3 también
+   incluye valores compuestos como `--shadow-*`.
 
 Los componentes solo usan la capa 3. Cambiar un primitivo cambia todo lo que depende de él; cambiar un token
-semántico cambia solo ese rol.
+semántico cambia solo ese rol. Las clases de color están documentadas en [Colors](?path=/docs/foundations-colors--docs).
+
+## Todo token semántico se consume por una clase
+
+Un token semántico llega a los componentes de una de dos formas, y un test exige que sea una de las dos:
+
+- **Directa:** tiene su propia clase (`--background-surface` → `bg-surface`).
+- **Indirecta:** es un ingrediente de otra variable de `@theme`. Los `--effect-shadow-subtle`, `-default` y `-strong`
+  no tienen clase porque el color de una sombra no se aplica solo: se combina con las medidas de la escala dentro de
+  `--shadow-xs … --shadow-lg`, y la clase es la sombra completa (`shadow-md`). Ver [Shadows](?path=/docs/foundations-shadows--docs).
+
+## Modo claro y oscuro
+
+Cada semantic token tiene un valor por modo. Las superficies se invierten: en oscuro, `page-1` usa neutral-900,
+`surface` usa neutral-850 y `raised` usa neutral-950.
 
 ## Qué hay fuera de las tres capas
 

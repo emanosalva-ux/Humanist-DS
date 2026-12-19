@@ -6,58 +6,48 @@ import { Callout } from "../../docs/ui";
 
 # Colors
 
-Cada fila muestra el token resuelto en **claro** y **oscuro**, con su valor y el
-primitivo del que sale. Las clases son las que se usan en código.
+Esta página documenta las **clases** de color: lo que se escribe en código y lo que se elige en diseño. Cada clase
+nace de un semantic token (`--background-*`, `--foreground-*`, `--border-*`, `--chart-*`, `--effect-*`), que tiene un
+valor para claro y otro para oscuro. Cómo se construyen los tokens, sus capas y su nomenclatura está en
+[Overview](?path=/docs/tokens-overview--docs) y [Naming](?path=/docs/tokens-naming--docs).
 
-Los colores se aplican según la propiedad: `bg-*` para fondos, `text-*` para
-texto e íconos (que usan `currentColor`), `border-*` y `divide-*` para bordes,
-`ring-focus` para el anillo de foco. Los gráficos son la excepción: `chart-*`
-sirve en `fill`, `stroke`, `bg` y `text`.
+Cada fila muestra la clase, el token del que sale, su valor en **claro** y **oscuro** y el primitivo al que apunta.
+
+## Cómo se aplican
+
+Cada color vive en el namespace de **una** propiedad: `bg-surface` existe, `text-surface` no.
+
+| Propiedad | Clases |
+|---|---|
+| Fondo | `bg-*` |
+| Texto e íconos (usan `currentColor`) | `text-*` |
+| Bordes y divisores | `border-*`, `divide-*` |
+| Anillo de foco | `ring-focus` |
+| Gráficos | `chart-*`: la excepción, sirve en `fill`, `stroke`, `bg` y `text` |
 
 ## Reglas de uso
 
-Los colores se organizan en dos niveles: **primitivos** (paleta cruda) y **semánticos**
-(tokens con intención). En diseño y en código solo se usan los semánticos.
-
-1. **Nunca uses primitivos directamente.** Usa siempre un token semántico (un test lo verifica).
-2. **Elige el token por su función, no por su color.** Un texto de error usa `text-feedback-error`, no "rojo 700".
+1. **Usa siempre la clase de un semantic token.** Los primitivos de [Palette](?path=/docs/tokens-palette--docs) no generan clases y nunca se usan directo (un test lo verifica).
+2. **Elige por su función, no por su color.** Un texto de error usa `text-feedback-error`, no "rojo 700".
 3. **Respeta el par fondo/contenido.** Sobre un fondo `accent-<x>` o `*-solid`, el texto o icono es el `on-<x>` correspondiente.
 4. **Valida en claro y oscuro.** Todo token semántico debe funcionar en los dos modos.
-5. Si un token no existe para tu caso, no lo inventes: propónlo para la librería.
+5. Si no existe una clase para tu caso, no la inventes: propón el token para la librería ([How to add a token](?path=/docs/guides-how-to-add-a-token--docs)).
 
-**Paleta primitiva:** `primary` (marca), `neutral` (grises de la UI, con los pasos extra 850 y 1000
-que se usan sobre todo para superficies en modo oscuro), `red`, `orange`, `yellow`, `green`, `blue`
-y `purple`. Número más bajo = más claro.
+### Cómo elegir el grupo
 
-### Vocabulario de grupos
-
-Se repite en `background`, `foreground` y `border`:
-
-| Grupo | Para qué sirve |
+| Si el color comunica… | Grupo |
 |---|---|
-| *(raíz)* | Estructura neutra de la interfaz (page, surface, default, heading…) |
-| `accent` | Color de categoría o etiquetado, sin significado de estado (badges, tags, avatares) |
-| `feedback` | Estados del sistema: `success`, `warning`, `error`, `info` |
-| `action` | Elementos interactivos: botones, links, controles |
-| `on-color` | Contenido sobre fondos de color sólidos o saturados |
+| Estructura neutra de la interfaz (page, surface, heading…) | *(raíz)*: `bg-surface`, `text-heading` |
+| Una categoría o etiqueta, sin significado de estado (badges, tags, avatares) | `accent` |
+| Un estado del sistema: `success`, `warning`, `error`, `info` | `feedback` |
+| Un elemento interactivo: botones, links, controles | `action` |
+| Contenido sobre un fondo de color sólido o saturado | `on-color` |
 
-Nombres de acento: `primary`, `green`, `orange`, `gray`, `red`, `purple`, `blue`, `yellow`.
-
-### Sufijos
-
-| Sufijo / prefijo | Significado | Ejemplo |
-|---|---|---|
-| `-solid` | Versión fuerte del fondo de acento | `background-accent-green-solid` |
-| `-alpha` | Versión con transparencia, para rellenos de gráficos | `chart-gray-alpha` |
-| `-hover` | Estado de interacción de un control | `background-action-base-solid-hover` |
-| `-active` | Serie seleccionada o destacada en gráficos | `chart-green-active` |
-| `on-<x>` | Contenido que va encima del fondo `<x>` | `foreground-accent-on-green` |
-| `-small` | Variante para componentes pequeños | `background-action-secondary-small` |
-| `-1`, `-2`… | Niveles jerárquicos dentro de un rol | `page-1`, `page-2`, `chart-primary-3` |
+El detalle de grupos y sufijos (`-solid`, `-alpha`, `-hover`, `on-<x>`…) está en [Naming](?path=/docs/tokens-naming--docs).
 
 ### Qué hay en cada categoría
 
-**Background (`--background-*`)**
+**Background (`bg-*`)**
 
 - `page-1` es el lienzo; `page-2` es solo para el fondo del frame del UI Shell. Sobre `page-2` solo van `foreground-action-default` y `foreground-action-primary-hover`.
 - `surface` es la capa de contenido.
@@ -67,7 +57,7 @@ Nombres de acento: `primary`, `green`, `orange`, `gray`, `red`, `purple`, `blue`
 - `feedback-<estado>`: fondo suave de alertas, toasts y banners; `feedback-<estado>-solid`: fondo fuerte del estado.
 - `action-*`: botones y controles. `base-solid` es el CTA principal. Los botones `primary` y `secondary` no tienen fondo en reposo: solo existe su token `-hover`.
 
-**Foreground (`--foreground-*`)** — textos e iconos comparten token.
+**Foreground (`text-*`)** — textos e iconos comparten token.
 
 - Raíz: jerarquía de lectura `heading` > `default` > `secondary` > `caption`; además `placeholder`, que solo va sobre `background-surface` y cumple el contraste de texto (WCAG no exime al placeholder).
 - `feedback-<estado>`: mensajes de estado sobre fondo neutro. `feedback-on-<estado>`: texto sobre el fondo **sólido** del estado.
@@ -75,19 +65,17 @@ Nombres de acento: `primary`, `green`, `orange`, `gray`, `red`, `purple`, `blue`
 - `action-*`: `on-base`, `default`, `primary`, `primary-hover`, `link`, `destructive`, `disabled` (texto de controles deshabilitados) y `on-disabled` (texto sobre `background-disabled`).
 - `on-color-*`: `default`, `secondary`, `caption`. Van sobre fondos de color **sólidos o saturados** (p. ej. `background-action-base-solid`), nunca sobre superficies neutras ni fondos `-alpha`. No cambian entre modos claro y oscuro, por eso el fondo debe mantenerse oscuro en ambos. Sobre fondos de acento o feedback con su propio texto, usa `accent-on-<color>` / `feedback-on-<estado>`.
 
-**Border (`--border-*`)**
+**Border (`border-*`, `divide-*`)**
 
 - Raíz: `default` (divisores y contornos), `secondary` (más contraste), `caption` (sutil), `on-color`.
 - `accent-<color>`: contorno de elementos de categoría. `feedback-<estado>`: inputs con error, alertas con borde.
 - `action-*`: bordes de controles en reposo y en `-hover`.
 
-**Chart (`--chart-*`)**
+**Chart (`chart-*`)**
 
 - `<color>`: serie en reposo. `<color>-active`: serie resaltada.
 - `primary-1 … primary-6`: escala secuencial de marca (de claro a oscuro).
 - En gráficos solo se usan estos tokens; no se reutilizan los de `background` o `feedback`.
-
-**Modo oscuro:** las superficies se invierten. En oscuro, `page-1` usa neutral-900, `surface` usa neutral-850 y `raised` usa neutral-950.
 
 ## Background
 
@@ -123,4 +111,7 @@ Iguales en ambos modos salvo la escala `primary`.
 
 ## Effect
 
-<ColorCategory category="effect" />
+Solo el anillo de foco es un color que se aplica. Los `--effect-shadow-*` son ingredientes de `shadow-*`: ver
+[Shadows](?path=/docs/foundations-shadows--docs).
+
+<ColorCategory category="effect" groups={["focus"]} />

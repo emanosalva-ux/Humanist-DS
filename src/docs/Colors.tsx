@@ -80,9 +80,18 @@ function ModeCell({ token, mode }: { token: SemanticToken; mode: Mode }) {
 }
 
 /** Todos los tokens de una categoría, agrupados, con su valor en claro y oscuro. */
-export function ColorCategory({ category, notes = {} }: { category: Category; notes?: Record<string, ReactNode> }) {
+export function ColorCategory({
+  category,
+  groups: only,
+  notes = {},
+}: {
+  category: Category;
+  /** Si se indica, solo muestra esos grupos (p. ej. `effect` sin los ingredientes de `shadow-*`). */
+  groups?: string[];
+  notes?: Record<string, ReactNode>;
+}) {
   const groups = new Map<string, SemanticToken[]>();
-  for (const t of model.tokens.filter((t) => t.category === category)) {
+  for (const t of model.tokens.filter((t) => t.category === category && (!only || only.includes(t.group)))) {
     groups.set(t.group, [...(groups.get(t.group) ?? []), t]);
   }
   return (

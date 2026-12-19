@@ -15,9 +15,14 @@ describe("parser de theme.css", () => {
     expect(model.tokens.length).toBeGreaterThan(100);
   });
 
-  it("cada token tiene valor en ambos modos y su clase de Tailwind (salvo sombras)", () => {
-    const sinClase = model.tokens.filter((t) => !t.name.startsWith("effect-shadow") && t.classes.length === 0);
-    expect(sinClase.map((t) => t.name)).toEqual([]);
+  it("todo token semántico se consume por una clase, directa o indirecta", () => {
+    // Directa: tiene su propia clase (`bg-surface`). Indirecta: es un ingrediente de otra variable
+    // de @theme (p. ej. `--effect-shadow-*` dentro de `--shadow-md`, que se usa con `shadow-md`).
+    const themeValues = [...Object.values(model.raw.theme), ...Object.values(model.raw.inline)];
+    const sinConsumo = model.tokens.filter(
+      (t) => t.classes.length === 0 && !themeValues.some((v) => v.includes(`var(${t.cssVar})`)),
+    );
+    expect(sinConsumo.map((t) => t.name), "Un token sin clase ni uso dentro de @theme no se puede aplicar").toEqual([]);
   });
 
   it("los dos modos definen exactamente los mismos tokens", () => {
