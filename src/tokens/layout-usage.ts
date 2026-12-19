@@ -15,9 +15,14 @@ export const LAYOUT_USAGE: Record<string, string> = {
   sidebar: "Columna lateral del marco de la aplicación",
   "sidebar-wide":
     "Columna lateral cuyo contenido no cabe en sidebar sin truncarse ni partirse en dos líneas (etiquetas largas, filtros, campos de formulario). Por defecto, sidebar",
-  "overlay-xs": "Popovers y menús amplios",
-  "overlay-sm": "Sheets (paneles laterales)",
-  "overlay-md": "Toasts",
-  "overlay-lg": "Modales y diálogos",
-  "overlay-max-height": "Alto máximo de cualquier overlay",
+  "overlay-xs":
+    "Overlay anclado al elemento que lo abre, con contenido breve: opciones, acciones o un dato. No bloquea la página. Ej.: popover, menú",
+  "overlay-sm":
+    "Panel pegado a un borde de la pantalla para consultar o editar algo sin salir de la página. Ej.: sheet",
+  "overlay-md":
+    "Aviso temporal que no bloquea la página ni exige respuesta, y se cierra solo o con una acción. Ej.: toast",
+  "overlay-lg":
+    "Overlay centrado que bloquea la página hasta que se toma una decisión o se termina una tarea. Ej.: modal, diálogo",
+  "overlay-max-height":
+    "Alto máximo de cualquier overlay; si el contenido lo supera, el desplazamiento ocurre dentro del overlay",
 };

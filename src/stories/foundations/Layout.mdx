@@ -41,3 +41,18 @@ La variable CSS y el paso de la escala de cada ancho están en [Equivalences](?p
 2. `w-sidebar-wide` solo se usa cuando el contenido de la columna no cabe en `w-sidebar` sin truncarse ni partirse en dos líneas: etiquetas largas, filtros o campos de formulario.
 3. Una pantalla usa un solo ancho de columna lateral; no se mezclan `w-sidebar` y `w-sidebar-wide` en la misma vista.
 4. Si el contenido tampoco cabe en `w-sidebar-wide`, no se crea un ancho nuevo: se revisa el contenido (abreviar, agrupar) o se pasa a un overlay.
+
+## Reglas de los overlays
+
+La talla de un overlay la decide su comportamiento, no el nombre del componente:
+
+| Si el overlay… | Talla | Ej. |
+| --- | --- | --- |
+| Está anclado al elemento que lo abre y muestra contenido breve | `w-overlay-xs` | Popover, menú |
+| Está pegado a un borde de la pantalla y permite consultar o editar sin salir de la página | `w-overlay-sm` | Sheet |
+| Es un aviso temporal que no bloquea la página ni exige respuesta | `w-overlay-md` | Toast |
+| Está centrado y bloquea la página hasta que se decide o se termina una tarea | `w-overlay-lg` | Modal, diálogo |
+
+1. Todo overlay usa `max-h-overlay`; si el contenido lo supera, el desplazamiento ocurre dentro del overlay, nunca en la página.
+2. Un componente nuevo toma la talla de la fila cuyo comportamiento comparte, aunque no aparezca en la columna de ejemplos.
+3. Si el contenido no cabe en su talla, primero se revisa el contenido; si aun así hace falta, se añade una talla nueva (`overlay-xl`), no una variante del componente.

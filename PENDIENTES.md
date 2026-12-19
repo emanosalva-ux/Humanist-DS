@@ -43,11 +43,11 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
       partirse en dos líneas. Reglas en Foundations/Layout ("Reglas de las
       columnas") y texto en `src/tokens/layout-usage.ts`. Texto mío: pendiente
       de tu revisión. · 19-12-2026
-- [ ] **Reglas de las tallas de overlay:** escribir el criterio que decide la
-      talla (`overlay-xs…lg`) por contenido y comportamiento (cantidad de
-      contenido, si bloquea la página, si es transitorio), no una lista de qué
-      componente usa cuál. Hoy `layout-usage.ts` las describe por tipo de
-      componente.
+- [x] **Reglas de las tallas de overlay:** la talla (`overlay-xs…lg`) se decide
+      por comportamiento (anclado, pegado a un borde, aviso temporal, centrado y
+      bloqueante), con componentes solo como ejemplo. Tabla en Foundations/Layout
+      ("Reglas de los overlays") y textos en `layout-usage.ts`. Texto mío:
+      pendiente de tu revisión. · 19-12-2026
 - [ ] **Anchos propios de componentes:** decidir en la fase de componentes qué
       anchos propios (Card/Panel 312, Tooltip 280…) se tokenizan.
 
