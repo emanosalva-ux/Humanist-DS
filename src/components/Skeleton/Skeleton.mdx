@@ -1,0 +1,59 @@
+import { Meta, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import * as SkeletonStories from "./Skeleton.stories";
+
+<Meta of={SkeletonStories} />
+
+# Skeleton
+
+## Overview
+
+Bloque que ocupa el lugar de un contenido que aún no ha llegado y reproduce su forma. Una franja de brillo lo recorre mientras carga.
+
+<Canvas of={SkeletonStories.Card} />
+
+Solo usa semantic tokens: `background-loading` para la base y `background-loading-highlight` para la franja, que siempre es más clara que la base. Por eso funciona en claro y en oscuro sin código propio.
+
+## Usage
+
+- **Cuándo:** cargas de más de ~300 ms en las que se conoce la forma del contenido (tarjetas, listas, tablas, perfiles). Si la forma no se conoce o la acción es puntual (enviar un formulario), se usa un indicador de progreso, no un skeleton.
+- **Forma:** el skeleton copia la estructura del contenido final: mismo número de líneas aproximado, mismos tamaños y la última línea más corta. Al llegar el contenido no debe haber saltos de layout.
+- **Formas y radio:**
+  - `text`: una línea de texto. Alto `h-4` (el de `text-base`) y `rounded-xs`. Una línea secundaria se baja a `h-3`.
+  - `rect`: imagen, gráfico, tarjeta o control. `rounded-sm`, como los controles. El tamaño va en `className`.
+  - `circle`: avatar o icono. `rounded-full`; basta con un `size-*`.
+- **Tamaño:** con las clases de Humanist (`h-*`, `size-*`, fracciones `w-1/2` y anchos de layout `max-w-overlay-*`). No hay props de ancho y alto: así el tamaño sale de la escala.
+- **Fondo:** va sobre `page-1`, `surface` o `raised`. Sin texto encima.
+- **Agrupación:** los bloques de una misma zona van dentro de un `SkeletonGroup`.
+
+<Canvas of={SkeletonStories.List} />
+
+### Motion
+
+- Un barrido dura 1600 ms con `ease-in-out`, en bucle. Es un bucle de carga, no una transición: por eso no usa la escala `duration-*` ni `ease-out`/`ease-in`.
+- Todos los bloques de la página barren sincronizados: cada uno se desfasa según el reloj de la página, aunque se monte más tarde.
+- Con `prefers-reduced-motion` no hay franja: el bloque queda estático con el color base.
+
+## Props
+
+### Skeleton
+
+<ArgTypes of={SkeletonStories} />
+
+Acepta además los atributos de un `<span>`.
+
+### SkeletonGroup
+
+| Prop | Tipo | Por defecto | Descripción |
+|---|---|---|---|
+| `label` | `string` | `"Cargando…"` | Texto que anuncia el lector de pantalla. Concreto si se puede: "Cargando mensajes". |
+| `children` | `ReactNode` | | Los bloques `Skeleton` y su maquetación. |
+
+Acepta además los atributos de un `<div>`.
+
+## Accessibility
+
+- Cada `Skeleton` es decorativo (`aria-hidden="true"`): el lector de pantalla no recorre bloques vacíos.
+- `SkeletonGroup` es una región `role="status"` con un texto oculto: la carga se anuncia una sola vez, de forma no intrusiva.
+- `SkeletonGroup` **no** lleva `aria-busy`. En una región viva, `aria-busy="true"` hace que el lector espere y silencia el aviso. Si hace falta `aria-busy`, va en la zona que recibe el contenido final, y se quita al terminar.
+- Cuando llega el contenido, el `SkeletonGroup` se desmonta y el contenido ocupa su lugar sin mover el foco.
+- La franja no transmite información, así que no se mide su contraste. Con movimiento reducido desaparece (WCAG 2.3.3).

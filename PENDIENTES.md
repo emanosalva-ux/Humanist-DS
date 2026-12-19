@@ -14,8 +14,4 @@ cambio en el mensaje del commit: el historial queda en git.
 
 ## 2. Componentes
 
-- [ ] **Sección Components en Storybook:** crearla cuando exista el primer
-      componente (Overview, Usage, Props y Accessibility por componente).
-- [ ] **Activar `a11y.test: "error"`** en Storybook cuando haya componentes.
 - [ ] **Chart:** implementar los patrones de las series `chart-primary-1…6`.
-- [ ] **Skeleton:** implementar el gradiente `Skeleton Loading`.

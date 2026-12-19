@@ -654,7 +654,7 @@
   --background-overlay:   color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-60), transparent);
 
   /* · Carga (contenido que aún no ha llegado). El brillo siempre más claro que la base. */
-  --background-loading:            var(--palette-neutral-850);
+  --background-loading:            var(--palette-neutral-800);
   --background-loading-highlight:  var(--palette-neutral-700);
 
   /* · Acentos (badges, tags, avatares…) */
@@ -1282,5 +1282,6 @@
 
    7.5 FUERA DE ESTE ARCHIVO
          Patrones de gráficos (chart/pattern/*) y el gradiente de skeleton
-         son estilos de componente: se implementan en cada componente.
+         son estilos de componente: se implementan en cada componente. El
+         skeleton está en src/components/Skeleton y usa background-loading*.
    ======================================================================== */
