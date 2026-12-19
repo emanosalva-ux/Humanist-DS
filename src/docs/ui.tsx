@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 
-/** Aviso destacado (usa tokens de feedback info). */
+/** Aviso destacado: superficie neutra con una barra de acento a la izquierda. */
 export function Callout({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="sb-unstyled my-4 rounded-md border border-feedback-success bg-feedback-info p-4 text-sm text-default">
+    <aside className="sb-unstyled my-4 rounded-md border border-l-4 border-default border-l-accent-primary bg-surface px-4 py-3 text-sm text-default">
       <p className="mb-1 font-bold text-heading">{title}</p>
       <div className="space-y-2">{children}</div>
-    </div>
+    </aside>
   );
 }
 
