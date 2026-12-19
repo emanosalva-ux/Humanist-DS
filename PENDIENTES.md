@@ -59,7 +59,7 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
       `action-base-solid`) a neutral-200 (5.09:1), el color que se probó en
       Figma (#C4C7CC). Ya no quedan fallos de contraste conocidos. · 19-12-2026
 - [x] **Fondos de `foreground-on-color-*`:** van sobre colores sólidos o
-      saturados (`action-base-solid`); documentado en Foundations/Colores.
+      saturados (`action-base-solid`); documentado en Foundations/Colors.
       · 18-12-2026
 
 ---
@@ -96,7 +96,7 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
 - [x] **Duraciones:** se quedan como clases `duration-*` de Tailwind (confirmado).
       · 18-12-2026
 - [x] **Text styles:** no hacen falta tokens nuevos; se componen con `text-*` +
-      `font-*` y están en Foundations/Tipografía.
+      `font-*` y están en Foundations/Typography.
       · 18-12-2026
 - [x] **Guías de diseño pasadas a Storybook, con nombres de código.** Storybook
       es la única fuente: no hay copia en Markdown. Los `.md` originales (en otro

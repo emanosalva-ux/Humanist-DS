@@ -30,21 +30,21 @@ function buildRows(): Row[] {
   }
   for (const t of model.text) {
     rows.push({
-      section: "Tipografía",
+      section: "Typography",
       cssVar: `--text-${t.name}`,
       classes: [`text-${t.name}`],
       light: `${px(t.size)} / ${px(t.lineHeight)}${t.mobile ? ` → Mobile ${px(t.mobile.size ?? t.size)} / ${px(t.mobile.lineHeight ?? t.lineHeight)}` : ""}`,
     });
   }
   for (const w of model.weights) {
-    rows.push({ section: "Tipografía", cssVar: `--font-weight-${w.name}`, classes: [`font-${w.name}`], light: w.mobile ? `${w.value} → Mobile ${w.mobile}` : w.value });
+    rows.push({ section: "Typography", cssVar: `--font-weight-${w.name}`, classes: [`font-${w.name}`], light: w.mobile ? `${w.value} → Mobile ${w.mobile}` : w.value });
   }
-  for (const r of model.radii) rows.push({ section: "Radios", cssVar: `--radius-${r.name}`, classes: [`rounded-${r.name}`], light: px(r.value) });
+  for (const r of model.radii) rows.push({ section: "Radius", cssVar: `--radius-${r.name}`, classes: [`rounded-${r.name}`], light: px(r.value) });
   for (const s of model.spacing.filter((x) => x.name !== "0"))
-    rows.push({ section: "Espaciado", cssVar: `--spacing-${s.name}`, classes: [`p-${s.name.replace("_", ".")}`, `w-${s.name.replace("_", ".")}`, `size-${s.name.replace("_", ".")}`], light: px(s.value) });
-  for (const s of model.shadows) rows.push({ section: "Sombras", cssVar: `--shadow-${s.name}`, classes: [`shadow-${s.name}`], light: resolve(s.value) });
+    rows.push({ section: "Spacing", cssVar: `--spacing-${s.name}`, classes: [`p-${s.name.replace("_", ".")}`, `w-${s.name.replace("_", ".")}`, `size-${s.name.replace("_", ".")}`], light: px(s.value) });
+  for (const s of model.shadows) rows.push({ section: "Shadows", cssVar: `--shadow-${s.name}`, classes: [`shadow-${s.name}`], light: resolve(s.value) });
   for (const e of model.ease) rows.push({ section: "Motion", cssVar: `--ease-${e.name}`, classes: [`ease-${e.name}`], light: e.value });
-  for (const o of model.opacity) rows.push({ section: "Opacidad", cssVar: `--opacity-${o.name}`, classes: [`opacity-${o.name}`], light: o.value });
+  for (const o of model.opacity) rows.push({ section: "Opacity", cssVar: `--opacity-${o.name}`, classes: [`opacity-${o.name}`], light: o.value });
   for (const c of model.containers) {
     rows.push({
       section: "Layout",
@@ -141,8 +141,8 @@ export function TailwindReference() {
   );
   return (
     <div className="sb-unstyled">
-      <Block title="Grosor de borde" head={["Valor", "Paso de la escala", "Clase Tailwind"]} rows={border} />
-      <Block title="Duraciones" head={["Valor", "Escala", "Clase Tailwind"]} rows={duration} />
+      <Block title="Border" head={["Valor", "Paso de la escala", "Clase Tailwind"]} rows={border} />
+      <Block title="Duration" head={["Valor", "Escala", "Clase Tailwind"]} rows={duration} />
     </div>
   );
 }

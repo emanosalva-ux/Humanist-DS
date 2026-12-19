@@ -21,7 +21,7 @@ function Utilities() {
 }
 
 const meta = {
-  title: "Foundations/Verificación de utilidades",
+  title: "Reference/Utilities check",
   component: Utilities,
   tags: ["!autodocs"],
 } satisfies Meta<typeof Utilities>;

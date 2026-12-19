@@ -1,0 +1,25 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Border" />
+
+# Border
+
+Los grosores de borde son los de Tailwind y siguen la escala de diseño. El color del borde
+viene de los tokens `border-*` (ver [Colors](?path=/docs/foundations-colors--docs)); el redondeo
+de las esquinas, de [Radius](?path=/docs/foundations-radius--docs).
+
+| Valor | Clase | Paso de la escala |
+|---|---|---|
+| 1 px | `border` | `scale-1` |
+| 2 px | `border-2` | `scale-2` |
+| 4 px | `border-4` | `scale-4` |
+| 8 px | `border-8` | `scale-8` |
+
+Son los grosores de Tailwind y siguen la escala de diseño. Tailwind los fija como valores literales, así que
+aquí no hay variable ni test: la tabla es la referencia. No uses grosores con valores fijos en px (`border-[3px]`).
+
+## Reglas de uso
+
+- `border` (1 px) es el grosor por defecto de contornos y divisores.
+- Los grosores mayores (`border-2`, `border-4`, `border-8`) son para casos puntuales y deben estar justificados por el componente.
+- Un divisor es un borde de un solo lado (`border-t`, `border-b`), no un elemento aparte.

@@ -8,10 +8,16 @@ const config: StorybookConfig = {
   storySorts: [
     {
       order: [
+        "Getting started",
+        ["Introduction", "Installation", "Quick start", "Language"],
         "Foundations",
-        ["Introducción", "Paleta", "Escala", "Colores", "Opacidad", "Tipografía", "Radios", "Sombras", "Espaciado", "Layout", "Motion", "Accesibilidad", "Iconografía", "Equivalencias", "Verificación de utilidades"],
-        "Guías",
-        ["Nomenclatura", "Contenido y tono", "Hotkeys"],
+        ["Colors", "Typography", "Spacing", "Layout", "Border", "Radius", "Shadows", "Motion", "Opacity", "Iconography", "Accessibility"],
+        "Tokens",
+        ["Overview", "Palette", "Scale", "Naming", "Equivalences"],
+        "Guides",
+        ["Writing", "Hotkeys", "How to add a token", "Dark mode"],
+        "Reference",
+        ["Glossary", "Utilities check", "Changelog"],
       ],
     },
   ],

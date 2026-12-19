@@ -1,9 +1,9 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { RadiiScale } from "../../docs/Scales";
 
-<Meta title="Foundations/Radios" />
+<Meta title="Foundations/Radius" />
 
-# Radios
+# Radius
 
 Mismos nombres que Tailwind, con los valores de Humanist (`rounded-lg` = 16 px). Cada radio apunta a un paso de la
 escala. `rounded-full` es una píldora o un círculo (no un `100%`, que en un rectángulo da una elipse).
@@ -15,17 +15,5 @@ escala. `rounded-full` es una píldora o un círculo (no un `100%`, que en un re
 
 - Campos y botones usan `rounded-sm`; contenedores como menús y la tarjeta principal del UI Shell usan `rounded-md`.
 - Elementos circulares (radio button, avatar, marcadores) usan `rounded-full`.
-- El anillo de foco usa el radio del elemento + 4 px (ver Foundations/Accesibilidad).
+- El anillo de foco usa el radio del elemento + 4 px (ver Foundations/Accessibility).
 - Nunca radios con valores fijos en px.
-
-## Grosores de borde
-
-| Valor | Clase | Paso de la escala |
-|---|---|---|
-| 1 px | `border` | `scale-1` |
-| 2 px | `border-2` | `scale-2` |
-| 4 px | `border-4` | `scale-4` |
-| 8 px | `border-8` | `scale-8` |
-
-Son los grosores de Tailwind y siguen la escala de diseño. Tailwind los fija como valores literales, así que
-aquí no hay variable ni test: la tabla es la referencia. No uses grosores con valores fijos en px (`border-[3px]`).
