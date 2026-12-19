@@ -1,9 +1,20 @@
 {
   "name": "humanist-ds",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
-  "description": "Humanist Design System: tokens (theme.css) y documentación en Storybook.",
+  "description": "Humanist Design System: tokens (theme.css) para Tailwind v4 y documentación en Storybook.",
+  "files": [
+    "src/styles"
+  ],
+  "exports": {
+    ".": "./src/styles/index.css",
+    "./index.css": "./src/styles/index.css",
+    "./theme.css": "./src/styles/theme.css",
+    "./fonts.css": "./src/styles/fonts.css",
+    "./package.json": "./package.json"
+  },
+  "style": "./src/styles/index.css",
   "engines": {
     "node": ">=22.12"
   },
@@ -15,8 +26,13 @@
     "test:stories": "vitest run --project storybook",
     "typecheck": "tsc --noEmit"
   },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.1.0"
+  },
   "devDependencies": {
-    "@fontsource-variable/manrope": "^5.3.2",
     "@storybook/addon-a11y": "^11.0.7",
     "@storybook/addon-docs": "^11.0.7",
     "@storybook/addon-themes": "^11.0.7",

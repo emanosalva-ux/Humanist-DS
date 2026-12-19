@@ -19,7 +19,7 @@
    el código, que mantiene su monoespaciada. */
 .sbdocs.sbdocs-wrapper,
 .sbdocs :not(code, pre, pre *, code *) {
-  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 .sbdocs h2 { font-weight: 700; }
 

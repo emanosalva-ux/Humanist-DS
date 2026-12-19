@@ -7,12 +7,7 @@ cambio en el mensaje del commit: el historial queda en git.
 
 ---
 
-## 1. Distribución
-
-- [ ] **Distribución de los tokens:** hoy no es un paquete de npm (`private: true`);
-      Installation lo dice. Decidir cómo se consume en una app.
-
-## 2. Componentes
+## Componentes
 
 - [ ] **Chart:** implementar los patrones de las series `chart-primary-1…6`.
 - [ ] **Skeleton:** construir `Skeleton`, `SkeletonText`, `SkeletonGroup` y

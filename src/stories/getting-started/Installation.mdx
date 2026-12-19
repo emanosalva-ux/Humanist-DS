@@ -28,22 +28,52 @@ La versión publicada está en GitHub Pages y se actualiza con cada push a `main
 
 ## Usar los tokens en una aplicación
 
-Los tokens son CSS de Tailwind v4 (CSS-first). El punto de entrada es `src/styles/index.css`, que importa, en este orden,
-Tailwind, la fuente y los tokens:
+Humanist DS no se publica en npm: se instala desde GitHub, fijando una versión con su tag. Los tokens son CSS de Tailwind v4 (CSS-first), así que la app necesita Tailwind v4.
+
+### 1. Instalar
+
+```bash
+npm install github:emanosalva-ux/Humanist-DS#v0.1.0
+npm install tailwindcss @tailwindcss/vite
+```
+
+El `#v0.1.0` es la versión. Sin él se instala lo último de `main`, que puede cambiar sin aviso: fija siempre un tag.
+
+La fuente (Manrope) llega como dependencia de Humanist DS; no hace falta instalarla aparte.
+
+### 2. Importar
+
+En el CSS de entrada de la app:
+
+```css
+@import "humanist-ds";
+```
+
+Equivale a importar, en este orden, Tailwind, la fuente y los tokens. Si la app necesita controlar el orden o prescindir de la fuente, se importan por separado:
 
 ```css
 @import "tailwindcss";
-@import "./fonts.css";
-@import "./theme.css";
+@import "humanist-ds/fonts.css";
+@import "humanist-ds/theme.css";
 ```
 
-1. **Tailwind v4.** Instala `tailwindcss` y su integración con tu empaquetador (por ejemplo `@tailwindcss/vite`).
-2. **Fuente.** Instala `@fontsource-variable/manrope`. `fonts.css` apunta a los archivos de ese paquete; ajusta la ruta si tu proyecto no tiene la misma estructura.
-3. **Tokens.** Importa `theme.css` después de Tailwind. Desde ahí funcionan clases como `bg-surface`, `text-heading` o `p-4`.
-4. **Modo.** Pon `data-theme="light"` o `data-theme="dark"` en `<html>`. Ver [Colors](?path=/docs/foundations-colors--docs).
+Desde ahí funcionan clases como `bg-surface`, `text-heading` o `p-4`. Las clases de la paleta por defecto de Tailwind (`bg-red-500`…) no existen: solo las de Humanist.
 
-<Callout title="Todavía no es un paquete">
-  <p>Humanist DS aún no se publica como paquete de npm: hoy se consume copiando o enlazando estos archivos. Cómo se distribuye es una decisión pendiente.</p>
+### 3. Modo
+
+Pon `data-theme="light"` o `data-theme="dark"` en `<html>`. Ver [Colors](?path=/docs/foundations-colors--docs).
+
+### Actualizar
+
+1. Lee en el [Changelog](?path=/docs/reference-changelog--docs) qué cambia entre tu versión y la nueva. Un cambio de versión *major* puede obligarte a cambiar código.
+2. Cambia el tag:
+
+```bash
+npm install github:emanosalva-ux/Humanist-DS#v0.2.0
+```
+
+<Callout title="Por qué GitHub y no npm">
+  <p>Instalar desde un tag da versiones sin tener que publicar un paquete. Cada app decide cuándo actualizar, y el Changelog dice qué cambia en cada versión.</p>
 </Callout>
 
 Siguiente paso: el [Quick start](?path=/docs/getting-started-quick-start--docs).

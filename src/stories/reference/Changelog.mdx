@@ -6,8 +6,23 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 Los cambios relevantes del sistema, de lo más reciente a lo más antiguo. El detalle completo está en el historial de git.
 
-## 19 de diciembre de 2026
+## Versiones
 
+Cada versión es un tag de git (`v0.1.0`) y se instala con él (ver [Installation](?path=/docs/getting-started-installation--docs)). El número sigue [SemVer](https://semver.org/lang/es/), leído desde quien usa los tokens:
+
+| Cambio | Versión | Ejemplos |
+|---|---|---|
+| La app tiene que cambiar código | *major* (`1.0.0` → `2.0.0`) | Renombrar o quitar un token o una clase; cambiar cómo se activa el modo; subir la versión mínima de Tailwind |
+| Algo nuevo que no rompe nada | *minor* (`1.0.0` → `1.1.0`) | Un token, un paso de escala o una guía nuevos |
+| El mismo rol con otro valor | *patch* (`1.0.0` → `1.0.1`) | Ajustar un tono por contraste; corregir la documentación |
+
+Mientras la versión empiece por `0.`, el sistema aún se está definiendo: un cambio que rompe sube el *minor* (`0.1.0` → `0.2.0`). Cada versión explica aquí qué hay que cambiar en la app.
+
+## 0.1.0 · 19 de diciembre de 2026
+
+Primera versión instalable.
+
+- **Distribución:** se instala desde GitHub con el tag de la versión (`npm install github:emanosalva-ux/Humanist-DS#v0.1.0`) y se importa con `@import "humanist-ds"`. La fuente llega como dependencia y `--font-sans` pasa a `"Manrope Variable"`.
 - **Carga:** `background-loading` y `background-loading-highlight`, el rol de los estados de carga (base y franja de brillo, más clara en ambos modos).
 - **Skeleton loading:** guía con las reglas de uso, comportamiento (retardo de 300 ms, mínimo visible de 500 ms), forma, motion y accesibilidad, y la especificación para construir el componente. El componente se construirá en la fase de componentes.
 - **Tests de accesibilidad de las stories** en modo `error`.

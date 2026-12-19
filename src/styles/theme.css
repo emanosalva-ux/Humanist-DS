@@ -1056,7 +1056,7 @@
      Es la fuente por defecto del documento. La carga de Manrope va en la app
      (en este repo: src/styles/fonts.css, fuente variable 200–800), no aquí.
      ---------------------------------------------------------------------- */
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
 
   /* -------------------------------------------------------------------------
      5.2 Tamaños de texto → text-xs … text-lg
