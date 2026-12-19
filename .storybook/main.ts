@@ -9,7 +9,7 @@ const config: StorybookConfig = {
     {
       order: [
         "Foundations",
-        ["Introducción", "Paleta", "Escala", "Colores", "Opacidad", "Tipografía", "Tipografía Mobile", "Radios", "Sombras", "Espaciado", "Layout", "Motion", "Accesibilidad", "Iconografía", "Equivalencias", "Verificación de utilidades"],
+        ["Introducción", "Paleta", "Escala", "Colores", "Opacidad", "Tipografía", "Radios", "Sombras", "Espaciado", "Layout", "Motion", "Accesibilidad", "Iconografía", "Equivalencias", "Verificación de utilidades"],
         "Guías",
         ["Nomenclatura", "Contenido y tono", "Hotkeys"],
       ],
