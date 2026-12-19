@@ -555,7 +555,7 @@
   /* · Sobre fondos de color */
   --foreground-on-color-default:    var(--palette-neutral-10);
   --foreground-on-color-secondary:  var(--palette-neutral-100);
-  --foreground-on-color-caption:    var(--palette-neutral-300);
+  --foreground-on-color-caption:    var(--palette-neutral-200);
 
   /* -------------------------------------------------------------------------
      2.3 Border
@@ -741,7 +741,7 @@
   /* · Sobre fondos de color */
   --foreground-on-color-default:    var(--palette-neutral-10);
   --foreground-on-color-secondary:  var(--palette-neutral-100);
-  --foreground-on-color-caption:    var(--palette-neutral-300);
+  --foreground-on-color-caption:    var(--palette-neutral-200);
 
   /* -------------------------------------------------------------------------
      3.3 Border

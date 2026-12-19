@@ -49,10 +49,9 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
 - [x] **`page-2`:** solo lleva `foreground-action-default` y
       `foreground-action-primary-hover`; el resto del texto se mide sobre
       `page-1`, `surface` y `raised`. · 19-12-2026
-- [ ] **Fallo conocido por decidir** (registrado como `known` en
-      `contrast-pairs.ts`; el test avisa cuando se arregle):
-      - `foreground-on-color-caption` (neutral-300) sobre `action-base-solid`
-        3.77:1 en ambos modos (`on-color-*` no cambia entre modos).
+- [x] **`foreground-on-color-caption`:** pasó de neutral-300 (3.77:1 sobre
+      `action-base-solid`) a neutral-200 (5.09:1), el color que se probó en
+      Figma (#C4C7CC). Ya no quedan fallos de contraste conocidos. · 19-12-2026
 - [x] **Fondos de `foreground-on-color-*`:** van sobre colores sólidos o
       saturados (`action-base-solid`); documentado en Foundations/Colores.
       · 18-12-2026

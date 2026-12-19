@@ -132,10 +132,6 @@ const known = (fg: string, bg: string, reasons: Partial<Record<Mode, string>>, o
   pair.known = reasons;
 };
 
-known("foreground-on-color-caption", "background-action-base-solid", {
-  light: "neutral-300 sobre primary-600 da 3.77:1; on-color no cambia entre modos.",
-  dark: "neutral-300 sobre primary-600 da 3.77:1; on-color no cambia entre modos.",
-});
 
 export const PAIRS: readonly Pair[] = pairs;
 
