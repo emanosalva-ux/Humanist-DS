@@ -1,34 +1,111 @@
-import { describe, expect, it } from "vitest";
-import { compile } from "@tailwindcss/node";
 import { fileURLToPath } from "node:url";
-import { dimensionSizes, spaceLevels } from "./scales";
+import { compile } from "@tailwindcss/node";
+import { describe, expect, it } from "vitest";
+import { model, themeSource } from "./load-theme.node";
+import { BORDER_WIDTHS, scaleSteps, SPACING_PX, spacingSteps, twSuffix } from "./scales";
+import { resolveScale, scaleStep } from "./parse-theme";
 
 const STYLES = fileURLToPath(new URL("../styles/", import.meta.url));
-const at = (steps: ReturnType<typeof spaceLevels>, n: number) => steps[n - 1]!.px;
 
-describe("escalas de Figma (valores leídos del archivo)", () => {
-  const space = spaceLevels();
-  const dim = dimensionSizes();
-  it("space/level-N", () => {
-    expect(space).toHaveLength(85);
-    expect([1, 2, 6, 7, 8, 11, 12, 13, 15, 85].map((n) => at(space, n))).toEqual([4, 8, 24, 32, 36, 48, 56, 64, 80, 640]);
+describe("escala primitiva", () => {
+  const steps = scaleSteps();
+  it("tiene 187 pasos, de 1 a 1440", () => {
+    expect(steps).toHaveLength(187);
+    expect([steps[0], steps[1], steps[12], steps[13], steps.at(-1)]).toEqual([1, 2, 48, 56, 1440]);
   });
-  it("dimension/size-N", () => {
-    expect(dim).toHaveLength(187);
-    const v = (n: number) => at(dim, n);
-    expect([1, 2, 3, 6, 8, 9, 13, 14, 43, 46, 97, 111, 135, 187].map(v)).toEqual([1, 2, 4, 16, 24, 32, 48, 56, 288, 312, 720, 832, 1024, 1440]);
+  it("theme.css declara cada paso, más scale-0 y scale-full, y nada más", () => {
+    expect(Object.keys(model.scale).sort()).toEqual(["0", ...steps.map(String), "full"].sort());
+  });
+  it("el nombre es el valor en px (1 y 2 en px; el resto en rem)", () => {
+    for (const px of steps) {
+      const v = model.scale[String(px)];
+      expect(v, `scale-${px}`).toBe(px <= 2 ? `${px}px` : `${Number((px / 16).toFixed(4))}rem`);
+    }
+    expect(model.scale["full"]).toBe("9999px");
+  });
+  it("la opacidad primitiva va de 0 a 100 en pasos de 5", () => {
+    expect(Object.keys(model.alpha).map(Number)).toEqual(Array.from({ length: 21 }, (_, i) => i * 5));
   });
 });
 
-describe("las escalas existen en Tailwind (no se crearon tokens nuevos)", () => {
-  it("cada clase `w-*` y `p-*` se genera con el tema de Humanist", async () => {
-    const steps = [...spaceLevels(), ...dimensionSizes()];
-    const suffixes = [...new Set(steps.map((s) => s.cls))];
+describe("las medidas semánticas referencian la escala", () => {
+  const exists = (value: string) => {
+    const step = scaleStep(value);
+    expect(step, `${value} debe ser var(--scale-N)`).toBeDefined();
+    expect(model.scale[step!], `scale-${step} no existe`).toBeDefined();
+  };
+
+  it("espaciado: solo los pasos de la lista, cada uno apuntando a su paso", () => {
+    const got = model.spacing.map((s) => s.name).filter((n) => n !== "0");
+    expect(got).toEqual(spacingSteps().map((s) => s.cls.replace(".", "_")));
+    for (const s of model.spacing) {
+      exists(s.value);
+      if (s.name === "0") continue;
+      const px = SPACING_PX[spacingSteps().findIndex((x) => x.cls.replace(".", "_") === s.name)];
+      expect(scaleStep(s.value), s.name).toBe(String(px));
+    }
+  });
+
+  it("radios", () => {
+    for (const r of model.radii) exists(r.value);
+    expect(scaleStep(model.radii.find((r) => r.name === "full")!.value)).toBe("full");
+  });
+
+  it("layout (salvo el fluido)", () => {
+    for (const c of model.containers.filter((x) => x.value !== "100%")) exists(c.value);
+  });
+
+  it("sombras: toda medida es 0 o un paso de la escala", () => {
+    const allowed = /var\(--scale-\w+\)|calc\(var\(--scale-\w+\) \* -1\)|var\(--effect-shadow-\w+\)|,|\s|\b0\b/g;
+    for (const s of model.shadows) {
+      expect(s.value.replace(allowed, ""), `shadow-${s.name}`).toBe("");
+      for (const m of s.value.matchAll(/var\(--scale-(\w+)\)/g)) expect(model.scale[m[1]!], `scale-${m[1]}`).toBeDefined();
+    }
+  });
+
+  it("la opacidad se define con pasos de --alpha-N, sin porcentajes sueltos", () => {
+    expect(themeSource).not.toMatch(/color-mix\([^)]*\s\d+%\s*,\s*transparent/);
+    expect(model.opacity.find((o) => o.name === "disabled")!.value).toBe("var(--alpha-35)");
+  });
+
+  it("los anchos de borde de Tailwind coinciden con pasos de la escala", () => {
+    for (const b of BORDER_WIDTHS) expect(model.scale[String(b.px)], b.cls).toBeDefined();
+  });
+
+  it("resolveScale muestra el valor real", () => {
+    expect(resolveScale("0 var(--scale-4) var(--scale-8) calc(var(--scale-2) * -1)", model.scale)).toBe("0 4px 8px -2px");
+  });
+});
+
+describe("el espaciado cierra la cuadrícula en Tailwind", () => {
+  const build = async (candidates: string[]) => {
     const compiler = await compile(`@import "tailwindcss";\n@import "./theme.css";`, { base: STYLES, onDependency: () => {} });
-    const out = compiler.build(suffixes.flatMap((s) => [`w-${s}`, `p-${s}`]));
-    const esc = (c: string) => c.replace(/\./g, "\\.");
-    const missing = suffixes.filter((s) => !out.includes(`.w-${esc(s)}`) || !out.includes(`.p-${esc(s)}`));
+    return compiler.build(candidates);
+  };
+  const esc = (c: string) => c.replace(/\./g, "\\.");
+
+  it("las clases de la lista se generan en p, w, h, size y gap", async () => {
+    const sufijos = ["0", ...SPACING_PX.map(twSuffix)];
+    const out = await build(sufijos.flatMap((s) => [`p-${s}`, `w-${s}`, `h-${s}`, `size-${s}`, `gap-${s}`, `-mt-${s}`]));
+    const missing = sufijos.filter((s) => !["p", "w", "h", "size", "gap"].every((u) => out.includes(`.${u}-${esc(s)} `)));
     expect(missing).toEqual([]);
-    expect(out).toContain("--spacing");
+  });
+
+  it("las clases fuera de la lista no se generan", async () => {
+    const out = await build(["p-1.5", "p-7", "w-28", "w-32", "h-100", "gap-2.5", "size-13"]);
+    for (const c of [".p-1\\.5", ".p-7", ".w-28", ".w-32", ".h-100", ".gap-2\\.5", ".size-13"]) {
+      expect(out, `no debería existir ${c}`).not.toContain(c + " ");
+    }
+  });
+
+  // Nota: Tailwind genera p-px, w-px y h-px por su cuenta (1px); no salen del tema.
+
+  it("el valor arbitrario sigue funcionando (vía de escape)", async () => {
+    expect(await build(["p-[6px]"])).toContain(".p-\\[6px\\]");
+  });
+
+  it("rounded-full usa scale-full y no 100%", async () => {
+    const out = await build(["rounded-full"]);
+    expect(out).toContain("var(--radius-full)");
   });
 });

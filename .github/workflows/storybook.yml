@@ -33,8 +33,6 @@ jobs:
 
       - name: Tests de tokens y contraste
         run: npm test
-        env:
-          STRICT_FIGMA_MAP: "1"
 
       - name: Build de Storybook
         run: npm run build-storybook

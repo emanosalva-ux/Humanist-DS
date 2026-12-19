@@ -30,7 +30,7 @@ function Preview({ token }: { token: SemanticToken }) {
 
   if (token.category === "foreground") {
     return (
-      <div className="flex items-center justify-center rounded-sm border border-caption bg-page-1 text-md font-bold" style={{ ...box, color: v }}>
+      <div className="flex items-center justify-center rounded-sm border border-caption bg-page-1 text-base font-bold" style={{ ...box, color: v }}>
         Aa
       </div>
     );
@@ -69,7 +69,7 @@ export function ColorCategory({ category, notes = {} }: { category: Category; no
     <div className="sb-unstyled">
       {[...groups].map(([group, tokens]) => (
         <section key={group} className="mt-8">
-          <h3 className="mb-1 text-md font-bold text-heading">{groupTitle(category, group)}</h3>
+          <h3 className="mb-1 text-base font-bold text-heading">{groupTitle(category, group)}</h3>
           {notes[group]}
           <Table head={["Token", "Clase", "Claro", "Oscuro"]}>
             {tokens.map((t) => (

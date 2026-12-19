@@ -9,13 +9,13 @@ se generan leyendo ese archivo: si un token cambia allí, cambia aquí sin tocar
 la documentación.
 
 - **Colores:** valor en claro y oscuro de cada token, agrupados por rol.
-- **Paleta:** los primitivos de los que salen los colores.
+- **Paleta y Escala:** los primitivos: los colores, las medidas (1 a 1440 px) y la opacidad.
 - **Tipografía:** escala, pesos y su versión Mobile.
-- **Espaciado:** la escala de Tailwind (múltiplos de 4 px).
+- **Espaciado:** la numeración de Tailwind (px ÷ 4), en una lista cerrada de 2 a 96 px.
 - **Radios, Sombras, Layout, Motion:** el resto de tokens del tema, con sus reglas de uso.
 - **Accesibilidad e Iconografía:** reglas transversales y contraste verificado.
 - **Guías:** nomenclatura, contenido y tono, y hotkeys.
-- **Equivalencias:** del nombre en Figma a la variable CSS y la clase de Tailwind.
+- **Equivalencias:** buscador de tokens por variable CSS, clase o valor.
 
 ## Modo claro y oscuro
 
@@ -25,7 +25,7 @@ sistema. Cada color de estas páginas se muestra en ambos modos a la vez.
 
 ## Arquitectura de tokens
 
-1. **Primitivos** (prefijo `palette`): la paleta cruda. No generan clases y nunca se
+1. **Primitivos** (`palette`, `scale`, `alpha`): la paleta, las medidas y la opacidad. No generan clases y nunca se
    usan directo en un componente.
 2. **Semánticos** por modo (`--background-*`, `--foreground-*`, `--border-*`,
    `--chart-*`, `--effect-*`): los roles, con un valor para claro y otro para oscuro.

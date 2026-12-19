@@ -19,10 +19,9 @@ npm run build-storybook  # storybook-static/
 - `src/tokens/` — parser de `theme.css`, cálculo de contraste y sus tests. Lo usan la documentación y los tests.
 - `src/docs/` + `src/stories/foundations/` — páginas Foundations, generadas desde `theme.css`.
 - `src/stories/guides/` — guías (nomenclatura, contenido y tono, hotkeys).
-- `src/tokens/figma-map.json` — equivalencias con los nombres de Figma (CI exige que esté completo).
 - `PENDIENTES.md` — registro de pendientes.
 
 ## Reglas
 
-- Los cambios de tokens se hacen en `theme.css`; los primitivos (`--palette-*`) nunca se usan fuera de él.
+- Los cambios de tokens se hacen en `theme.css`; los primitivos (`--palette-*`, `--scale-*`, `--alpha-*`) nunca se usan fuera de él.
 - Un `--foreground-*` o `--border-*` nuevo debe agregarse a `src/tokens/contrast-pairs.ts` (con su fondo, o como exento con motivo).

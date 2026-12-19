@@ -1,27 +1,37 @@
 import { Meta } from "@storybook/addon-docs/blocks";
-import { Scale } from "../../docs/Spacing";
+import { SpacingScale } from "../../docs/Spacing";
 import { Callout } from "../../docs/ui";
 
 <Meta title="Foundations/Espaciado" />
 
-# Espaciado y medidas
+# Espaciado y tamaños fijos
 
-<Callout title="No hay tokens nuevos">
+<Callout title="Una lista cerrada, con la numeración de Tailwind">
   <p>
-    El espaciado y las medidas **no tienen variables propias** en <code>theme.css</code>: se usa la escala por defecto de
-    Tailwind, múltiplos de 4 px. La clase es <strong>px ÷ 4</strong>: 16 px = <code>p-4</code>, 32 px = <code>p-8</code>.
-    1 px es <code>px</code> y 2 px es <code>0.5</code>.
+    Las clases son las de Tailwind (<code>p-4</code>, <code>gap-2</code>, <code>w-10</code>, <code>size-5</code>) y la
+    clase es <strong>px ÷ 4</strong>: 16 px = <code>p-4</code>, 32 px = <code>p-8</code>, 2 px = <code>p-0.5</code>.
+    Pero solo existen los pasos de la tabla, de 2 px a 96 px. Cada paso apunta a un valor de la escala (<code>scale-N</code>).
   </p>
-  <p>Un test comprueba que todas las clases de la tabla se generan con el tema de Humanist.</p>
+  <p>
+    Las clases fuera de la lista (<code>p-7</code>, <code>p-1.5</code>, <code>w-100</code>) <strong>no se generan</strong>:
+    la cuadrícula se cierra en el sistema y no en la disciplina de quien escribe la clase. Un test lo comprueba.
+  </p>
 </Callout>
 
 ## Dónde se usa
 
-- **Espaciado** (gap y padding, entre y dentro de elementos): `p-*`, `gap-*`, `m-*`, `space-x-*`, `space-y-*`.
-  Usa siempre un valor de la escala, nunca un número suelto. ✅ Padding de un campo con `px-6 py-4`.
-- **Medidas** (anchos y altos fijos: controles, iconos, avatares, paneles): `w-*`, `h-*`, `size-*`, `max-w-*`.
-  No se usan para espaciado. ✅ Icono de 16 px con `size-4`.
-- Los anchos de layout con nombre (`w-sidebar`, `max-w-content-md`…) sí son tokens propios: ver [Layout](?path=/docs/foundations-layout--docs).
+- **Espaciado** (entre y dentro de elementos): `p-*`, `m-*`, `gap-*`, `space-x-*`, `space-y-*`.
+  ✅ Padding de un campo con `px-6 py-4`.
+- **Tamaños fijos** (anchos y altos de controles, iconos, avatares): `w-*`, `h-*`, `size-*`, `min-w-*`, `max-w-*`.
+  `size-5` aplica ancho y alto a la vez. ✅ Icono de 16 px con `size-4`. Padding y ancho comparten la misma lista.
+- **Más de 96 px** no es espaciado ni tamaño fijo: son los anchos de [Layout](?path=/docs/foundations-layout--docs), con nombre.
+- **Líneas de 1 px:** usa bordes (`border`, `border-t`, `divide-y`), no una caja de 1 px de alto. 1 px no es un paso de espaciado
+  (Tailwind genera `p-px`, `w-px` y `h-px` por su cuenta, pero no forman parte del sistema).
+
+### Vía de escape
+
+Un valor arbitrario (`p-[6px]`) sigue funcionando porque Tailwind no puede bloquearlo, pero **no es lo ideal**: rompe la
+cuadrícula y no se puede auditar. Úsalo solo si de verdad no hay un paso que sirva, y si se repite, pide el paso nuevo.
 
 ### Excepciones
 
@@ -29,11 +39,8 @@ import { Callout } from "../../docs/ui";
 
 | Dónde | Valor | Por qué |
 |---|---|---|
-| `Avatar Group` · slot `avatars` | −12 px (`-space-x-3`) | Superposición de los avatares; la escala de espaciado no tiene valores negativos |
+| `Avatar Group` · slot `avatars` | −12 px (`-space-x-3`) | Superposición de los avatares |
 
-## Escala
+## Pasos
 
-Del 4 a 80 px el espaciado más habitual es: 4, 8, 12, 16, 20, 24, 32, 36, 40, 44, 48, 56, 64, 72 y 80 px. A partir de 56 px,
-cada paso suma 8 px.
-
-<Scale />
+<SpacingScale />

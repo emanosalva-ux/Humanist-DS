@@ -19,13 +19,14 @@ import { EaseScale, OpacityScale } from "../../docs/Scales";
 | Qué se mueve | El sidebar se desplaza en horizontal (`translateX`) | Igual, en sentido contrario |
 | Distancia | El ancho del sidebar (`w-sidebar`) | El mismo |
 | Duración | `duration-300` | `duration-300` |
-| Curva | `ease-enter` (desacelera al llegar) | `ease-exit` (la de entrada al revés: acelera al irse) |
+| Curva | `ease-out` (desacelera al llegar) | `ease-in` (la de entrada al revés: acelera al irse) |
 
 El contenido del sidebar se mueve con él; no tiene fundido propio.
 
 ## Curvas
 
-`ease-enter` para elementos que aparecen; `ease-exit` para los que salen.
+Mismos nombres que Tailwind, con las curvas de Humanist. `ease-out` desacelera: para elementos que aparecen.
+`ease-in` acelera: para los que salen.
 
 <EaseScale />
 
@@ -34,5 +35,7 @@ El contenido del sidebar se mueve con él; no tiene fundido propio.
 Usan las clases de Tailwind: `duration-100`, `150`, `200`, `300` y `400`
 
 ## Opacidad
+
+`opacity-disabled` apunta a un paso de la opacidad primitiva (ver [Escala](?path=/docs/foundations-escala--docs)).
 
 <OpacityScale />

@@ -3,19 +3,17 @@ import { EquivalenceTable, TailwindReference } from "../../docs/Equivalences";
 
 <Meta title="Foundations/Equivalencias" />
 
-# Equivalencias Figma → código
+# Equivalencias
 
-Tabla para traducir un token de Figma a su variable CSS y su clase de Tailwind.
-Los valores salen de `theme.css`; el nombre de Figma sale de
-`src/tokens/figma-map.json`.
+Tabla para buscar un token por su variable CSS, su clase de Tailwind o su valor.
+Todo sale de `theme.css`.
 
 <EquivalenceTable />
 
 ## Cubiertos por Tailwind
 
-Estos tokens de Figma no tienen variable propia en `theme.css`: coinciden con
-las clases por defecto de Tailwind.
+Estos valores no tienen variable propia en `theme.css`: son los de Tailwind por defecto.
 
-Espaciado y medidas (`space/level-N`, `dimension/size-N`): ver la página [Espaciado](?path=/docs/foundations-espaciado--docs).
+El espaciado y los tamaños fijos tienen su propia página: [Espaciado](?path=/docs/foundations-espaciado--docs).
 
 <TailwindReference />

@@ -16,10 +16,10 @@ function Specimen() {
       <p className="text-2xl font-semibold text-heading">text-2xl</p>
       <p className="text-xl font-semibold text-heading">text-xl</p>
       <p className="text-lg font-medium">text-lg</p>
-      <p className="text-md">text-md · Cuerpo de 16px: no cambia en mobile.</p>
+      <p className="text-base">text-base · Cuerpo de 16px: no cambia en mobile.</p>
       <p className="text-sm">text-sm · Texto de interfaz de 14px.</p>
       <p className="text-xs text-caption">text-xs · Pie o leyenda de 12px.</p>
-      <div className="flex flex-wrap gap-4 text-md text-heading">
+      <div className="flex flex-wrap gap-4 text-base text-heading">
         <span className="font-normal">font-normal</span>
         <span className="font-medium">font-medium</span>
         <span className="font-semibold">font-semibold</span>

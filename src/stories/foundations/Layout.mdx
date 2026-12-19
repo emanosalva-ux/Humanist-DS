@@ -6,13 +6,18 @@ import { Callout } from "../../docs/ui";
 
 # Layout
 
-Anchos que decide quien arma la pantalla, con escala nominal. Ej.:
-`max-w-content-md`, `w-sidebar`, `w-dialog`, `max-w-popover`.
+Anchos que decide quien arma la pantalla, con nombre. Hay dos marcos y cada token apunta a un paso de la escala:
 
-<Callout title="Anchos propios de un componente">
+- **Marco de página:** el ancho del contenido y las columnas. Ej.: `max-w-content-md`, `w-sidebar`.
+- **Marco de overlays:** tallas para paneles que flotan sobre la página (popover, sheet, dialog, toast…).
+  Ej.: `w-overlay-md`, `max-h-overlay`.
+
+<Callout title="Qué entra aquí y qué no">
   <p>
-    Card/Panel (312), Tooltip (280), Contextual Menu (240) o Date Picker (256) **no** son tokens de
-    layout: van dentro del componente con la escala numérica (<code>w-78</code>).
+    Un token de layout se nombra por <strong>rol o talla</strong>, nunca por componente ni por valor, y solo existe si tiene un uso.
+    Hasta 96 px se usan los <a href="?path=/docs/foundations-espaciado--docs">tamaños fijos</a> (<code>w-10</code>, <code>size-5</code>).
+    El ancho propio de un componente concreto (Card, Tooltip, Date Picker…) no es un token de esta capa: se resuelve cuando se
+    construya el componente.
   </p>
 </Callout>
 
@@ -36,4 +41,16 @@ sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536.
 3. El ancho siempre se aplica con el token, nunca con valores fijos.
 4. Una tabla tiene entre 3 y 12 columnas, contando todas (selección y acciones incluidas).
 
-El espaciado y las medidas fijas están en [Espaciado](?path=/docs/foundations-espaciado--docs).
+## Tallas de overlay
+
+Una talla por tamaño de panel; el componente elige la que le corresponde. Guía de uso:
+
+| Clase | Ancho | Se usa en |
+|---|---|---|
+| `w-overlay-xs` | 320 | Popovers y menús amplios |
+| `w-overlay-sm` | 352 | Sheets (paneles laterales) |
+| `w-overlay-md` | 448 | Toasts |
+| `w-overlay-lg` | 512 | Modales y diálogos |
+
+El alto máximo de un overlay es `max-h-overlay`. Una talla intermedia se añade como talla nueva (`overlay-xl`), no como
+variante `-wide` de un componente.

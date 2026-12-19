@@ -12,6 +12,24 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
 ### Por definir
 - [x] **Tipografía Mobile** definida en `theme.css` (sección 5.9, bajo 640px).
       18-12-2026.
+- [x] **Capa de primitivos de medida y opacidad:** `--scale-*` (1 a 1440, más
+      `scale-0` y `scale-full`) y `--alpha-*` (0 a 100 de 5 en 5). Espaciado,
+      radios, sombras y layout apuntan a la escala; los alphas de `color-mix()`
+      y `--opacity-disabled` a la opacidad. · 19-12-2026
+- [x] **Espaciado cerrado:** 17 pasos de 2 a 96 px con la numeración de Tailwind;
+      lo que no está en la lista no se genera. `p-[6px]` queda como vía de
+      escape documentada como no ideal. · 19-12-2026
+- [x] **Nombres de Tailwind donde hay equivalente:** `shadow-xs…lg` (+
+      `shadow-md-left`), `ease-out`/`ease-in`, `text-base`, `rounded-full`. · 19-12-2026
+- [x] **Layout en dos marcos:** página (`content-*`, `sidebar*`) y overlays
+      (`overlay-xs…lg`, `max-h-overlay`), sin nombres de componente.
+      `popover-wide` (504) y `sheet-wide` (488) se absorbieron en las tallas
+      vecinas. · 19-12-2026
+- [x] **Bordes:** nombres de Tailwind (`border`, `border-2`…); la relación con
+      la escala se documenta, sin test (Tailwind fija el valor). · 19-12-2026
+- [ ] **Tokens de layout y tamaños propios de componentes:** decidir en la fase
+      de componentes qué talla de overlay usa cada uno (guía en Layout) y qué
+      anchos propios (Card/Panel 312, Tooltip 280…) se tokenizan.
 
 ### Contraste (WCAG AA)
 - [x] Tests automáticos de contraste (`src/tokens/contrast-pairs.ts`, `npm test`)
@@ -52,8 +70,9 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
 - [x] Workflow de GitHub Pages (`.github/workflows/storybook.yml`). 18-12-2026
 - [ ] **Activar Pages:** Settings → Pages → Source: "GitHub Actions". Se publica
       al hacer push a `main`: https://emanosalva-ux.github.io/Humanist-DS/
-- [x] **Tabla de equivalencias:** `src/tokens/figma-map.json` completo (164
-      tokens) y `STRICT_FIGMA_MAP=1` activo en CI. · 18-12-2026
+- [x] **Tabla de equivalencias:** variable CSS ↔ clase ↔ valor, generada de
+      `theme.css`. (El mapa con nombres de Figma y `STRICT_FIGMA_MAP` se
+      retiraron el 19-12-2026.)
 - [x] **Páginas Paleta y Espaciado** (espaciado = escala de Tailwind, sin tokens
       nuevos; los anchos de pantalla de Figma son tamaños de lienzo, no se documentan).
       · 18-12-2026
@@ -78,8 +97,8 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
 - [ ] **Skeleton:** implementar el gradiente `Skeleton Loading`.
 - [ ] Recordatorio de criterio: los anchos propios de un componente
       (Card/Panel 312, Tooltip 280, Contextual Menu 240, Date Picker 256)
-      van dentro del componente con la escala numérica (`w-78`), no en
-      `layout`.
+      no van en `layout`. No caben en la lista de espaciado (máx. 96 px):
+      se resuelven al construir el componente.
 
 ---
 
@@ -105,5 +124,11 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
 - Despliegue de Pages desde la rama de trabajo (`workflow_dispatch`): solo se
   publica desde `main`.
 
-- Escala por tallas (`panel-xs…xl`) para layout: se eligió la escala nominal.
+- Escala por tallas para layout por componente (`panel-xs…xl`, `popover-wide`,
+  `sheet-wide`): se sustituyó por dos marcos con tallas neutras.
+- Colección `dimension` genérica: la sustituyen la escala primitiva y los
+  tokens de layout por rol.
+- `shadow-elevation-1…4`, `ease-enter`/`ease-exit` y `text-md`: se renombraron
+  a los nombres de Tailwind.
+- Test de anchos de borde contra la escala: Tailwind los fija, solo se documenta.
 - Token `card/rail`: el ancho de Card/Panel es propio del componente.

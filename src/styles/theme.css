@@ -19,8 +19,8 @@
    ESTRUCTURA
        0. Modo oscuro ........... Configura la variante dark:.
      Capa 1 · Primitivos
-       1. Primitivos ............ Paleta cruda. NO genera clases: no se usa
-                                  directo en componentes.
+       1. Primitivos ............ Paleta, escala (1 a 1440) y opacidad. NO
+                                  generan clases: no se usan directo.
      Capa 2 · Semánticos (roles con un valor por modo)
        2. Modo claro
        3. Modo oscuro
@@ -31,13 +31,14 @@
           5.9 Mobile ........... Tamaños y pesos de texto bajo 640px.
      Complementos
        6. Utilidades propias .... Lo que Tailwind no genera solo.
-       7. Referencia ............ Tokens de Figma que ya cubre Tailwind por
-                                  defecto (spacing, bordes, duraciones…).
+       7. Referencia ............ Bordes y duraciones, que ya cubre Tailwind.
 
    CÓMO AGREGAR UN TOKEN
      · Color nuevo: definirlo en la sección 2 (modo claro) Y en la 3
        (modo oscuro), apuntando a un primitivo, y mapearlo en la 4 a su clase.
      · Si el color no existe en la paleta, agregarlo primero en la sección 1.
+     · Medida nueva (espaciado, radio, sombra, layout): usar un paso de la
+       escala (--scale-N); si no existe, agregarlo en la sección 1.
      · Nunca usar un primitivo directo en un componente.
 
    CONVENCIONES DE NOMBRE (Figma → código)
@@ -45,7 +46,7 @@
      color/foreground/heading        → text-heading
      color/border/default            → border-default
      color/chart/green               → bg-chart-green, fill-chart-green…
-     layout/panel/dialog             → w-dialog, max-w-dialog
+     layout/overlay/md               → w-overlay-md, max-w-overlay-md
      Tamaños de Figma "xsm / xlg / 2xlg" → xs / xl / 2xl (como Tailwind).
    ========================================================================== */
 
@@ -63,13 +64,9 @@
 /* ===========================================================================
    1. PRIMITIVOS
    ===========================================================================
-   Paleta base. Variables CSS normales (fuera de @theme), así que NO
-   generan clases como bg-primary-600. Solo se usan para definir los
-   tokens semánticos de las secciones 2 y 3.
-
-   Opacidades y escala numérica de Figma (.primitives/opacity, scale) no
-   se declaran: las opacidades se aplican con color-mix() en los
-   semánticos y la escala la cubre el spacing de Tailwind (ver 7.1).
+   Paleta base, escala y opacidad. Variables CSS normales (fuera de
+   @theme), así que NO generan clases como bg-primary-600. Solo se usan
+   para definir los tokens semánticos de las secciones 2 a 5.
    ======================================================================== */
 
 :root {
@@ -210,6 +207,235 @@
   --palette-red-850:       #4c0a15;
   --palette-red-900:       #34060e;
   --palette-red-950:       #1a0307;
+
+  /* -------------------------------------------------------------------------
+     1.9 Escala
+     Medidas base del sistema. El nombre es el valor en px; el valor está en
+     rem (1 y 2 en px: son líneas finas y no deben crecer con la fuente).
+     Hay un paso por cada medida que podría usarse (1 a 1440), aunque no
+     todos se usen: lo que se usa lo deciden los tokens semánticos (espaciado,
+     radios, sombras, bordes y layout), que referencian un paso.
+       · 1 a 48: 1, 2, 4, 8, 12, 16, 20, 24, 32, 36, 40, 44, 48
+       · 56 a 1440: de 8 en 8
+     `scale-full` (9999px) es solo para radios (rounded-full).
+     No generan clases: no se usan directo en componentes.
+     ---------------------------------------------------------------------- */
+  --scale-0:    0px;
+  --scale-1:    1px;
+  --scale-2:    2px;
+  --scale-4:    0.25rem;
+  --scale-8:    0.5rem;
+  --scale-12:   0.75rem;
+  --scale-16:   1rem;
+  --scale-20:   1.25rem;
+  --scale-24:   1.5rem;
+  --scale-32:   2rem;
+  --scale-36:   2.25rem;
+  --scale-40:   2.5rem;
+  --scale-44:   2.75rem;
+  --scale-48:   3rem;
+  --scale-56:   3.5rem;
+  --scale-64:   4rem;
+  --scale-72:   4.5rem;
+  --scale-80:   5rem;
+  --scale-88:   5.5rem;
+  --scale-96:   6rem;
+  --scale-104:  6.5rem;
+  --scale-112:  7rem;
+  --scale-120:  7.5rem;
+  --scale-128:  8rem;
+  --scale-136:  8.5rem;
+  --scale-144:  9rem;
+  --scale-152:  9.5rem;
+  --scale-160:  10rem;
+  --scale-168:  10.5rem;
+  --scale-176:  11rem;
+  --scale-184:  11.5rem;
+  --scale-192:  12rem;
+  --scale-200:  12.5rem;
+  --scale-208:  13rem;
+  --scale-216:  13.5rem;
+  --scale-224:  14rem;
+  --scale-232:  14.5rem;
+  --scale-240:  15rem;
+  --scale-248:  15.5rem;
+  --scale-256:  16rem;
+  --scale-264:  16.5rem;
+  --scale-272:  17rem;
+  --scale-280:  17.5rem;
+  --scale-288:  18rem;
+  --scale-296:  18.5rem;
+  --scale-304:  19rem;
+  --scale-312:  19.5rem;
+  --scale-320:  20rem;
+  --scale-328:  20.5rem;
+  --scale-336:  21rem;
+  --scale-344:  21.5rem;
+  --scale-352:  22rem;
+  --scale-360:  22.5rem;
+  --scale-368:  23rem;
+  --scale-376:  23.5rem;
+  --scale-384:  24rem;
+  --scale-392:  24.5rem;
+  --scale-400:  25rem;
+  --scale-408:  25.5rem;
+  --scale-416:  26rem;
+  --scale-424:  26.5rem;
+  --scale-432:  27rem;
+  --scale-440:  27.5rem;
+  --scale-448:  28rem;
+  --scale-456:  28.5rem;
+  --scale-464:  29rem;
+  --scale-472:  29.5rem;
+  --scale-480:  30rem;
+  --scale-488:  30.5rem;
+  --scale-496:  31rem;
+  --scale-504:  31.5rem;
+  --scale-512:  32rem;
+  --scale-520:  32.5rem;
+  --scale-528:  33rem;
+  --scale-536:  33.5rem;
+  --scale-544:  34rem;
+  --scale-552:  34.5rem;
+  --scale-560:  35rem;
+  --scale-568:  35.5rem;
+  --scale-576:  36rem;
+  --scale-584:  36.5rem;
+  --scale-592:  37rem;
+  --scale-600:  37.5rem;
+  --scale-608:  38rem;
+  --scale-616:  38.5rem;
+  --scale-624:  39rem;
+  --scale-632:  39.5rem;
+  --scale-640:  40rem;
+  --scale-648:  40.5rem;
+  --scale-656:  41rem;
+  --scale-664:  41.5rem;
+  --scale-672:  42rem;
+  --scale-680:  42.5rem;
+  --scale-688:  43rem;
+  --scale-696:  43.5rem;
+  --scale-704:  44rem;
+  --scale-712:  44.5rem;
+  --scale-720:  45rem;
+  --scale-728:  45.5rem;
+  --scale-736:  46rem;
+  --scale-744:  46.5rem;
+  --scale-752:  47rem;
+  --scale-760:  47.5rem;
+  --scale-768:  48rem;
+  --scale-776:  48.5rem;
+  --scale-784:  49rem;
+  --scale-792:  49.5rem;
+  --scale-800:  50rem;
+  --scale-808:  50.5rem;
+  --scale-816:  51rem;
+  --scale-824:  51.5rem;
+  --scale-832:  52rem;
+  --scale-840:  52.5rem;
+  --scale-848:  53rem;
+  --scale-856:  53.5rem;
+  --scale-864:  54rem;
+  --scale-872:  54.5rem;
+  --scale-880:  55rem;
+  --scale-888:  55.5rem;
+  --scale-896:  56rem;
+  --scale-904:  56.5rem;
+  --scale-912:  57rem;
+  --scale-920:  57.5rem;
+  --scale-928:  58rem;
+  --scale-936:  58.5rem;
+  --scale-944:  59rem;
+  --scale-952:  59.5rem;
+  --scale-960:  60rem;
+  --scale-968:  60.5rem;
+  --scale-976:  61rem;
+  --scale-984:  61.5rem;
+  --scale-992:  62rem;
+  --scale-1000: 62.5rem;
+  --scale-1008: 63rem;
+  --scale-1016: 63.5rem;
+  --scale-1024: 64rem;
+  --scale-1032: 64.5rem;
+  --scale-1040: 65rem;
+  --scale-1048: 65.5rem;
+  --scale-1056: 66rem;
+  --scale-1064: 66.5rem;
+  --scale-1072: 67rem;
+  --scale-1080: 67.5rem;
+  --scale-1088: 68rem;
+  --scale-1096: 68.5rem;
+  --scale-1104: 69rem;
+  --scale-1112: 69.5rem;
+  --scale-1120: 70rem;
+  --scale-1128: 70.5rem;
+  --scale-1136: 71rem;
+  --scale-1144: 71.5rem;
+  --scale-1152: 72rem;
+  --scale-1160: 72.5rem;
+  --scale-1168: 73rem;
+  --scale-1176: 73.5rem;
+  --scale-1184: 74rem;
+  --scale-1192: 74.5rem;
+  --scale-1200: 75rem;
+  --scale-1208: 75.5rem;
+  --scale-1216: 76rem;
+  --scale-1224: 76.5rem;
+  --scale-1232: 77rem;
+  --scale-1240: 77.5rem;
+  --scale-1248: 78rem;
+  --scale-1256: 78.5rem;
+  --scale-1264: 79rem;
+  --scale-1272: 79.5rem;
+  --scale-1280: 80rem;
+  --scale-1288: 80.5rem;
+  --scale-1296: 81rem;
+  --scale-1304: 81.5rem;
+  --scale-1312: 82rem;
+  --scale-1320: 82.5rem;
+  --scale-1328: 83rem;
+  --scale-1336: 83.5rem;
+  --scale-1344: 84rem;
+  --scale-1352: 84.5rem;
+  --scale-1360: 85rem;
+  --scale-1368: 85.5rem;
+  --scale-1376: 86rem;
+  --scale-1384: 86.5rem;
+  --scale-1392: 87rem;
+  --scale-1400: 87.5rem;
+  --scale-1408: 88rem;
+  --scale-1416: 88.5rem;
+  --scale-1424: 89rem;
+  --scale-1432: 89.5rem;
+  --scale-1440: 90rem;
+  --scale-full: 9999px;
+
+  /* -------------------------------------------------------------------------
+     1.10 Opacidad
+     De 0 a 100 en pasos de 5. Alimenta los alphas de color-mix() y
+     --opacity-disabled. No genera clases.
+     ---------------------------------------------------------------------- */
+  --alpha-0:  0%;
+  --alpha-5:  5%;
+  --alpha-10: 10%;
+  --alpha-15: 15%;
+  --alpha-20: 20%;
+  --alpha-25: 25%;
+  --alpha-30: 30%;
+  --alpha-35: 35%;
+  --alpha-40: 40%;
+  --alpha-45: 45%;
+  --alpha-50: 50%;
+  --alpha-55: 55%;
+  --alpha-60: 60%;
+  --alpha-65: 65%;
+  --alpha-70: 70%;
+  --alpha-75: 75%;
+  --alpha-80: 80%;
+  --alpha-85: 85%;
+  --alpha-90: 90%;
+  --alpha-95: 95%;
+  --alpha-100:100%;
 }
 
 
@@ -235,7 +461,7 @@
   --background-surface:   var(--palette-neutral-50);
   --background-raised:    var(--palette-neutral-10);
   --background-disabled:  var(--palette-neutral-100);
-  --background-overlay:   color-mix(in srgb, var(--palette-neutral-950) 30%, transparent);
+  --background-overlay:   color-mix(in srgb, var(--palette-neutral-950) var(--alpha-30), transparent);
 
   /* · Acentos (badges, tags, avatares…) */
   --background-accent-primary:        var(--palette-primary-200);
@@ -254,8 +480,8 @@
   --background-accent-purple-solid:   var(--palette-purple-700);
   --background-accent-blue-solid:     var(--palette-blue-700);
   --background-accent-yellow-solid:   var(--palette-yellow-800);
-  --background-accent-green-alpha:    color-mix(in srgb, var(--palette-green-600) 20%, transparent);
-  --background-accent-gray-alpha:     color-mix(in srgb, var(--palette-neutral-600) 20%, transparent);
+  --background-accent-green-alpha:    color-mix(in srgb, var(--palette-green-600) var(--alpha-20), transparent);
+  --background-accent-gray-alpha:     color-mix(in srgb, var(--palette-neutral-600) var(--alpha-20), transparent);
 
   /* · Feedback (alertas, toasts, validación) */
   --background-feedback-success:        var(--palette-green-100);
@@ -368,7 +594,7 @@
      2.4 Chart
      Series de gráficos. Iguales en ambos modos salvo la escala primary.
      ---------------------------------------------------------------------- */
-  --chart-primary:         color-mix(in srgb, var(--palette-primary-300) 45%, transparent);
+  --chart-primary:         color-mix(in srgb, var(--palette-primary-300) var(--alpha-45), transparent);
   --chart-primary-1:       var(--palette-primary-400);
   --chart-primary-2:       var(--palette-primary-500);
   --chart-primary-3:       var(--palette-primary-600);
@@ -393,9 +619,9 @@
      2.5 Effect
      Colores de sombras y del anillo de foco.
      ---------------------------------------------------------------------- */
-  --effect-shadow-subtle:   color-mix(in srgb, var(--palette-neutral-950) 5%, transparent);
-  --effect-shadow-default:  color-mix(in srgb, var(--palette-neutral-950) 10%, transparent);
-  --effect-shadow-strong:   color-mix(in srgb, var(--palette-neutral-950) 15%, transparent);
+  --effect-shadow-subtle:   color-mix(in srgb, var(--palette-neutral-950) var(--alpha-5), transparent);
+  --effect-shadow-default:  color-mix(in srgb, var(--palette-neutral-950) var(--alpha-10), transparent);
+  --effect-shadow-strong:   color-mix(in srgb, var(--palette-neutral-950) var(--alpha-15), transparent);
   --effect-focus:           var(--palette-primary-500);
 }
 
@@ -421,7 +647,7 @@
   --background-surface:   var(--palette-neutral-850);
   --background-raised:    var(--palette-neutral-950);
   --background-disabled:  var(--palette-neutral-700);
-  --background-overlay:   color-mix(in srgb, var(--palette-neutral-1000) 60%, transparent);
+  --background-overlay:   color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-60), transparent);
 
   /* · Acentos (badges, tags, avatares…) */
   --background-accent-primary:        var(--palette-primary-800);
@@ -440,8 +666,8 @@
   --background-accent-purple-solid:   var(--palette-purple-300);
   --background-accent-blue-solid:     var(--palette-blue-300);
   --background-accent-yellow-solid:   var(--palette-yellow-200);
-  --background-accent-green-alpha:    color-mix(in srgb, var(--palette-green-400) 20%, transparent);
-  --background-accent-gray-alpha:     color-mix(in srgb, var(--palette-neutral-400) 20%, transparent);
+  --background-accent-green-alpha:    color-mix(in srgb, var(--palette-green-400) var(--alpha-20), transparent);
+  --background-accent-gray-alpha:     color-mix(in srgb, var(--palette-neutral-400) var(--alpha-20), transparent);
 
   /* · Feedback (alertas, toasts, validación) */
   --background-feedback-success:        var(--palette-green-900);
@@ -554,7 +780,7 @@
      3.4 Chart
      Series de gráficos. Iguales en ambos modos salvo la escala primary.
      ---------------------------------------------------------------------- */
-  --chart-primary:         color-mix(in srgb, var(--palette-primary-300) 45%, transparent);
+  --chart-primary:         color-mix(in srgb, var(--palette-primary-300) var(--alpha-45), transparent);
   --chart-primary-1:       var(--palette-primary-200);
   --chart-primary-2:       var(--palette-primary-300);
   --chart-primary-3:       var(--palette-primary-400);
@@ -579,9 +805,9 @@
      3.5 Effect
      Colores de sombras y del anillo de foco.
      ---------------------------------------------------------------------- */
-  --effect-shadow-subtle:   color-mix(in srgb, var(--palette-neutral-1000) 10%, transparent);
-  --effect-shadow-default:  color-mix(in srgb, var(--palette-neutral-1000) 15%, transparent);
-  --effect-shadow-strong:   color-mix(in srgb, var(--palette-neutral-1000) 20%, transparent);
+  --effect-shadow-subtle:   color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-10), transparent);
+  --effect-shadow-default:  color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-15), transparent);
+  --effect-shadow-strong:   color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-20), transparent);
   --effect-focus:           var(--palette-primary-400);
 }
 
@@ -785,19 +1011,21 @@
   --color-chart-blue-active:     var(--chart-blue-active);
 
   /* -------------------------------------------------------------------------
-     4.7 Sombras (elevación) → shadow-*
-     Effect styles elevation/1–4 de Figma. El color cambia por modo
-     (--effect-shadow-*). Ej.: shadow-elevation-2.
+     4.7 Sombras → shadow-xs · sm · md · md-left · lg
+     Cuatro niveles de elevación, de menor a mayor (xs … lg). md-left es md
+     proyectada hacia la izquierda, para paneles anclados a la derecha.
+     Desplazamiento, desenfoque y expansión usan la escala (--scale-N); el
+     color cambia por modo (--effect-shadow-*). Ej.: shadow-md.
      ---------------------------------------------------------------------- */
-  --shadow-elevation-1:      0 2px 2px 0 var(--effect-shadow-subtle);
-  --shadow-elevation-2:      0 2px 2px 0 var(--effect-shadow-subtle),
-                             0 8px 16px -4px var(--effect-shadow-default);
-  --shadow-elevation-3:      0 4px 8px -2px var(--effect-shadow-subtle),
-                             0 12px 16px -4px var(--effect-shadow-default);
-  --shadow-elevation-3-left: -4px 0 8px 0 var(--effect-shadow-subtle),
-                             -16px 0 32px -8px var(--effect-shadow-default);
-  --shadow-elevation-4:      0 8px 16px -4px var(--effect-shadow-subtle),
-                             0 24px 48px -8px var(--effect-shadow-strong);
+  --shadow-xs: 0 var(--scale-2) var(--scale-2) 0 var(--effect-shadow-subtle);
+  --shadow-sm: 0 var(--scale-2) var(--scale-2) 0 var(--effect-shadow-subtle),
+    0 var(--scale-8) var(--scale-16) calc(var(--scale-4) * -1) var(--effect-shadow-default);
+  --shadow-md: 0 var(--scale-4) var(--scale-8) calc(var(--scale-2) * -1) var(--effect-shadow-subtle),
+    0 var(--scale-12) var(--scale-16) calc(var(--scale-4) * -1) var(--effect-shadow-default);
+  --shadow-md-left: calc(var(--scale-4) * -1) 0 var(--scale-8) 0 var(--effect-shadow-subtle),
+    calc(var(--scale-16) * -1) 0 var(--scale-32) calc(var(--scale-8) * -1) var(--effect-shadow-default);
+  --shadow-lg: 0 var(--scale-8) var(--scale-16) calc(var(--scale-4) * -1) var(--effect-shadow-subtle),
+    0 var(--scale-24) var(--scale-48) calc(var(--scale-8) * -1) var(--effect-shadow-strong);
 }
 
 
@@ -822,10 +1050,10 @@
      5.2 Tamaños de texto → text-xs … text-5xl
      Cada tamaño incluye su line-height y, del xs al lg, el letter-spacing
      de los estilos body de Figma. El peso va aparte con font-*:
-       body/md/semibold → text-md font-semibold
+       body/md/semibold → text-base font-semibold
        body/sm/medium   → text-sm font-medium
        … Underline      → agregar la clase underline
-     Nota: el tamaño base se llama md (16px), no base como en Tailwind.
+     El tamaño base (16px) se llama base, como en Tailwind.
      Párrafos: Figma define un espacio entre párrafos (12/16/20/24px según
      tamaño); en código se aplica con mb-* o space-y-* en el contenedor.
      Mobile: bajo 640px los tamaños y pesos se sobrescriben en la 5.9.
@@ -842,10 +1070,10 @@
   --text-sm--line-height:      1.25rem;
   --text-sm--letter-spacing:   0.0155em;
 
-  /* · md · 16/24px */
-  --text-md:                   1rem;
-  --text-md--line-height:      1.5rem;
-  --text-md--letter-spacing:   0.007em;
+  /* · base · 16/24px */
+  --text-base:                 1rem;
+  --text-base--line-height:    1.5rem;
+  --text-base--letter-spacing: 0.007em;
 
   /* · lg · 20/28px */
   --text-lg:                   1.25rem;
@@ -904,62 +1132,93 @@
   --font-weight-extrabold:     800;
 
   /* -------------------------------------------------------------------------
-     5.5 Radios → rounded-xs … rounded-xl
-     Escala de Humanist, distinta a la de Tailwind (rounded-lg = 16px).
-     rounded-none y rounded-full siguen funcionando igual.
+     5.5 Radios → rounded-xs … rounded-xl · rounded-full
+     Mismos nombres que Tailwind, con los valores de Humanist (rounded-lg =
+     16px). Cada radio referencia un paso de la escala. rounded-none sigue
+     funcionando igual.
      ---------------------------------------------------------------------- */
   --radius-*: initial;
-  --radius-xs:     0.25rem;  /* 4px · border/radius/xsm */
-  --radius-sm:     0.5rem;   /* 8px · border/radius/sm */
-  --radius-md:     0.75rem;  /* 12px · border/radius/md */
-  --radius-lg:     1rem;     /* 16px · border/radius/lg */
-  --radius-xl:     1.25rem;  /* 20px · border/radius/xlg */
+  --radius-xs:     var(--scale-4);     /* 4px */
+  --radius-sm:     var(--scale-8);     /* 8px */
+  --radius-md:     var(--scale-12);    /* 12px */
+  --radius-lg:     var(--scale-16);    /* 16px */
+  --radius-xl:     var(--scale-20);    /* 20px */
+  --radius-full:   var(--scale-full);  /* píldora o círculo */
 
   /* -------------------------------------------------------------------------
-     5.6 Movimiento → ease-enter · ease-exit
-     Curvas de Figma (motion/easing). Las duraciones usan las clases de
-     Tailwind (ver sección 7.3).
+     5.6 Movimiento → ease-out · ease-in
+     Mismos nombres que Tailwind, con las curvas de Humanist. ease-out
+     desacelera: para lo que aparece. ease-in acelera: para lo que sale.
+     Las duraciones usan las clases de Tailwind (ver sección 7.3).
      ---------------------------------------------------------------------- */
   --ease-*: initial;
-  --ease-enter: cubic-bezier(0, 0, 0.35, 1);   /* elementos que aparecen */
-  --ease-exit:  cubic-bezier(0.65, 0, 1, 1);   /* elementos que salen */
+  --ease-out: cubic-bezier(0, 0, 0.35, 1);   /* elementos que aparecen */
+  --ease-in:  cubic-bezier(0.65, 0, 1, 1);   /* elementos que salen */
 
   /* -------------------------------------------------------------------------
      5.7 Opacidad → opacity-disabled
-     Opacidad de elementos deshabilitados (opacity/disabled en Figma).
+     Opacidad de elementos deshabilitados. Referencia un paso de la
+     opacidad primitiva (--alpha-N).
      ---------------------------------------------------------------------- */
-  --opacity-disabled: 35%;
+  --opacity-disabled: var(--alpha-35);
 
   /* -------------------------------------------------------------------------
-     5.8 Layout → w-* · max-w-* · min-w-*
-     Anchos que decide quien arma la pantalla (colección layout de Figma).
-     Ej.: max-w-content-md, w-sidebar, w-dialog, max-w-popover.
-     Los anchos propios de un componente (Card/Panel 312, Tooltip 280…) NO
-     van aquí: usan la escala numérica (w-78) dentro del componente.
+     5.8 Layout → w-* · max-w-* · min-w-* · max-h-overlay
+     Anchos que decide quien arma la pantalla, en dos marcos. Cada valor
+     referencia un paso de la escala. Se nombran por rol (o por talla), no
+     por valor, y solo existen los que tienen un uso. Los anchos propios de
+     un componente NO van aquí.
      Se conservan los contenedores por defecto de Tailwind (max-w-md…)
      porque también alimentan los container queries (@md, @lg).
      ---------------------------------------------------------------------- */
 
-  /* · Contenido de la página (layout/content) */
-  --container-content-sm:    45rem;    /* 720px */
-  --container-content-md:    52rem;    /* 832px */
-  --container-content-lg:    64rem;    /* 1024px */
-  --container-content-full:  100%;     /* fluido */
+  /* · Marco de página: contenido y columnas */
+  --container-content-sm:    var(--scale-720);
+  --container-content-md:    var(--scale-832);
+  --container-content-lg:    var(--scale-1024);
+  --container-content-full:  100%;               /* fluido */
+  --container-sidebar:       var(--scale-288);
+  --container-sidebar-wide:  var(--scale-320);
 
-  /* · Columnas del marco (layout/sidebar) */
-  --container-sidebar:       18rem;    /* 288px */
-  --container-sidebar-wide:  20rem;    /* 320px */
+  /* · Marco de overlays: tallas para popover, sheet, dialog, toast… */
+  --container-overlay-xs:    var(--scale-320);
+  --container-overlay-sm:    var(--scale-352);
+  --container-overlay-md:    var(--scale-448);
+  --container-overlay-lg:    var(--scale-512);
 
-  /* · Overlays y paneles (layout/panel) */
-  --container-popover:       20rem;    /* 320px */
-  --container-popover-wide:  31.5rem;  /* 504px */
-  --container-sheet:         22rem;    /* 352px */
-  --container-sheet-wide:    30.5rem;  /* 488px */
-  --container-dialog:        32rem;    /* 512px */
-  --container-toast:         28rem;    /* 448px */
+  /* · Alto máximo de un overlay → max-h-overlay (ver sección 6) */
+  --overlay-max-height:      var(--scale-832);
 
-  /* · Alto máximo del dialog → max-h-dialog (ver sección 6) */
-  --dialog-max-height:       52rem;    /* 832px */
+  /* -------------------------------------------------------------------------
+     5.10 Espaciado y tamaños fijos → p-* · m-* · gap-* · w-* · h-* · size-*
+     La numeración es la de Tailwind (clase = px ÷ 4, el decimal se escribe
+     con _ : 0_5 → p-0.5) y cada paso referencia la escala. Solo existen
+     estos pasos, de 2px a 96px: las clases fuera de la lista (p-7, w-100,
+     gap-1.5) no se generan. El 1px (scale-1) no es espaciado: es el borde.
+     Más allá de 96px se usan los tokens de layout (5.8).
+     Valores arbitrarios (p-[6px]) siguen funcionando, pero no son lo ideal:
+     rompen la cuadrícula del sistema.
+     ---------------------------------------------------------------------- */
+  --spacing: initial;
+  --spacing-*: initial;
+  --spacing-0:     var(--scale-0);
+  --spacing-0_5:  var(--scale-2);     /* 2px */
+  --spacing-1:    var(--scale-4);     /* 4px */
+  --spacing-2:    var(--scale-8);     /* 8px */
+  --spacing-3:    var(--scale-12);    /* 12px */
+  --spacing-4:    var(--scale-16);    /* 16px */
+  --spacing-5:    var(--scale-20);    /* 20px */
+  --spacing-6:    var(--scale-24);    /* 24px */
+  --spacing-8:    var(--scale-32);    /* 32px */
+  --spacing-9:    var(--scale-36);    /* 36px */
+  --spacing-10:   var(--scale-40);    /* 40px */
+  --spacing-11:   var(--scale-44);    /* 44px */
+  --spacing-12:   var(--scale-48);    /* 48px */
+  --spacing-14:   var(--scale-56);    /* 56px */
+  --spacing-16:   var(--scale-64);    /* 64px */
+  --spacing-18:   var(--scale-72);    /* 72px */
+  --spacing-20:   var(--scale-80);    /* 80px */
+  --spacing-24:   var(--scale-96);    /* 96px */
 }
 
 
@@ -1022,9 +1281,9 @@
    Casos que Tailwind no genera a partir del tema.
    ======================================================================== */
 
-/* Alto máximo del dialog. Tailwind no crea alturas desde --container-*. */
-@utility max-h-dialog {
-  max-height: var(--dialog-max-height);
+/* Alto máximo de un overlay. Tailwind no crea alturas desde --container-*. */
+@utility max-h-overlay {
+  max-height: var(--overlay-max-height);
 }
 
 /* Grosor de trazo de íconos (border/icon/base en Figma). */
@@ -1036,33 +1295,21 @@
 /* ===========================================================================
    7. REFERENCIA · TOKENS CUBIERTOS POR TAILWIND
    ===========================================================================
-   Estos tokens de Figma NO necesitan código: coinciden con las clases por
-   defecto de Tailwind. La tabla sirve para traducir de Figma a código.
+   Estos tokens NO necesitan código propio: coinciden con las clases por
+   defecto de Tailwind. Los anchos de borde siguen la escala de diseño
+   (scale-1, 2, 4, 8) aunque Tailwind los fije como valores literales.
 
-   7.1 SPACING (spacing/level-N) Y DIMENSIONES (dimension/size-N)
-       Todo es múltiplo de 4px, así que usa la escala numérica de Tailwind
-       (1 unidad = 4px). Fórmula: clase = px / 4.
-         level-1  =  4px → p-1      level-7  = 32px → p-8
-         level-2  =  8px → p-2      level-8  = 36px → p-9
-         level-3  = 12px → p-3      level-9  = 40px → p-10
-         level-4  = 16px → p-4      level-11 = 48px → p-12
-         level-5  = 20px → p-5      level-13 = 64px → p-16
-         level-6  = 24px → p-6      size-46  = 312px → w-78
-       2px (scale/25) → 0.5 · ej.: gap-0.5
+   7.2 GROSOR DE BORDE
+         1px = scale-1 → border      4px = scale-4 → border-4
+         2px = scale-2 → border-2    8px = scale-8 → border-8
 
-   7.2 GROSOR DE BORDE (border/width)
-         sm = 1px → border      lg  = 4px → border-4
-         md = 2px → border-2    xlg = 8px → border-8
-
-   7.3 DURACIONES (motion/duration)
-         level-1 = duration-100    level-4 = duration-300
-         level-2 = duration-150    level-5 = duration-400
-         level-3 = duration-200
+   7.3 DURACIONES
+         duration-100 · 150 · 200 · 300 · 400
 
    7.4 BREAKPOINTS
          Los de Tailwind: sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536.
-         La colección screens de Figma (1440 / 1920 / 1280 / 393) define
-         tamaños de frame para diseñar, no breakpoints de código.
+         Los tamaños de frame para diseñar (1440 / 1920 / 1280 / 393) no son
+         breakpoints de código.
 
    7.5 FUERA DE ESTE ARCHIVO
          Patrones de gráficos (chart/pattern/*) y el gradiente de skeleton

@@ -1,11 +1,9 @@
 import { useMemo, useState } from "react";
-import figmaMap from "../tokens/figma-map.json";
 import { resolveColor } from "../tokens/color";
-import { model, px } from "./model";
+import { model, px, resolve } from "./model";
 import { CATEGORY_TITLES } from "./Colors";
+import { BORDER_WIDTHS } from "../tokens/scales";
 import { Code, Table, Td } from "./ui";
-
-const figmaName = (cssVar: string) => (figmaMap.tokens as Record<string, string>)[cssVar];
 
 interface Row {
   section: string;
@@ -42,14 +40,16 @@ function buildRows(): Row[] {
     rows.push({ section: "Tipografía", cssVar: `--font-weight-${w.name}`, classes: [`font-${w.name}`], light: w.mobile ? `${w.value} → Mobile ${w.mobile}` : w.value });
   }
   for (const r of model.radii) rows.push({ section: "Radios", cssVar: `--radius-${r.name}`, classes: [`rounded-${r.name}`], light: px(r.value) });
-  for (const s of model.shadows) rows.push({ section: "Sombras", cssVar: `--shadow-${s.name}`, classes: [`shadow-${s.name}`], light: s.value });
+  for (const s of model.spacing.filter((x) => x.name !== "0"))
+    rows.push({ section: "Espaciado", cssVar: `--spacing-${s.name}`, classes: [`p-${s.name.replace("_", ".")}`, `w-${s.name.replace("_", ".")}`, `size-${s.name.replace("_", ".")}`], light: px(s.value) });
+  for (const s of model.shadows) rows.push({ section: "Sombras", cssVar: `--shadow-${s.name}`, classes: [`shadow-${s.name}`], light: resolve(s.value) });
   for (const e of model.ease) rows.push({ section: "Motion", cssVar: `--ease-${e.name}`, classes: [`ease-${e.name}`], light: e.value });
   for (const o of model.opacity) rows.push({ section: "Motion", cssVar: `--opacity-${o.name}`, classes: [`opacity-${o.name}`], light: o.value });
   for (const c of model.containers) {
     rows.push({
       section: "Layout",
-      cssVar: c.name === "dialog-max-height" ? "--dialog-max-height" : `--container-${c.name}`,
-      classes: c.name === "dialog-max-height" ? ["max-h-dialog"] : [`w-${c.name}`, `max-w-${c.name}`],
+      cssVar: c.name === "overlay-max-height" ? "--overlay-max-height" : `--container-${c.name}`,
+      classes: c.name === "overlay-max-height" ? ["max-h-overlay"] : [`w-${c.name}`, `max-w-${c.name}`],
       light: c.value.endsWith("%") ? "100%" : px(c.value),
     });
   }
@@ -66,9 +66,8 @@ export function EquivalenceTable() {
   const visible = rows.filter(
     (r) =>
       (!section || r.section === section) &&
-      (!q || [figmaName(r.cssVar) ?? "", r.cssVar, ...r.classes, r.light, r.dark ?? ""].some((x) => x.toLowerCase().includes(q))),
+      (!q || [r.cssVar, ...r.classes, r.light, r.dark ?? ""].some((x) => x.toLowerCase().includes(q))),
   );
-  const mapped = rows.filter((r) => figmaName(r.cssVar)).length;
 
   return (
     <div className="sb-unstyled">
@@ -77,9 +76,9 @@ export function EquivalenceTable() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Buscar por nombre de Figma, variable, clase o valor…"
+          placeholder="Buscar por variable, clase o valor…"
           aria-label="Buscar token"
-          className="w-96 max-w-full rounded-sm border border-action-default bg-raised px-3 py-2 text-sm text-default placeholder:text-placeholder"
+          className="w-[24rem] max-w-full rounded-sm border border-action-default bg-raised px-3 py-2 text-sm text-default placeholder:text-placeholder"
         />
         <select
           value={section}
@@ -93,13 +92,12 @@ export function EquivalenceTable() {
           ))}
         </select>
         <span className="text-xs text-caption">
-          {visible.length} de {rows.length} tokens · {mapped} con nombre de Figma
+          {visible.length} de {rows.length} tokens
         </span>
       </div>
-      <Table head={["Figma", "Variable CSS", "Clase Tailwind", "Valor (claro)", "Valor (oscuro)"]}>
+      <Table head={["Variable CSS", "Clase Tailwind", "Valor (claro)", "Valor (oscuro)"]}>
         {visible.map((r) => (
           <tr key={r.cssVar}>
-            <Td className="whitespace-nowrap">{figmaName(r.cssVar) ?? <span className="text-caption">—</span>}</Td>
             <Td className="whitespace-nowrap font-medium">{r.cssVar}</Td>
             <Td>
               <span className="flex flex-wrap gap-1">
@@ -121,25 +119,18 @@ export function EquivalenceTable() {
   );
 }
 
-/** Tokens de Figma que cubre Tailwind por defecto (sección 7 de theme.css). */
+/** Tokens que cubre Tailwind por defecto (sección 7 de theme.css). */
 export function TailwindReference() {
-  const border: Array<[string, string, string]> = [
-    ["border/width/sm", "1px", "border"], ["border/width/md", "2px", "border-2"],
-    ["border/width/lg", "4px", "border-4"], ["border/width/xlg", "8px", "border-8"],
-  ];
-  const duration: Array<[string, string, string]> = [
-    ["motion/duration/level-1", "100ms", "duration-100"], ["motion/duration/level-2", "150ms", "duration-150"],
-    ["motion/duration/level-3", "200ms", "duration-200"], ["motion/duration/level-4", "300ms", "duration-300"],
-    ["motion/duration/level-5", "400ms", "duration-400"],
-  ];
-  const Block = ({ title, rows }: { title: string; rows: Array<[string, string, string]> }) => (
+  const border: Array<[string, string, string]> = BORDER_WIDTHS.map((b) => [`${b.px}px`, `scale-${b.px}`, b.cls]);
+  const duration: Array<[string, string, string]> = [100, 150, 200, 300, 400].map((ms) => [`${ms}ms`, "—", `duration-${ms}`]);
+  const Block = ({ title, head, rows }: { title: string; head: string[]; rows: Array<[string, string, string]> }) => (
     <section className="mt-6">
-      <h3 className="mb-2 text-md font-bold text-heading">{title}</h3>
-      <Table head={["Figma", "Valor", "Clase Tailwind"]}>
-        {rows.map(([f, v, c]) => (
-          <tr key={f}>
-            <Td>{f}</Td>
+      <h3 className="mb-2 text-base font-bold text-heading">{title}</h3>
+      <Table head={head}>
+        {rows.map(([v, step, c]) => (
+          <tr key={c}>
             <Td>{v}</Td>
+            <Td>{step}</Td>
             <Td>
               <Code>{c}</Code>
             </Td>
@@ -150,8 +141,8 @@ export function TailwindReference() {
   );
   return (
     <div className="sb-unstyled">
-      <Block title="Grosor de borde" rows={border} />
-      <Block title="Duraciones" rows={duration} />
+      <Block title="Grosor de borde" head={["Valor", "Paso de la escala", "Clase Tailwind"]} rows={border} />
+      <Block title="Duraciones" head={["Valor", "Escala", "Clase Tailwind"]} rows={duration} />
     </div>
   );
 }

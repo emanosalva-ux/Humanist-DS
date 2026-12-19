@@ -1,4 +1,5 @@
-import { model, px } from "./model";
+import { model, px, resolve } from "./model";
+import { scaleStep } from "../tokens/parse-theme";
 import { Code, Table, Td } from "./ui";
 
 /* ── Tipografía ──────────────────────────────────────────────────────────── */
@@ -88,12 +89,12 @@ export function RadiiScale() {
   return (
     <div className="sb-unstyled my-4 flex flex-wrap gap-6">
       {model.radii.map((r) => (
-        <figure key={r.name} className="m-0 w-32">
-          <div className="h-20 w-32 border-2 border-accent-primary bg-accent-primary" style={{ borderRadius: r.value }} />
+        <figure key={r.name} className="m-0 w-[8rem]">
+          <div className="h-20 w-[8rem] border-2 border-accent-primary bg-accent-primary" style={{ borderRadius: r.value }} />
           <figcaption className="mt-2 text-xs leading-4 text-default">
             <div className="font-bold text-heading">rounded-{r.name}</div>
             <div className="text-caption">
-              {px(r.value)} · {r.value}
+              {r.name === "full" ? "píldora o círculo" : px(r.value)} · scale-{scaleStep(r.value)}
             </div>
           </figcaption>
         </figure>
@@ -112,8 +113,8 @@ export function ShadowScale() {
           <p className="mb-4 text-xs font-bold text-secondary">{mode === "light" ? "Claro" : "Oscuro"}</p>
           <div className="flex flex-wrap gap-6">
             {model.shadows.map((s) => (
-              <figure key={s.name} className="m-0 w-28">
-                <div className="h-20 w-28 rounded-md bg-raised" style={{ boxShadow: s.value }} />
+              <figure key={s.name} className="m-0 w-[7rem]">
+                <div className="h-20 w-[7rem] rounded-md bg-raised" style={{ boxShadow: s.value }} />
                 <figcaption className="mt-3 text-xs leading-4">
                   <div className="font-bold text-heading">shadow-{s.name}</div>
                 </figcaption>
@@ -134,7 +135,7 @@ export function ShadowDefinitions() {
           <Td>
             <Code>shadow-{s.name}</Code>
           </Td>
-          <Td className="font-mono text-xs">{s.value}</Td>
+          <Td className="font-mono text-xs">{resolve(s.value)}</Td>
         </tr>
       ))}
     </Table>
@@ -144,21 +145,18 @@ export function ShadowDefinitions() {
 /* ── Layout ──────────────────────────────────────────────────────────────── */
 
 export function LayoutScale() {
-  const all = model.containers.filter((c) => c.name !== "dialog-max-height");
-  const content = all.filter((c) => c.name.startsWith("content-"));
-  const sidebar = all.filter((c) => c.name.startsWith("sidebar"));
-  const panels = all.filter((c) => !c.name.startsWith("content-") && !c.name.startsWith("sidebar"));
+  const all = model.containers.filter((c) => c.name !== "overlay-max-height");
   const groups = [
-    { title: "Contenido de la página", items: content, util: "max-w" },
-    { title: "Columnas del marco", items: sidebar, util: "w" },
-    { title: "Overlays y paneles", items: panels, util: "w" },
+    { title: "Marco de página · contenido", items: all.filter((c) => c.name.startsWith("content-")), util: "max-w", min: false },
+    { title: "Marco de página · columnas", items: all.filter((c) => c.name.startsWith("sidebar")), util: "w", min: true },
+    { title: "Marco de overlays · tallas", items: all.filter((c) => c.name.startsWith("overlay-")), util: "w", min: true },
   ];
   const max = 1024;
   return (
     <div className="sb-unstyled">
       {groups.map((g) => (
         <section key={g.title} className="mt-6">
-          <h3 className="mb-2 text-md font-bold text-heading">{g.title}</h3>
+          <h3 className="mb-2 text-base font-bold text-heading">{g.title}</h3>
           <Table head={["Token", "Valor", "Escala", "Clase"]}>
             {g.items.map((c) => {
               const fluid = c.value.endsWith("%");
@@ -166,14 +164,14 @@ export function LayoutScale() {
               return (
                 <tr key={c.name}>
                   <Td className="whitespace-nowrap font-medium">--container-{c.name}</Td>
-                  <Td className="whitespace-nowrap">{fluid ? "fluido (100%)" : `${px(c.value)} · ${c.value}`}</Td>
-                  <Td className="w-72">
+                  <Td className="whitespace-nowrap">{fluid ? "fluido (100%)" : `${px(c.value)} · scale-${scaleStep(c.value)}`}</Td>
+                  <Td className="w-[18rem]">
                     <div className="h-3 rounded-xs bg-accent-primary-solid" style={{ width: `${Math.min(100, (w / max) * 100)}%` }} />
                   </Td>
                   <Td>
                     <span className="flex flex-wrap gap-1">
                       <Code>{g.util}-{c.name}</Code>
-                      {g.title !== "Contenido de la página" && <Code>min-w-{c.name}</Code>}
+                      {g.min && <Code>min-w-{c.name}</Code>}
                     </span>
                   </Td>
                 </tr>
@@ -183,15 +181,15 @@ export function LayoutScale() {
         </section>
       ))}
       <section className="mt-6">
-        <h3 className="mb-2 text-md font-bold text-heading">Alto máximo del dialog</h3>
+        <h3 className="mb-2 text-base font-bold text-heading">Alto máximo de un overlay</h3>
         <Table head={["Variable", "Valor", "Clase"]}>
           <tr>
-            <Td>--dialog-max-height</Td>
+            <Td>--overlay-max-height</Td>
             <Td>
-              {px(model.raw.theme["--dialog-max-height"])} · {model.raw.theme["--dialog-max-height"]}
+              {px(model.raw.theme["--overlay-max-height"])} · scale-{scaleStep(model.raw.theme["--overlay-max-height"] ?? "")}
             </Td>
             <Td>
-              <Code>max-h-dialog</Code>
+              <Code>max-h-overlay</Code>
             </Td>
           </tr>
         </Table>
@@ -237,13 +235,18 @@ export function EaseScale() {
   );
 }
 
+const alphaStep = (v: string) => v.match(/^var\(--alpha-(\d+)\)$/)?.[1];
+
 export function OpacityScale() {
   return (
     <Table head={["Variable", "Valor", "Clase", "Muestra"]}>
       {model.opacity.map((o) => (
         <tr key={o.name}>
           <Td>--opacity-{o.name}</Td>
-          <Td>{o.value}</Td>
+          <Td>
+            {model.alpha[alphaStep(o.value) ?? ""] ?? o.value}
+            <span className="text-xs text-caption"> · alpha-{alphaStep(o.value)}</span>
+          </Td>
           <Td>
             <Code>opacity-{o.name}</Code>
           </Td>

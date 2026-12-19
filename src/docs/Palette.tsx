@@ -32,7 +32,7 @@ export function PaletteGrid() {
     <div className="sb-unstyled space-y-8">
       {[...groups].map(([hue, steps]) => (
         <section key={hue}>
-          <h3 className="mb-2 text-md font-bold text-heading">
+          <h3 className="mb-2 text-base font-bold text-heading">
             {hue} <span className="text-xs font-medium text-caption">· {steps.length} tonos</span>
           </h3>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(88px,1fr))] gap-2">

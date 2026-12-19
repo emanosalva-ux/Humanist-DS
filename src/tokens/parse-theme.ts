@@ -44,6 +44,12 @@ export interface TextStyle {
 
 export interface ThemeModel {
   palette: Record<string, string>;
+  /** Escala primitiva: `16` → `1rem`, `full` → `9999px`. */
+  scale: Record<string, string>;
+  /** Opacidad primitiva: `35` → `35%`. */
+  alpha: Record<string, string>;
+  /** Espaciado semántico (`--spacing-N`): `0_5` → `var(--scale-2)`. */
+  spacing: Array<{ name: string; value: string }>;
   tokens: SemanticToken[];
   text: TextStyle[];
   weights: Array<{ name: string; value: string; mobile?: string }>;
@@ -148,6 +154,8 @@ export function parseTheme(source: string): ThemeModel {
 
   const norm = (s: string) => s.replace(/\s+/g, "");
   const palette: Record<string, string> = {};
+  const scale: Record<string, string> = {};
+  const alpha: Record<string, string> = {};
   let light: Record<string, string> = {};
   let dark: Record<string, string> = {};
   let theme: Record<string, string> = {};
@@ -159,6 +167,8 @@ export function parseTheme(source: string): ThemeModel {
     if (p === ":root") {
       for (const d of parseDecls(rule.body)) {
         if (d.name.startsWith("--palette-")) palette[d.name.slice("--palette-".length)] = d.value;
+        else if (d.name.startsWith("--scale-")) scale[d.name.slice("--scale-".length)] = d.value;
+        else if (d.name.startsWith("--alpha-")) alpha[d.name.slice("--alpha-".length)] = d.value;
       }
     } else if (p === ':root,[data-theme="light"]') light = toRecord(parseDecls(rule.body));
     else if (p === '[data-theme="dark"]') dark = toRecord(parseDecls(rule.body));
@@ -226,10 +236,13 @@ export function parseTheme(source: string): ThemeModel {
     .map(([n, value]) => ({ name: n.slice("--shadow-".length), value }));
 
   const containers = pick("--container-", theme);
-  if (theme["--dialog-max-height"]) containers.push({ name: "dialog-max-height", value: theme["--dialog-max-height"] });
+  if (theme["--overlay-max-height"]) containers.push({ name: "overlay-max-height", value: theme["--overlay-max-height"] });
 
   return {
     palette,
+    scale,
+    alpha,
+    spacing: pick("--spacing-", theme),
     tokens,
     text,
     weights,
@@ -241,4 +254,32 @@ export function parseTheme(source: string): ThemeModel {
     fonts: pick("--font-", theme).filter((f) => !f.name.startsWith("weight-")),
     raw: { theme, inline, mobile },
   };
+}
+
+/** `1rem` → 16, `2px` → 2. Otro formato → undefined. */
+export function lengthToPx(value: string): number | undefined {
+  const m = value.trim().match(/^(-?[\d.]+)(rem|px)$/);
+  if (!m) return undefined;
+  return m[2] === "rem" ? Number(m[1]) * 16 : Number(m[1]);
+}
+
+/**
+ * Sustituye `var(--scale-N)` por su valor en px, también dentro de un
+ * `calc(… * -1)`. Sirve para mostrar el valor real de un token que referencia
+ * la escala: `var(--scale-16)` → `16px`.
+ */
+export function resolveScale(value: string, scale: Record<string, string>): string {
+  const px = (n: string) => {
+    const v = scale[n];
+    const num = v === undefined ? undefined : lengthToPx(v);
+    return num === undefined ? `var(--scale-${n})` : `${Number(num.toFixed(2))}px`;
+  };
+  return value
+    .replace(/calc\(var\(--scale-([\w]+)\) \* -1\)/g, (_, n: string) => `-${px(n)}`)
+    .replace(/var\(--scale-([\w]+)\)/g, (_, n: string) => px(n));
+}
+
+/** Paso de la escala al que apunta un valor (`var(--scale-16)` → "16"), si es solo eso. */
+export function scaleStep(value: string): string | undefined {
+  return value.trim().match(/^var\(--scale-([\w]+)\)$/)?.[1];
 }

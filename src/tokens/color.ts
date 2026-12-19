@@ -28,7 +28,7 @@ function parseHex(hex: string): RGBA {
 /**
  * Resuelve el valor de un token semántico a un color concreto en un modo.
  * Soporta var(--x) (a primitivos u otros semánticos) y
- * color-mix(in srgb, <color> N%, transparent), que son las únicas formas
+ * color-mix(in srgb, <color> N%, transparent) (N puede ser var(--alpha-N)), que son las únicas formas
  * que usa theme.css.
  */
 export function resolveColor(raw: string, mode: Mode, model: ThemeModel): ResolvedColor {
@@ -52,7 +52,8 @@ export function resolveColor(raw: string, mode: Mode, model: ThemeModel): Resolv
       if (!token) throw new Error(`Token inexistente: ${name}`);
       return resolve(mode === "light" ? token.light : token.dark, depth + 1);
     }
-    const mix = v.match(/^color-mix\(in srgb, (.+) (\d+(?:\.\d+)?)%, transparent\)$/);
+    const withAlpha = v.replace(/var\(--alpha-(\d+)\)/g, (_, n: string) => model.alpha[n] ?? `var(--alpha-${n})`);
+    const mix = withAlpha.match(/^color-mix\(in srgb, (.+) (\d+(?:\.\d+)?)%, transparent\)$/);
     if (mix) {
       const base = resolve(mix[1]!, depth + 1);
       return { ...base, a: base.a * (Number(mix[2]) / 100) };

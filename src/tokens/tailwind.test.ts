@@ -21,12 +21,12 @@ describe("theme.css compila con Tailwind", () => {
     const out = await build([
       "bg-surface", "text-heading", "border-default", "divide-default", "ring-2", "ring-focus",
       "bg-transparent", "text-current", "fill-chart-green", "stroke-chart-primary-3",
-      "shadow-elevation-2", "rounded-md", "ease-enter", "max-w-content-md", "w-dialog", "max-h-dialog",
+      "shadow-md", "rounded-md", "ease-out", "max-w-content-md", "w-overlay-md", "max-h-overlay",
       "text-h1", "text-sm", "font-medium", "opacity-disabled", "bg-surface/50",
     ]);
     for (const needle of [
       ".bg-surface", ".text-heading", ".border-default", ".ring-focus", ".bg-transparent",
-      ".fill-chart-green", ".shadow-elevation-2", ".rounded-md", ".max-w-content-md", ".max-h-dialog",
+      ".fill-chart-green", ".shadow-md", ".rounded-md", ".max-w-content-md", ".w-overlay-md", ".max-h-overlay",
       ".text-h1", ".text-sm", ".font-medium",
     ]) {
       expect(out, `falta ${needle}`).toContain(needle);
@@ -34,8 +34,8 @@ describe("theme.css compila con Tailwind", () => {
   });
 
   it("no genera colores ni tamaños por defecto de Tailwind", async () => {
-    const out = await build(["bg-red-500", "text-gray-700", "text-base", "shadow-md", "font-black", "rounded-3xl"]);
-    for (const needle of [".bg-red-500", ".text-gray-700", ".text-base", ".shadow-md", ".font-black"]) {
+    const out = await build(["bg-red-500", "text-gray-700", "text-md", "shadow-elevation-2", "shadow-2xl", "ease-enter", "w-dialog", "max-h-dialog", "font-black", "rounded-3xl"]);
+    for (const needle of [".bg-red-500", ".text-gray-700", ".text-md", ".shadow-elevation-2", ".shadow-2xl", ".ease-enter", ".w-dialog", ".max-h-dialog", ".font-black"]) {
       expect(out, `no debería existir ${needle}`).not.toContain(needle);
     }
   });

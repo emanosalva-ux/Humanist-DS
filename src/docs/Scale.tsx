@@ -1,0 +1,67 @@
+import { model } from "./model";
+import { scaleStep } from "../tokens/parse-theme";
+import { Code, Table, Td } from "./ui";
+
+/** Qué tokens semánticos usan cada paso de la escala. */
+function usageBySteps(): Map<string, string[]> {
+  const use = new Map<string, string[]>();
+  const add = (step: string | undefined, label: string) => {
+    if (step === undefined) return;
+    use.set(step, [...(use.get(step) ?? []), label]);
+  };
+  for (const s of model.spacing) add(scaleStep(s.value), s.name === "0" ? "espaciado" : `p-${s.name.replace("_", ".")}`);
+  for (const r of model.radii) add(scaleStep(r.value), `rounded-${r.name}`);
+  for (const c of model.containers) add(scaleStep(c.value), c.name);
+  for (const s of model.shadows) for (const m of s.value.matchAll(/var\(--scale-(\w+)\)/g)) add(m[1], `shadow-${s.name}`);
+  for (const b of [1, 2, 4, 8]) add(String(b), b === 1 ? "border" : `border-${b}`);
+  return use;
+}
+
+/** Escala primitiva completa: valor, y quién la usa (si alguien). */
+export function PrimitiveScale() {
+  const use = usageBySteps();
+  const entries = Object.entries(model.scale);
+  return (
+    <Table head={["Paso", "Valor", "Lo usan"]}>
+      {entries.map(([step, value]) => {
+        const users = [...new Set(use.get(step) ?? [])];
+        return (
+          <tr key={step}>
+            <Td className="whitespace-nowrap font-medium">scale-{step}</Td>
+            <Td className="whitespace-nowrap">{value}</Td>
+            <Td>
+              {users.length ? (
+                <span className="flex flex-wrap gap-1">
+                  {users.slice(0, 6).map((u) => (
+                    <Code key={u}>{u}</Code>
+                  ))}
+                  {users.length > 6 && <span className="text-xs text-caption">+{users.length - 6}</span>}
+                </span>
+              ) : (
+                <span className="text-caption">—</span>
+              )}
+            </Td>
+          </tr>
+        );
+      })}
+    </Table>
+  );
+}
+
+/** Opacidad primitiva. */
+export function AlphaScale() {
+  return (
+    <Table head={["Paso", "Valor", "Lo usan"]}>
+      {Object.entries(model.alpha).map(([step, value]) => {
+        const users = [`--opacity-disabled`, `alphas de color-mix()`].filter((_, i) => (i === 0 ? step === "35" : ["5", "10", "20"].includes(step)));
+        return (
+          <tr key={step}>
+            <Td className="font-medium">alpha-{step}</Td>
+            <Td>{value}</Td>
+            <Td>{users.length ? users.map((u) => <Code key={u}>{u}</Code>) : <span className="text-caption">—</span>}</Td>
+          </tr>
+        );
+      })}
+    </Table>
+  );
+}

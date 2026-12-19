@@ -5,8 +5,9 @@ import { RadiiScale } from "../../docs/Scales";
 
 # Radios
 
-Escala propia de Humanist, distinta a la de Tailwind (`rounded-lg` = 16px).
-`rounded-none` y `rounded-full` funcionan igual que en Tailwind.
+Mismos nombres que Tailwind, con los valores de Humanist (`rounded-lg` = 16 px). Cada radio apunta a un paso de la
+escala. `rounded-full` es una píldora o un círculo (no un `100%`, que en un rectángulo da una elipse).
+`rounded-none` funciona igual que en Tailwind.
 
 <RadiiScale />
 
@@ -19,13 +20,14 @@ Escala propia de Humanist, distinta a la de Tailwind (`rounded-lg` = 16px).
 
 ## Grosores de borde
 
-| Valor | Clase |
-|---|---|
-| 1 px | `border` |
-| 2 px | `border-2` |
-| 4 px | `border-4` |
-| 8 px | `border-8` |
+| Valor | Clase | Paso de la escala |
+|---|---|---|
+| 1 px | `border` | `scale-1` |
+| 2 px | `border-2` | `scale-2` |
+| 4 px | `border-4` | `scale-4` |
+| 8 px | `border-8` | `scale-8` |
 
-Son los grosores de Tailwind: no hay variables propias.
+Son los grosores de Tailwind y siguen la escala de diseño. Tailwind los fija como valores literales, así que
+aquí no hay variable ni test: la tabla es la referencia. No uses grosores con valores fijos en px (`border-[3px]`).
 
-No uses grosores con valores fijos en px.
+El trazo de los iconos (`stroke-icon`, 1.5 px) no sigue la escala: es otro contexto (ver Iconografía).

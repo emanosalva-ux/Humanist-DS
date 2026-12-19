@@ -15,7 +15,7 @@ function Utilities() {
         <rect width="44" height="32" className="fill-chart-green stroke-chart-green-active" strokeWidth="2" />
         <rect x="52" width="44" height="32" className="fill-chart-primary-3" />
       </svg>
-      <div className="max-w-content-sm rounded-md bg-surface p-4 shadow-elevation-2 text-sm">max-w-content-sm + shadow-elevation-2</div>
+      <div className="max-w-content-sm rounded-md bg-surface p-4 shadow-sm text-sm">max-w-content-sm + shadow-sm</div>
     </div>
   );
 }
