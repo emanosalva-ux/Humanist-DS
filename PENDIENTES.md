@@ -15,3 +15,7 @@ cambio en el mensaje del commit: el historial queda en git.
 ## 2. Componentes
 
 - [ ] **Chart:** implementar los patrones de las series `chart-primary-1…6`.
+- [ ] **Estado `loading` en los componentes de datos** (Card, List, Table, Chart),
+      cuando se construyan: compuesto con `Skeleton`, `SkeletonText` y
+      `useSkeleton` sobre el layout del propio componente. Sin `CardSkeleton` ni
+      similares.
