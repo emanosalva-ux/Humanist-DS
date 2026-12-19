@@ -1,5 +1,4 @@
 import { model, px } from "./model";
-import { scaleStep } from "../tokens/parse-theme";
 import { LAYOUT_USAGE } from "../tokens/layout-usage";
 import { Code, Table, Td } from "./ui";
 
@@ -13,9 +12,7 @@ export function RadiiScale() {
           <div className="h-20 w-[8rem] border-2 border-accent-primary bg-accent-primary" style={{ borderRadius: r.value }} />
           <figcaption className="mt-2 text-xs leading-4 text-default">
             <div className="font-bold text-heading">rounded-{r.name}</div>
-            <div className="text-caption">
-              {r.name === "full" ? "píldora o círculo" : px(r.value)} · scale-{scaleStep(r.value)}
-            </div>
+            <div className="text-caption">{r.name === "full" ? "píldora o círculo" : px(r.value)}</div>
           </figcaption>
         </figure>
       ))}

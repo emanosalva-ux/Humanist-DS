@@ -42,7 +42,7 @@ function buildRows(): Row[] {
   for (const w of model.weights) {
     rows.push({ section: "Typography", cssVar: `--font-weight-${w.name}`, classes: [`font-${w.name}`], light: w.mobile ? `${w.value} → Mobile ${w.mobile}` : w.value });
   }
-  for (const r of model.radii) rows.push({ section: "Radius", cssVar: `--radius-${r.name}`, classes: [`rounded-${r.name}`], light: px(r.value) });
+  for (const r of model.radii) rows.push({ section: "Radius", cssVar: `--radius-${r.name}`, classes: [`rounded-${r.name}`], light: [px(r.value), step(r.value)].filter(Boolean).join(" · ") });
   for (const s of model.spacing.filter((x) => x.name !== "0"))
     rows.push({ section: "Spacing", cssVar: `--spacing-${s.name}`, classes: [`p-${s.name.replace("_", ".")}`, `w-${s.name.replace("_", ".")}`, `size-${s.name.replace("_", ".")}`], light: `${px(s.value)} · ${step(s.value) ?? ""}`.replace(/ · $/, "") });
   for (const s of model.shadows) rows.push({ section: "Shadows", cssVar: `--shadow-${s.name}`, classes: [`shadow-${s.name}`], light: resolve(s.value) });
