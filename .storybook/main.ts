@@ -16,7 +16,7 @@ const config: StorybookConfig = {
         "Tokens",
         ["Overview", "Color tokens", "Scale", "Naming", "Equivalences", "Editor"],
         "Guides",
-        ["Writing", "Hotkeys", "How to add a token", "Dark mode"],
+        ["Writing", "Hotkeys", "How to add a token"],
         "Reference",
         ["Glossary", "Utilities check", "Changelog"],
       ],

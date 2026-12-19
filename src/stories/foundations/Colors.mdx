@@ -11,6 +11,23 @@ qué significa cada token y cuándo usarlo está en [Color tokens](?path=/docs/t
 Cada fila muestra la clase y cómo se ve en **claro** y **oscuro**. La relación de cada clase con su token y su
 primitivo está en [Equivalences](?path=/docs/tokens-equivalences--docs).
 
+## Modo claro y oscuro
+
+El modo se controla con el atributo `data-theme` en `<html>`, o en cualquier contenedor:
+
+```html
+<html data-theme="dark">
+```
+
+- **No sigue la preferencia del sistema operativo.** La variante `dark:` de Tailwind responde al atributo, no a `prefers-color-scheme`. Si se quiere respetar la preferencia del usuario, es la aplicación quien debe poner el atributo.
+- **Un contenedor puede cambiar de modo.** `data-theme="light"` fuerza el modo claro dentro de una zona oscura, y al revés.
+- **Las clases no llevan condiciones.** Cada semantic token tiene un valor por modo en `theme.css` (sección 2 para claro y sección 3 para oscuro): los componentes usan `bg-surface` y el color cambia solo.
+- **Los `on-color` no cambian entre modos.** Van sobre fondos sólidos o saturados que tampoco cambian de oscuridad. Ver [Color tokens](?path=/docs/tokens-color-tokens--docs).
+- **El contraste se valida en ambos modos.** Ver [Accessibility](?path=/docs/foundations-accessibility--docs).
+
+En esta documentación, el selector de la barra superior de Storybook cambia el modo de la página. Cada color de las tablas
+de abajo se muestra en claro y oscuro a la vez, con independencia del selector.
+
 ## Cómo se aplican
 
 Cada color vive en el namespace de **una** propiedad: `bg-surface` existe, `text-surface` no.
