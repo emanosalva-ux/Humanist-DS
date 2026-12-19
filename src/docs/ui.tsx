@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 
-/** Aviso destacado: superficie neutra con una barra de acento a la izquierda. */
+/** Aviso destacado: fondo y borde azules (feedback info y acento azul). */
 export function Callout({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <aside className="sb-unstyled my-4 rounded-md border border-l-4 border-default border-l-accent-primary bg-surface px-4 py-3 text-sm text-default">
+    <aside className="sb-unstyled my-4 rounded-md border border-accent-blue bg-feedback-info px-4 py-3 text-sm text-default">
       <p className="mb-1 font-bold text-heading">{title}</p>
       <div className="space-y-2">{children}</div>
     </aside>
