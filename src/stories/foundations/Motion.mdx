@@ -10,6 +10,7 @@ import { EaseScale } from "../../docs/Scales";
 - Si el usuario tiene activado `prefers-reduced-motion`, los cambios son inmediatos, sin animación (`motion-reduce:`).
 - La salida de un elemento es su entrada reproducida al revés: misma duración, misma distancia y curva invertida.
 - Duraciones y curvas siempre con tokens, nunca con valores sueltos.
+- **Excepción: los bucles de carga.** Una animación que se repite mientras algo carga no es una transición: no usa la escala `duration-*` ni `ease-out`/`ease-in`. Su duración y su curva las fija el componente, en una constante documentada. Ej.: [Skeleton](?path=/docs/components-skeleton--docs), 1600 ms `ease-in-out`.
 - Los tokens se nombran por escala o por rol, no por componente: la animación la define el movimiento, y todo elemento que se mueve igual la comparte.
 
 ## Animación definida: entrada desde un borde

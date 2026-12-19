@@ -92,6 +92,7 @@ Los tokens se nombran en `src/styles/theme.css` y esos nombres son los que se us
 - **Sufijo `-hover`:** estado de interacción de un control. Ejemplo: `--background-action-base-solid-hover`.
 - **Espaciado y tamaños fijos:** usan la numeración de Tailwind (`p-4`, `gap-6`, `size-8`) con una lista cerrada de pasos de 2 a 96 px. Ver Foundations/Spacing.
 - **Layout:** se nombra por rol (`content-md`, `sidebar`) o por talla (`overlay-md`), nunca por componente ni por valor, y un token solo existe si tiene un uso. Una talla de overlay intermedia se añade como talla nueva (`overlay-xl`), no como variante `-wide` de un componente.
+- **Sin component tokens:** no hay una capa de tokens por componente. Lo propio de un componente (por ejemplo, el ancho de Card o de Tooltip) se resuelve dentro del componente con la escala y los semantic tokens; no se crea un token para él.
 - **Escalas:** la tipografía, los radios y las sombras usan los nombres de Tailwind (`xs · sm · base · lg`). El easing es `ease-out` (lo que aparece) y `ease-in` (lo que sale).
 - Los nombres de token no cambian sin aprobación: los tokens solo se renombran, no se eliminan, y crear uno nuevo requiere aprobación.
 

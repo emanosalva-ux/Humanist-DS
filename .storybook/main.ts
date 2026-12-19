@@ -15,6 +15,7 @@ const config: StorybookConfig = {
         ["Colors", "Typography", "Spacing", "Layout", "Border", "Radius", "Shadows", "Motion", "Opacity", "Iconography", "Accessibility"],
         "Tokens",
         ["Overview", "Color tokens", "Scale", "Naming", "Equivalences", "Editor"],
+        "Components",
         "Guides",
         ["Writing", "Hotkeys", "How to add a token"],
         "Reference",
@@ -29,7 +30,7 @@ const config: StorybookConfig = {
       options: { mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm] } } },
     },
     "@storybook/addon-themes",
-    // Instalados para cuando haya componentes (ver PENDIENTES.md):
+    // Accesibilidad de las stories (axe) y su ejecución con Vitest:
     "@storybook/addon-a11y",
     "@storybook/addon-vitest",
   ],

@@ -75,6 +75,7 @@ Los `-alpha` y los `--effect-shadow-*` definen su transparencia dentro del color
 - `surface` es la capa de contenido.
 - `raised` es el fondo de los elementos elevados sobre la página (menús desplegables, popovers, modales, toasts). Siempre va acompañado de una sombra (`bg-raised shadow-sm`…`shadow-lg`, ver [Shadows](?path=/docs/foundations-shadows--docs)): la elevación se expresa con fondo + sombra, no con uno solo. `raised` tiene el mismo color que `page-1` en light y en dark, así que lo que lo separa de la página es la sombra.
 - `overlay` es el velo detrás de modales y drawers; `disabled` es para controles deshabilitados.
+- `loading` es el fondo de los bloques que ocupan el lugar de un contenido que aún no ha llegado (skeleton, imagen o gráfico en carga). `loading-highlight` es la franja que lo recorre mientras carga: siempre más clara que `loading`, en claro y en oscuro. Se usan juntos y no llevan texto encima.
 - `accent-<color>` · `-solid`: fondos de categoría (suave o fuerte). Los fondos translúcidos no son de texto: son `chart-*-alpha`.
 - `feedback-<estado>`: fondo suave de alertas, toasts y banners; `feedback-<estado>-solid`: fondo fuerte del estado.
 - `action-*`: botones y controles. `base-solid` es el CTA principal. Los botones `primary` y `secondary` no tienen fondo en reposo: solo existe su token `-hover`.
