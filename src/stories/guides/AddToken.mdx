@@ -9,7 +9,7 @@ comprueba que no exista ya uno que sirva: busca por valor o por clase en [Equiva
 
 ## Un color nuevo
 
-1. **Primitivo.** Si el color no está en la paleta, añádelo primero en la sección 1 de `theme.css` (ver [Palette](?path=/docs/tokens-palette--docs)).
+1. **Primitivo.** Si el color no está en la paleta, añádelo primero en la sección 1 de `theme.css` (ver [Color tokens](?path=/docs/tokens-color-tokens--docs)).
 2. **Semantic token.** Defínelo en la sección 2 (modo claro) **y** en la 3 (modo oscuro), apuntando a un primitivo. Nunca un valor suelto.
 3. **Clase.** Mapéalo en la sección 4 a su clase de Tailwind, con el namespace de una sola propiedad (`bg-*`, `text-*` o `border-*`).
 4. **Contraste.** Si es un `--foreground-*` o un `--border-*`, regístralo en `src/tokens/contrast-pairs.ts` con el fondo sobre el que va, o como exento con su motivo. Un test falla si falta.
