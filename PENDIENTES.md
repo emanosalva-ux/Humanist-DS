@@ -7,22 +7,12 @@ cambio en el mensaje del commit: el historial queda en git.
 
 ---
 
-## 1. Tokens
-
-- [ ] **Anchos propios de componentes:** decidir en la fase de componentes qué
-      anchos propios (Card/Panel 312, Tooltip 280…) se tokenizan.
-
-> **Criterio:** los anchos propios de un componente (Card/Panel 312,
-> Tooltip 280, Contextual Menu 240, Date Picker 256) no van en `layout`. No
-> caben en la lista de espaciado (máx. 96 px): se resuelven al construir el
-> componente.
-
-## 2. Distribución
+## 1. Distribución
 
 - [ ] **Distribución de los tokens:** hoy no es un paquete de npm (`private: true`);
       Installation lo dice. Decidir cómo se consume en una app.
 
-## 3. Componentes
+## 2. Componentes
 
 - [ ] **Sección Components en Storybook:** crearla cuando exista el primer
       componente (Overview, Usage, Props y Accessibility por componente).
