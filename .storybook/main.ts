@@ -1,5 +1,6 @@
 import type { StorybookConfig } from "@storybook/react-vite";
 import remarkGfm from "remark-gfm";
+import { tokenEditor } from "./token-editor-plugin.ts";
 
 const config: StorybookConfig = {
   framework: "@storybook/react-vite",
@@ -13,7 +14,7 @@ const config: StorybookConfig = {
         "Foundations",
         ["Colors", "Typography", "Spacing", "Layout", "Border", "Radius", "Shadows", "Motion", "Opacity", "Iconography", "Accessibility"],
         "Tokens",
-        ["Overview", "Palette", "Scale", "Naming", "Equivalences"],
+        ["Overview", "Palette", "Scale", "Naming", "Equivalences", "Editor"],
         "Guides",
         ["Writing", "Hotkeys", "How to add a token", "Dark mode"],
         "Reference",
@@ -32,6 +33,8 @@ const config: StorybookConfig = {
     "@storybook/addon-a11y",
     "@storybook/addon-vitest",
   ],
+  // Endpoint de desarrollo para el editor de tokens (no existe en el build).
+  viteFinal: (config) => ({ ...config, plugins: [...(config.plugins ?? []), tokenEditor()] }),
 };
 
 export default config;
