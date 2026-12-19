@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { model, px } from "./model";
 import { TYPE_USAGE } from "../tokens/type-usage";
-import { TYPE_STYLES, classesOf } from "../tokens/type-styles";
 import { Code } from "./ui";
 
 /* Todo sale de theme.css (vía `model`); aquí no hay valores copiados a mano. */
@@ -201,35 +200,6 @@ export function ReadingSamples() {
           </p>
         </div>
       ))}
-    </div>
-  );
-}
-
-/** Estilos de texto del diseño y la clase que los aplica. */
-export function TypeStyleEquivalences() {
-  return (
-    <div className="sb-unstyled my-4 overflow-x-auto rounded-md border border-default">
-      <table className="w-full border-collapse text-left text-sm">
-        <thead className="bg-surface">
-          <tr>
-            {["Estilo", "Clases"].map((h) => (
-              <th key={h} className="px-4 py-2 text-xs font-bold text-secondary">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-caption">
-          {TYPE_STYLES.map((t) => (
-            <tr key={t.style}>
-              <td className="whitespace-nowrap px-4 py-2 text-default">{t.style}</td>
-              <td className="px-4 py-2">
-                <Code>{classesOf(t)}</Code>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
     </div>
   );
 }

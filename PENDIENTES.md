@@ -15,7 +15,7 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
       (`src/tokens/type-usage.ts`) son texto mío: pendiente de tu revisión. · 19-12-2026
 - [x] **Tipografía reducida a los estilos que existen:** `text-xs/sm/base/lg` y
       `text-h1/h2`. Se quitaron `text-xl … text-5xl` (sin estilo de diseño); se
-      añaden cuando exista su estilo. Equivalencias en la página de Tipografía. · 19-12-2026
+      añaden cuando exista su estilo.  · 19-12-2026
 - [x] **Tipografía Mobile** definida en `theme.css` (sección 5.9, bajo 640px).
       18-12-2026.
 - [x] **Capa de primitivos de medida y opacidad:** `--scale-*` (1 a 1440, más
