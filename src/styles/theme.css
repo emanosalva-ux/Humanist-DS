@@ -2,9 +2,7 @@
    HUMANIST DESIGN SYSTEM · theme.css
    ==========================================================================
 
-   Fuente de verdad de los tokens de Humanist. Se generó a partir de las
-   variables de Figma (archivo "Humanist - DS"). Desde ahora los cambios se
-   hacen AQUÍ; Figma deja de ser la fuente de verdad.
+   Fuente de verdad de los tokens de Humanist. Los cambios se hacen AQUÍ.
 
    CÓMO SE USA
    En el CSS principal de la app o de Storybook:
@@ -41,13 +39,13 @@
        escala (--scale-N); si no existe, agregarlo en la sección 1.
      · Nunca usar un primitivo directo en un componente.
 
-   CONVENCIONES DE NOMBRE (Figma → código)
-     color/background/surface        → bg-surface
-     color/foreground/heading        → text-heading
-     color/border/default            → border-default
-     color/chart/green               → bg-chart-green, fill-chart-green…
-     layout/overlay/md               → w-overlay-md, max-w-overlay-md
-     Tamaños de Figma "xsm / xlg / 2xlg" → xs / xl / 2xl (como Tailwind).
+   CONVENCIONES DE NOMBRE (variable → clase)
+     --background-surface        → bg-surface
+     --foreground-heading        → text-heading
+     --border-default            → border-default
+     --chart-green               → bg-chart-green, fill-chart-green…
+     --container-overlay-md      → w-overlay-md, max-w-overlay-md
+     Tallas: xs / sm / md / lg / xl (como Tailwind).
    ========================================================================== */
 
 
@@ -987,7 +985,7 @@
 
   /* -------------------------------------------------------------------------
      4.5 Foco → ring-* · outline-*
-     Equivalente al effect style focus/ring de Figma: ring-2 ring-focus.
+     Anillo de foco: ring-2 ring-focus.
      Contraste mínimo 3:1 contra página y surface en ambos modos.
      ---------------------------------------------------------------------- */
   --ring-color-focus:    var(--effect-focus);
@@ -1060,16 +1058,13 @@
 
   /* -------------------------------------------------------------------------
      5.2 Tamaños de texto → text-xs … text-lg
-     Cada tamaño incluye su line-height y, del xs al lg, el letter-spacing
-     de los estilos body de Figma. El peso va aparte con font-*:
-       body/md/semibold → text-base font-semibold
-       body/sm/medium   → text-sm font-medium
-       … Underline      → agregar la clase underline
+     Cada tamaño incluye su line-height y, del xs al lg, su letter-spacing.
+     El peso va aparte con font-*:
+       text-base font-semibold · text-sm font-medium
+       Subrayado: agregar la clase underline
      El tamaño base (16px) se llama base, como en Tailwind.
-     Solo existen los tamaños que tienen estilo en el diseño (body xsm, sm,
-     md, lg). Los tamaños mayores se añaden cuando exista su estilo.
-     Párrafos: Figma define un espacio entre párrafos (12/16/20/24px según
-     tamaño); en código se aplica con mb-* o space-y-* en el contenedor.
+     Solo existen los tamaños en uso (xs, sm, base, lg). Los tamaños mayores se añaden cuando exista su estilo.
+     Párrafos: el espacio entre párrafos (12/16/20/24px según tamaño) se aplica con mb-* o space-y-* en el contenedor.
      Mobile: bajo 640px los tamaños y pesos se sobrescriben en la 5.9.
      ---------------------------------------------------------------------- */
   --text-*: initial;
@@ -1097,7 +1092,7 @@
   /* -------------------------------------------------------------------------
      5.3 Estilos de título → text-h1 · text-h2
      Un estilo completo en una sola clase: tamaño, interlineado, tracking y
-     peso. Los estilos .XXL / .XL / .LG de Figma son internos y no se migran.
+     peso.
      ---------------------------------------------------------------------- */
 
   /* · heading/H1 · 24/32px bold */
@@ -1114,7 +1109,7 @@
 
   /* -------------------------------------------------------------------------
      5.4 Pesos → font-normal … font-extrabold
-     Mismos valores que Tailwind. Figma "regular" = font-normal.
+     Mismos valores que Tailwind.
      Se quitan thin, extralight y light (no están en el sistema) y black
      (900), porque Manrope solo llega hasta 800.
      ---------------------------------------------------------------------- */

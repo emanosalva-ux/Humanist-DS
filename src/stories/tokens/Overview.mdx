@@ -2,48 +2,49 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 <Meta title="Tokens/Overview" />
 
-# Overview
+# Tokens
 
-Los tokens son las decisiones de diseño guardadas como variables. `src/styles/theme.css` es su **fuente de verdad**: las
-páginas de esta wiki se generan leyendo ese archivo.
+Un token es una decisión de diseño guardada con un nombre: `--background-surface` en lugar de un gris concreto. Todos
+están en un solo archivo, `src/styles/theme.css`, y estas páginas se generan leyéndolo.
 
-## Arquitectura
+## Por dónde empezar
 
-Hay tres capas, de la más básica a la más concreta:
+| Si quieres… | Ve a |
+|---|---|
+| Elegir el color de un fondo, un texto o un borde | [Color tokens](?path=/docs/tokens-color-tokens--docs) |
+| Encontrar un token por su clase, variable o valor | [Equivalences](?path=/docs/tokens-equivalences--docs) |
+| Cambiar el tono de un token y ver su contraste | [Editor](?path=/docs/tokens-editor--docs) |
+| Crear un token | [How to add a token](?path=/docs/guides-how-to-add-a-token--docs) |
+| Ponerle nombre, o entender cómo se conectan las capas | [Naming](?path=/docs/tokens-naming--docs) |
+| Ver qué medidas y opacidades hay | [Scale](?path=/docs/tokens-scale--docs) |
 
-1. **Primitives** (`palette`, `scale`, `alpha`): la paleta, las medidas y la opacidad. No generan clases y nunca se
-   usan directo en un componente. Ver [Color tokens](?path=/docs/tokens-color-tokens--docs) y [Scale](?path=/docs/tokens-scale--docs).
-2. **Semantic tokens** por modo (`--background-*`, `--foreground-*`, `--border-*`, `--chart-*`, `--effect-*`): los
-   roles, con un valor para light y otro para dark. Ver [Color tokens](?path=/docs/tokens-color-tokens--docs).
-3. **Tema de Tailwind** (`@theme`): conecta cada rol con su clase (`bg-surface`, `text-heading`, `border-default`…).
-   Cada color vive en el namespace de **una** propiedad: `bg-surface` existe, `text-surface` no. La capa 3 también
-   incluye valores compuestos como `--shadow-*`.
+## Usar un token
 
-Los componentes solo usan la capa 3. Cambiar un primitivo cambia todo lo que depende de él; cambiar un token
-semántico cambia solo ese rol. Las clases de color están documentadas en [Colors](?path=/docs/foundations-colors--docs).
+En un componente se usa la **clase**, no la variable ni el valor:
 
-## Todo token semántico se consume por una clase
+```html
+<div class="bg-surface text-default border border-default">…</div>
+```
 
-Un token semántico llega a los componentes de una de dos formas, y un test exige que sea una de las dos:
+1. **Elige por función, no por aspecto.** `bg-surface` es el fondo de una superficie, sea cual sea su tono.
+2. **Busca la clase** en [Foundations](?path=/docs/foundations-colors--docs) si sabes para qué es, o en [Equivalences](?path=/docs/tokens-equivalences--docs) si partes de un valor.
+3. **No escribas nada para el modo dark.** El color cambia solo, porque cada token tiene un valor por modo.
 
-- **Directa:** tiene su propia clase (`--background-surface` → `bg-surface`).
-- **Indirecta:** es un ingrediente de otra variable de `@theme`. Los `--effect-shadow-subtle`, `-default` y `-strong`
-  no tienen clase porque el color de una sombra no se aplica solo: se combina con las medidas de la escala dentro de
-  `--shadow-xs … --shadow-lg`, y la clase es la sombra completa (`shadow-md`). Las clases están en [Shadows](?path=/docs/foundations-shadows--docs) y cómo añadir una en [How to add a token](?path=/docs/guides-how-to-add-a-token--docs).
+## Cambiar un token
 
-## Light and dark mode
+1. **Decide qué quieres cambiar.** Un token semántico cambia solo ese rol; un primitivo cambia todo lo que depende de él.
+2. **Haz el cambio.** Para apuntar un color a otro tono, usa el [Editor](?path=/docs/tokens-editor--docs) con Storybook en local. Para lo demás, edita `theme.css`.
+3. **Revisa los dos modos,** light y dark.
+4. **Ejecuta `npm test`.** Comprueba el contraste, la escala y las referencias entre tokens.
+5. **Anótalo en el [Changelog](?path=/docs/reference-changelog--docs),** que también explica qué número de versión le toca.
 
-Cada semantic token tiene un valor por modo. Las superficies se invierten: en dark, `page-1` usa neutral-900,
-`surface` usa neutral-850 y `raised` usa el mismo neutral-900 que `page-1`. Cómo se activa el modo está en [Colors](?path=/docs/foundations-colors--docs).
+## Antes de crear uno
 
-## Qué hay fuera de las tres capas
+Busca primero uno que ya sirva. Si no existe, crear un token nuevo requiere aprobación, igual que renombrarlo. Los
+pasos están en [How to add a token](?path=/docs/guides-how-to-add-a-token--docs).
 
-Los grosores de borde, las duraciones y los breakpoints son valores de Tailwind sin variable propia: la documentación los
-recoge como referencia (ver [Border](?path=/docs/foundations-border--docs) y [Motion](?path=/docs/foundations-motion--docs)).
+## Lo que no se hace
 
-## Reglas
-
-- Los cambios de tokens se hacen en `theme.css`; los primitivos nunca se usan fuera de él.
-- Un `--foreground-*` o `--border-*` nuevo se registra en `src/tokens/contrast-pairs.ts`, con su fondo o como exento con motivo.
-- Los nombres siguen la convención de [Naming](?path=/docs/tokens-naming--docs). Donde Tailwind tiene un nombre equivalente, se usa el de Tailwind.
-- Cómo añadir un token paso a paso: [How to add a token](?path=/docs/guides-how-to-add-a-token--docs).
+- Usar un primitivo (`palette`, `scale`, `alpha`) fuera de `theme.css`.
+- Escribir un valor suelto, como `#fff` o `13px`, en un componente.
+- Crear un token para un solo componente: se resuelve dentro de él (ver [Naming](?path=/docs/tokens-naming--docs)).

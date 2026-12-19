@@ -4,37 +4,32 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # Naming
 
-Convención de nombres del design system Humanist en Figma y en código. Regla principal:
-**el nombre en Figma es el mismo que en código.**
+Cómo se nombran los componentes, sus props y los tokens, y cómo se organizan los tokens en capas. Regla principal:
+**el código es la fuente de verdad.** Si un nombre difiere en otro sitio, vale el del código.
 
-## 1. Páginas de Figma
+## 1. Componentes
 
-- En inglés, con mayúscula inicial en cada palabra: `🔗 Notification Menu`, `👋 Welcome`, `🎨 Foundations`.
-- Secciones separadas con `---`. El orden de las páginas lo decide el equipo de diseño según cómo trabaja en Figma.
-- Páginas de trabajo o documentación interna empiezan por punto: `.DS`, `.Sandbox`.
+PascalCase, sin espacios, barras ni prefijos.
 
-## 2. Componentes
-
-| Tipo | Formato | Ejemplo | En código |
-|---|---|---|---|
-| Componente | `Nombre` | `Button`, `Card` | `<Button>`, `<Card>` |
-| Familia relacionada | `Familia/Nombre` | `Card/Feedback`, `Card/Patient` | `<CardFeedback>`, `<CardPatient>` |
-| Pieza interna (sub-componente) | `_Padre Parte` | `_Table Cell`, `_Filter Field` | interno, no se exporta |
-| Documentación | `.DS/Nombre` | `.DS/Header` | no existe |
-
-- El tipo (componente, pattern, template) lo indica la página y la documentación, **no** un prefijo en el nombre. No se usan `CMP/`, `UDL/`, etc.
-- **Excepción:** las piezas que se insertan en un slot desde otros archivos (por ejemplo `Pagination Item`, `Radio Button Item`, `Segmented Button Item`) no llevan `_`, porque tienen que seguir publicadas para poder usarse.
-- Las piezas internas empiezan por `_` para que Figma no las publique en la librería.
-- Cada nombre es único en toda la librería. Nada de nombres genéricos (`Row`, `Field`) sin contexto.
-- En código: todos los segmentos unidos en PascalCase, sin espacios ni barras (`Icon Button` → `IconButton`, `Card/KPI Status` → `CardKpiStatus`).
-
-## 3. Propiedades de variantes
-
-Cada propiedad describe **una sola cosa** y se llama igual en todos los componentes.
-
-| Propiedad | Para qué | Valores |
+| Tipo | Ejemplo | Se exporta |
 |---|---|---|
-| `type` | Familia de botones: jerarquía visual | `primary`, `secondary`, `tertiary`, `quaternary`, `destructive` (se conservan) |
+| Componente | `Button`, `IconButton` | Sí |
+| Familia relacionada | `CardFeedback`, `CardPatient` | Sí |
+| Pieza para un slot | `PaginationItem`, `RadioButtonItem`, `SegmentedButtonItem` | Sí |
+| Pieza interna (sub-componente) | `TableCell`, `FilterField` | No |
+
+- **Familias y piezas:** el nombre empieza por el componente base (`Card` → `CardFeedback`), así quedan juntas al ordenar alfabéticamente.
+- **Siglas:** solo la primera letra en mayúscula: `CardKpiStatus`, no `CardKPIStatus`.
+- **Sin tipo en el nombre:** si es un componente, un pattern o un template lo indica la documentación. No se usan `CMP/`, `UDL/`, etc.
+- **Nombres únicos:** nada de nombres genéricos (`Row`, `Field`) sin contexto.
+
+## 2. Props
+
+Cada prop describe **una sola cosa** y se llama igual en todos los componentes.
+
+| Prop | Para qué | Valores |
+|---|---|---|
+| `type` | Familia de botones: jerarquía visual | `primary`, `secondary`, `tertiary`, `quaternary`, `destructive` |
 | `type` | Resto de componentes: tipo de contenido o forma | `text`, `number`, `badge`, `initials`… |
 | `size` | Tamaño | `sm`, `md`, `lg` |
 | `state` | **Solo interacción** | `default`, `hover`, `focus`, `pressed`, `disabled` |
@@ -46,46 +41,57 @@ Cada propiedad describe **una sola cosa** y se llama igual en todos los componen
 | `columns` | Número de columnas | `1`, `2`… |
 | `content` | Contenido predefinido | `patient`, `custom`… |
 
-Si un estado combina dos cosas, se separa en dos propiedades. Ejemplo: `state=selected-hover` → `selected=true, state=hover`;
+Si un estado combina dos cosas, se separa en dos props. Ejemplo: `state=selected-hover` → `selected=true, state=hover`;
 `state=empty-error` → `state=default, filled=false, validation=error`.
 
 Reglas de formato:
 
-- Propiedades en minúscula, una palabra o camelCase: `contentWidth`, no `content width`.
+- Nombres en camelCase: `contentWidth`, `waitTime`, `lastAttention`.
 - Valores en minúscula con guiones: `skeleton-loading`, `no-results`.
 - Sí/no siempre `true` / `false` (no `on` / `off`).
-- Las propiedades y valores son los mismos que las props del componente en código.
-
-**Excepción:** la familia de botones (`Button`, `Icon Button`, `Split Button`) conserva sus nombres de variantes actuales.
-
-### Otras propiedades (texto, booleanas, intercambio de instancia, slots)
-
-- En camelCase: `waitTime`, `lastAttention`, `infoColumn2`.
 - Las booleanas que muestran u ocultan algo empiezan por `show`: `showIcon`, `showNote`.
-- Las propiedades que dependen de otra llevan delante `↳ `: `↳ icon`, `↳ subtitle`.
 - Los slots se nombran en plural según lo que contienen: `items`, `steps`, `pages`, `options`.
 
-### Flechas `↳` y `↴`
+## 3. Tokens
 
-| Símbolo | Dónde va | Significado | Ejemplo |
-|---|---|---|---|
-| `↳` | Al inicio del nombre de una **propiedad** | Depende de otra propiedad del mismo componente y va justo debajo de ella en el panel. Solo tiene efecto cuando la propiedad de la que depende está activa | `showIcon` → `↳ icon` |
-| `↴` | Al final del nombre de una **capa** que es una instancia anidada | La capa se expone como *nested instance*: sus propiedades aparecen en una sección aparte del panel de propiedades | `field ↴`, `menu ↴` |
+Los tokens se nombran en `src/styles/theme.css` y esos nombres son los que se usan en todas partes. El nombre
+depende de la capa a la que pertenece el token.
 
-### Orden en el panel
+### Las tres capas
 
-1. Propiedades de variante.
-2. Propiedades de texto.
-3. Cada booleana `show…` seguida de sus propiedades dependientes `↳ …`.
-4. Slots.
+De la más básica a la más concreta:
 
-## 4. Capas
+1. **Primitives** (`palette`, `scale`, `alpha`): la paleta, las medidas y la opacidad. No generan clases y nunca se
+   usan directo en un componente. Ver [Color tokens](?path=/docs/tokens-color-tokens--docs) y [Scale](?path=/docs/tokens-scale--docs).
+2. **Semantic tokens** por modo (`--background-*`, `--foreground-*`, `--border-*`, `--chart-*`, `--effect-*`): los
+   roles, con un valor para light y otro para dark. Ver [Color tokens](?path=/docs/tokens-color-tokens--docs).
+3. **Tema de Tailwind** (`@theme`): conecta cada rol con su clase (`bg-surface`, `text-heading`, `border-default`…).
+   Cada color vive en el namespace de **una** propiedad: `bg-surface` existe, `text-surface` no. La capa 3 también
+   incluye valores compuestos como `--shadow-*`.
 
-Nombres que describen la pieza, en minúscula con guiones: `container`, `label`, `icon-start`, `icon-end`, `helper-text`. Nunca `Frame 123` ni `Group 4`.
+Los componentes solo usan la capa 3. Cambiar un primitivo cambia todo lo que depende de él; cambiar un token
+semántico cambia solo ese rol. Las clases de color están documentadas en [Colors](?path=/docs/foundations-colors--docs).
 
-## 5. Tokens
+### Todo token semántico se consume por una clase
 
-Los tokens se nombran en `src/styles/theme.css` y esos nombres son los que se usan en diseño y en código.
+Un token semántico llega a los componentes de una de dos formas, y un test exige que sea una de las dos:
+
+- **Directa:** tiene su propia clase (`--background-surface` → `bg-surface`).
+- **Indirecta:** es un ingrediente de otra variable de `@theme`. Los `--effect-shadow-subtle`, `-default` y `-strong`
+  no tienen clase porque el color de una sombra no se aplica solo: se combina con las medidas de la escala dentro de
+  `--shadow-xs … --shadow-lg`, y la clase es la sombra completa (`shadow-md`). Las clases están en [Shadows](?path=/docs/foundations-shadows--docs) y cómo añadir una en [How to add a token](?path=/docs/guides-how-to-add-a-token--docs).
+
+### Light and dark mode
+
+Cada semantic token tiene un valor por modo. Las superficies se invierten: en dark, `page-1` usa neutral-900,
+`surface` usa neutral-850 y `raised` usa el mismo neutral-900 que `page-1`. Cómo se activa el modo está en [Colors](?path=/docs/foundations-colors--docs).
+
+### Qué hay fuera de las tres capas
+
+Los grosores de borde, las duraciones y los breakpoints son valores de Tailwind sin variable propia: la documentación los
+recoge como referencia (ver [Border](?path=/docs/foundations-border--docs) y [Motion](?path=/docs/foundations-motion--docs)).
+
+### Cómo se nombran
 
 - Los grupos y sufijos (`accent`, `feedback`, `-solid`, `on-<x>`…) están en [Color tokens](?path=/docs/tokens-color-tokens--docs).
 - Formato general: `grupo-propiedad-rol-variante`, como variable CSS (`--background-action-base-solid-hover`) y su clase de Tailwind (`bg-action-base-solid-hover`).
@@ -95,9 +101,3 @@ Los tokens se nombran en `src/styles/theme.css` y esos nombres son los que se us
 - **Sin component tokens:** no hay una capa de tokens por componente. Lo propio de un componente (por ejemplo, el ancho de Card o de Tooltip) se resuelve dentro del componente con la escala y los semantic tokens; no se crea un token para él.
 - **Escalas:** la tipografía, los radios y las sombras usan los nombres de Tailwind (`xs · sm · base · lg`). El easing es `ease-out` (lo que aparece) y `ease-in` (lo que sale).
 - Los nombres de token no cambian sin aprobación: los tokens solo se renombran, no se eliminan, y crear uno nuevo requiere aprobación.
-
-## 6. Cambios en Figma: cómo aplicarlos
-
-1. Renombrar componentes, propiedades y variables no rompe las instancias.
-2. Separar una propiedad en varias (por ejemplo `state`) obliga a rehacer variantes. Después hay que revisar las instancias en los archivos que usan la librería y dejarlas como estaban.
-3. Orden: pieza interna → componente público → patterns y templates que lo usan.
