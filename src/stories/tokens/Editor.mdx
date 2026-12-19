@@ -1,0 +1,30 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { TokenEditor } from "../../docs/TokenEditor";
+import { Callout } from "../../docs/ui";
+
+<Meta title="Tokens/Editor" />
+
+# Editor
+
+Interfaz para reasignar los tokens semánticos de color a otro tono de la [Palette](?path=/docs/tokens-palette--docs),
+por modo. Escribe directamente `src/styles/theme.css`, que sigue siendo la única fuente de verdad.
+
+<Callout title="Cómo se usa">
+  <p>
+    Elige un tono en el selector de la celda (claro u oscuro). El contraste se recalcula en vivo contra los mismos pares
+    que verifican los tests; un <strong>✗</strong> indica que ese par queda bajo el mínimo (hover para ver cuáles).
+  </p>
+  <p>
+    Nada se escribe hasta pulsar <strong>Guardar en theme.css</strong>. Después, revisa el cambio con <code>git diff</code>,
+    corre <code>npm test</code> y haz commit en una rama.
+  </p>
+</Callout>
+
+## Alcance
+
+- Se editan los tokens cuyo valor es un tono de la paleta. Los que usan `color-mix`, como
+  `background-overlay` o `effect-shadow-*`, se muestran en solo lectura.
+- No crea ni elimina tokens ni edita la paleta: para eso, [How to add a token](?path=/docs/guides-how-to-add-a-token--docs).
+- Solo funciona con `npm run storybook`. En la versión publicada el editor no se activa.
+
+<TokenEditor />
