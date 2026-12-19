@@ -10,11 +10,6 @@ function Specimen() {
     <div className="space-y-4 bg-page-1 p-6 text-default">
       <h1 className="text-h1 text-heading">text-h1 · Título principal</h1>
       <h2 className="text-h2 text-heading">text-h2 · Título secundario</h2>
-      <p className="text-5xl font-bold text-heading">text-5xl</p>
-      <p className="text-4xl font-bold text-heading">text-4xl</p>
-      <p className="text-3xl font-bold text-heading">text-3xl</p>
-      <p className="text-2xl font-semibold text-heading">text-2xl</p>
-      <p className="text-xl font-semibold text-heading">text-xl</p>
       <p className="text-lg font-medium">text-lg</p>
       <p className="text-base">text-base · Cuerpo de 16px: no cambia en mobile.</p>
       <p className="text-sm">text-sm · Texto de interfaz de 14px.</p>

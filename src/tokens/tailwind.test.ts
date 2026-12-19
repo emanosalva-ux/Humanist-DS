@@ -34,15 +34,15 @@ describe("theme.css compila con Tailwind", () => {
   });
 
   it("no genera colores ni tamaños por defecto de Tailwind", async () => {
-    const out = await build(["bg-red-500", "text-gray-700", "text-md", "shadow-elevation-2", "shadow-2xl", "ease-enter", "w-dialog", "max-h-dialog", "font-black", "rounded-3xl"]);
-    for (const needle of [".bg-red-500", ".text-gray-700", ".text-md", ".shadow-elevation-2", ".shadow-2xl", ".ease-enter", ".w-dialog", ".max-h-dialog", ".font-black"]) {
+    const out = await build(["bg-red-500", "text-gray-700", "text-md", "text-xl", "text-5xl", "shadow-elevation-2", "shadow-2xl", "ease-enter", "w-dialog", "max-h-dialog", "font-black", "rounded-3xl"]);
+    for (const needle of [".bg-red-500", ".text-gray-700", ".text-md", ".text-xl", ".text-5xl", ".shadow-elevation-2", ".shadow-2xl", ".ease-enter", ".w-dialog", ".max-h-dialog", ".font-black"]) {
       expect(out, `no debería existir ${needle}`).not.toContain(needle);
     }
   });
 
-  it("text-xl usa variables que Mobile sobrescribe bajo 40rem", async () => {
-    const out = await build(["text-xl", "text-h1", "font-medium"]);
-    expect(out).toMatch(/font-size:\s*var\(--text-xl\)/);
+  it("text-lg usa variables que Mobile sobrescribe bajo 40rem", async () => {
+    const out = await build(["text-lg", "text-h1", "font-medium"]);
+    expect(out).toMatch(/font-size:\s*var\(--text-lg\)/);
     expect(out).toMatch(/@media \(width < 40rem\)/);
     expect(out).toMatch(/--font-weight-medium:\s*550/);
     expect(out).toMatch(/--text-h1--font-weight:\s*var\(--font-weight-bold\)/);

@@ -8,11 +8,6 @@ export const TYPE_USAGE: Record<string, string> = {
   sm: "Interfaz densa: tablas, labels, campos",
   base: "Cuerpo por defecto",
   lg: "Texto destacado",
-  xl: "Cifras y encabezados de bloque",
-  "2xl": "Cifras y encabezados de bloque grandes",
-  "3xl": "Display: cifras destacadas, portadas",
-  "4xl": "Display: cifras destacadas, portadas",
-  "5xl": "Display: el tamaño más grande, portadas",
   h1: "Título de pantalla",
   h2: "Título de sección",
 };

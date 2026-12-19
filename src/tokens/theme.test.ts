@@ -27,7 +27,7 @@ describe("parser de theme.css", () => {
   });
 
   it("lee tipografía, pesos, radios, sombras, easing y layout", () => {
-    expect(model.text.map((t) => t.name)).toEqual(["xs", "sm", "base", "lg", "xl", "2xl", "3xl", "4xl", "5xl", "h1", "h2"]);
+    expect(model.text.map((t) => t.name)).toEqual(["xs", "sm", "base", "lg", "h1", "h2"]);
     expect(model.weights.map((w) => w.name)).toEqual(["normal", "medium", "semibold", "bold", "extrabold"]);
     expect(model.radii.map((r) => r.name)).toEqual(["xs", "sm", "md", "lg", "xl", "full"]);
     expect(model.shadows.map((s) => s.name)).toEqual(["xs", "sm", "md", "md-left", "lg"]);
@@ -41,7 +41,7 @@ describe("parser de theme.css", () => {
   it("Mobile sobrescribe tamaños y pesos, y xs/sm/base quedan iguales", () => {
     const byName = Object.fromEntries(model.text.map((t) => [t.name, t]));
     for (const n of ["xs", "sm", "base"]) expect(byName[n]!.mobile).toBeUndefined();
-    for (const n of ["lg", "xl", "2xl", "3xl", "4xl", "5xl", "h1", "h2"]) expect(byName[n]!.mobile?.size).toBeTruthy();
+    for (const n of ["lg", "h1", "h2"]) expect(byName[n]!.mobile?.size).toBeTruthy();
     expect(model.weights.find((w) => w.name === "medium")!.mobile).toBe("550");
     expect(model.weights.find((w) => w.name === "extrabold")!.mobile).toBeUndefined();
   });

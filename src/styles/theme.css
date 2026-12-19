@@ -1047,13 +1047,15 @@
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
 
   /* -------------------------------------------------------------------------
-     5.2 Tamaños de texto → text-xs … text-5xl
+     5.2 Tamaños de texto → text-xs … text-lg
      Cada tamaño incluye su line-height y, del xs al lg, el letter-spacing
      de los estilos body de Figma. El peso va aparte con font-*:
        body/md/semibold → text-base font-semibold
        body/sm/medium   → text-sm font-medium
        … Underline      → agregar la clase underline
      El tamaño base (16px) se llama base, como en Tailwind.
+     Solo existen los tamaños que tienen estilo en el diseño (body xsm, sm,
+     md, lg). Los tamaños mayores se añaden cuando exista su estilo.
      Párrafos: Figma define un espacio entre párrafos (12/16/20/24px según
      tamaño); en código se aplica con mb-* o space-y-* en el contenedor.
      Mobile: bajo 640px los tamaños y pesos se sobrescriben en la 5.9.
@@ -1079,26 +1081,6 @@
   --text-lg:                   1.25rem;
   --text-lg--line-height:      1.75rem;
   --text-lg--letter-spacing:   -0.0004em;
-
-  /* · xl · 24/32px */
-  --text-xl:                   1.5rem;
-  --text-xl--line-height:      2rem;
-
-  /* · 2xl · 28/40px */
-  --text-2xl:                  1.75rem;
-  --text-2xl--line-height:     2.5rem;
-
-  /* · 3xl · 32/48px */
-  --text-3xl:                  2rem;
-  --text-3xl--line-height:     3rem;
-
-  /* · 4xl · 40/56px */
-  --text-4xl:                  2.5rem;
-  --text-4xl--line-height:     3.5rem;
-
-  /* · 5xl · 48/64px */
-  --text-5xl:                  3rem;
-  --text-5xl--line-height:     4rem;
 
   /* -------------------------------------------------------------------------
      5.3 Estilos de título → text-h1 · text-h2
@@ -1227,7 +1209,7 @@
    ===========================================================================
    Desktop es el valor por defecto (sección 5.2). Aquí solo se sobrescriben
    las variables que cambian en pantallas pequeñas; las clases son las mismas
-   (text-xl, font-medium, text-h1…).
+   (text-lg, font-medium, text-h1…).
 
    Criterio:
      · xs, sm y md no cambian. Los 16px de md evitan el zoom automático de
@@ -1243,21 +1225,6 @@
   :root {
     /* · lg · 18/28px */
     --text-lg:                   1.125rem;
-    /* · xl · 20/28px */
-    --text-xl:                   1.25rem;
-    --text-xl--line-height:      1.75rem;
-    /* · 2xl · 24/32px */
-    --text-2xl:                  1.5rem;
-    --text-2xl--line-height:     2rem;
-    /* · 3xl · 28/36px */
-    --text-3xl:                  1.75rem;
-    --text-3xl--line-height:     2.25rem;
-    /* · 4xl · 32/40px */
-    --text-4xl:                  2rem;
-    --text-4xl--line-height:     2.5rem;
-    /* · 5xl · 36/44px */
-    --text-5xl:                  2.25rem;
-    --text-5xl--line-height:     2.75rem;
 
     /* · heading/H1 · 22/28px */
     --text-h1:                   1.375rem;
