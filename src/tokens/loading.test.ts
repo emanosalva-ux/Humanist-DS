@@ -19,11 +19,11 @@ const BACKGROUNDS = ["background-page-1", "background-surface", "background-rais
 
 describe("rol de carga", () => {
   for (const mode of ["light", "dark"] as const) {
-    it(`background-loading-highlight es más claro que background-loading (${mode === "light" ? "claro" : "oscuro"})`, () => {
+    it(`background-loading-highlight es más claro que background-loading (${mode === "light" ? "light" : "dark"})`, () => {
       expect(lum("background-loading-highlight", mode)).toBeGreaterThan(lum("background-loading", mode));
     });
     for (const bg of BACKGROUNDS) {
-      it(`background-loading se distingue de ${bg} (${mode === "light" ? "claro" : "oscuro"}) ≥ ${MIN_SEPARATION}:1`, () => {
+      it(`background-loading se distingue de ${bg} (${mode === "light" ? "light" : "dark"}) ≥ ${MIN_SEPARATION}:1`, () => {
         const ratio = wcagContrast(rgb("background-loading", mode), rgb(bg, mode));
         expect(ratio, `${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(MIN_SEPARATION);
       });
