@@ -7,7 +7,7 @@ import { Callout } from "../../docs/ui";
 # Color tokens
 
 Los colores tienen dos capas de [Overview](?path=/docs/tokens-overview--docs): los **Primitives** (los tonos crudos) y los
-**Semantic tokens** (los roles que apuntan a un tono, con un valor para claro y otro para oscuro). Los componentes solo
+**Semantic tokens** (los roles que apuntan a un tono, con un valor para light y otro para dark). Los componentes solo
 usan los semánticos, a través de sus clases, que están en [Colors](?path=/docs/foundations-colors--docs). La relación
 token ↔ clase ↔ valor se consulta en [Equivalences](?path=/docs/tokens-equivalences--docs).
 
@@ -15,12 +15,12 @@ token ↔ clase ↔ valor se consulta en [Equivalences](?path=/docs/tokens-equiv
 
 La paleta cruda de la que salen todos los colores. Solo sirve de referencia: **nunca se usa directamente
 en un componente**. Los componentes usan los semantic tokens (más abajo),
-que apuntan a un tono de esta paleta distinto en claro y en oscuro.
+que apuntan a un tono de esta paleta distinto en light y en dark.
 
 <Callout title="Cómo leerla">
   <p>
     Cada tono es <code>tono-paso</code> (por ejemplo <code>neutral-850</code>). Número más bajo = más claro.
-    <code>neutral</code> añade los pasos 850 y 1000, que se usan sobre todo para las superficies del modo oscuro.
+    <code>neutral</code> añade los pasos 850 y 1000, que se usan sobre todo para las superficies del modo dark.
   </p>
   <p>Un tono que dice "sin uso" no lo referencia ningún token semántico todavía.</p>
 </Callout>
@@ -35,7 +35,7 @@ Qué significa cada token y cuándo se usa.
 
 1. **Elige el token por su función, no por su color.** Un texto de error usa `foreground-feedback-error`, no "rojo 700".
 2. **Respeta el par fondo/contenido.** Sobre un fondo `accent-<x>` o `*-solid`, el texto o icono es el `on-<x>` correspondiente.
-3. **Valida en claro y oscuro.** Todo token semántico debe funcionar en los dos modos (ver [Colors](?path=/docs/foundations-colors--docs)).
+3. **Valida en light y dark.** Todo token semántico debe funcionar en los dos modos (ver [Colors](?path=/docs/foundations-colors--docs)).
 4. Si no existe un token para tu caso, no lo inventes: propónlo para la librería ([How to add a token](?path=/docs/guides-how-to-add-a-token--docs)).
 
 ### Grupos
@@ -73,7 +73,7 @@ Los `-alpha` y los `--effect-shadow-*` definen su transparencia dentro del color
 
 - `page-1` es el lienzo; `page-2` es solo para el fondo del frame del UI Shell. Sobre `page-2` solo van `foreground-action-default` y `foreground-action-primary-hover`.
 - `surface` es la capa de contenido.
-- `raised` es el fondo de los elementos elevados sobre la página (menús desplegables, popovers, modales, toasts). Siempre va acompañado de una sombra (`bg-raised shadow-sm`…`shadow-lg`, ver [Shadows](?path=/docs/foundations-shadows--docs)): la elevación se expresa con fondo + sombra, no con uno solo. `raised` tiene el mismo color que `page-1` en claro y en oscuro, así que lo que lo separa de la página es la sombra.
+- `raised` es el fondo de los elementos elevados sobre la página (menús desplegables, popovers, modales, toasts). Siempre va acompañado de una sombra (`bg-raised shadow-sm`…`shadow-lg`, ver [Shadows](?path=/docs/foundations-shadows--docs)): la elevación se expresa con fondo + sombra, no con uno solo. `raised` tiene el mismo color que `page-1` en light y en dark, así que lo que lo separa de la página es la sombra.
 - `overlay` es el velo detrás de modales y drawers; `disabled` es para controles deshabilitados.
 - `accent-<color>` · `-solid`: fondos de categoría (suave o fuerte). Los fondos translúcidos no son de texto: son `chart-*-alpha`.
 - `feedback-<estado>`: fondo suave de alertas, toasts y banners; `feedback-<estado>-solid`: fondo fuerte del estado.
@@ -96,7 +96,7 @@ Textos e iconos comparten token.
 - `feedback-<estado>`: mensajes de estado sobre fondo neutro. `feedback-on-<estado>`: texto sobre el fondo **sólido** del estado.
 - `accent-<color>`: texto de categoría. `accent-on-<color>`: texto sobre fondo de acento sólido.
 - `action-*`: `on-base`, `default`, `primary`, `primary-hover`, `link`, `destructive`, `disabled` (texto de controles deshabilitados) y `on-disabled` (texto sobre `background-disabled`).
-- `on-color-*`: `default`, `secondary`, `caption`. Van sobre fondos de color **sólidos o saturados** (p. ej. `background-action-base-solid`), nunca sobre superficies neutras ni fondos `-alpha`. No cambian entre modos claro y oscuro, por eso el fondo debe mantenerse oscuro en ambos. Sobre fondos de acento o feedback con su propio texto, usa `accent-on-<color>` / `feedback-on-<estado>`.
+- `on-color-*`: `default`, `secondary`, `caption`. Van sobre fondos de color **sólidos o saturados** (p. ej. `background-action-base-solid`), nunca sobre superficies neutras ni fondos `-alpha`. No cambian entre modos light y dark, por eso el fondo debe mantenerse oscuro en ambos. Sobre fondos de acento o feedback con su propio texto, usa `accent-on-<color>` / `feedback-on-<estado>`.
 
 #### Border (`--border-*`)
 

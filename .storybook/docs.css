@@ -1,4 +1,4 @@
-/* Hace que las páginas de documentación (MDX) sigan el modo claro/oscuro.
+/* Hace que las páginas de documentación (MDX) sigan el modo light/dark.
    Storybook pinta su contenedor de docs con colores fijos; aquí se sustituyen
    por los tokens de Humanist, así que cambian con data-theme. */
 .sbdocs.sbdocs-wrapper,

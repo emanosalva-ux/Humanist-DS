@@ -127,7 +127,7 @@ function Cell({
     <div className="flex flex-wrap items-center gap-2">
       <Swatch hex={color.hex} />
       <select
-        aria-label={`${token.cssVar} (${mode === "light" ? "claro" : "oscuro"})`}
+        aria-label={`${token.cssVar} (${mode === "light" ? "light" : "dark"})`}
         value={draft ?? current}
         onChange={(e) => onPick(e.target.value === current ? undefined : e.target.value)}
         className={`rounded-sm border bg-surface px-2 py-1 text-xs text-default ${draft ? "border-accent-blue" : "border-default"}`}
@@ -247,7 +247,7 @@ export function TokenEditor() {
         <table className="w-full border-collapse text-left text-sm text-default">
           <thead className="bg-surface">
             <tr>
-              {["Token", "Claro", "Oscuro"].map((h) => (
+              {["Token", "Light", "Dark"].map((h) => (
                 <th key={h} className="px-3 py-2 text-xs font-bold text-secondary">
                   {h}
                 </th>

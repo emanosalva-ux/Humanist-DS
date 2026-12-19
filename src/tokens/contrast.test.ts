@@ -13,7 +13,7 @@ const get = (name: string, mode: Mode) => {
 
 describe("contraste WCAG AA", () => {
   for (const mode of ["light", "dark"] as const) {
-    describe(mode === "light" ? "modo claro" : "modo oscuro", () => {
+    describe(mode === "light" ? "modo light" : "modo dark", () => {
       for (const pair of PAIRS) {
         const label = `${pair.fg} sobre ${pair.bg}${pair.over ? ` (sobre ${pair.over})` : ""} ≥ ${MIN[pair.kind]}:1`;
         it(label, () => {
@@ -52,7 +52,7 @@ describe("cobertura de la tabla de pares", () => {
     expect(Object.keys(EXEMPT).filter((n) => covered.has(n))).toEqual([]);
   });
 
-  it("cada token semántico tiene valor en claro y oscuro", () => {
+  it("cada token semántico tiene valor en light y dark", () => {
     expect(model.tokens.filter((t) => !t.light || !t.dark).map((t) => t.name)).toEqual([]);
   });
 });

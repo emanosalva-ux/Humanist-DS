@@ -24,7 +24,7 @@ export function ContrastSummary() {
   return (
     <div className="sb-unstyled">
       <p className="my-3 text-sm text-default">
-        <strong>{PAIRS.length}</strong> pares de color se verifican en claro y oscuro: texto ≥ {MIN.text}:1 y bordes
+        <strong>{PAIRS.length}</strong> pares de color se verifican en light y dark: texto ≥ {MIN.text}:1 y bordes
         funcionales y foco ≥ {MIN.ui}:1. Un test falla si un token nuevo de texto, borde o foco no está en la tabla ni
         exento.
       </p>
@@ -35,7 +35,7 @@ export function ContrastSummary() {
             <Td>
               <Code>{label(p)}</Code>
             </Td>
-            <Td>{m === "light" ? "Claro" : "Oscuro"}</Td>
+            <Td>{m === "light" ? "Light" : "Dark"}</Td>
             <Td className="font-bold text-feedback-error">{r.toFixed(2)}:1</Td>
             <Td>{MIN[p.kind]}:1</Td>
           </tr>

@@ -50,7 +50,7 @@ export function PaletteGrid() {
         </section>
       ))}
       <p className="text-xs text-caption">
-        Fuente: <Code>theme.css</Code>, sección de primitivos. "Tokens" cuenta los semánticos que referencian el tono en claro u oscuro.
+        Fuente: <Code>theme.css</Code>, sección de primitivos. "Tokens" cuenta los semánticos que referencian el tono en light o dark.
       </p>
     </div>
   );

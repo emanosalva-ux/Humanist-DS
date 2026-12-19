@@ -12,18 +12,18 @@
        @import "tailwindcss";
        @import "./theme.css";
 
-   Modo oscuro: agregar data-theme="dark" en <html> (o en cualquier
-   contenedor). data-theme="light" fuerza el modo claro dentro de un
-   contenedor oscuro. La variante `dark:` de Tailwind responde a ese atributo.
+   Modo dark: agregar data-theme="dark" en <html> (o en cualquier
+   contenedor). data-theme="light" fuerza el modo light dentro de un
+   contenedor en dark. La variante `dark:` de Tailwind responde a ese atributo.
 
    ESTRUCTURA
-       0. Modo oscuro ........... Configura la variante dark:.
+       0. Modo dark ............. Configura la variante dark:.
      Capa 1 · Primitivos
        1. Primitivos ............ Paleta, escala (1 a 1440) y opacidad. NO
                                   generan clases: no se usan directo.
      Capa 2 · Semánticos (roles con un valor por modo)
-       2. Modo claro
-       3. Modo oscuro
+       2. Modo light
+       3. Modo dark
      Capa 3 · Tema de Tailwind (conecta los roles con las clases)
        4. Colores y sombras ..... bg-*, text-*, border-*, ring-*, shadow-*
        5. Tipografía, forma,
@@ -34,8 +34,8 @@
        7. Referencia ............ Bordes y duraciones, que ya cubre Tailwind.
 
    CÓMO AGREGAR UN TOKEN
-     · Color nuevo: definirlo en la sección 2 (modo claro) Y en la 3
-       (modo oscuro), apuntando a un primitivo, y mapearlo en la 4 a su clase.
+     · Color nuevo: definirlo en la sección 2 (modo light) Y en la 3
+       (modo dark), apuntando a un primitivo, y mapearlo en la 4 a su clase.
      · Si el color no existe en la paleta, agregarlo primero en la sección 1.
      · Medida nueva (espaciado, radio, sombra, layout): usar un paso de la
        escala (--scale-N); si no existe, agregarlo en la sección 1.
@@ -52,7 +52,7 @@
 
 
 /* ===========================================================================
-   0. MODO OSCURO
+   0. MODO DARK
    ===========================================================================
    Hace que `dark:` responda a data-theme="dark" en lugar de a la
    preferencia del sistema operativo.
@@ -440,9 +440,9 @@
 
 
 /* ===========================================================================
-   2. SEMÁNTICOS · MODO CLARO
+   2. SEMÁNTICOS · MODO LIGHT
    ===========================================================================
-   Valor de cada rol en modo claro. Es el modo por defecto (:root).
+   Valor de cada rol en modo light. Es el modo por defecto (:root).
    Para cambiar un color en un modo, se edita aquí y no en el componente.
    ======================================================================== */
 
@@ -627,9 +627,9 @@
 
 
 /* ===========================================================================
-   3. SEMÁNTICOS · MODO OSCURO
+   3. SEMÁNTICOS · MODO DARK
    ===========================================================================
-   Mismos roles que la sección 2, con su valor en modo oscuro.
+   Mismos roles que la sección 2, con su valor en modo dark.
    Cada token de la sección 2 debe tener su par aquí.
    ======================================================================== */
 

@@ -14,7 +14,7 @@ Hay tres capas, de la más básica a la más concreta:
 1. **Primitives** (`palette`, `scale`, `alpha`): la paleta, las medidas y la opacidad. No generan clases y nunca se
    usan directo en un componente. Ver [Color tokens](?path=/docs/tokens-color-tokens--docs) y [Scale](?path=/docs/tokens-scale--docs).
 2. **Semantic tokens** por modo (`--background-*`, `--foreground-*`, `--border-*`, `--chart-*`, `--effect-*`): los
-   roles, con un valor para claro y otro para oscuro. Ver [Color tokens](?path=/docs/tokens-color-tokens--docs).
+   roles, con un valor para light y otro para dark. Ver [Color tokens](?path=/docs/tokens-color-tokens--docs).
 3. **Tema de Tailwind** (`@theme`): conecta cada rol con su clase (`bg-surface`, `text-heading`, `border-default`…).
    Cada color vive en el namespace de **una** propiedad: `bg-surface` existe, `text-surface` no. La capa 3 también
    incluye valores compuestos como `--shadow-*`.
@@ -31,9 +31,9 @@ Un token semántico llega a los componentes de una de dos formas, y un test exig
   no tienen clase porque el color de una sombra no se aplica solo: se combina con las medidas de la escala dentro de
   `--shadow-xs … --shadow-lg`, y la clase es la sombra completa (`shadow-md`). Las clases están en [Shadows](?path=/docs/foundations-shadows--docs) y cómo añadir una en [How to add a token](?path=/docs/guides-how-to-add-a-token--docs).
 
-## Modo claro y oscuro
+## Light and dark mode
 
-Cada semantic token tiene un valor por modo. Las superficies se invierten: en oscuro, `page-1` usa neutral-900,
+Cada semantic token tiene un valor por modo. Las superficies se invierten: en dark, `page-1` usa neutral-900,
 `surface` usa neutral-850 y `raised` usa el mismo neutral-900 que `page-1`. Cómo se activa el modo está en [Colors](?path=/docs/foundations-colors--docs).
 
 ## Qué hay fuera de las tres capas

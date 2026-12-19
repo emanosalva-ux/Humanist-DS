@@ -3,8 +3,8 @@
  *
  * TS puro (sin DOM ni fs), así lo usan el plugin de Vite de Storybook (que
  * escribe el archivo) y los tests. Es deliberadamente estrecho: solo cambia el
- * valor `var(--palette-X)` de una línea ya existente dentro del bloque claro u
- * oscuro. No crea tokens, no toca comentarios ni alineación, y rechaza
+ * valor `var(--palette-X)` de una línea ya existente dentro del bloque light o
+ * dark. No crea tokens, no toca comentarios ni alineación, y rechaza
  * cualquier otra forma de valor (color-mix, hex, referencias a semánticos).
  */
 import type { Mode } from "./parse-theme";

@@ -27,7 +27,7 @@ export function ShadowScale() {
     <div className="sb-unstyled my-4 grid gap-4 md:grid-cols-2">
       {(["light", "dark"] as const).map((mode) => (
         <div key={mode} data-theme={mode} className="rounded-md bg-page-1 p-6">
-          <p className="mb-4 text-xs font-bold text-secondary">{mode === "light" ? "Claro" : "Oscuro"}</p>
+          <p className="mb-4 text-xs font-bold text-secondary">{mode === "light" ? "Light" : "Dark"}</p>
           <div className="flex flex-wrap gap-6">
             {model.shadows.map((s) => (
               <figure key={s.name} className="m-0 w-[7rem]">

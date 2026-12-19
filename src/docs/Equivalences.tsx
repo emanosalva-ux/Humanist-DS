@@ -98,7 +98,7 @@ export function EquivalenceTable() {
           {visible.length} de {rows.length} tokens
         </span>
       </div>
-      <Table head={["Variable CSS", "Clase Tailwind", "Valor (claro)", "Valor (oscuro)"]}>
+      <Table head={["Variable CSS", "Clase Tailwind", "Valor (light)", "Valor (dark)"]}>
         {visible.map((r) => (
           <tr key={r.cssVar}>
             <Td className="whitespace-nowrap font-medium">{r.cssVar}</Td>
