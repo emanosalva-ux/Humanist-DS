@@ -51,6 +51,13 @@ agrega la fecha. Si algo se descarta, muévelo a "Descartado" con el motivo.
 - [ ] **Anchos propios de componentes:** decidir en la fase de componentes qué
       anchos propios (Card/Panel 312, Tooltip 280…) se tokenizan.
 
+- [x] **Usos reescritos como reglas en el resto de la documentación:** Shadows,
+      Radius, Motion (la animación del sidebar pasa a "entrada desde un
+      borde"), Accessibility (foco de campos, Esc) y `type-usage.ts`. Texto mío:
+      pendiente de tu revisión. · 19-12-2026
+- [ ] **Sufijo `-small`** (`background-action-secondary-small`): "componentes
+      pequeños" no dice desde qué tamaño aplica; definir el umbral.
+
 > **Criterio para los usos:** el uso de un token se documenta como regla
 > (cuándo aplica), no como lista de componentes. Los componentes se citan solo
 > como ejemplo.

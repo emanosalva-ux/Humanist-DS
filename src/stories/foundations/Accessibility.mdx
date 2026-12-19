@@ -28,7 +28,7 @@ patterns y templates; cada elemento detalla las suyas en su propia documentació
 - Todo elemento interactivo muestra un indicador de foco al recibir foco con teclado, y el foco nunca queda tapado por otros elementos (barras fijas, menús).
 - **Los componentes no dibujan su propio estado de foco.** El anillo se aplica por fuera del elemento, separado 4 px por todos los lados, con el radio del elemento + 4 px para que quede concéntrico.
 - El color del anillo es `--effect-focus`: `ring-focus` para anillos y `outline-focus` para contornos. En código se aplica con `:focus-visible`.
-- Los campos de texto y `Search` tienen su propio estado `focus`: usan `ring-2 ring-focus` en lugar del anillo separado.
+- Los controles donde se escribe tienen su propio estado `focus`: usan `ring-2 ring-focus` en lugar del anillo separado. Ej.: campo de texto, `Search`.
 
 ## 3. Tamaño del área interactiva
 
@@ -40,7 +40,7 @@ patterns y templates; cada elemento detalla las suyas en su propia documentació
 
 - Todo se puede usar sin mouse.
 - El orden de Tab sigue el orden visual.
-- Esc cierra menús, modales y drawers, y devuelve el foco al elemento que los abrió.
+- Esc cierra cualquier overlay y devuelve el foco al elemento que lo abrió.
 - Las flechas se mueven dentro de los componentes compuestos (grupos de radios, segmentos, menús, listas de resultados); Tab entra y sale del grupo.
 
 ## 5. No depender solo del color

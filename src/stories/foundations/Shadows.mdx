@@ -16,13 +16,16 @@ y cómo añadir un nivel nuevo en [How to add a token](?path=/docs/guides-how-to
 
 El nombre es por nivel, no por componente: un componente nuevo usa un nivel que ya existe.
 
-| Clase | Uso |
-|---|---|
-| `shadow-xs` | Elementos apenas separados del fondo: segmento seleccionado en Segmented Button |
-| `shadow-sm` | Dropdowns, menús y popovers |
-| `shadow-md` | Notificaciones flotantes (toast) |
-| `shadow-md-left` | Paneles laterales que entran por la derecha |
-| `shadow-lg` | Modales y diálogos |
+| Clase | Uso | Ej. |
+|---|---|---|
+| `shadow-xs` | Elemento que se separa apenas del fondo dentro del mismo componente, sin flotar sobre la página | Segmento seleccionado en Segmented Button |
+| `shadow-sm` | Overlay anclado al elemento que lo abre | Dropdown, menú, popover |
+| `shadow-md` | Aviso temporal que flota sobre la página sin bloquearla | Toast |
+| `shadow-md-left` | Panel pegado al borde derecho: la sombra cae hacia el contenido | Sheet |
+| `shadow-lg` | Overlay centrado que bloquea la página | Modal, diálogo |
+
+- La sombra sigue al comportamiento, igual que la talla en [Layout](?path=/docs/foundations-layout--docs): un overlay usa la sombra de la misma fila que su talla.
+- Un panel pegado al borde izquierdo usaría la sombra hacia la derecha; si hace falta, se añade como nivel nuevo.
 
 - El foco no es elevación: va con `ring-focus` (ver Foundations/Accessibility).
 
