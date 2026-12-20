@@ -1,18 +1,11 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { AlphaScale, PrimitiveScale } from "../../docs/Scale";
-import { Callout } from "../../docs/ui";
 
 <Meta title="Tokens/Scale" />
 
 # Scale
 
-<Callout title="Primitivos: no se usan directo">
-  <p>
-    La escala y la opacidad son, junto con la paleta, la capa primitiva. No generan clases y no se consumen en componentes:
-    los tokens semánticos (espaciado, radios, sombras, layout, bordes) apuntan a un paso. Esta página existe para ver qué
-    pasos hay y quién los usa.
-  </p>
-</Callout>
+La escala y la opacidad son, junto con la paleta, la capa primitiva (ver [Naming](?path=/docs/tokens-naming--docs)). Esta página muestra qué pasos hay y quién los usa.
 
 ## Escala
 
@@ -23,7 +16,7 @@ finas y no deben crecer con la fuente. Hay un paso por cada medida que podría h
 - De 56 a 1440, de 8 en 8.
 - `scale-0` y `scale-full` (9999 px, solo para `rounded-full`).
 
-Un paso nuevo se añade en `theme.css` (sección 1) y se usa desde un token semántico; nunca desde un componente.
+Un paso nuevo se añade en `theme.css` (sección 1) y se usa desde un token semántico.
 
 <PrimitiveScale />
 

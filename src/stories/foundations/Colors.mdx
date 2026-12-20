@@ -8,8 +8,7 @@ import { ColorCategory } from "../../docs/Colors";
 Las **clases** de color: lo que se escribe en código y lo que se elige en diseño. Cada clase nace de un semantic token;
 qué significa cada token y cuándo usarlo está en [Color tokens](?path=/docs/tokens-color-tokens--docs).
 
-Cada fila muestra la clase y cómo se ve en **light** y **dark**. La relación de cada clase con su token y su
-primitivo está en [Equivalences](?path=/docs/tokens-equivalences--docs).
+Cada fila muestra la clase y cómo se ve en **light** y **dark**.
 
 ## Light and dark mode
 
@@ -40,11 +39,6 @@ Cada color vive en el namespace de **una** propiedad: `bg-surface` existe, `text
 | Anillo de foco | `ring-focus` |
 | Gráficos | `chart-*`: la excepción, sirve en `fill`, `stroke`, `bg` y `text` |
 
-## Reglas de uso
-
-1. **Usa siempre la clase de un semantic token.** Los primitivos de [Color tokens](?path=/docs/tokens-color-tokens--docs) no generan clases y nunca se usan directo (un test lo verifica).
-2. Si no existe una clase para tu caso, no la inventes: propón el token ([How to add a token](?path=/docs/guides-how-to-add-a-token--docs)).
-
 ## Background
 
 Cuándo usar cada una: [Color tokens › Background](?path=/docs/tokens-color-tokens--docs).
@@ -73,7 +67,6 @@ Iguales en ambos modos salvo la escala `primary`.
 
 ## Effect
 
-Solo el anillo de foco es un color que se aplica. Los `--effect-shadow-*` son ingredientes de `shadow-*`: las
-sombras están en [Shadows](?path=/docs/foundations-shadows--docs) y su composición en [Naming](?path=/docs/tokens-naming--docs).
+Solo el anillo de foco es un color que se aplica. El color de las sombras está en [Shadows](?path=/docs/foundations-shadows--docs).
 
 <ColorCategory category="effect" groups={["focus"]} />

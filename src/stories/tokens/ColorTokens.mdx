@@ -7,15 +7,11 @@ import { Callout } from "../../docs/ui";
 # Color tokens
 
 Los colores tienen dos capas (ver [Naming](?path=/docs/tokens-naming--docs)): los **Primitives** (los tonos crudos) y los
-**Semantic tokens** (los roles que apuntan a un tono, con un valor para light y otro para dark). Los componentes solo
-usan los semánticos, a través de sus clases, que están en [Colors](?path=/docs/foundations-colors--docs). La relación
-token ↔ clase ↔ valor se consulta en [Equivalences](?path=/docs/tokens-equivalences--docs).
+**Semantic tokens** (los roles que apuntan a un tono). Sus clases están en [Colors](?path=/docs/foundations-colors--docs).
 
 ## Primitives
 
-La paleta cruda de la que salen todos los colores. Solo sirve de referencia: **nunca se usa directamente
-en un componente**. Los componentes usan los semantic tokens (más abajo),
-que apuntan a un tono de esta paleta distinto en light y en dark.
+La paleta cruda de la que salen todos los colores. Es de referencia: los semantic tokens (más abajo) apuntan a sus tonos.
 
 <Callout title="Cómo leerla">
   <p>
@@ -35,8 +31,6 @@ Qué significa cada token y cuándo se usa.
 
 1. **Elige el token por su función, no por su color.** Un texto de error usa `foreground-feedback-error`, no "rojo 700".
 2. **Respeta el par fondo/contenido.** Sobre un fondo `accent-<x>` o `*-solid`, el texto o icono es el `on-<x>` correspondiente.
-3. **Valida en light y dark.** Todo token semántico debe funcionar en los dos modos (ver [Colors](?path=/docs/foundations-colors--docs)).
-4. Si no existe un token para tu caso, no lo inventes: propónlo para la librería ([How to add a token](?path=/docs/guides-how-to-add-a-token--docs)).
 
 ### Grupos
 
@@ -64,7 +58,7 @@ Nombres de acento: `primary`, `green`, `orange`, `gray`, `red`, `purple`, `blue`
 | `-small` | Variante para componentes de 24 px o menos de alto **o** de ancho (basta con una de las dos medidas). Si ambas superan 24 px, se usa el token sin sufijo | `background-action-secondary-small` |
 | `-1`, `-2`… | Niveles jerárquicos dentro de un rol | `page-1`, `page-2`, `chart-primary-3` |
 
-Los `-alpha` y los `--effect-shadow-*` definen su transparencia dentro del color con `color-mix()`, apuntando a un paso de
+Los `-alpha` definen su transparencia dentro del color con `color-mix()`, apuntando a un paso de
 `alpha-N` de [Scale](?path=/docs/tokens-scale--docs). No usan la clase `opacity-*`.
 
 ### Qué hay en cada categoría

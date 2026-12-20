@@ -66,8 +66,7 @@ De la más básica a la más concreta:
 2. **Semantic tokens** por modo (`--background-*`, `--foreground-*`, `--border-*`, `--chart-*`, `--effect-*`): los
    roles, con un valor para light y otro para dark. Ver [Color tokens](?path=/docs/tokens-color-tokens--docs).
 3. **Tema de Tailwind** (`@theme`): conecta cada rol con su clase (`bg-surface`, `text-heading`, `border-default`…).
-   Cada color vive en el namespace de **una** propiedad: `bg-surface` existe, `text-surface` no. La capa 3 también
-   incluye valores compuestos como `--shadow-*`.
+   La capa 3 también incluye valores compuestos como `--shadow-*`.
 
 Los componentes solo usan la capa 3. Cambiar un primitivo cambia todo lo que depende de él; cambiar un token
 semántico cambia solo ese rol. Las clases de color están documentadas en [Colors](?path=/docs/foundations-colors--docs).
@@ -77,14 +76,7 @@ semántico cambia solo ese rol. Las clases de color están documentadas en [Colo
 Un token semántico llega a los componentes de una de dos formas, y un test exige que sea una de las dos:
 
 - **Directa:** tiene su propia clase (`--background-surface` → `bg-surface`).
-- **Indirecta:** es un ingrediente de otra variable de `@theme`. Los `--effect-shadow-subtle`, `-default` y `-strong`
-  no tienen clase porque el color de una sombra no se aplica solo: se combina con las medidas de la escala dentro de
-  `--shadow-xs … --shadow-lg`, y la clase es la sombra completa (`shadow-md`). Las clases están en [Shadows](?path=/docs/foundations-shadows--docs) y cómo añadir una en [How to add a token](?path=/docs/guides-how-to-add-a-token--docs).
-
-### Light and dark mode
-
-Cada semantic token tiene un valor por modo. Las superficies se invierten: en dark, `page-1` usa neutral-900,
-`surface` usa neutral-850 y `raised` usa el mismo neutral-900 que `page-1`. Cómo se activa el modo está en [Colors](?path=/docs/foundations-colors--docs).
+- **Indirecta:** es un ingrediente de otra variable de `@theme`, como los `--effect-shadow-*` dentro de `shadow-*` (ver [Shadows](?path=/docs/foundations-shadows--docs)).
 
 ### Qué hay fuera de las tres capas
 

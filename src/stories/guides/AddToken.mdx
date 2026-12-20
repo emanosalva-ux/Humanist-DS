@@ -21,8 +21,7 @@ justifica por qué. El espaciado es una lista cerrada, así que añadir un paso 
 
 ## Una sombra nueva
 
-Una sombra es una medida compuesta: sus desplazamientos, desenfoques y expansiones son pasos de la escala, y su color
-viene de `--effect-shadow-subtle`, `-default` o `-strong`, que cambian por modo.
+Cómo se compone una sombra está en [Shadows](?path=/docs/foundations-shadows--docs).
 
 1. Busca primero un nivel que ya exista. Si el componente se parece a otro con el mismo nivel, reutilízalo.
 2. Un nivel nuevo solo entra si queda claramente entre dos existentes o por encima de `lg`.
@@ -39,7 +38,7 @@ npm test          # contraste, escala, referencias y compilación con Tailwind
 npm run typecheck
 ```
 
-Los tests comprueban, entre otras cosas, que ningún componente use un primitivo directo, que toda medida sea un paso de la
+Los tests comprueban, entre otras cosas, que toda medida sea un paso de la
 escala y que cada token de layout o de texto tenga su uso documentado en `src/tokens/layout-usage.ts` o `type-usage.ts`.
 
 ## Documentar

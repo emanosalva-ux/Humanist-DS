@@ -7,10 +7,16 @@ import { ShadowScale } from "../../docs/Scales";
 
 Cuatro niveles de elevación, de menor a mayor: `shadow-xs`, `shadow-sm`, `shadow-md` y `shadow-lg`, más
 `shadow-md-left` (la de `md` proyectada hacia la izquierda). Los nombres son los de Tailwind y la misma clase sirve en
-light y dark. Ej.: `shadow-md`. La definición de cada sombra está en [Equivalences](?path=/docs/tokens-equivalences--docs),
-y cómo añadir un nivel nuevo en [How to add a token](?path=/docs/guides-how-to-add-a-token--docs).
+light y dark. Ej.: `shadow-md`. Cómo añadir un nivel nuevo está en [How to add a token](?path=/docs/guides-how-to-add-a-token--docs).
 
 <ShadowScale />
+
+## Composición
+
+Cada sombra combina pasos de la escala (desplazamiento, desenfoque y expansión) con un color de sombra:
+`--effect-shadow-subtle`, `-default` o `-strong`. Ese color cambia por modo y lleva su transparencia dentro, con
+`color-mix()` y un paso de `alpha-N`. Por eso los `--effect-shadow-*` no tienen clase propia: no se aplican solos, y la
+clase es la sombra completa (`shadow-md`).
 
 ## Cuándo usar cada nivel
 

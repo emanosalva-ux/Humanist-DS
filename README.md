@@ -36,6 +36,6 @@ git push origin v0.2.0
 
 ## Reglas
 
-- Los cambios de tokens se hacen en `theme.css`; los primitivos (`--palette-*`, `--scale-*`, `--alpha-*`) nunca se usan fuera de él.
+- Los cambios de tokens se hacen en `theme.css`.
 - Un `--foreground-*` o `--border-*` nuevo debe agregarse a `src/tokens/contrast-pairs.ts` (con su fondo, o como exento con motivo).
 - Idioma de la documentación: los términos clave en inglés y las explicaciones en español (ver Getting started / Language en Storybook).
