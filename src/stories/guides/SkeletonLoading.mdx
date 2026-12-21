@@ -1,10 +1,13 @@
 import { Meta } from "@storybook/addon-docs/blocks";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
 
 <Meta title="Guides/Skeleton loading" />
 
-# Skeleton loading
+<PageHeader>
 
 Un skeleton es un bloque que ocupa el lugar de un contenido que aún no ha llegado y reproduce su forma. Una franja de brillo lo recorre mientras carga.
+
+</PageHeader>
 
 Esta guía es la especificación del patrón. El componente se construirá en la fase de componentes siguiendo estas reglas; hasta entonces, cualquier implementación las sigue igual.
 
@@ -131,3 +134,5 @@ Un preset solo existe si aporta una regla, no una forma: un avatar es el primiti
 
 - Si una forma trae un alto o un radio por defecto, el que se pase por clase debe sustituirlo, no convivir con él: con `h-4` y `h-3` a la vez gana el que Tailwind ordena después, no el que se pidió.
 - Tests: los altos de `SkeletonText` por estilo, una carga de menos de 300 ms que nunca muestra skeleton y una lenta que lo muestra, lo anuncia y lo sustituye.
+
+<PageFooter related={["Foundations/Motion", "Foundations/Colors"]} />

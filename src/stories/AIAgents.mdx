@@ -1,0 +1,90 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { PageFooter, PageHeader } from "../docs/PageFrame";
+
+<Meta title="AI agents" />
+
+<PageHeader>
+
+Humanist DS incluye un servidor **MCP** (Model Context Protocol, el estándar con el que un agente de IA consulta
+fuentes externas). Con él, un agente como Claude Code, Cursor o Copilot puede consultar los tokens y las reglas de
+esta documentación en texto, sin abrir Storybook.
+
+</PageHeader>
+
+El servidor viene dentro del paquete `humanist-ds`. Por eso el agente consulta exactamente la versión instalada en
+tu app: si actualizas el paquete, el agente ve los tokens nuevos.
+
+## Qué puede consultar
+
+| Herramienta | Para qué sirve |
+|---|---|
+| `list_tokens` | Busca la clase de un estilo por su función y devuelve su uso y, si es una medida, su valor en px. Ej.: el fondo de una card o el padding de 16 px. |
+| `list_docs` | Lista las páginas de esta documentación. |
+| `get_doc` | Devuelve una página en Markdown: reglas de uso, accesibilidad y guías de textos. |
+
+Solo leen: el servidor no cambia nada en tu proyecto. Los componentes se añadirán al servidor cuando existan.
+
+## Instalación
+
+Requiere tener Humanist DS instalado en la app (ver [Getting started](?path=/docs/getting-started--docs)). La
+configuración va en un archivo del repositorio de la app, así que todo el equipo la comparte.
+
+**Claude Code:** en `.mcp.json`, en la raíz de la app.
+
+```json
+{
+  "mcpServers": {
+    "humanist-ds": {
+      "command": "node",
+      "args": ["node_modules/humanist-ds/mcp/server.js"]
+    }
+  }
+}
+```
+
+**Cursor:** el mismo bloque en `.cursor/mcp.json`, con la ruta completa:
+`"args": ["${workspaceFolder}/node_modules/humanist-ds/mcp/server.js"]`.
+
+**VS Code (Copilot):** en `.vscode/mcp.json`.
+
+```json
+{
+  "servers": {
+    "humanist-ds": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/node_modules/humanist-ds/mcp/server.js"]
+    }
+  }
+}
+```
+
+Para comprobar que funciona, pídele al agente: «¿Qué grupos de tokens tiene Humanist DS?». Debe responder con la
+lista de grupos.
+
+## Ejemplos
+
+| Le pides al agente | Qué consulta | Qué responde |
+|---|---|---|
+| «¿Qué fondo lleva una card?» | `list_tokens` con «card» | `bg-surface`, la capa de contenido sobre la página |
+| «Necesito 16 px de padding» | `list_tokens` del grupo `spacing` | `p-4` |
+| «¿Qué ancho tiene un modal?» | `list_tokens` con «modal» y la página de Layout | `w-overlay-lg` y `max-h-overlay` |
+| «Escribe el mensaje de error de este campo» | `get_doc` de UX writing y de Recurring copy | Un texto que sigue la guía de textos |
+
+## Cuando ningún token sirve
+
+El agente no lo resuelve por su cuenta: para, explica qué falta y deja que la persona decida. Cómo hacerlo está en
+[Contributing › Si eres un agente de IA](?path=/docs/contributing--docs).
+
+## En las reglas de tu proyecto
+
+Si tu app tiene un archivo de instrucciones para agentes (`CLAUDE.md`, `AGENTS.md` o `.cursor/rules`), añade una
+línea que remita al servidor, sin copiar las reglas:
+
+```md
+Para estilos usa el MCP `humanist-ds`: elige cada clase con `list_tokens` y lee sus reglas con `get_doc` antes de escribirla.
+```
+
+Así las reglas siguen viviendo solo en esta documentación, y el agente siempre lee las de la versión instalada.
+
+<PageFooter related={["Getting started", "Contributing"]} />

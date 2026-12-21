@@ -1,0 +1,120 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { PageFooter, PageHeader } from "../docs/PageFrame";
+
+<Meta title="Getting started" />
+
+<PageHeader>
+
+Hay dos cosas que se pueden hacer: ejecutar esta documentación y usar los tokens en una aplicación. Al final hay un
+ejemplo mínimo para empezar.
+
+</PageHeader>
+
+## Ejecutar la documentación
+
+Requiere Node 22.12 o superior.
+
+```bash
+npm install
+npm run storybook        # http://localhost:6006
+```
+
+Otros comandos:
+
+```bash
+npm test                 # tokens y contraste WCAG (sin navegador)
+npm run typecheck        # TypeScript
+npm run build-storybook  # genera storybook-static/
+```
+
+La versión publicada está en GitHub Pages y se actualiza con cada push a `main`.
+
+## Usar los tokens en una aplicación
+
+Humanist DS no se publica en npm: se instala desde GitHub, fijando una versión con su tag. Los tokens son CSS de Tailwind v4 (CSS-first), así que la app necesita Tailwind v4.
+
+### 1. Instalar
+
+```bash
+npm install github:emanosalva-ux/Humanist-DS#v0.1.1
+npm install tailwindcss @tailwindcss/vite
+```
+
+El `#v0.1.1` es la versión. Sin él se instala lo último de `main`, que puede cambiar sin aviso: fija siempre un tag.
+
+La fuente (Manrope) llega como dependencia de Humanist DS; no hace falta instalarla aparte.
+
+### 2. Importar
+
+En el CSS de entrada de la app:
+
+```css
+@import "humanist-ds";
+```
+
+Equivale a importar, en este orden, Tailwind, la fuente y los tokens. Si la app necesita controlar el orden o prescindir de la fuente, se importan por separado:
+
+```css
+@import "tailwindcss";
+@import "humanist-ds/fonts.css";
+@import "humanist-ds/theme.css";
+```
+
+Desde ahí funcionan clases como `bg-surface`, `text-heading` o `p-4`. Las clases de la paleta por defecto de Tailwind (`bg-red-500`…) no existen: solo las de Humanist.
+
+### 3. Modo
+
+El modo se controla con el atributo `data-theme` en `<html>`, o en cualquier contenedor:
+
+```html
+<html data-theme="dark">
+```
+
+- **No sigue la preferencia del sistema operativo.** La variante `dark:` de Tailwind responde al atributo, no a `prefers-color-scheme`. Si quieres respetar la preferencia del usuario, la aplicación debe poner el atributo.
+- **Un contenedor puede cambiar de modo.** `data-theme="light"` fuerza el modo light dentro de una zona en dark, y al revés.
+- **Las clases no llevan condiciones.** Cada token tiene un valor por modo en `theme.css`: un componente usa `bg-surface` y el color cambia solo.
+- **El contraste se valida en ambos modos.** Ver [Accessibility](?path=/docs/foundations-accessibility--docs).
+
+En esta documentación, el selector de la barra superior de Storybook cambia el modo de toda la página.
+
+### Actualizar
+
+1. Lee en el [Changelog](?path=/docs/changelog--docs) qué cambia entre tu versión y la nueva. Un cambio de versión *major* puede obligarte a cambiar código.
+2. Cambia el tag:
+
+```bash
+npm install github:emanosalva-ux/Humanist-DS#v0.2.0
+```
+
+## Quick start
+
+Con los tokens instalados, una tarjeta con título, texto y botón se escribe solo con clases del sistema:
+
+```html
+<html data-theme="light">
+  <body class="bg-page-1">
+    <div class="w-overlay-md rounded-md border border-default bg-surface p-4 shadow-sm">
+      <h2 class="text-h2 text-heading">Título</h2>
+      <p class="mt-2 text-base text-default">Texto de la tarjeta.</p>
+      <button class="mt-4 rounded-sm bg-action-base-solid px-4 py-2 text-sm font-semibold text-action-on-base">
+        Guardar
+      </button>
+    </div>
+  </body>
+</html>
+```
+
+### Qué pasa aquí
+
+- **Colores por rol, no por valor.** `bg-surface`, `text-heading` o `border-default` describen para qué sirve el color. Cambian solos entre light y dark. No hay `bg-red-500`: la paleta de Tailwind está desactivada.
+- **Espaciado de una lista cerrada.** `p-4`, `mt-2` y `px-4` salen de la escala de espaciado; un valor fuera de la lista no genera clase.
+- **Tamaño de texto con su interlineado.** `text-base` y `text-sm` ya incluyen el interlineado. El peso va aparte (`font-semibold`), salvo en los títulos (`text-h2`).
+- **Radios y sombras con los nombres de Tailwind.** `rounded-md` y `shadow-sm` tienen los valores de Humanist.
+- **Anchos con nombre.** `w-overlay-md` es el ancho de un toast. Los anchos grandes viven en [Layout](?path=/docs/foundations-layout--docs).
+
+### Siguientes pasos
+
+- Qué color usar en cada caso: [Colors](?path=/docs/foundations-colors--docs).
+- Buscar una clase por su valor: [Equivalences](?path=/docs/reference-equivalences--docs).
+
+<PageFooter related={["AI agents", "Changelog", "Foundations/Colors"]} />

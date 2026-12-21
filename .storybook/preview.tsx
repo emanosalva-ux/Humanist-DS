@@ -1,3 +1,4 @@
+import type { ComponentProps } from "react";
 import type { Preview } from "@storybook/react-vite";
 import { withThemeByDataAttribute } from "@storybook/addon-themes";
 import { addons } from "storybook/preview-api";
@@ -36,6 +37,9 @@ const preview: Preview = {
       },
     },
     controls: { expanded: true },
+    // Los bloques de código del MDX se ven siempre en dark: data-theme hace que
+    // sus tokens tomen el valor de dark, sin tokens nuevos.
+    docs: { components: { pre: (props: ComponentProps<"pre">) => <pre {...props} data-theme="dark" /> } },
     a11y: { test: "error" },
   },
 };

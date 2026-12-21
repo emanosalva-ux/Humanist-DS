@@ -17,6 +17,36 @@ cambio en el mensaje del commit: el historial queda en git.
 - [ ] **Estado `loading` en los componentes de datos** (Card, List, Table, Chart),
       cuando se construyan: compuesto con las piezas del Skeleton sobre el
       layout del propio componente. Sin `CardSkeleton` ni similares.
+- [ ] **Bloques de la documentación con componentes reales:** las páginas de
+      Storybook se arman con piezas propias de `src/docs` (`Callout`, tablas,
+      escalas…). Cuando exista el componente de Humanist equivalente, reemplazar
+      la pieza por él, para que la documentación use los mismos componentes que
+      el producto.
+- [ ] **Tarjetas de Welcome:** `SectionCard` (en `src/docs/ui.tsx`) es
+      provisional; reemplazarla por la tarjeta del sistema cuando exista y
+      añadir un icono de Lucide a cada tarjeta.
+
+## Servidor MCP (AI agents)
+
+- [ ] **Fase 2, componentes:** con el primer componente, añadir al servidor
+      (`src/mcp`) herramientas para listar componentes y leer sus props,
+      ejemplos y accesibilidad. Desde entonces, cada componente nuevo sale
+      también en el MCP; anotarlo en el agente `componentes`.
+- [ ] **Comprobar clases:** valorar una herramienta que revise un `className`
+      y avise de clases que no existen en el sistema (`bg-red-500`, `p-7`),
+      como el ESLint del sistema de WordPress.
+
+## Arquitectura de la documentación
+
+- [ ] **Parche de Storybook al actualizarlo:** `patches/storybook+11.0.7.patch`
+      cambia el alto de las filas del sidebar de 28 a 32 px. Al subir de versión
+      Storybook, rehacer el parche (`npx patch-package storybook`) o quitarlo si
+      Storybook ya permite elegir el alto.
+- [ ] **Estado en la cabecera de los componentes:** con el primer componente,
+      añadir a `PageHeader` (en `src/docs/PageFrame.tsx`) el estado del componente.
+- [ ] **Colors › Usage and examples:** cuando haya componentes, añadir al final
+      de Foundations/Colors ejemplos reales (p. ej. un menú y una card) que
+      muestren qué clase de color lleva cada parte.
 
 ## Hotkeys
 

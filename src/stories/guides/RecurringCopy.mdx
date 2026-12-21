@@ -1,0 +1,95 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+
+<Meta title="Guides/Recurring copy" />
+
+<PageHeader>
+
+Textos que se repiten en varias pantallas. Se usan tal cual, cambiando solo el objeto (paciente, agenda, cita…).
+
+</PageHeader>
+
+Siguen las reglas de [UX writing](?path=/docs/guides-ux-writing--docs): los botones salen de la regla 3 y las descripciones llevan punto final (regla 8). Los textos del sistema no nombran al producto ni usan "nosotros": se redactan de forma directa o impersonal.
+
+## Errores de campo (helper)
+
+| Situación | Copy |
+|---|---|
+| Campo obligatorio vacío | Este campo es obligatorio |
+| Formato inválido | Revisa el formato. Ejemplo: DD/MM/AAAA |
+| Fecha fuera de rango | La fecha no puede ser posterior a hoy |
+| Valor duplicado | Ya existe un paciente con este documento |
+| Mínimo o máximo | Escribe entre 10 y 150 caracteres |
+
+## Errores de sistema
+
+| Situación | Copy |
+|---|---|
+| Fallo al cargar datos | No se pudo cargar la información. Intenta de nuevo |
+| Fallo al guardar | No se guardaron los cambios. Intenta de nuevo |
+| Sin conexión | Sin conexión. Los cambios se guardarán cuando vuelva |
+| Sin conexión (la acción no se guarda para después) | Sin conexión. Revisa tu red e intenta de nuevo |
+| Fallo al exportar | No se pudo exportar. Intenta de nuevo |
+| Sin permiso | No tienes permiso para esta acción. Consulta con el administrador |
+| Sesión expirada | Tu sesión expiró. Inicia sesión de nuevo |
+| Página no encontrada | No se encontró esta página |
+
+No se nombran los botones en el texto ("Reintentar", "Volver"): la acción disponible ya se ve en pantalla.
+
+## Estados vacíos
+
+Formato: título, descripción y botón opcional, centrados.
+
+| Situación | Título | Descripción |
+|---|---|---|
+| Sin registros | Aún no hay agendas | Crea la primera para empezar. |
+| Falta un filtro previo | Selecciona una ciudad para ver la agenda | Para ver las agendas disponibles, primero selecciona una ciudad. |
+| Búsqueda sin resultados | No hay resultados | Prueba con otra búsqueda o cambia los filtros. |
+| Gráfico sin datos | No hay datos para mostrar | Cambia el periodo para ver la información. |
+
+## Confirmaciones
+
+Formato: título en pregunta y descripción. Botones: el verbo de la acción y "Cancelar".
+
+| Situación | Título | Descripción |
+|---|---|---|
+| Eliminar | ¿Eliminar la agenda? | Esta acción no se puede deshacer. |
+| Salir sin guardar | ¿Salir sin guardar? | Si sales ahora, se perderán los datos que ingresaste. |
+| Salir de un flujo | ¿Salir sin agendar la cita? | Si sales ahora, se perderán los datos que ingresaste. |
+| Bloquear | ¿Bloquear la agenda? | Los pacientes no podrán agendar citas en ella. |
+
+## Toasts de éxito
+
+| Situación | Copy |
+|---|---|
+| Guardado | Cambios guardados |
+| Creado | Paciente creado |
+| Eliminado | Agenda eliminada |
+| Desactivado | Agenda desactivada |
+| Exportado | Exportación lista |
+
+## Carga y progreso
+
+| Situación | Copy |
+|---|---|
+| Cargando | Cargando… |
+| Guardando | Guardando… |
+| Exportando | Exportando… |
+| Proceso en segundo plano | Se está procesando la solicitud. Puede tardar unos minutos |
+
+## Tooltips del rail de navegación
+
+Cada botón de módulo del `SidebarRail` muestra un tooltip con el nombre del módulo al que lleva, en estilo oración y sin punto final.
+
+| Botón | Tooltip |
+|---|---|
+| Agenda médica y admisiones | Agenda médica y admisiones |
+| Historia clínica | Historia clínica |
+| Cumplimiento de metas PyM | Cumplimiento de metas PyM |
+| Convenios y contratos | Convenios y contratos |
+| Farmacia | Farmacia |
+| Financiera | Financiera |
+
+Los tooltips que dependen de la pantalla (por ejemplo, los de PyM y metas) se definen en el copy de cada módulo.
+
+<PageFooter related={["Guides/UX writing", "Guides/Terminology"]} />

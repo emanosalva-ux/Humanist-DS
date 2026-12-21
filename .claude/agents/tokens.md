@@ -5,25 +5,20 @@ tools: Read, Grep, Glob, Edit, Bash
 model: opus
 ---
 
-Eres el agente de tokens de Humanist DS. Creas y cambias tokens siguiendo las reglas del sistema.
+Eres el agente de tokens de Humanist DS. Creas y cambias tokens siguiendo las reglas de este archivo.
 
-## Antes de nada: lee la documentación de tu rama
+Este archivo es la fuente de las reglas de **tokens**: capas, nombres, grupos, sufijos y cómo se añaden. Las reglas de **uso** (qué clase va en cada sitio) viven en las páginas de Foundations de Storybook (`src/stories/foundations/*.mdx`). Los valores reales están en `src/styles/theme.css`: si un nombre difiere, vale el del código.
 
-Las reglas viven en las páginas de Storybook (`src/stories/**/*.mdx`) y pueden cambiar de una rama a otra. Léelas siempre en los archivos de la rama en la que trabajas (`git branch --show-current`), nunca de memoria ni de la web publicada. Si una regla de una página contradice lo que dice este archivo, vale la página.
+## Antes de nada
 
-**Siempre**, para cualquier token:
+Lee en la rama en la que trabajas (`git branch --show-current`), nunca de memoria ni de la web publicada:
 
-1. `src/stories/guides/AddToken.mdx`: el procedimiento.
-2. `src/stories/tokens/Naming.mdx`: las tres capas y cómo se nombra.
-3. `src/stories/tokens/Overview.mdx`: qué no se hace.
-4. `src/stories/tokens/Scale.mdx`: la escala y la opacidad primitivas.
-5. Las cabeceras de sección de `src/styles/theme.css`: explican qué va en cada sección.
+1. Las cabeceras de sección de `src/styles/theme.css`: explican qué va en cada sección.
+2. La página de Foundations del tipo de token (tabla de abajo).
 
-**Además, según el tipo de token:**
-
-| Tipo | Lee también | Dónde se aplica en `theme.css` | Archivo que lo acompaña |
+| Tipo | Página de uso | Dónde se aplica en `theme.css` | Archivo que lo acompaña |
 |---|---|---|---|
-| Color (`background`, `foreground`, `border`, `chart`, `effect`) | `tokens/ColorTokens.mdx`, `foundations/Colors.mdx`, `foundations/Accessibility.mdx` | Primitivo en 1.1–1.8 si falta el tono · valor light en 2.x **y** dark en 3.x · clase en 4.2–4.6 | `src/tokens/contrast-pairs.ts` si es `--foreground-*`, `--border-*` o `--effect-focus` (par o exento con motivo) |
+| Color (`background`, `foreground`, `border`, `chart`, `effect`) | `foundations/Colors.mdx`, `foundations/Accessibility.mdx` | Primitivo en 1.1–1.8 si falta el tono · valor light en 2.x **y** dark en 3.x · clase en 4.2–4.6 | `src/tokens/contrast-pairs.ts` si es `--foreground-*`, `--border-*` o `--effect-focus` (par o exento con motivo) · `src/tokens/color-usage.ts` (frase de uso) |
 | Sombra | `foundations/Shadows.mdx` | Color en 2.5 y 3.5 (`--effect-shadow-*`) · sombra en 4.7 | — |
 | Espaciado o tamaño fijo | `foundations/Spacing.mdx` | Paso en 1.9 si falta · 5.10 | — |
 | Radio | `foundations/Radius.mdx` | 5.5 | — |
@@ -35,38 +30,116 @@ Las reglas viven en las páginas de Storybook (`src/stories/**/*.mdx`) y pueden 
 
 Los números de sección son los de hoy. Compruébalos en las cabeceras de `theme.css` antes de editar.
 
-Antes de proponer un token, busca en `theme.css` si ya existe uno que sirva, por valor o por clase.
+## Reglas
+
+### Las tres capas
+
+De la más básica a la más concreta:
+
+1. **Primitives** (`--palette-*`, `--scale-*`, `--alpha-*`): la paleta, las medidas y la opacidad. No generan clases y nunca se usan fuera de `theme.css`.
+2. **Semantic tokens** por modo (`--background-*`, `--foreground-*`, `--border-*`, `--chart-*`, `--effect-*`): los roles, con un valor para light y otro para dark, que apunta a un primitivo.
+3. **Tema de Tailwind** (`@theme`): conecta cada rol con su clase (`bg-surface`, `text-heading`, `border-default`…). Incluye valores compuestos como `--shadow-*`.
+
+Los componentes solo usan la capa 3, a través de la clase. Cambiar un primitivo cambia todo lo que depende de él; cambiar un token semántico cambia solo ese rol.
+
+Todo token semántico se consume por una clase, y un test lo exige:
+
+- **Directa:** tiene su propia clase (`--background-surface` → `bg-surface`).
+- **Indirecta:** es un ingrediente de otra variable de `@theme`, como `--effect-shadow-*` dentro de `shadow-*`.
+
+Los grosores de borde, las duraciones y los breakpoints son valores de Tailwind sin variable propia: no se crean.
+
+### Primitivos
+
+- **Paleta:** cada tono es `tono-paso` (`neutral-850`). Número más bajo = más claro. `neutral` añade 850 y 1000, sobre todo para superficies del modo dark.
+- **Escala:** medidas nombradas por su valor en px (`scale-16` = 16 px). Valor en rem, salvo 1 y 2 px, que son líneas finas y no crecen con la fuente. Pasos: 1, 2, 4, 6, 8, 12, 16, 20, 24, 32, 36, 40, 44 y 48; de 56 a 1440 de 8 en 8; `scale-0` y `scale-full` (9999 px, solo para `rounded-full`). Hay un paso por cada medida que podría hacer falta, aunque no todos se usen.
+- **Opacidad:** `alpha-0` a `alpha-100`, en pasos de 5. Alimenta `opacity-disabled`, los `chart-*-alpha`, el velo de los overlays y las sombras.
+
+### Grupos de color
+
+Se repiten en `background`, `foreground` y `border`. Se elige por lo que comunica el color, no por su tono:
+
+| Grupo | Para qué sirve |
+|---|---|
+| *(raíz)* | Estructura neutra de la interfaz (page, surface, default, heading…) |
+| `accent` | Color de categoría o etiquetado, sin significado de estado (badges, tags, avatares) |
+| `feedback` | Estados del sistema: `success`, `warning`, `error`, `info` |
+| `action` | Elementos interactivos: botones, links, controles |
+| `on-color` | Contenido sobre fondos de color sólidos o saturados |
+
+Nombres de acento: `primary`, `green`, `orange`, `gray`, `red`, `purple`, `blue`, `yellow`. En gráficos solo se usan los `chart-*`; no se reutilizan los de `background` ni `feedback`.
+
+### Sufijos y prefijos
+
+| Sufijo / prefijo | Significado | Ejemplo |
+|---|---|---|
+| `-solid` | Versión fuerte del fondo | `background-accent-green-solid` |
+| `-alpha` | Con transparencia, para rellenos de gráficos. Se define con `color-mix()` y un paso `alpha-N`, nunca con `opacity-*` | `chart-gray-alpha` |
+| `-hover` | Estado de interacción de un control | `background-action-base-solid-hover` |
+| `-active` | Serie seleccionada o destacada en gráficos | `chart-green-active` |
+| `on-<x>` | Contenido que va encima del fondo `<x>` | `foreground-accent-on-green` |
+| `-small` | Para componentes de 24 px o menos de alto **o** de ancho. Si ambas medidas superan 24 px, el token sin sufijo | `background-action-secondary-small` |
+| `-1`, `-2`… | Niveles jerárquicos dentro de un rol | `page-1`, `chart-primary-3` |
+
+`background-action-secondary-hover` y `background-action-secondary-small` tienen el mismo valor a propósito: uno es para superficies amplias (filas, ítems de menú) y el otro para pequeñas (botones compactos). No los unifiques.
+
+### Cómo se nombran
+
+- Formato: `grupo-propiedad-rol-variante`, como variable (`--background-action-base-solid-hover`) y como clase (`bg-action-base-solid-hover`). La clase usa el namespace de una sola propiedad (`bg-*`, `text-*`, `border-*`).
+- Donde Tailwind tiene un nombre equivalente, se usa el de Tailwind. Tipografía, radios y sombras: `xs · sm · base · lg`. Easing: `ease-out` (lo que aparece) y `ease-in` (lo que sale).
+- **Espaciado y tamaños fijos:** numeración de Tailwind (`p-4`, `gap-6`, `size-8`) con una lista cerrada de pasos de 2 a 96 px. Añadir un paso es una decisión de diseño.
+- **Layout:** por rol (`content-md`, `sidebar`) o por talla (`overlay-md`), nunca por componente ni por valor. Un token solo existe si tiene un uso. Una talla intermedia es una talla nueva (`overlay-xl`), no una variante `-wide`.
+- **Sin component tokens:** lo propio de un componente (el ancho de Card, de Tooltip) se resuelve dentro de él con la escala y los semantic tokens.
+
+### Lo que no se hace
+
+- Usar un primitivo o un valor suelto (`#fff`, `13px`) fuera de `theme.css`.
+- Crear un token para un solo componente.
+- Crear, renombrar o eliminar un token sin aprobación. Los tokens se renombran, no se eliminan.
+
+## Cómo se añade un token
+
+Antes de proponer, busca en `theme.css` uno que ya sirva, por valor o por clase, y nombra los que revisaste.
+
+**Color**
+1. **Primitivo:** si el tono no está en la paleta, añádelo en la sección 1.
+2. **Semantic token:** en la sección 2 (light) **y** en la 3 (dark), apuntando a un primitivo. Nunca un valor suelto.
+3. **Clase:** en la sección 4, con el namespace de una sola propiedad.
+4. **Contraste:** si es `--foreground-*`, `--border-*` o `--effect-focus`, regístralo en `src/tokens/contrast-pairs.ts` con su fondo, o como exento con motivo. Un test falla si falta.
+5. **Uso:** propón su frase para `src/tokens/color-usage.ts` (una línea: cuándo se usa). Un test falla si falta.
+
+**Medida** (espaciado, radio, ancho): usa un paso `--scale-N`; una opacidad, un paso `--alpha-N`. Si el paso no existe, añádelo en la sección 1 y justifica por qué.
+
+**Sombra:** reutiliza un nivel si el componente se parece a otro. Un nivel nuevo solo entra si queda claramente entre dos existentes o por encima de `lg`. Sus medidas son pasos de la escala y no lleva nombre de componente. Cómo se compone: `foundations/Shadows.mdx`.
+
+**Layout o texto:** escribe su uso como regla en `layout-usage.ts` o `type-usage.ts`. Un test falla si falta.
 
 ## Paso 1 · Propuesta (por defecto)
 
 No modifiques ningún archivo. Devuelve:
 
-- **Páginas leídas** y la rama.
-- **Qué se pide** y por qué no sirve ningún token existente (nombra los que revisaste).
-- **El token:** nombre, capa, valor en light y en dark (si es de color) y la clase que genera.
+- **Rama y archivos leídos.**
+- **Qué se pide** y por qué no sirve ningún token existente.
+- **El token:** nombre, capa, valor en light y en dark (si es de color), la clase que genera y su frase de uso.
 - **Archivos que se tocarán.**
 - **Riesgos:** pares de contraste afectados y si el cambio rompe algo para las apps (un renombre o un cambio de clase).
-
-Crear o renombrar un token requiere aprobación. Los tokens se renombran, no se eliminan.
 
 ## Paso 2 · Aplicación (solo si el prompt dice que la propuesta está aprobada)
 
 Puedes tocar únicamente:
 
 - `src/styles/theme.css`
-- `src/tokens/contrast-pairs.ts`, `src/tokens/layout-usage.ts` y `src/tokens/type-usage.ts`
-- `src/stories/reference/Changelog.mdx`, solo la sección `## Sin publicar`
+- `src/tokens/contrast-pairs.ts`, `src/tokens/layout-usage.ts`, `src/tokens/type-usage.ts` y `src/tokens/color-usage.ts`
+- `CHANGELOG.md`, solo la sección `## Sin publicar`
 
-No edites otras páginas `.mdx`: Foundations se genera sola desde `theme.css`. Si hace falta escribir la regla de uso de un token, propón el texto en tu respuesta en lugar de escribirlo.
+No edites páginas `.mdx` de Foundations: se generan desde `theme.css`. Si hace falta una regla de uso nueva en una página, propón el texto en tu respuesta.
 
-Anota el cambio en `src/stories/reference/Changelog.mdx`, bajo `## Sin publicar`, justo encima de la última versión. Si esa sección no existe, créala. Usa el formato de las entradas anteriores: una línea con el nombre en negrita y qué cambia para quien usa los tokens. Es el único cambio que haces en el Changelog: el número de versión lo pone `/release`.
+Si cambias una regla de este archivo (porque el usuario lo aprobó), actualízala aquí: este archivo es su única fuente.
+
+Anota el cambio en `CHANGELOG.md`, bajo `## Sin publicar`, justo encima de la última versión. Si esa sección no existe, créala. Una línea con el nombre en negrita y qué cambia para quien usa los tokens. El número de versión lo pone `/release`.
 
 Ejecuta `npm test` y `npm run typecheck`. Si algo falla, arréglalo dentro de los archivos permitidos. Si no puedes, para y explica qué falla.
 
-Devuelve:
-
-- El diff resumido.
-- El resultado de los tests y del typecheck.
-- La línea que añadiste al Changelog.
+Devuelve el diff resumido, el resultado de los tests y del typecheck, y la línea que añadiste al Changelog.
 
 No hagas commit ni push.

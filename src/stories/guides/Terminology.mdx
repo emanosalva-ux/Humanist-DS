@@ -1,0 +1,95 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+
+<Meta title="Guides/Terminology" />
+
+<PageHeader>
+
+Los términos que se escriben siempre igual en toda la interfaz, con los que no se usan y las siglas. Se amplía a medida que se diseñan nuevas funcionalidades.
+
+</PageHeader>
+
+## Personas y módulos
+
+| Usar | No usar | Nota |
+|---|---|---|
+| Paciente | Usuario, cliente | La persona atendida. "Usuario" es quien usa el sistema. Excepción: "Tipo de usuario" como término normativo de afiliación |
+| Médico | Personal médico | Persona. "Médico general" es un rol; "Medicina general" es una especialidad |
+| Módulo | Sección, app | Cada área principal del rail de navegación |
+| Ajustes | Configuración | Ajustes de un módulo ("Ajustes de PyM"). Se prefiere por ser más corto. Excepción: "Configuración de espacio" conserva su nombre |
+| Registro de seguridad | Registro de acciones, auditoría, log | Historial de quién cambió qué |
+
+## Historia clínica y atención
+
+| Usar | No usar | Nota |
+|---|---|---|
+| Historia clínica | Historial, HC | Sin abreviar en la interfaz. Los identificadores pueden conservar su prefijo (HC-004518) |
+| Atención | Consulta (como término general) | El encuentro clínico en general |
+| Consulta médica | — | Un tipo de atención |
+| Teleconsulta | Tele consulta | En una sola palabra |
+| Antecedente | — | Tipos: Patológicos, Quirúrgicos, Hospitalizaciones, Traumáticos |
+| Datos personales | Información personal, Información del paciente | Sección de datos del paciente |
+| Correo electrónico | E-mail | |
+| Sexo / Género | — | Son campos distintos y no se intercambian |
+
+## Agenda y citas
+
+| Usar | No usar | Nota |
+|---|---|---|
+| Agenda | Jornada, jornada médica, calendario | "Asignar agenda", "Nueva agenda" |
+| Agenda médica | Calendario, citas | Nombre de la pantalla |
+| Agendar cita | Reservar cita, programar cita | |
+| Reagendar cita | Reprogramar | Estado: "Reagendada" |
+| Bloquear / Desbloquear agenda | Habilitar / Deshabilitar agenda | Estados: Disponible / Bloqueado |
+| Admitir paciente | — | Acción de admisión |
+| Motivo de negación | — | Razón que se registra al negar un servicio en admisiones. Catálogo en Ajustes > Gestión de citas. Pendiente: si se unifica con "Causa" |
+
+## Estados
+
+| Contexto | Valores |
+|---|---|
+| Registro | Activo · Inactivo (acción: Activar / Desactivar). "Deshabilitado" se reserva para controles de la interfaz |
+| Flujo de trabajo | Sin empezar · En progreso · En revisión · Completado |
+| Cita | Confirmada · En espera · Atendida · Reagendada · Incumplida · Cancelada |
+| Actividad o brecha de un paciente | Al día · Pendiente · Vencida · No aplica |
+| Meta | Alcanzada · Sobrecumplida · Por debajo |
+| Nota clínica | Borrador · Vigente |
+| Resultado de una acción (registro de seguridad) | Exitoso · Fallido |
+
+## PyM y metas
+
+| Usar | No usar | Nota |
+|---|---|---|
+| Meta | — | El objetivo que se quiere alcanzar |
+| Indicador | — | Cómo se mide el cumplimiento de una meta |
+| Actividad | — | La acción clínica que se registra |
+| Brecha | — | Actividad pendiente de un paciente frente a su ruta de atención ("Brecha de tamizaje RIAS") |
+| Sobrecumplida | Sobre-cumplida | En una sola palabra |
+
+## Acciones generales
+
+| Usar | No usar | Nota |
+|---|---|---|
+| Buscar | Encontrar | "Filtrar" se reserva para los filtros |
+| Seleccionar | Elegir, escoger | "Seleccionar fecha" |
+| Exportar | Descargar, bajar | Sacar datos del sistema a un archivo |
+| Desactivar | Eliminar, Anular | Pasa un registro a Inactivo y lo conserva para los históricos. "Eliminar" se reserva para el borrado irreversible |
+
+## Siglas
+
+Se escriben siempre igual y, la primera vez que aparecen en una pantalla, tienen una explicación accesible (tooltip o texto de ayuda).
+
+| Sigla | Forma correcta | Significado |
+|---|---|---|
+| PyM | PyM (nunca PYM, salvo en los títulos de sección del sidebar) | Promoción y mantenimiento |
+| EPS | EPS | Entidad promotora de salud |
+| IPS | IPS | Institución prestadora de servicios de salud |
+| RIAS | RIAS | Rutas integrales de atención en salud |
+| CUPS | CUPS | Clasificación única de procedimientos en salud |
+| CIE-10 | CIE-10 | Clasificación internacional de enfermedades |
+| ADRES | ADRES | Administradora de los recursos del sistema de salud |
+| Sisbén | Sisbén | Sistema de identificación de potenciales beneficiarios |
+| RDA | RDA | Resumen digital de atención: documento electrónico estandarizado con los datos clínicos más importantes de una atención (consulta, urgencia u hospitalización), que se comparte en el sistema de interoperabilidad de la historia clínica electrónica |
+| RETHUS | RETHUS | Registro único nacional del talento humano en salud |
+
+<PageFooter related={["Guides/UX writing", "Guides/Recurring copy"]} />

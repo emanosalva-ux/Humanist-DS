@@ -1,12 +1,17 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { TypeScale, TypeSummary, WeightBand, ReadingSamples } from "../../docs/Typography";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
 
 <Meta title="Foundations/Typography" />
 
-# Typography
+<PageHeader>
 
 Estilos de texto de **Manrope**, la familia del sistema. El tamaño incluye
-interlineado y tracking (`text-sm`); el peso va aparte (`font-medium`). Los
+interlineado y tracking (`text-sm`); el peso va aparte (`font-medium`).
+
+</PageHeader>
+
+Los
 títulos son la excepción: un estilo completo en una sola clase (`text-h1`,
 `text-h2`, `text-h3`).
 
@@ -37,6 +42,9 @@ caracteres miden lo mismo, así que los códigos se alinean en columna.
 - **Úsala solo para identificadores y códigos** que alguien copia, dicta o
   compara carácter a carácter. Ej.: número de historia clínica, lote de un
   medicamento, número de factura, referencia de pedido.
+- **El código también va en ella,** nunca en la monoespaciada por defecto del
+  navegador o de una herramienta: clases, variables y fragmentos, en línea o en
+  bloque. Esta documentación lo aplica en todo su código.
 - **No la uses para cifras normales** (dosis, montos, signos vitales, totales):
   van en Manrope. Para alinearlas en una tabla basta con `tabular-nums`, que
   iguala el ancho de los dígitos sin cambiar de fuente.
@@ -77,3 +85,5 @@ ventana.
 <p class="text-base font-medium text-default">Cuerpo</p>
 <small class="text-xs text-caption">Pie</small>
 ```
+
+<PageFooter related={["Foundations/Spacing", "Guides/UX writing"]} />

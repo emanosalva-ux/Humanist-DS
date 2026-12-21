@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { model, themeSource } from "./load-theme.node";
 import { BORDER_WIDTHS, scaleSteps, SPACING_PX, spacingSteps, twSuffix } from "./scales";
 import { resolveScale, scaleStep } from "./parse-theme";
+import { COLOR_USAGE } from "./color-usage";
 import { LAYOUT_USAGE } from "./layout-usage";
 import { TYPE_USAGE, TYPE_VARIANT_USAGE } from "./type-usage";
 import { TYPE_VARIANTS } from "./type-variants";
@@ -12,9 +13,9 @@ const STYLES = fileURLToPath(new URL("../styles/", import.meta.url));
 
 describe("escala primitiva", () => {
   const steps = scaleSteps();
-  it("tiene 187 pasos, de 1 a 1440", () => {
-    expect(steps).toHaveLength(187);
-    expect([steps[0], steps[1], steps[12], steps[13], steps.at(-1)]).toEqual([1, 2, 48, 56, 1440]);
+  it("tiene 188 pasos, de 1 a 1440", () => {
+    expect(steps).toHaveLength(188);
+    expect([steps[0], steps[1], steps[13], steps[14], steps.at(-1)]).toEqual([1, 2, 48, 56, 1440]);
   });
   it("theme.css declara cada paso, más scale-0 y scale-full, y nada más", () => {
     expect(Object.keys(model.scale).sort()).toEqual(["0", ...steps.map(String), "full"].sort());
@@ -75,6 +76,19 @@ describe("las medidas semánticas referencian la escala", () => {
 
   it("todo estilo de texto tiene su uso documentado", () => {
     expect(Object.keys(TYPE_USAGE).sort()).toEqual(model.text.map((t) => t.name).sort());
+  });
+
+  it("todo token de color tiene su uso documentado, y solo los que existen", () => {
+    expect(Object.keys(COLOR_USAGE).sort()).toEqual(model.tokens.map((t) => t.name).sort());
+  });
+
+  it("las clases que nombra un uso de color existen", () => {
+    const classes = new Set(model.tokens.flatMap((t) => t.classes));
+    for (const [token, usage] of Object.entries(COLOR_USAGE)) {
+      for (const m of usage.matchAll(/\b(?:bg|text|border|ring)-[a-z0-9-]*[a-z0-9]/g)) {
+        expect(classes, `${token}: ${m[0]}`).toContain(m[0]);
+      }
+    }
   });
 
   it("sombras: toda medida es 0 o un paso de la escala", () => {

@@ -1,0 +1,117 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { PageFooter, PageHeader } from "../docs/PageFrame";
+
+<Meta title="Contributing" />
+
+<PageHeader>
+
+Humanist DS mejora cuando quien lo usa avisa de lo que falta. Si un `token`, una regla o una página no resuelve lo que
+necesitas, dilo; no lo esquives en silencio.
+
+</PageHeader>
+
+Esto vale para personas y para agentes de IA. La sección
+[Si eres un agente de IA](#si-eres-un-agente-de-ia) explica la única diferencia.
+
+En resumen:
+
+1. **Reconoce** la carencia en vez de esquivarla.
+2. **Comprueba** que de verdad no hay una forma prevista.
+3. **Repórtala** con un caso concreto.
+4. **Arréglala en el origen** cuando puedas.
+
+## Qué cuenta como carencia
+
+- **Un error:** un color no cumple contraste en un modo, una clase que nombra la documentación no existe, o un
+  componente falla con el teclado, el foco o un lector de pantalla.
+- **Algo que falta:** ningún `token` expresa el valor que necesitas, o ningún componente cubre una necesidad común.
+- **Documentación poco clara:** una página, o una respuesta del servidor [MCP](?path=/docs/ai-agents--docs), está mal,
+  desactualizada o es tan vaga que tuviste que adivinar.
+- **Una inconsistencia:** dos reglas dicen cosas distintas, o dos piezas resuelven lo mismo de forma diferente.
+
+Lo normal es encontrar una carencia justo cuando estás por:
+
+- escribir un valor suelto, como `p-[6px]`, `text-[13px]` o `#2F6FED`;
+- usar un `primitive` (la paleta, la escala o la opacidad de base) o una clase de la paleta de Tailwind (`bg-red-500`);
+- elegir una clase por cómo se ve y no por su función;
+- sobrescribir los estilos internos de un componente, o copiar su código para cambiarlo.
+
+### Por qué no basta con esquivarla
+
+Un atajo resuelve el problema una vez, en una pantalla. La siguiente persona vuelve a encontrarlo, lo resuelve de otra
+forma, y las pantallas dejan de parecerse. Si aun así tienes que entregar un atajo, repórtalo también y deja un
+comentario junto a él con el enlace al issue, para que se pueda quitar cuando se arregle.
+
+## Antes de reportar
+
+- **Busca la forma prevista** en el [Catalog](?path=/docs/catalog--docs), en Foundations o con `list_tokens` del
+  servidor [MCP](?path=/docs/ai-agents--docs).
+- **Mira el [Changelog](?path=/docs/changelog--docs):** puede estar resuelto en una versión más nueva que la que tiene
+  tu app.
+- **Busca en los [issues](https://github.com/emanosalva-ux/Humanist-DS/issues).** Si ya existe, añade tu caso: un
+  ejemplo concreto de quién lo necesita y por qué ayuda más que un «+1».
+
+## Cómo reportar
+
+Abre un [issue en GitHub](https://github.com/emanosalva-ux/Humanist-DS/issues/new). Empieza el título por el área, por
+ejemplo «Token: no hay fondo para una advertencia suave» o «Docs: Spacing no dice qué usar entre secciones». Incluye:
+
+- **Contexto:** qué estabas construyendo y para quién.
+- **Qué esperabas y qué pasó.**
+- **Dónde:** el `token`, la clase, el componente o la página, y la versión instalada en la app (el tag de
+  `humanist-ds` en su `package.json`).
+- **Qué probaste,** y el atajo que usaste, si lo hubo.
+- **Una propuesta,** si la tienes. Describe primero el problema, para que la solución se pueda discutir aparte.
+
+## Cómo proponer un cambio
+
+- **Arreglos pequeños** van directo a un pull request: un error en la documentación, un texto o un test. Enlaza el
+  issue, si existe.
+- **Cambios en lo que usan las apps** empiezan con un issue: un `token`, una clase, un componente o una prop nuevos, o
+  un cambio de comportamiento. Las apps dependen de ellos, así que primero se acuerda la dirección con quien mantiene
+  el sistema (ver Team en [Welcome](?path=/docs/welcome--docs)).
+- **No todo va en el sistema.** Si algo es propio de una sola pantalla, se resuelve en la app con los `token` que ya
+  existen. Eso no es un atajo: es la forma prevista de extender el sistema.
+
+### Trabajar en local
+
+Prepara el repositorio con [Getting started › Ejecutar la documentación](?path=/docs/getting-started--docs). Cada
+página de esta documentación sale de un archivo `.mdx` de `src/stories/`, y los `token` viven en
+`src/styles/theme.css`.
+
+### Antes del pull request
+
+1. `npm test` y `npm run typecheck` pasan.
+2. Si cambian stories o páginas con componentes, también `npm run test:stories`.
+3. Revisa el cambio en light y en dark.
+4. Si cambias `src/mcp/` o los textos de uso de los `token`, compila el servidor con `npm run build:mcp`.
+5. Anota el cambio en `CHANGELOG.md`, bajo `## Sin publicar`: una línea con el área en negrita y qué cambia para
+   quien usa el sistema. El número de versión se pone al publicar.
+
+Los mensajes de commit van en español, en infinitivo, y dicen qué cambia: «Añadir `text-h3`».
+
+### Con Claude Code en este repositorio
+
+El repositorio trae agentes para el trabajo de mantenimiento. Todos proponen primero y solo aplican con aprobación.
+
+| Agente | Para qué |
+|---|---|
+| `tokens` | Crear o cambiar `token` en `theme.css`. |
+| `componentes` | Crear o cambiar componentes y sus stories. |
+| `revisor` | Revisar un cambio antes del commit, sin modificar nada. |
+| `/release` | Publicar una versión: número, Changelog, tag y GitHub Release. |
+
+## Si eres un agente de IA
+
+Todo lo anterior vale también para ti, con una diferencia: qué hacer ante una carencia lo decide la persona con la que
+trabajas, no tú.
+
+- **Para y pregunta antes de esquivarla.** Nombra el `token`, la clase, el componente o la página, y qué falta. Si hay
+  un atajo posible, di claramente que no es lo recomendado y que puede separarse del sistema cuando este cambie.
+  Después, deja que la persona decida.
+- **Ofrece redactar el issue o el cambio** para que la persona lo revise y lo envíe. No abras issues, comentarios ni
+  pull requests en el repositorio por tu cuenta.
+- **Dentro de este repositorio,** usa los agentes de la tabla anterior para tokens y componentes en lugar de editar
+  esos archivos directamente.
+
+<PageFooter related={["AI agents", "Changelog"]} />

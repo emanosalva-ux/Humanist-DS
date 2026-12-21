@@ -21,7 +21,7 @@ export const twSuffix = (px: number): string => String(px / 4);
  * `scale-0` y `scale-full`.
  */
 export function scaleSteps(): number[] {
-  const head = [1, 2, 4, 8, 12, 16, 20, 24, 32, 36, 40, 44, 48];
+  const head = [1, 2, 4, 6, 8, 12, 16, 20, 24, 32, 36, 40, 44, 48];
   const out = [...head];
   for (let px = 56; px <= 1440; px += 8) out.push(px);
   return out;

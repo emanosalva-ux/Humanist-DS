@@ -1,72 +1,43 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { ColorCategory } from "../../docs/Colors";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
 
 <Meta title="Foundations/Colors" />
 
-# Colors
+<PageHeader>
 
-Las **clases** de color: lo que se escribe en código y lo que se elige en diseño. Cada clase nace de un semantic token;
-qué significa cada token y cuándo usarlo está en [Color tokens](?path=/docs/tokens-color-tokens--docs).
+En salud, una mala lectura puede costar tiempo de atención. El color ayuda a que el personal distinga en un vistazo lo
+urgente de lo informativo y sepa dónde actuar, sin cansar la vista en jornadas largas.
 
-Cada fila muestra la clase y cómo se ve en **light** y **dark**.
+</PageHeader>
 
-## Light and dark mode
-
-El modo se controla con el atributo `data-theme` en `<html>`, o en cualquier contenedor:
-
-```html
-<html data-theme="dark">
-```
-
-- **No sigue la preferencia del sistema operativo.** La variante `dark:` de Tailwind responde al atributo, no a `prefers-color-scheme`. Si se quiere respetar la preferencia del usuario, es la aplicación quien debe poner el atributo.
-- **Un contenedor puede cambiar de modo.** `data-theme="light"` fuerza el modo light dentro de una zona en dark, y al revés.
-- **Las clases no llevan condiciones.** Cada semantic token tiene un valor por modo en `theme.css` (sección 2 para light y sección 3 para dark): los componentes usan `bg-surface` y el color cambia solo.
-- **Los `on-color` no cambian entre modos.** Van sobre fondos sólidos o saturados que tampoco cambian de oscuridad. Ver [Color tokens](?path=/docs/tokens-color-tokens--docs).
-- **El contraste se valida en ambos modos.** Ver [Accessibility](?path=/docs/foundations-accessibility--docs).
-
-En esta documentación, el selector de la barra superior de Storybook cambia el modo de la página. Cada color de las tablas
-de abajo se muestra en light y dark a la vez, con independencia del selector.
-
-## Cómo se aplican
-
-Cada color vive en el namespace de **una** propiedad: `bg-surface` existe, `text-surface` no.
-
-| Propiedad | Clases |
-|---|---|
-| Fondo | `bg-*` |
-| Texto e íconos (usan `currentColor`) | `text-*` |
-| Bordes y divisores | `border-*`, `divide-*` |
-| Anillo de foco | `ring-focus` |
-| Gráficos | `chart-*`: la excepción, sirve en `fill`, `stroke`, `bg` y `text` |
+Por eso cada clase se elige por
+lo que comunica y no por su tono, y nunca es la única señal (ver [Accessibility](?path=/docs/foundations-accessibility--docs)).
 
 ## Background
-
-Cuándo usar cada una: [Color tokens › Background](?path=/docs/tokens-color-tokens--docs).
 
 <ColorCategory category="background" />
 
 ## Foreground
 
-Cuándo usar cada una: [Color tokens › Foreground](?path=/docs/tokens-color-tokens--docs).
-
 <ColorCategory category="foreground" />
 
 ## Border
-
-Cuándo usar cada una: [Color tokens › Border](?path=/docs/tokens-color-tokens--docs).
 
 <ColorCategory category="border" />
 
 ## Chart
 
-Cuándo usar cada una: [Color tokens › Chart](?path=/docs/tokens-color-tokens--docs).
-
-Iguales en ambos modos salvo la escala `primary`.
+En gráficos solo se usan estas clases; no se reutilizan las de `bg-*` ni `feedback`. Son iguales en ambos modos salvo
+la escala `primary`.
 
 <ColorCategory category="chart" />
 
 ## Effect
 
-Solo el anillo de foco es un color que se aplica. El color de las sombras está en [Shadows](?path=/docs/foundations-shadows--docs).
+Solo el anillo de foco es un color que se aplica. El color de las sombras va dentro de `shadow-*` (ver
+[Shadows](?path=/docs/foundations-shadows--docs)).
 
 <ColorCategory category="effect" groups={["focus"]} />
+
+<PageFooter related={["Foundations/Accessibility", "Foundations/Border", "Foundations/Opacity"]} />

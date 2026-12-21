@@ -1,11 +1,13 @@
 import { Meta } from "@storybook/addon-docs/blocks";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
 
 <Meta title="Reference/Glossary" />
 
-# Glossary
+<PageHeader>
 
-Los términos clave de la wiki, con su definición en español. Ver la regla de idioma en
-[Language](?path=/docs/getting-started-language--docs).
+Los términos clave de la wiki, con su definición en español.
+
+</PageHeader>
 
 | Término | Definición |
 |---|---|
@@ -31,4 +33,9 @@ Los términos clave de la wiki, con su definición en español. Ver la regla de 
 | **Focus ring** | El anillo que marca el elemento con foco de teclado. Se aplica por fuera del elemento y usa `effect-focus`. |
 | **UI Shell** | El marco de la aplicación: cabecera, barra lateral y área principal. |
 | **Breakpoint** | El ancho de pantalla en el que cambia el diseño. Bajo `sm` (640 px) se aplica la tipografía Mobile. |
+| **MCP** | Model Context Protocol: el estándar con el que un agente de IA consulta fuentes externas. Humanist DS trae un servidor MCP con los tokens y la documentación (ver AI agents). |
 | **Utility** | Una clase de Tailwind que aplica un solo estilo (`p-4`, `text-heading`). |
+| **Voice** | La voz del producto: el estilo con el que habla en cualquier pantalla. No cambia (ver UX writing). |
+| **Tone** | El tono: cómo cambia la voz según el tipo de mensaje (estado vacío, toast, error o confirmación). Ver UX writing. |
+
+<PageFooter related={["Reference/Equivalences"]} />

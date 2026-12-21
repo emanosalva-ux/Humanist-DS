@@ -1,0 +1,78 @@
+/**
+ * Lo mínimo del Model Context Protocol para un servidor de herramientas por
+ * stdio: JSON-RPC 2.0 con initialize, ping, tools/list y tools/call. Sin
+ * dependencias, para que el paquete siga siendo solo CSS y este archivo.
+ */
+import { TOOLS, callTool } from "./tools";
+
+const SUPPORTED = ["2025-06-18", "2025-03-26", "2024-11-05"];
+
+export const INSTRUCTIONS =
+  "Humanist DS es el sistema de diseño de la app: tokens para Tailwind v4. " +
+  "Antes de escribir clases de estilo, busca la clase por su función con list_tokens y lee sus reglas con get_doc. " +
+  "Si ningún token sirve, no inventes clases ni uses valores sueltos: para y pregúntale a la persona (get_doc «contributing»).";
+
+interface Message {
+  jsonrpc?: string;
+  id?: string | number | null;
+  method?: string;
+  params?: Record<string, unknown>;
+}
+
+export interface ServerInfo {
+  root: string;
+  version: string;
+}
+
+/** Responde a un mensaje. Devuelve null para las notificaciones (sin id). */
+export function handleMessage(info: ServerInfo, msg: Message): object | null {
+  const isRequest = msg.id !== undefined && msg.id !== null;
+  const ok = (result: object) => ({ jsonrpc: "2.0", id: msg.id, result });
+  const fail = (code: number, message: string) => ({ jsonrpc: "2.0", id: msg.id ?? null, error: { code, message } });
+
+  if (typeof msg.method !== "string") return isRequest ? fail(-32600, "Invalid Request") : null;
+  if (!isRequest) return null; // notifications/initialized, cancelled…
+
+  switch (msg.method) {
+    case "initialize": {
+      const asked = msg.params?.protocolVersion;
+      return ok({
+        protocolVersion: typeof asked === "string" && SUPPORTED.includes(asked) ? asked : SUPPORTED[0],
+        capabilities: { tools: {} },
+        serverInfo: { name: "humanist-ds", version: info.version },
+        instructions: INSTRUCTIONS,
+      });
+    }
+    case "ping":
+      return ok({});
+    case "tools/list":
+      return ok({ tools: TOOLS });
+    case "tools/call": {
+      const name = msg.params?.name;
+      if (typeof name !== "string") return fail(-32602, "Falta el nombre de la herramienta");
+      const args = msg.params?.arguments;
+      try {
+        return ok(callTool(info.root, name, args && typeof args === "object" ? (args as Record<string, unknown>) : {}));
+      } catch (e) {
+        return ok({ content: [{ type: "text", text: `Error: ${(e as Error).message}` }], isError: true });
+      }
+    }
+    default:
+      return fail(-32601, `Method not found: ${msg.method}`);
+  }
+}
+
+/** Procesa una línea de stdio (un mensaje JSON). */
+export function handleLine(info: ServerInfo, line: string): object | null {
+  if (!line.trim()) return null;
+  let msg: unknown;
+  try {
+    msg = JSON.parse(line);
+  } catch {
+    return { jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } };
+  }
+  if (!msg || typeof msg !== "object" || Array.isArray(msg)) {
+    return { jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid Request" } };
+  }
+  return handleMessage(info, msg as Message);
+}

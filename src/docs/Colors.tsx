@@ -1,8 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
-import { resolveColor } from "../tokens/color";
-import type { Category, Mode, SemanticToken } from "../tokens/parse-theme";
+import { COLOR_USAGE } from "../tokens/color-usage";
+import type { Category, SemanticToken } from "../tokens/parse-theme";
 import { model } from "./model";
-import { Code, Table, Td } from "./ui";
 
 const CATEGORY_TITLES: Record<Category, string> = {
   background: "Background",
@@ -37,18 +36,18 @@ function solidBackgroundFor(name: string): string | undefined {
   return undefined;
 }
 
-/** Vista previa del token, pintada con el CSS real dentro de un ámbito data-theme. */
+/** Vista previa del token, pintada con el CSS real. Sigue el tema elegido en la barra de Storybook. */
 function Preview({ token }: { token: SemanticToken }) {
   const v = `var(${token.cssVar})`;
   const checker = "repeating-conic-gradient(var(--border-caption) 0% 25%, var(--background-page-1) 0% 50%) 50% / 10px 10px";
-  const box: CSSProperties = { width: 56, height: 36 };
+  const box: CSSProperties = { width: 48, height: 48, flexShrink: 0 };
   const solid = solidBackgroundFor(token.name);
   const surface: CSSProperties = solid ? { background: `var(${solid})` } : {};
 
   if (token.category === "foreground") {
     return (
       <div
-        className={`flex items-center justify-center rounded-sm border border-caption text-base font-bold ${solid ? "" : "bg-page-1"}`}
+        className={`flex items-center justify-center rounded-2xs border border-caption text-base font-bold ${solid ? "" : "bg-page-1"}`}
         style={{ ...box, ...surface, color: v }}
       >
         Aa
@@ -56,29 +55,30 @@ function Preview({ token }: { token: SemanticToken }) {
     );
   }
   if (token.category === "border") {
-    return <div className={`rounded-sm ${solid ? "" : "bg-page-1"}`} style={{ ...box, ...surface, border: `2px solid ${v}` }} />;
+    return <div className={`rounded-2xs ${solid ? "" : "bg-page-1"}`} style={{ ...box, ...surface, border: `2px solid ${v}` }} />;
   }
   if (token.name === "effect-focus") {
-    return <div className="rounded-sm bg-page-1" style={{ ...box, boxShadow: `0 0 0 2px var(--background-page-1), 0 0 0 4px ${v}` }} />;
+    return <div className="rounded-2xs bg-page-1" style={{ ...box, boxShadow: `0 0 0 2px var(--background-page-1), 0 0 0 4px ${v}` }} />;
   }
   return (
-    <div className="rounded-sm border border-caption" style={{ ...box, background: `linear-gradient(${v}, ${v}), ${checker}` }} />
+    <div className="rounded-2xs border border-caption" style={{ ...box, background: `linear-gradient(${v}, ${v}), ${checker}` }} />
   );
 }
 
-function ModeCell({ token, mode }: { token: SemanticToken; mode: Mode }) {
-  const color = resolveColor(mode === "light" ? token.light : token.dark, mode, model);
+/** El uso, con las clases que nombra en tipografía mono. */
+function Usage({ text }: { text: string }) {
+  const parts = text.split(/(\b(?:bg|text|border|ring|shadow)-[a-z0-9-]*[a-z0-9])/g);
   return (
-    <div data-theme={mode} className="flex items-center gap-3 rounded-md bg-page-1 p-2">
-      <Preview token={token} />
-      <div className="min-w-0 text-xs leading-4">
-        <div className="font-bold text-heading">{color.label}</div>
-      </div>
-    </div>
+    <p className="text-sm text-caption">
+      {parts.map((p, i) => (i % 2 ? <span key={i} className="font-mono">{p}</span> : p))}
+    </p>
   );
 }
 
-/** Todos los tokens de una categoría, agrupados, con su valor en light y dark. */
+/**
+ * Todos los tokens de una categoría, agrupados. Cada token es una fila sin
+ * borde ni fondo: la muestra a la izquierda y su clase y su uso a la derecha.
+ */
 export function ColorCategory({
   category,
   groups: only,
@@ -97,31 +97,23 @@ export function ColorCategory({
     <div className="sb-unstyled">
       {[...groups].map(([group, tokens]) => (
         <section key={group} className="mt-8">
-          <h3 className="mb-1 text-base font-bold text-heading">{groupTitle(category, group)}</h3>
+          <h3 className="mb-1 text-base font-extrabold text-heading">{groupTitle(category, group)}</h3>
           {notes[group]}
-          <Table head={["Clase", "Light", "Dark"]}>
+          <ul className="my-4 flex flex-col gap-2">
             {tokens.map((t) => (
-              <tr key={t.name}>
-                <Td>
-                  {t.classes.length ? (
-                    <span className="flex flex-wrap gap-1">
-                      {t.classes.map((c) => (
-                        <Code key={c}>{c}</Code>
-                      ))}
-                    </span>
-                  ) : (
-                    <span className="text-caption">—</span>
-                  )}
-                </Td>
-                <Td className="w-64">
-                  <ModeCell token={t} mode="light" />
-                </Td>
-                <Td className="w-64">
-                  <ModeCell token={t} mode="dark" />
-                </Td>
-              </tr>
+              <li key={t.name} className="flex items-center gap-6 py-2">
+                <Preview token={t} />
+                <div className="min-w-0 space-y-2">
+                  <p className="flex flex-wrap gap-1">
+                    {t.classes.map((c) => (
+                      <code key={c}>{c}</code>
+                    ))}
+                  </p>
+                  <Usage text={COLOR_USAGE[t.name] ?? ""} />
+                </div>
+              </li>
             ))}
-          </Table>
+          </ul>
         </section>
       ))}
     </div>

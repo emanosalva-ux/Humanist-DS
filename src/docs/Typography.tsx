@@ -81,7 +81,7 @@ function Group({ title, note, styles, mode }: { title: string; note: string; sty
   const head = ["Clase", "Muestra", "Tamaño", "Interlineado", "Tracking", ...(titulo ? ["Peso"] : []), "Uso"];
   return (
     <section className="sb-unstyled my-6">
-      <h3 className="text-lg font-bold text-heading">{title}</h3>
+      <h3 className="text-lg font-extrabold text-heading">{title}</h3>
       <p className="mb-3 text-sm text-secondary">{note}</p>
       <div className="overflow-x-auto rounded-md border border-default">
         <table className="w-full border-collapse text-left text-sm">

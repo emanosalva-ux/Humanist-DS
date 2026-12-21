@@ -1,9 +1,14 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { EaseScale } from "../../docs/Scales";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
 
 <Meta title="Foundations/Motion" />
 
-# Motion
+<PageHeader>
+
+Duraciones y curvas de las animaciones de la interfaz, y las reglas para usarlas.
+
+</PageHeader>
 
 ## Reglas de uso
 
@@ -36,3 +41,5 @@ Mismos nombres que Tailwind, con las curvas de Humanist. `ease-out` desacelera: 
 ## Duraciones
 
 Usan las clases de Tailwind: `duration-100`, `150`, `200`, `300` y `400`
+
+<PageFooter related={["Foundations/Accessibility", "Guides/Skeleton loading"]} />

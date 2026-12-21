@@ -18,15 +18,18 @@ npm run build-storybook  # storybook-static/
 - `src/styles/theme.css` — tokens. `index.css` es el CSS de entrada (Tailwind + fuente + tokens).
 - `src/tokens/` — parser de `theme.css`, cálculo de contraste y sus tests. Lo usan la documentación y los tests.
 - `src/docs/` — componentes de la documentación, generados desde `theme.css`.
-- `src/stories/` — la wiki, por secciones: `getting-started/`, `foundations/`, `tokens/`, `guides/` y `reference/`.
+- `src/stories/` — la wiki: `Welcome`, `GettingStarted`, `Catalog`, `AIAgents`, `Contributing` y `Changelog` en la raíz, y las secciones `foundations/`, `guides/` y `reference/`.
+- `src/mcp/` — servidor MCP para agentes de IA. Se compila con `npm run build:mcp` a `mcp/server.js`, que se sube al repo (un test avisa si quedó desactualizado).
+- `CHANGELOG.md` — los cambios por versión; la página Changelog lo muestra.
+- `CONTRIBUTING.md` — enlaza a la guía Contributing.
 - `PENDIENTES.md` — registro de pendientes.
 
 ## Publicar una versión
 
-Las apps instalan Humanist DS desde GitHub con un tag (ver Getting started / Installation en Storybook). No se publica en npm. Solo lo que está en `src/styles` forma parte del paquete (`files` en `package.json`).
+Las apps instalan Humanist DS desde GitHub con un tag (ver Getting started / Installation en Storybook). No se publica en npm. Forman parte del paquete `src/styles`, las páginas `.mdx`, `mcp/` y `CHANGELOG.md` (`files` en `package.json`).
 
-1. Decide el número según la tabla de Reference / Changelog (*major*, *minor* o *patch*).
-2. En `main`: sube `version` en `package.json` y añade la versión al Changelog con lo que cambia para las apps.
+1. Decide el número según la tabla «Cómo se elige el número» del skill `release` (`.claude/skills/release/SKILL.md`): *major*, *minor* o *patch*.
+2. En `main`: sube `version` en `package.json` y añade la versión a `CHANGELOG.md` con lo que cambia para las apps.
 3. Crea y sube el tag:
 
 ```bash

@@ -19,7 +19,7 @@ export function SpacingScale() {
               </span>
             </Td>
             <Td className="w-full">
-              <div className="h-3 rounded-xs bg-accent-primary-solid" style={{ width: `${(value / max) * 100}%`, minWidth: 2 }} />
+              <div className="h-3 rounded-2xs bg-accent-primary-solid" style={{ width: `${(value / max) * 100}%`, minWidth: 2 }} />
             </Td>
           </tr>
         );

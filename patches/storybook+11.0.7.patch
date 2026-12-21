@@ -1,0 +1,105 @@
+diff --git a/node_modules/storybook/dist/manager/sb-manager-chunks/runtime-BURLRi62.js b/node_modules/storybook/dist/manager/sb-manager-chunks/runtime-BURLRi62.js
+index f30b179..a51d557 100644
+--- a/node_modules/storybook/dist/manager/sb-manager-chunks/runtime-BURLRi62.js
++++ b/node_modules/storybook/dist/manager/sb-manager-chunks/runtime-BURLRi62.js
+@@ -1339,16 +1339,19 @@ function flattenRows(tree, expanded) {
+ 	const subtreeBottoms = /* @__PURE__ */ new Map();
+ 	let y = 0;
+ 	let prevLevel1 = true;
++	let prevRoot = false;
+ 	const walk = (entries, level) => {
+ 		for (const entry of entries) {
+ 			const isLevel1 = level === 1;
+-			const hasGap = isLevel1 && ids.length > 0 && !prevLevel1;
++			const isRoot = entry.type === "root";
++			const hasGap = isLevel1 && ids.length > 0 && (!prevLevel1 || (isRoot && !prevRoot));
++			if (isLevel1) prevRoot = isRoot;
+ 			if (hasGap) sectionStartIds.add(entry.id);
+ 			indexById.set(entry.id, ids.length);
+ 			ids.push(entry.id);
+ 			depths.push(level - 1);
+ 			offsets.push(y + (hasGap ? 14 : 0));
+-			y += 28 + (hasGap ? 14 : 0);
++			y += 32 + (hasGap ? 14 : 0);
+ 			prevLevel1 = isLevel1;
+ 			if (entry.resolvedChildren?.length && expanded.has(entry.id)) walk(entry.resolvedChildren, level + 1);
+ 			subtreeBottoms.set(entry.id, y);
+@@ -1374,7 +1377,7 @@ function findFirstRowBelow({ ids, offsets }, y) {
+ 	let found = ids.length;
+ 	while (low <= high) {
+ 		const mid = low + high >> 1;
+-		if ((mid + 1 < ids.length ? offsets[mid + 1] : offsets[mid] + 28) <= y) low = mid + 1;
++		if ((mid + 1 < ids.length ? offsets[mid + 1] : offsets[mid] + 32) <= y) low = mid + 1;
+ 		else {
+ 			found = mid;
+ 			high = mid - 1;
+@@ -1593,7 +1596,7 @@ var init_TreeNode = __esmMin((() => {
+ 		justifyContent: "space-between",
+ 		alignItems: "flex-start",
+ 		background: "transparent",
+-		minHeight: 28,
++		minHeight: 32,
+ 		overflow: "hidden",
+ 		cursor: "pointer",
+ 		paddingInlineStart: `calc(${$level} * 20px)`,
+@@ -1638,7 +1641,7 @@ var init_TreeNode = __esmMin((() => {
+ 	StyledContent = styled.div({
+ 		display: "flex",
+ 		minWidth: 28,
+-		minHeight: 28,
++		minHeight: 32,
+ 		padding: 2,
+ 		paddingInlineStart: 7,
+ 		justifyContent: "center",
+@@ -1987,7 +1990,7 @@ var init_TreeRowLayout = __esmMin((() => {
+ 			let info = this.cache.get(id);
+ 			if (!info) {
+ 				const gap = sectionStartIds.has(id) ? 14 : 0;
+-				info = new $eb6255cbf080eb7d$export$7e0eeb9da702a085("item", id, new $af827553fd3cf456$export$c79fc6492f3af13d(0, offsets[index] - gap, this.cachedWidth, 28 + gap));
++				info = new $eb6255cbf080eb7d$export$7e0eeb9da702a085("item", id, new $af827553fd3cf456$export$c79fc6492f3af13d(0, offsets[index] - gap, this.cachedWidth, 32 + gap));
+ 				this.cache.set(id, info);
+ 			}
+ 			return info;
+@@ -2010,7 +2013,7 @@ var init_TreeRowLayout = __esmMin((() => {
+ 		}
+ 		getContentSize() {
+ 			const { ids, offsets } = this.rows;
+-			const height = ids.length > 0 ? offsets[ids.length - 1] + 28 : 0;
++			const height = ids.length > 0 ? offsets[ids.length - 1] + 32 : 0;
+ 			return new $cc8e610d5d6e3fe4$export$cb6da89c6af1a8ec(this.cachedWidth, height);
+ 		}
+ 	};
+@@ -2034,13 +2037,13 @@ function getStickyRowIds(rows, data, scrollTop) {
+ 	const { ids, offsets, depths, indexById, subtreeBottoms } = rows;
+ 	const topIndex = findFirstRowBelow(rows, scrollTop);
+ 	if (topIndex >= ids.length) return [];
+-	const slotTop = (depth) => scrollTop + depth * 28;
++	const slotTop = (depth) => scrollTop + depth * 32;
+ 	const candidates = [...getAncestorIds$1(data, ids[topIndex])].map((id) => indexById.get(id)).filter((index) => index !== void 0);
+ 	for (let index = topIndex; index < ids.length && offsets[index] < slotTop(depths[index]); index++) candidates.push(index);
+ 	const byDepth = [];
+ 	for (const index of candidates) {
+ 		const top = slotTop(depths[index]);
+-		if (offsets[index] < top && (subtreeBottoms.get(ids[index]) ?? 0) > top + 28) byDepth[depths[index]] = ids[index];
++		if (offsets[index] < top && (subtreeBottoms.get(ids[index]) ?? 0) > top + 32) byDepth[depths[index]] = ids[index];
+ 	}
+ 	const sticky = [];
+ 	for (let depth = 0; depth < byDepth.length && byDepth[depth] !== void 0; depth++) sticky.push(byDepth[depth]);
+@@ -2106,7 +2109,7 @@ function TreeStickyRows({ ids, data, api, labelContext, scrollerRef, wrapperRef,
+ 		const rows = rowsRef.current;
+ 		const index = rows?.indexById.get(id);
+ 		if (!scroller || !wrapper || !rows || index === void 0) return;
+-		scroller.scrollTop = treeTopWithin(scroller, wrapper) + rows.offsets[index] - slot * 28;
++		scroller.scrollTop = treeTopWithin(scroller, wrapper) + rows.offsets[index] - slot * 32;
+ 	};
+ 	const focusRealRow = (id, attempt = 0) => {
+ 		const row = wrapperRef.current?.querySelector(`[data-item-id="${CSS.escape(id)}"]`);
+@@ -2162,7 +2165,7 @@ var init_TreeStickyRows = __esmMin((() => {
+ 		display: "flex",
+ 		alignItems: "center",
+ 		width: "100%",
+-		height: 28,
++		height: 32,
+ 		overflow: "hidden",
+ 		border: 0,
+ 		margin: 0,

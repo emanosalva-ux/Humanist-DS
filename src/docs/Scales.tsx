@@ -58,7 +58,7 @@ export function LayoutScale() {
     <div className="sb-unstyled">
       {groups.map((g) => (
         <section key={g.title} className="mt-6">
-          <h3 className="mb-2 text-base font-bold text-heading">{g.title}</h3>
+          <h3 className="mb-2 text-base font-extrabold text-heading">{g.title}</h3>
           <Table head={["Clase", "Valor", "", "Uso"]}>
             {g.items.map((c) => {
               const fluid = c.value.endsWith("%");
@@ -73,7 +73,7 @@ export function LayoutScale() {
                   </Td>
                   <Td className="whitespace-nowrap">{fluid ? "fluido (100%)" : px(c.value)}</Td>
                   <Td className="w-[10rem]">
-                    <div className="h-3 rounded-xs bg-accent-primary-solid" style={{ width: `${Math.min(100, (w / max) * 100)}%` }} />
+                    <div className="h-3 rounded-2xs bg-accent-primary-solid" style={{ width: `${Math.min(100, (w / max) * 100)}%` }} />
                   </Td>
                   <Td className="min-w-[14rem] text-xs">{LAYOUT_USAGE[c.name]}</Td>
                 </tr>
@@ -83,7 +83,7 @@ export function LayoutScale() {
         </section>
       ))}
       <section className="mt-6">
-        <h3 className="mb-2 text-base font-bold text-heading">Alto máximo de un overlay</h3>
+        <h3 className="mb-2 text-base font-extrabold text-heading">Alto máximo de un overlay</h3>
         <Table head={["Clase", "Valor", "Uso"]}>
           <tr>
             <Td>

@@ -1,13 +1,18 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { ShadowScale } from "../../docs/Scales";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
 
 <Meta title="Foundations/Shadows" />
 
-# Shadows
+<PageHeader>
 
 Cuatro niveles de elevación, de menor a mayor: `shadow-xs`, `shadow-sm`, `shadow-md` y `shadow-lg`, más
 `shadow-md-left` (la de `md` proyectada hacia la izquierda). Los nombres son los de Tailwind y la misma clase sirve en
-light y dark. Ej.: `shadow-md`. Cómo añadir un nivel nuevo está en [How to add a token](?path=/docs/guides-how-to-add-a-token--docs).
+light y dark.
+
+</PageHeader>
+
+Ej.: `shadow-md`. Crear un nivel nuevo requiere aprobación.
 
 <ShadowScale />
 
@@ -40,3 +45,5 @@ El nombre es por nivel, no por componente: un componente nuevo usa un nivel que 
 La elevación también se expresa con el fondo: `bg-page-1` y `bg-surface` para capas de contenido,
 `bg-raised` para elementos elevados y `bg-overlay` para el velo detrás de modales y drawers.
 Ej.: un menú desplegable usa `shadow-sm` y `bg-raised`.
+
+<PageFooter related={["Foundations/Colors", "Foundations/Layout"]} />

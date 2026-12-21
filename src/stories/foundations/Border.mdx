@@ -1,12 +1,15 @@
 import { Meta } from "@storybook/addon-docs/blocks";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
 
 <Meta title="Foundations/Border" />
 
-# Border
+<PageHeader>
 
 Los grosores de borde son los de Tailwind y siguen la escala de diseño. El color del borde
 viene de los tokens `border-*` (ver [Colors](?path=/docs/foundations-colors--docs)); el redondeo
 de las esquinas, de [Radius](?path=/docs/foundations-radius--docs).
+
+</PageHeader>
 
 | Valor | Clase |
 |---|---|
@@ -23,3 +26,5 @@ grosores con valores fijos en px (`border-[3px]`).
 - `border` (1 px) es el grosor por defecto de contornos y divisores.
 - Los grosores mayores (`border-2`, `border-4`, `border-8`) son para casos puntuales y deben estar justificados por el componente.
 - Un divisor es un borde de un solo lado (`border-t`, `border-b`), no un elemento aparte.
+
+<PageFooter related={["Foundations/Colors", "Foundations/Radius"]} />

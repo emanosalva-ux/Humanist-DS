@@ -5,7 +5,10 @@
   "type": "module",
   "description": "Humanist Design System: tokens (theme.css) para Tailwind v4 y documentación en Storybook.",
   "files": [
-    "src/styles"
+    "src/styles",
+    "src/stories/**/*.mdx",
+    "mcp",
+    "CHANGELOG.md"
   ],
   "exports": {
     ".": "./src/styles/index.css",
@@ -15,6 +18,9 @@
     "./package.json": "./package.json"
   },
   "style": "./src/styles/index.css",
+  "bin": {
+    "humanist-ds-mcp": "mcp/server.js"
+  },
   "engines": {
     "node": ">=22.12"
   },
@@ -24,7 +30,9 @@
     "test": "vitest run --project unit",
     "test:watch": "vitest --project unit",
     "test:stories": "vitest run --project storybook",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:mcp": "vite build --config vite.mcp.config.ts",
+    "postinstall": "node -e \"if (require('fs').existsSync('patches')) require('child_process').execSync('patch-package', { stdio: 'inherit' })\""
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
@@ -48,6 +56,7 @@
     "@vitest/browser": "^5.1.2",
     "@vitest/browser-playwright": "^5.1.2",
     "culori": "^4.0.2",
+    "patch-package": "^8.0.1",
     "playwright": "^1.66.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

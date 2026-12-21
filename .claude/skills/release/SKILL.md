@@ -1,12 +1,22 @@
 ---
 name: release
-description: Publica una nueva versión de Humanist DS. Revisa los cambios desde el último tag, decide el número según SemVer, actualiza la versión, Installation y el Changelog, y crea el commit y el tag.
+description: Publica una nueva versión de Humanist DS. Revisa los cambios desde el último tag, decide el número según SemVer, actualiza la versión, Getting started y el Changelog, y crea el commit, el tag y el GitHub Release.
 disable-model-invocation: true
 ---
 
 Publica una versión nueva de Humanist DS. Habla con el usuario de forma corta y sencilla.
 
-La regla para elegir el número está en `src/stories/reference/Changelog.mdx`, sección "Versiones". Léela; no la copies aquí.
+## Cómo se elige el número
+
+Cada versión es un tag de git (`v0.1.1`) y las apps la instalan con él. El número sigue [SemVer](https://semver.org/lang/es/), leído desde quien usa los tokens:
+
+| Cambio | Versión | Ejemplos |
+|---|---|---|
+| La app tiene que cambiar código | *major* (`1.0.0` → `2.0.0`) | Renombrar o quitar un token o una clase; cambiar cómo se activa el modo; subir la versión mínima de Tailwind |
+| Algo nuevo que no rompe nada | *minor* (`1.0.0` → `1.1.0`) | Un token, un paso de escala o una guía nuevos |
+| El mismo rol con otro valor | *patch* (`1.0.0` → `1.0.1`) | Ajustar un tono por contraste; corregir la documentación |
+
+Mientras la versión empiece por `0.`, el sistema aún se está definiendo: un cambio que rompe sube el *minor* (`0.1.0` → `0.2.0`). Cada entrada del Changelog explica qué hay que cambiar en la app.
 
 ## 1. Comprobar el punto de partida
 
@@ -34,8 +44,8 @@ No sigas hasta que el usuario apruebe la versión y el texto.
 ## 4. Aplicar
 
 - `npm version <x.y.z> --no-git-tag-version`, que actualiza `package.json` y `package-lock.json`.
-- `src/stories/getting-started/Installation.mdx`: cambia el tag del paso "1. Instalar" (el comando y la frase de debajo) por el nuevo.
-- `src/stories/reference/Changelog.mdx`: convierte `## Sin publicar` en la entrada de la versión, con el título `## x.y.z · <día> de <mes> de <año>` (si no existe, añade la entrada encima de la última), y actualiza el ejemplo de tag de la sección "Versiones".
+- `src/stories/GettingStarted.mdx`: cambia el tag del paso "1. Instalar" (el comando y la frase de debajo) por el nuevo.
+- `CHANGELOG.md`: convierte `## Sin publicar` en la entrada de la versión, con el título `## [x.y.z](https://github.com/emanosalva-ux/Humanist-DS/releases/tag/vx.y.z) · <día> de <mes> de <año>` (si no existe, añade la entrada encima de la última).
 - Busca el número anterior con `grep` fuera de `node_modules`, `storybook-static` y el Changelog, por si aparece en otro sitio.
 
 ## 5. Verificar
@@ -52,5 +62,6 @@ Con un sí:
   `git -c user.name=emanosalva-ux -c user.email=370388934+emanosalva-ux@users.noreply.github.com commit -m "Publicar x.y.z: <resumen>"`
 - `git tag vx.y.z` (con el mismo `-c` si pide identidad).
 - `git push origin main` y `git push origin vx.y.z`.
+- Crea el GitHub Release con las notas de la versión, que son su entrada de `CHANGELOG.md` sin el título: `gh release create vx.y.z --title "x.y.z" --notes-file <archivo temporal>`. El enlace de la versión en el Changelog apunta a él.
 
 Termina con una línea: la versión publicada y el comando para instalarla.

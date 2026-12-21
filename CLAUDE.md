@@ -5,17 +5,36 @@ Sistema de diseño: tokens para Tailwind v4 y documentación en Storybook. Aún 
 ## Fuente de verdad
 
 - **El código manda.** Los tokens viven en `src/styles/theme.css`; si un nombre difiere en otro sitio, vale el del código.
-- **Las reglas viven en las páginas** `src/stories/**/*.mdx`. Léelas en la rama en la que trabajas antes de actuar. Enlázalas; no las copies ni en otras páginas ni en archivos para agentes.
+- **Cada regla vive en un solo sitio.** Léela en la rama en la que trabajas antes de actuar. Enlázala; no la copies.
+  - **Uso** (qué clase va en cada sitio, accesibilidad, textos): en las páginas `src/stories/**/*.mdx`.
+  - **Tokens** (capas, nombres, grupos, sufijos, cómo se añaden): en `.claude/agents/tokens.md`.
+  - **Nombres de componentes y props:** en `.claude/agents/componentes.md`.
 - No listes tokens en ningún texto: apunta a `theme.css`.
 - Sin referencias a Figma en la documentación.
 
 ## Reglas
 
+- En código se usa la **clase** del token (`bg-surface`), elegida por su función y no por su aspecto. Nada para el modo dark: el color cambia solo.
 - Nunca primitivos (`--palette-*`, `--scale-*`, `--alpha-*`) ni valores sueltos fuera de `theme.css`.
-- Crear o renombrar un token requiere aprobación. Los tokens se renombran, no se eliminan.
-- Componentes en PascalCase, sin espacios, barras ni prefijos (ver `tokens/Naming.mdx`).
-- Documentación: explicaciones en español, términos clave en inglés (ver `getting-started/Language.mdx`).
+- Crear o renombrar un token requiere aprobación. Los tokens se renombran, no se eliminan. Sin tokens para un solo componente.
+- Componentes en PascalCase, sin espacios, barras ni prefijos.
 - La documentación es para personas y para agentes de IA: frases claras y completas, sin depender de imágenes.
+
+## Idioma de la documentación
+
+Términos clave en inglés y explicaciones en español, para que los nombres de la documentación sean los mismos que en el código.
+
+| Va en inglés | Va en español |
+|---|---|
+| Títulos de página y de sección que nombran un concepto: `Colors`, `Spacing`, `Getting started` | Las explicaciones, las reglas y los ejemplos en prosa |
+| Nombres de tokens, clases y variables: `background`, `text-heading` | Títulos de sección que describen una acción: «Reglas de uso», «Cuándo usar cada tamaño» |
+| Términos de diseño que el equipo usa tal cual: `token`, `primitive`, `semantic`, `layout`, `overlay` | Los textos de interfaz de la aplicación (ver `guides/UXWriting.mdx`) |
+
+- **Nombres de código:** en formato de código y tal como están en `theme.css`. Si difieren en otro sitio, gana el del código.
+- **Títulos de página:** en inglés, con mayúscula solo en la primera palabra (`Getting started`, `Skeleton loading`).
+- **Primera aparición de un término:** en negrita o en código, con su explicación en español al lado. Si es nuevo, añádelo a `reference/Glossary.mdx`.
+- **No traducir un término clave a medias:** «un `token` semántico», no «un símbolo semántico».
+- Ejemplo: «Los tokens `foreground` se usan sobre un `background` con contraste suficiente», no «Los tokens de texto se usan sobre un fondo con contraste suficiente».
 
 ## Pendientes
 
@@ -23,20 +42,19 @@ Lo pendiente va en `PENDIENTES.md`. Al terminarlo, se borra de ahí y se explica
 
 ## Antes de terminar
 
-- `npm test` y `npm run typecheck`.
-- `npm run test:stories` si cambian stories o páginas con componentes.
-- Revisa el cambio en light y en dark.
+Sigue la lista «Antes del pull request» de `src/stories/Contributing.mdx`.
 
 ## Git
 
 - No hagas commit ni push sin que se pida. Cada push a `main` actualiza la web de documentación.
 - Git no tiene identidad en este equipo. Sin cambiar la configuración, usa:
   `git -c user.name=emanosalva-ux -c user.email=370388934+emanosalva-ux@users.noreply.github.com commit …`
-- Cada cambio se anota en el Changelog bajo `## Sin publicar`. El número de versión lo pone `/release`; no lo cambies a mano.
+- Cada cambio se anota en `CHANGELOG.md` bajo `## Sin publicar`. El número de versión lo pone `/release`; no lo cambies a mano.
 
 ## Agentes
 
 - `tokens`: crea o cambia tokens. Primero propone; aplica solo con aprobación.
+- `componentes`: crea o cambia componentes y sus stories. Primero propone; aplica solo con aprobación.
 - `revisor`: revisa cambios sin modificar nada.
 
 ## Cómo hablar con el usuario

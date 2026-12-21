@@ -1,12 +1,15 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { ContrastSummary } from "../../docs/Contrast";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
 
 <Meta title="Foundations/Accessibility" />
 
-# Accessibility
+<PageHeader>
 
 El sistema cumple **WCAG 2.2, nivel AA**. Estas reglas aplican a todos los componentes,
 patterns y templates; cada elemento detalla las suyas en su propia documentación.
+
+</PageHeader>
 
 ## 1. Contraste
 
@@ -71,3 +74,5 @@ animación (variante `motion-reduce:` de Tailwind). Ver [Motion](?path=/docs/fou
 
 - Antes de publicar un componente: revisión de accesibilidad (WCAG 2.2 AA).
 - El addon de accesibilidad de Storybook revisa cada story; hoy está en modo informativo y pasará a bloqueante cuando haya componentes.
+
+<PageFooter related={["Foundations/Colors", "Guides/Hotkeys"]} />

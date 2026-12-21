@@ -1,0 +1,149 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+
+<Meta title="Guides/UX writing" />
+
+<PageHeader>
+
+Cómo escribe HIS+ Manager: los principios que guían cada texto, su personalidad, su voz y su tono, y las reglas concretas para aplicarlos. Aplica a todos los textos de la interfaz.
+
+</PageHeader>
+
+## Principles
+
+Los dos principios del producto. Los textos son una de las formas de cumplirlos.
+
+### Acompañar
+
+Estar al lado de cada profesional con acciones ágiles que no interrumpen la atención del paciente.
+
+Flujos que siguen el recorrido real de la atención, de la admisión a la facturación, con las acciones frecuentes siempre a mano, atajos claros, validaciones en el momento y mensajes que explican qué pasó y cómo seguir.
+
+### Avistar
+
+Hacer que la información clínica y administrativa se escanee rápido, se lea con facilidad y se entienda de un vistazo.
+
+Jerarquías claras, datos críticos destacados, estados siempre visibles, textos legibles y lenguaje sencillo, para encontrar lo importante en segundos y decidir con seguridad en entornos de alta carga.
+
+## Personality
+
+HIS+ Manager es un acompañante: el nombre de Humanist nace de esa idea. Está al lado del profesional mientras atiende, le ayuda a seguir sin detenerse y no le quita la atención que necesita el paciente.
+
+## Voice
+
+La **voice** (voz) es el estilo con el que el producto habla en cualquier pantalla. No cambia.
+
+- **Clara y directa:** frases cortas, una idea por frase. El personal de salud trabaja con prisa y con información crítica.
+- **Cercana pero profesional:** tutea (regla 1), sin bromas, sin jerga técnica innecesaria y sin tecnicismos de sistemas ("error 500", "null").
+- **Neutra y respetuosa:** nunca culpa al usuario ("Ingresaste un dato incorrecto" → "Revisa la fecha de nacimiento") ni usa signos de exclamación.
+- **Impersonal en los textos del sistema:** no nombra al producto ni usa "nosotros"; se redacta de forma directa o impersonal.
+
+## Tone
+
+La voz es siempre la misma; el **tone** (tono) cambia según el tipo de mensaje.
+
+| Mensaje | Cómo suena | Ejemplo |
+|---|---|---|
+| Estado vacío | Dice qué no hay y qué puede hacer el usuario | "Aún no hay agendas" · "Crea la primera para empezar." |
+| Toast | Una frase corta en pasado sobre lo que ocurrió | "Cambios guardados" |
+| Error | Dice qué pasó y cómo resolverlo, en ese orden | "Paciente no encontrado. Revisa el número de documento" |
+| Confirmación | Pregunta por la acción concreta y explica la consecuencia | "¿Eliminar la agenda?" · "Esta acción no se puede deshacer." |
+
+## Golden rules
+
+El resumen de las reglas de uso. Si un texto las cumple, casi siempre está bien.
+
+1. **Siempre tú:** el mismo trato en toda la interfaz (regla 1).
+2. **Estilo oración:** mayúscula solo en la primera palabra y en los nombres propios (regla 2).
+3. **Botones con verbo:** la acción se nombra; nada de "Aceptar" u "OK" (regla 3).
+4. **La etiqueta siempre visible:** el placeholder nunca la reemplaza (regla 4).
+5. **Qué pasó y cómo seguir:** en los errores, en ese orden y sin culpar (regla 5).
+6. **La misma palabra para lo mismo:** según [Terminology](?path=/docs/guides-terminology--docs).
+7. **Formatos fijos:** fechas, horas, números y unidades siempre igual (regla 7).
+
+## Reglas de uso
+
+### 1. Trato: tú
+
+- El producto tutea al usuario: "Escribe aquí", "Guarda los cambios", "Selecciona un paciente".
+- El trato es el mismo en toda la interfaz; no se mezcla tú y usted.
+
+### 2. Mayúsculas: estilo oración
+
+- Solo la primera palabra y los nombres propios llevan mayúscula, en títulos, botones, etiquetas, pestañas, menús y valores de filtro.
+- ✅ "Ir al registro de seguridad", "Historia clínica", "Persona mayor". ❌ "Ir Al Registro De Seguridad", "Historia Clínica".
+- No se escriben palabras completas en mayúsculas ("CITA MÉDICA" → "Cita médica"), salvo siglas.
+- **Excepción:** los títulos de sección del sidebar se escriben siempre en mayúsculas ("PYM").
+- Los nombres propios siempre con mayúscula inicial: "Claudia Rodríguez", "El Rosario".
+
+### 3. Botones y acciones
+
+- Verbo en infinitivo y específico. Evita "Aceptar" u "OK" cuando la acción se puede nombrar.
+- Una o dos palabras siempre que sea posible.
+
+| Acción | Palabra | Ejemplo |
+|---|---|---|
+| Crear un registro nuevo | **Nuevo**, sin objeto | "Nuevo". El título del formulario sí nombra el objeto: "Nuevo paciente", "Nueva agenda" |
+| Sumar una card dentro de un formulario o vista | **Agregar** + objeto | "Agregar antecedente" |
+| Guardar un registro nuevo | **Guardar** | "Guardar" |
+| Guardar la edición de un registro existente | **Guardar cambios** | "Guardar cambios". Al guardar, el botón pasa a **Guardado** y queda deshabilitado hasta el siguiente cambio |
+| Descartar sin guardar | **Cancelar** | "Cancelar" |
+| Eliminar algo de forma irreversible | **Eliminar** + objeto | "Eliminar agenda" (no "Cancelar agenda") |
+| Exportar datos a un archivo | **Exportar** | "Exportar", "Exportar seleccionados" |
+
+**Excepción (split button):** cuando el botón que abre el formulario de un registro nuevo es un split button, el botón dice lo mismo que la primera palabra de su opción en el menú del split button.
+
+**Navegación:**
+
+| Palabra | Cuándo |
+|---|---|
+| **Volver** | Salir de una pantalla y regresar a la anterior |
+| **Atrás** / **Siguiente** | Moverse entre los pasos de un formulario |
+| **Anterior** / **Siguiente** | Paginación de tablas y listados |
+
+### 4. Etiquetas, placeholders y helpers
+
+| Elemento | Para qué | Ejemplo |
+|---|---|---|
+| Etiqueta | Dice qué es el campo. Siempre visible | "Fecha de nacimiento" |
+| Placeholder | Ejemplo o instrucción corta. Nunca reemplaza a la etiqueta | "DD/MM/AAAA", "Escribe aquí", "Buscar" |
+| Helper | Explica el campo o informa del error | "Este campo es obligatorio" |
+
+### 5. Mensajes de error
+
+- Dicen qué pasó y cómo resolverlo, en ese orden y en una frase si es posible.
+- Sin culpar al usuario ni usar signos de exclamación.
+- ✅ "Este campo es obligatorio", "Paciente no encontrado. Revisa el número de documento".
+
+### 6. Estados vacíos, confirmaciones y toasts
+
+- **Estado vacío:** título (qué no hay) y descripción (qué puede hacer el usuario), con botón opcional.
+- **Confirmación:** siempre título en pregunta con la acción concreta, sin "¿Estás seguro…?", y descripción con la consecuencia. Los botones son el verbo de la acción y "Cancelar".
+- **Toast:** una frase corta en pasado sobre lo que ocurrió ("Cambios guardados").
+
+Los textos de cada situación están en [Recurring copy](?path=/docs/guides-recurring-copy--docs).
+
+### 7. Formatos
+
+| Tipo | Formato | Ejemplo |
+|---|---|---|
+| Fecha | DD/MM/AAAA. Nunca el mes en texto en datos | 06/11/2026 |
+| Hora | 24 h, H:MM (sin cero inicial en la hora) | 8:30, 14:30 |
+| Fecha y hora | DD/MM/AAAA, H:MM | 06/11/2026, 8:30 |
+| Rango de fechas | Con raya (–), sin flechas | 10/08/2026–31/08/2026 |
+| Periodo | Mes inicial–mes final y año | Enero–junio 2026 |
+| Números | Punto para miles, coma para decimales | 1.234,56 |
+| Cifras abreviadas (gráficos) | "mil" y "M", con coma decimal | 200 mil, 1,2 M |
+| Porcentaje | Número, espacio y % | 50 % |
+| Moneda | $, espacio y número, sin decimales | $ 17.000 |
+| Unidades | Número, espacio y unidad | 70 kg, 36,5 °C, 2 MB |
+| Documento de identidad | Tipo, espacio y número con puntos de miles | CC 1.032.568.998 |
+| Rangos numéricos | Con raya y sin espacios | 10–150 |
+
+### 8. Puntuación
+
+- Sin punto final en botones, etiquetas, títulos, opciones de menú, placeholders ni helpers de una sola frase ("Este campo es obligatorio").
+- Con punto final en textos de varias frases (descripciones, estados vacíos, mensajes largos).
+- Signos de apertura y cierre en preguntas y exclamaciones (`¿…?`, `¡…!`), aunque las exclamaciones se evitan.
+
+<PageFooter related={["Guides/Terminology", "Guides/Recurring copy", "Foundations/Typography"]} />

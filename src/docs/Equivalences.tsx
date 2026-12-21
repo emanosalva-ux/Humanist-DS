@@ -108,11 +108,11 @@ export function EquivalenceTable() {
               </span>
             </Td>
             <Td className="whitespace-nowrap text-xs">
-              {r.swatch && <span className="mr-2 inline-block size-3 rounded-xs border border-default align-middle" style={{ background: r.swatch.light }} />}
+              {r.swatch && <span className="mr-2 inline-block size-3 rounded-2xs border border-default align-middle" style={{ background: r.swatch.light }} />}
               {r.light}
             </Td>
             <Td className="whitespace-nowrap text-xs">
-              {r.swatch && <span className="mr-2 inline-block size-3 rounded-xs border border-default align-middle" style={{ background: r.swatch.dark }} />}
+              {r.swatch && <span className="mr-2 inline-block size-3 rounded-2xs border border-default align-middle" style={{ background: r.swatch.dark }} />}
               {r.dark ?? <span className="text-caption">igual</span>}
             </Td>
           </tr>
@@ -128,7 +128,7 @@ export function TailwindReference() {
   const duration: Array<[string, string, string]> = [100, 150, 200, 300, 400].map((ms) => [`${ms}ms`, "—", `duration-${ms}`]);
   const Block = ({ title, head, rows }: { title: string; head: string[]; rows: Array<[string, string, string]> }) => (
     <section className="mt-6">
-      <h3 className="mb-2 text-base font-bold text-heading">{title}</h3>
+      <h3 className="mb-2 text-base font-extrabold text-heading">{title}</h3>
       <Table head={head}>
         {rows.map(([v, step, c]) => (
           <tr key={c}>

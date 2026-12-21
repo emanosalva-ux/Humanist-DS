@@ -1,0 +1,17 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { RepoMarkdown } from "../docs/RepoMarkdown";
+import changelog from "../../CHANGELOG.md?raw";
+import { PageFooter, PageHeader } from "../docs/PageFrame";
+
+<Meta title="Changelog" />
+
+<PageHeader>
+
+Los cambios relevantes del sistema, de lo más reciente a lo más antiguo. El texto vive en `CHANGELOG.md`, en la raíz
+del repositorio, y cada versión enlaza a sus notas en GitHub Releases.
+
+</PageHeader>
+
+<RepoMarkdown source={changelog} />
+
+<PageFooter related={["Getting started", "Contributing"]} />

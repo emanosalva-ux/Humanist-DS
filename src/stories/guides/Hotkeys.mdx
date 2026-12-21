@@ -1,12 +1,17 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { Callout } from "../../docs/ui";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
 
 <Meta title="Guides/Hotkeys" />
 
-# Hotkeys
+<PageHeader>
 
 Registro de los atajos de teclado del producto. Aquí se define el formato y las reglas; la tabla
-recoge cada atajo, qué hace y dónde vale. Se completa a medida que las pantallas los incorporan.
+recoge cada atajo, qué hace y dónde vale.
+
+</PageHeader>
+
+Se completa a medida que las pantallas los incorporan.
 
 <Callout title="Borrador">
   <p>Los atajos de abajo están **por validar** con producto y desarrollo.</p>
@@ -41,3 +46,5 @@ recoge cada atajo, qué hace y dónde vale. Se completa a medida que las pantall
 ## Referencias
 
 WCAG 2.2: 2.1.1 Teclado, 2.1.4 Atajos de teclado de un solo carácter.
+
+<PageFooter related={["Foundations/Accessibility", "Guides/UX writing"]} />

@@ -1,25 +1,31 @@
 import type { StorybookConfig } from "@storybook/react-vite";
 import remarkGfm from "remark-gfm";
-import { tokenEditor } from "./token-editor-plugin.ts";
+import { sidebarOrder } from "../src/docs/pages";
+import { managerThemes, sidebarCss } from "./manager-theme";
 
 const config: StorybookConfig = {
   framework: "@storybook/react-vite",
   stories: ["../src/**/*.mdx", "../src/**/*.stories.@(ts|tsx)"],
+  // public: el logo del sidebar. Manrope: la fuente del sidebar, servida desde el paquete.
+  staticDirs: ["./public", { from: "../node_modules/@fontsource-variable/manrope/files", to: "/fonts/manrope" }],
+  // Tema del sidebar con los tokens de theme.css (ver manager-theme.ts y manager.ts).
+  managerHead: (head) => `${head}
+    <style>
+      @font-face {
+        font-family: "Manrope Variable";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 200 800;
+        src: url("./fonts/manrope/manrope-latin-wght-normal.woff2") format("woff2-variations");
+      }
+      ${sidebarCss}
+    </style>
+    <script>window.__HUMANIST_MANAGER_THEMES__ = ${JSON.stringify(managerThemes)};</script>`,
   // El orden de la barra lateral (en Storybook 11 va aquí, no en preview.tsx).
   storySorts: [
     {
-      order: [
-        "Getting started",
-        ["Introduction", "Installation", "Quick start", "Language"],
-        "Foundations",
-        ["Colors", "Typography", "Spacing", "Layout", "Border", "Radius", "Shadows", "Motion", "Opacity", "Iconography", "Accessibility"],
-        "Tokens",
-        ["Overview", "Color tokens", "Scale", "Naming", "Equivalences", "Editor"],
-        "Guides",
-        ["Writing", "Hotkeys", "Skeleton loading", "How to add a token"],
-        "Reference",
-        ["Glossary", "Utilities check", "Changelog"],
-      ],
+      // Las páginas, en src/docs/pages.ts; Utilities check es una story, no una página.
+      order: sidebarOrder({ Reference: ["Utilities check"] }),
     },
   ],
   addons: [
@@ -33,8 +39,6 @@ const config: StorybookConfig = {
     "@storybook/addon-a11y",
     "@storybook/addon-vitest",
   ],
-  // Endpoint de desarrollo para el editor de tokens (no existe en el build).
-  viteFinal: (config) => ({ ...config, plugins: [...(config.plugins ?? []), tokenEditor()] }),
 };
 
 export default config;

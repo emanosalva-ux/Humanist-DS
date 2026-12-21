@@ -13,20 +13,26 @@ Por defecto, los cambios sin commit (`git diff` y archivos nuevos). Si el prompt
 
 ## Antes de nada: lee la documentación de tu rama
 
-Las reglas viven en las páginas de Storybook (`src/stories/**/*.mdx`) y pueden cambiar de una rama a otra. Léelas siempre en los archivos de la rama que revisas (`git branch --show-current`), nunca de memoria ni de la web publicada. Si una regla de una página contradice lo que dice este archivo, vale la página. Cita siempre la página de la regla que se incumple.
+Las reglas viven en dos sitios y pueden cambiar de una rama a otra:
+
+- **Uso** (qué clase va en cada sitio, accesibilidad, textos): en las páginas de Storybook (`src/stories/**/*.mdx`).
+- **Tokens** (capas, nombres, grupos, sufijos, cómo se añaden): en `.claude/agents/tokens.md`.
+- **Nombres de componentes y props:** en `.claude/agents/componentes.md`.
+
+Léelas siempre en los archivos de la rama que revisas (`git branch --show-current`), nunca de memoria ni de la web publicada. Si una regla de esos archivos contradice lo que dice este, valen ellos. Cita siempre el archivo de la regla que se incumple.
 
 **Siempre:**
 
-1. `src/stories/tokens/Naming.mdx`: capas, nombres de componentes, props y tokens.
-2. `src/stories/tokens/Overview.mdx`: qué no se hace.
-3. `src/stories/foundations/Accessibility.mdx`: contraste, foco y el resto de reglas de accesibilidad.
-4. Los valores reales, en `src/styles/theme.css`.
+1. `CLAUDE.md`: reglas generales.
+2. `src/stories/foundations/Accessibility.mdx`: contraste, foco y el resto de reglas de accesibilidad.
+3. Los valores reales, en `src/styles/theme.css`.
 
 **Además, según lo que cambió:**
 
 | Si el cambio toca… | Lee también |
 |---|---|
-| Clases de color o tokens de color | `tokens/ColorTokens.mdx`, `foundations/Colors.mdx` |
+| Clases de color | `foundations/Colors.mdx` |
+| Componentes o sus props | `.claude/agents/componentes.md` |
 | Espaciado o tamaños fijos (`p-*`, `gap-*`, `size-*`…) | `foundations/Spacing.mdx` |
 | Anchos de página, columnas u overlays | `foundations/Layout.mdx` |
 | Texto (`text-*`, `font-*`) | `foundations/Typography.mdx` |
@@ -34,19 +40,19 @@ Las reglas viven en las páginas de Storybook (`src/stories/**/*.mdx`) y pueden 
 | Radios, bordes u opacidad | `foundations/Radius.mdx`, `Border.mdx`, `Opacity.mdx` |
 | Animaciones o transiciones | `foundations/Motion.mdx` |
 | Iconos | `foundations/Iconography.mdx` |
-| Textos que ve el usuario de la app | `guides/Writing.mdx` |
-| Páginas de documentación (`.mdx`) | `getting-started/Language.mdx` y la página que la nueva enlaza o podría estar copiando |
+| Textos que ve el usuario de la app | `guides/UXWriting.mdx`, `guides/Terminology.mdx` y `guides/RecurringCopy.mdx` |
+| Páginas de documentación (`.mdx`) | `CLAUDE.md` › Idioma de la documentación, y la página que la nueva enlaza o podría estar copiando |
 | Estados de carga | `guides/SkeletonLoading.mdx` |
 | Atajos de teclado | `guides/Hotkeys.mdx` |
-| Un token nuevo o cambiado | `guides/AddToken.mdx`, `tokens/Scale.mdx` |
+| Un token nuevo o cambiado | `.claude/agents/tokens.md` |
 
 ## En qué fijarte
 
 Los tests ya comprueban primitivos, escala, pares de contraste y clases de los ejemplos. Ejecuta `npm test` y `npm run typecheck`, y dedica la revisión a lo que un test no ve:
 
 - Si el token o la clase elegidos son los adecuados para su rol, no solo si existen.
-- Si un texto sigue el tono, el trato, las mayúsculas y la terminología de Writing.
-- Si la documentación copia reglas de otra página en vez de enlazarla.
+- Si un texto sigue el tono, el trato y las mayúsculas de UX writing, los términos de Terminology y los textos de Recurring copy.
+- Si la documentación copia reglas de otra página o de un agente en vez de enlazarla.
 - Si se cumplen la accesibilidad (foco, nombres accesibles, estados) y el contraste en light y en dark.
 
 ## Qué entregar

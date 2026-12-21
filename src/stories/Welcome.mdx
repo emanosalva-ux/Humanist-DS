@@ -1,0 +1,45 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { SectionCard, SectionCards, Team, TeamMember } from "../docs/ui";
+import { PageFooter, PageHeader } from "../docs/PageFrame";
+
+<Meta title="Welcome" />
+
+<PageHeader title="Humanist DS">
+
+Humanist DS es el nuevo sistema de diseño de HIS+ Manager y define una visual completamente nueva para el
+producto. Su nombre nace de la idea de acompañar: cada componente, patrón y guía existe para acompañar a las
+personas que usan HIS+ Manager en su trabajo diario, con interfaces claras y consistentes que el equipo de
+desarrollo puede construir con facilidad.
+
+</PageHeader>
+
+El sistema vive en código: los **tokens** (colores, tipografía, espaciado, sombras…) están definidos en un solo
+archivo, `src/styles/theme.css`, y esta wiki se genera leyéndolo. Si un token cambia allí, cambia aquí sin tocar
+la documentación.
+
+Para ponerlo en marcha, empieza por [Getting started](?path=/docs/getting-started--docs). Si trabajas con un agente de IA,
+mira [AI agents](?path=/docs/ai-agents--docs).
+
+<SectionCards>
+  <SectionCard title="Foundations" href="?path=/docs/foundations-colors--docs">
+    Colores, tipografía, espaciado y el resto de tokens, con sus reglas de uso.
+  </SectionCard>
+  <SectionCard title="Components" href="?path=/docs/catalog--docs">
+    Piezas de interfaz listas para usar, con un buscador en Catalog. Aún no hay componentes.
+  </SectionCard>
+  <SectionCard title="Patterns" href="?path=/docs/guides-ux-writing--docs">
+    Buenas prácticas para problemas que se repiten: textos, atajos y estados de carga.
+  </SectionCard>
+</SectionCards>
+
+Si no conoces un término, búscalo en el [Glossary](?path=/docs/reference-glossary--docs).
+
+## Team
+
+Las personas que mantienen Humanist DS.
+
+<Team>
+  <TeamMember name="Esteban Manosalva Rodriguez" role="Product Designer" />
+</Team>
+
+<PageFooter related={["Getting started", "Catalog", "Reference/Glossary"]} />
