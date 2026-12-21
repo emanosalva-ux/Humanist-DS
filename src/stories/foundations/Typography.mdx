@@ -8,7 +8,7 @@ import { TypeScale, TypeSummary, WeightBand, ReadingSamples } from "../../docs/T
 Estilos de texto de **Manrope**, la familia del sistema. El tamaño incluye
 interlineado y tracking (`text-sm`); el peso va aparte (`font-medium`). Los
 títulos son la excepción: un estilo completo en una sola clase (`text-h1`,
-`text-h2`).
+`text-h2`, `text-h3`).
 
 <TypeSummary />
 
@@ -22,11 +22,39 @@ distingan igual en pantallas pequeñas. No existe el peso 900: llega hasta 800.
 
 ## Escala
 
-Bajo 640px (breakpoint `sm`) los tamaños de `lg` en adelante bajan; `xs`, `sm` y
-`base` no cambian, y los 16px de `base` evitan el zoom automático de iOS en
-inputs. Usa el conmutador para ver los valores de cada modo.
+Bajo 640px (breakpoint `sm`) bajan `lg`, `h1` y `h2`; `xs`, `sm` y `base` no
+cambian, y los 16px de `base` evitan el zoom automático de iOS en inputs. `h3`
+tampoco cambia: ya mide lo mismo que `base` y se distingue por el peso. Usa el conmutador para ver los valores de cada modo.
 
 <TypeScale />
+
+## Mono
+
+**JetBrains Mono** (`font-mono`) es la segunda familia del sistema. Distingue
+caracteres que en Manrope se parecen (`0` y `O`, `1`, `l` e `I`), y todos sus
+caracteres miden lo mismo, así que los códigos se alinean en columna.
+
+- **Úsala solo para identificadores y códigos** que alguien copia, dicta o
+  compara carácter a carácter. Ej.: número de historia clínica, lote de un
+  medicamento, número de factura, referencia de pedido.
+- **No la uses para cifras normales** (dosis, montos, signos vitales, totales):
+  van en Manrope. Para alinearlas en una tabla basta con `tabular-nums`, que
+  iguala el ancho de los dígitos sin cambiar de fuente.
+- **Tamaño:** los de la escala, igual que Manrope. Ej.: `text-sm font-mono`
+  en una celda; `text-xs font-mono` en metadatos.
+- **Peso: solo regular** (`font-normal`, 400). No se combina con `font-medium`,
+  `font-semibold` ni `font-bold`: la mono ya destaca por su forma.
+- **Color:** el del texto que la rodea; la fuente ya la distingue.
+
+<p className="sb-unstyled my-4 rounded-md border border-default bg-surface p-4 text-sm text-default">
+  Historia clínica <span className="font-mono font-normal">HC-0O1l-20748</span>
+  · Lote <span className="font-mono font-normal">L1O0-8821</span>
+</p>
+
+```html
+<td class="text-sm font-mono">HC-20748</td>
+<td class="text-sm tabular-nums text-right">1.250,00</td>
+```
 
 ## Lectura en contexto
 

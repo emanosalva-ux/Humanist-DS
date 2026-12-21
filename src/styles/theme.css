@@ -778,7 +778,7 @@
   --border-action-default:          var(--palette-neutral-400);
   --border-action-secondary:        var(--palette-neutral-300);
   --border-action-secondary-hover:  var(--palette-neutral-400);
-  --border-action-primary-hover:    var(--palette-primary-600);
+  --border-action-primary-hover:    var(--palette-primary-400);
 
   /* -------------------------------------------------------------------------
      3.4 Chart
@@ -1050,11 +1050,18 @@
 @theme {
 
   /* -------------------------------------------------------------------------
-     5.1 Familia tipográfica → font-sans
+     5.1 Familias tipográficas → font-sans · font-mono
      Es la fuente por defecto del documento. La carga de Manrope va en la app
      (en este repo: src/styles/fonts.css, fuente variable 200–800), no aquí.
      ---------------------------------------------------------------------- */
   --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  /* · Mono → font-mono. Identificadores y códigos donde un carácter mal
+     leído es un error: historia clínica, lote, factura, referencia.
+     Distingue 0/O y 1/l/I. Se combina con los tamaños de 5.2 (text-sm
+     font-mono). Peso: solo regular (400). Carga: src/styles/fonts.css,
+     fuente variable 100–800. */
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* -------------------------------------------------------------------------
      5.2 Tamaños de texto → text-xs … text-lg
@@ -1090,7 +1097,7 @@
   --text-lg--letter-spacing:   -0.0004em;
 
   /* -------------------------------------------------------------------------
-     5.3 Estilos de título → text-h1 · text-h2
+     5.3 Estilos de título → text-h1 · text-h2 · text-h3
      Un estilo completo en una sola clase: tamaño, interlineado, tracking y
      peso.
      ---------------------------------------------------------------------- */
@@ -1106,6 +1113,12 @@
   --text-h2--line-height:      1.75rem;
   --text-h2--letter-spacing:   -0.0052em;
   --text-h2--font-weight:      var(--font-weight-bold);
+
+  /* · heading/H3 · 16/24px bold */
+  --text-h3:                   1rem;
+  --text-h3--line-height:      1.5rem;
+  --text-h3--letter-spacing:   -0.0041em;
+  --text-h3--font-weight:      var(--font-weight-bold);
 
   /* -------------------------------------------------------------------------
      5.4 Pesos → font-normal … font-extrabold
@@ -1219,10 +1232,12 @@
    (text-lg, font-medium, text-h1…).
 
    Criterio:
-     · xs, sm y md no cambian. Los 16px de md evitan el zoom automático de
-       iOS en los inputs.
+     · xs, sm y base no cambian. Los 16px de base evitan el zoom automático
+       de iOS en los inputs.
      · Del lg en adelante el tamaño baja. Los interlineados siguen siendo
        múltiplos de 4px.
+     · h3 no cambia (16/24px): ya mide lo mismo que base, y bajarlo lo
+       dejaría más pequeño que el texto que titula. Se distingue por el peso.
      · El tracking está en em, así que escala solo.
      · Los pesos no cambian: Mobile usa los mismos valores que Desktop
        (400/500/600/700/800), para que medium/regular y bold/semibold se

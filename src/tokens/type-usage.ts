@@ -13,6 +13,7 @@ export const TYPE_USAGE: Record<string, string> = {
   lg: "Texto destacado",
   h1: "Título de pantalla",
   h2: "Título de sección",
+  h3: "Título de subsección. Ej.: grupo de campos de un formulario largo",
 };
 
 /**

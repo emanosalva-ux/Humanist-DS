@@ -7,3 +7,7 @@
    subconjuntos que la página usa (unicode-range). */
 
 @import "@fontsource-variable/manrope/wght.css";
+
+/* JetBrains Mono variable (100–800), mismo mecanismo. Familia "JetBrains Mono
+   Variable", la que usa --font-mono. Solo para identificadores y códigos. */
+@import "@fontsource-variable/jetbrains-mono/wght.css";

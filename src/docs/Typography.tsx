@@ -9,7 +9,7 @@ import { Code } from "./ui";
 type Mode = "desktop" | "mobile";
 type Style = (typeof model.text)[number];
 
-const TITLES = new Set(["h1", "h2"]);
+const TITLES = new Set(["h1", "h2", "h3"]);
 const num = (v?: string) => (v ? parseFloat(v) : NaN);
 /** `0.0155em` → `1.55%` */
 const tracking = (v?: string) => (v ? `${+(num(v) * 100).toFixed(2)}%` : "0%");

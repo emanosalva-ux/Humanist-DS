@@ -16,9 +16,9 @@
 
 /* Tipografía de la documentación = la del sistema (Manrope). Storybook trae
    Nunito Sans en tablas, listas, botones y bloques; se fuerza en todo menos en
-   el código, que mantiene su monoespaciada. */
+   el código y lo que usa font-mono, que mantienen su monoespaciada. */
 .sbdocs.sbdocs-wrapper,
-.sbdocs :not(code, pre, pre *, code *) {
+.sbdocs :not(code, pre, pre *, code *, .font-mono) {
   font-family: var(--font-sans);
 }
 .sbdocs h2 { font-weight: 700; }
