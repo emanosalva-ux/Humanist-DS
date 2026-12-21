@@ -48,6 +48,12 @@ cambio en el mensaje del commit: el historial queda en git.
       de Foundations/Colors ejemplos reales (p. ej. un menú y una card) que
       muestren qué clase de color lleva cada parte.
 
+- [ ] **Banners en las páginas principales:** añadir un banner a cada página
+      principal, como el de Welcome (`.page-banner`). Las imágenes miden
+      1000 × 280 px y van en `.storybook/public/images/`.
+- [ ] **Imagen del banner de Welcome:** hacer una imagen mejor para el banner
+      actual, a 1000 × 280 px.
+
 ## Hotkeys
 
 Decisiones por tomar sobre los atajos de Guides/Hotkeys.

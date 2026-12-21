@@ -86,3 +86,14 @@
   padding-inline: calc(50vw - 50%);
   margin-bottom: calc(-1 * var(--spacing-16));
 }
+
+/* Banner de una página (Welcome): el ancho de la columna de la página y 280 px de alto;
+   la imagen llena la banda (object-fit: cover) y se recorta según el ancho. */
+.sbdocs .page-banner {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-8);
+}
