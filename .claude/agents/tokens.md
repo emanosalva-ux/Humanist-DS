@@ -55,8 +55,11 @@ Puedes tocar únicamente:
 
 - `src/styles/theme.css`
 - `src/tokens/contrast-pairs.ts`, `src/tokens/layout-usage.ts` y `src/tokens/type-usage.ts`
+- `src/stories/reference/Changelog.mdx`, solo la sección `## Sin publicar`
 
 No edites otras páginas `.mdx`: Foundations se genera sola desde `theme.css`. Si hace falta escribir la regla de uso de un token, propón el texto en tu respuesta en lugar de escribirlo.
+
+Anota el cambio en `src/stories/reference/Changelog.mdx`, bajo `## Sin publicar`, justo encima de la última versión. Si esa sección no existe, créala. Usa el formato de las entradas anteriores: una línea con el nombre en negrita y qué cambia para quien usa los tokens. Es el único cambio que haces en el Changelog: el número de versión lo pone `/release`.
 
 Ejecuta `npm test` y `npm run typecheck`. Si algo falla, arréglalo dentro de los archivos permitidos. Si no puedes, para y explica qué falla.
 
@@ -64,6 +67,6 @@ Devuelve:
 
 - El diff resumido.
 - El resultado de los tests y del typecheck.
-- Una línea para el Changelog, que no escribas tú: la añade `/release`.
+- La línea que añadiste al Changelog.
 
 No hagas commit ni push.

@@ -27,7 +27,7 @@ La regla para elegir el número está en `src/stories/reference/Changelog.mdx`, 
 Muestra al usuario, en pocas líneas:
 
 - La versión nueva y por qué (el cambio de mayor nivel que encontraste). Mientras la versión empiece por `0.`, un cambio que rompe sube el *minor*.
-- El borrador de la entrada del Changelog, con el mismo formato que las anteriores. Si algo rompe, di qué tiene que cambiar la app.
+- El borrador de la entrada del Changelog, con el mismo formato que las anteriores. Parte de lo que ya haya bajo `## Sin publicar` y completa lo que falte según los commits. Si algo rompe, di qué tiene que cambiar la app.
 
 No sigas hasta que el usuario apruebe la versión y el texto.
 
@@ -35,7 +35,7 @@ No sigas hasta que el usuario apruebe la versión y el texto.
 
 - `npm version <x.y.z> --no-git-tag-version`, que actualiza `package.json` y `package-lock.json`.
 - `src/stories/getting-started/Installation.mdx`: cambia el tag del paso "1. Instalar" (el comando y la frase de debajo) por el nuevo.
-- `src/stories/reference/Changelog.mdx`: añade la entrada encima de la última, con el título `## x.y.z · <día> de <mes> de <año>`, y actualiza el ejemplo de tag de la sección "Versiones".
+- `src/stories/reference/Changelog.mdx`: convierte `## Sin publicar` en la entrada de la versión, con el título `## x.y.z · <día> de <mes> de <año>` (si no existe, añade la entrada encima de la última), y actualiza el ejemplo de tag de la sección "Versiones".
 - Busca el número anterior con `grep` fuera de `node_modules`, `storybook-static` y el Changelog, por si aparece en otro sitio.
 
 ## 5. Verificar
