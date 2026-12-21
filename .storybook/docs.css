@@ -26,6 +26,8 @@
   border-radius: var(--radius-2xs);
   padding: var(--spacing-0_5) var(--spacing-1);
   font-size: var(--text-xs);
+  /* Su propio interlineado: si no, hereda el del párrafo y el badge crece. */
+  line-height: var(--text-xs--line-height);
 }
 .sbdocs hr { border-color: var(--border-caption); }
 .sbdocs pre { background-color: var(--background-surface); }

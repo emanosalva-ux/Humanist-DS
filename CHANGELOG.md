@@ -4,6 +4,7 @@ Los cambios relevantes de Humanist DS, de lo más reciente a lo más antiguo. Ca
 
 ## Sin publicar
 
+- **Código en línea de la documentación:** el badge usa el interlineado de `text-xs` y ya no crece con el del párrafo.
 - **Welcome:** abre con un banner de 280 px de alto y del ancho de la página (`.page-banner` en `.storybook/docs.css`). Las imágenes de la documentación viven en `.storybook/public/images/`.
 - **Barra lateral, carpetas:** todas empiezan cerradas; se abre sola la de la página que se visita. Hay un hueco entre las páginas de la raíz y la primera carpeta, y el mismo hueco antes de la carpeta que sigue a una carpeta abierta (parche en `patches/`).
 - **Cabecera y footer en todas las páginas:** cada página abre con su título y una descripción de una o dos frases (`PageHeader`) y cierra con un footer (`PageFooter`) sobre `bg-surface`, de borde a borde: ¿Falta algo? y Relacionadas a la izquierda, y las tarjetas Siguiente y GitHub a la derecha. La descripción es un párrafo normal. El orden de las páginas vive en `src/docs/pages.ts`, que también ordena la barra lateral. El servidor MCP muestra la cabecera como título y las relacionadas como enlaces.
