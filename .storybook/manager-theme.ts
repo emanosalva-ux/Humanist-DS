@@ -164,6 +164,9 @@ export const sidebarCss = `
     color: var(--humanist-sidebar-menuHoverText) !important;
   }
   ${menu(":focus-visible")} { outline: 2px solid var(--humanist-sidebar-focus) !important; }
-  /* Sin iconos de página, componente o story; se mantiene la flecha de las carpetas. */
+  /* Sin iconos de página, componente o story. La flecha de carpetas y componentes se ve siempre: Storybook
+     solo muestra la de los componentes al pasar el mouse, en lugar del icono. */
+  ${row(" .hover-only")} { display: contents !important; }
+  ${row(" .static-only")} { display: none !important; }
   .sidebar-item svg[type] { display: none !important; }
 `;

@@ -1,6 +1,6 @@
 /**
  * Datos de la página Catalog: un componente por archivo de stories cuyo título
- * empieza por `Components/`. Nombre, descripción y vista previa salen de las
+ * empieza por `Components/` o `Text/`. Nombre, descripción y vista previa salen de las
  * stories del propio componente; no hay una lista aparte que mantener.
  */
 import { docsHref } from "./storybook-id";
@@ -24,13 +24,13 @@ export interface CatalogItem {
   module: CsfModule;
 }
 
-const SECTION = "Components/";
+const SECTIONS = ["Text/", "Components/"];
 
 export function catalogItems(modules: Record<string, CsfModule>): CatalogItem[] {
   const items: CatalogItem[] = [];
   for (const module of Object.values(modules)) {
     const title = module.default?.title;
-    if (!title?.startsWith(SECTION)) continue;
+    if (!title || !SECTIONS.some((s) => title.startsWith(s))) continue;
     const stories = Object.keys(module).filter((k) => k !== "default" && k !== "__namedExportsOrder");
     items.push({
       name: title.split("/").at(-1)!,

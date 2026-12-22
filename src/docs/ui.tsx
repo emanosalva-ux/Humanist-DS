@@ -62,25 +62,24 @@ export function Code({ children }: { children: ReactNode }) {
   return <code className="rounded-2xs border border-caption bg-surface px-1 py-0.5 font-mono text-xs text-default">{children}</code>;
 }
 
+/** Tabla de la documentación. Su diseño (.docs-table) vive en .storybook/docs.css, con el de las tablas de markdown. */
 export function Table({ head, children }: { head: string[]; children: ReactNode }) {
   return (
-    <div className="sb-unstyled my-4 overflow-x-auto rounded-md border border-default">
-      <table className="w-full border-collapse text-left text-sm text-default">
-        <thead className="bg-surface">
+    <div className="sb-unstyled my-4 overflow-x-auto">
+      <table className="docs-table text-default">
+        <thead>
           <tr>
             {head.map((h) => (
-              <th key={h} className="px-3 py-2 text-xs font-bold text-secondary">
-                {h}
-              </th>
+              <th key={h}>{h}</th>
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-caption">{children}</tbody>
+        <tbody>{children}</tbody>
       </table>
     </div>
   );
 }
 
 export const Td = ({ children, className = "" }: { children?: ReactNode; className?: string }) => (
-  <td className={`px-3 py-2 align-middle ${className}`}>{children}</td>
+  <td className={`align-middle ${className}`}>{children}</td>
 );

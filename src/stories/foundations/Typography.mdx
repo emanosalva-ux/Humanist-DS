@@ -1,89 +1,51 @@
 import { Meta } from "@storybook/addon-docs/blocks";
-import { TypeScale, TypeSummary, WeightBand, ReadingSamples } from "../../docs/Typography";
+import { RelatedComponents } from "../../docs/Catalog";
+import { FontFamilies, TypeStyles } from "../../docs/Typography";
 import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { Callout } from "../../docs/ui";
 
 <Meta title="Foundations/Typography" />
 
 <PageHeader>
 
-Estilos de texto de **Manrope**, la familia del sistema. El tamaño incluye
-interlineado y tracking (`text-sm`); el peso va aparte (`font-medium`).
+La tipografía ayuda a leer rápido y a reconocer lo importante de un vistazo. La jerarquía sale del tamaño y del peso, y
+la legibilidad va antes que la estética.
 
 </PageHeader>
 
-Los
-títulos son la excepción: un estilo completo en una sola clase (`text-h1`,
-`text-h2`, `text-h3`).
+## Fonts
 
-<TypeSummary />
+El sistema usa dos familias.
 
-## Pesos
+<FontFamilies />
 
-Manrope se carga como fuente variable (200–800). Los pesos son los mismos en
-Desktop y Mobile, para que `medium` y `normal`, o `bold` y `semibold`, se
-distingan igual en pantallas pequeñas. No existe el peso 900: llega hasta 800.
+<Callout title="¿Hay que instalarlas?">
+  No. Las dos llegan con Humanist DS al importar su CSS.
+</Callout>
 
-<WeightBand />
+## Type styles
 
-## Escala
+Hay dos tipos de estilo: **heading** (títulos) y **text** (el resto). Un título es una sola clase, que ya trae su peso.
+En los textos, el tamaño y el peso son dos clases, y cada tamaño admite solo los pesos de la tabla. El interlineado y el
+tracking van incluidos en el tamaño. En móvil (menos de 640px) algunos estilos bajan de tamaño solos.
 
-Bajo 640px (breakpoint `sm`) bajan `lg`, `h1` y `h2`; `xs`, `sm` y `base` no
-cambian, y los 16px de `base` evitan el zoom automático de iOS en inputs. `h3`
-tampoco cambia: ya mide lo mismo que `base` y se distingue por el peso. Usa el conmutador para ver los valores de cada modo.
+<TypeStyles />
 
-<TypeScale />
+## Usage
 
-## Mono
+- **El peso lo define el componente.** Dentro de un componente no se cambia, salvo que tenga una propiedad para ello.
+- **Destaca con el peso, no con otro tamaño.** No mezcles dos tamaños en la misma línea.
+- **Subraya solo los links** (`underline`).
+- **La etiqueta de un campo** va en `text-sm font-bold`.
+- **`text-xs` es solo para metadatos,** ayudas y contadores; nunca para texto principal.
+- **Corta solo lo que se puede leer completo en otro sitio.** Ej.: el nombre de un convenio en una tabla, que se lee
+  entero al abrir el registro. El texto completo aparece al pasar el mouse, pero no llega a quien usa teclado o pantalla
+  táctil.
+- **No cortes datos clínicos críticos,** como alergias o dosis: van completos, en las líneas que necesiten. Un dato
+  cortado no se entiende de un vistazo, y eso rompe el principio [Avistar](?path=/docs/guides-ux-writing--docs).
 
-**JetBrains Mono** (`font-mono`) es la segunda familia del sistema. Distingue
-caracteres que en Manrope se parecen (`0` y `O`, `1`, `l` e `I`), y todos sus
-caracteres miden lo mismo, así que los códigos se alinean en columna.
+## Related components
 
-- **Úsala solo para identificadores y códigos** que alguien copia, dicta o
-  compara carácter a carácter. Ej.: número de historia clínica, lote de un
-  medicamento, número de factura, referencia de pedido.
-- **El código también va en ella,** nunca en la monoespaciada por defecto del
-  navegador o de una herramienta: clases, variables y fragmentos, en línea o en
-  bloque. Esta documentación lo aplica en todo su código.
-- **No la uses para cifras normales** (dosis, montos, signos vitales, totales):
-  van en Manrope. Para alinearlas en una tabla basta con `tabular-nums`, que
-  iguala el ancho de los dígitos sin cambiar de fuente.
-- **Tamaño:** los de la escala, igual que Manrope. Ej.: `text-sm font-mono`
-  en una celda; `text-xs font-mono` en metadatos.
-- **Peso: solo regular** (`font-normal`, 400). No se combina con `font-medium`,
-  `font-semibold` ni `font-bold`: la mono ya destaca por su forma.
-- **Color:** el del texto que la rodea; la fuente ya la distingue.
+<RelatedComponents names="Text, Heading" />
 
-<p className="sb-unstyled my-4 rounded-md border border-default bg-surface p-4 text-sm text-default">
-  Historia clínica <span className="font-mono font-normal">HC-0O1l-20748</span>
-  · Lote <span className="font-mono font-normal">L1O0-8821</span>
-</p>
-
-```html
-<td class="text-sm font-mono">HC-20748</td>
-<td class="text-sm tabular-nums text-right">1.250,00</td>
-```
-
-## Lectura en contexto
-
-Un párrafo largo por tamaño, con una frase en negrita, para juzgar ritmo de
-lectura e interlineado. Usa las clases reales, así que responde al ancho de la
-ventana.
-
-<ReadingSamples />
-
-## Reglas de uso
-
-- **El peso lo define el componente.** Dentro de un componente el peso no se edita, salvo que el componente tenga una propiedad para ello o la documentación diga explícitamente que se puede. Por eso el uso libre de los pesos es, sobre todo, en cuerpos de texto.
-
-- Combina siempre el tamaño con su interlineado: ya viene incluido en `text-*`.
-- Las etiquetas de un campo van en `text-sm font-bold`; los links añaden `underline`.
-- `text-xs` solo para metadatos, helpers y contadores; nunca para texto principal.
-
-```html
-<h1 class="text-h1 text-heading">Título</h1>
-<p class="text-base font-medium text-default">Cuerpo</p>
-<small class="text-xs text-caption">Pie</small>
-```
-
-<PageFooter related={["Foundations/Spacing", "Guides/UX writing"]} />
+<PageFooter related={["Foundations/Colors", "Guides/UX writing"]} />

@@ -51,8 +51,15 @@ Cada prop describe **una sola cosa** y se llama igual en todos los componentes.
 | Prop | Para qué | Valores |
 |---|---|---|
 | `type` | Familia de botones: jerarquía visual | `primary`, `secondary`, `tertiary`, `quaternary`, `destructive` |
+| `type` | `Heading`: estilo del título | `h1`, `h2`, `h3` |
 | `type` | Resto de componentes: tipo de contenido o forma | `text`, `number`, `badge`, `initials`… |
 | `size` | Tamaño | `sm`, `md`, `lg` |
+| `size` | `Text`: tamaño del texto, con los nombres de la escala | `xs`, `sm`, `base`, `lg` |
+| `weight` | Peso del texto | Los que Typography permite para cada `size` |
+| `foreground` | Color del texto | Los `foreground` de `src/components/internal/foreground.ts` e `inherit` |
+| `maxLines` | Líneas antes de cortar con «…» | `1`, `2`… |
+| `mono` | Si usa la fuente mono | `true`, `false` |
+| `as` | Etiqueta HTML. No cambia el aspecto | `span`, `p`, `h2`… |
 | `state` | **Solo interacción** | `default`, `hover`, `focus`, `pressed`, `disabled` |
 | `selected` | Si está seleccionado | `true`, `false` |
 | `filled` | Si tiene contenido | `true`, `false` |
@@ -77,7 +84,7 @@ Cada componente tiene su story en Storybook. Sigue el idioma de la documentació
 
 El componente sale solo en la página Catalog si sus stories cumplen esto:
 
-- **Título** `Components/<Nombre>` en el `meta`.
+- **Título** `Components/<Nombre>` en el `meta`; los de texto (`Text`, `Heading`) van en su propio grupo, `Text/<Nombre>`.
 - **Página Docs** (`tags: ["autodocs"]` o una página `.mdx` con `<Meta of={…}>`): la tarjeta enlaza a ella.
 - **Descripción** de una frase en `parameters.docs.description.component`: para qué sirve, no cómo se ve. Es el texto que se busca.
 - **Vista previa:** la story `Catalog` si existe; si no, la primera. Debe caber en una tarjeta pequeña y verse sin interactuar.

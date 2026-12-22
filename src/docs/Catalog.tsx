@@ -2,7 +2,7 @@ import { Component, type ReactNode, useId, useMemo, useState } from "react";
 import { composeStory } from "@storybook/react-vite";
 import { type CatalogItem, type CsfModule, catalogItems, searchCatalog } from "./component-catalog";
 
-// Todas las stories del proyecto; catalogItems se queda con las de Components/.
+// Todas las stories del proyecto; catalogItems se queda con las de Components/ y Text/.
 const modules = import.meta.glob<CsfModule>("../**/*.stories.tsx", { eager: true });
 
 /** Buscador de componentes: un campo y una tarjeta por componente, con su vista previa. */
@@ -11,10 +11,6 @@ export function Catalog() {
   const [query, setQuery] = useState("");
   const results = searchCatalog(items, query);
   const inputId = useId();
-
-  if (!items.length) {
-    return <Empty title="Aún no hay componentes" text="Cuando se publique el primero, aparecerá aquí." />;
-  }
 
   return (
     <div className="sb-unstyled my-6">
@@ -46,7 +42,20 @@ export function Catalog() {
   );
 }
 
-function CatalogCard({ item }: { item: CatalogItem }) {
+/** Tarjetas de otros componentes, por nombre y en ese orden: `names="Text, Heading"`. */
+export function RelatedComponents({ names }: { names: string }) {
+  const items = catalogItems(modules);
+  const related = names.split(",").flatMap((n) => items.find((i) => i.name === n.trim()) ?? []);
+  return (
+    <ul className="sb-unstyled my-6 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+      {related.map((item) => (
+        <CatalogCard key={item.title} item={item} as="h3" />
+      ))}
+    </ul>
+  );
+}
+
+function CatalogCard({ item, as: Title = "h2" }: { item: CatalogItem; as?: "h2" | "h3" }) {
   return (
     <li className="m-0">
       {/* La vista previa es solo para mirar: inert la saca del orden de Tab y del lector de pantalla. */}
@@ -56,7 +65,7 @@ function CatalogCard({ item }: { item: CatalogItem }) {
       >
         <Preview item={item} />
       </div>
-      <h2 className="mt-3 text-base font-bold">
+      <Title className="mt-3 text-base font-extrabold">
         <a
           href={item.href}
           // La página vive en un iframe: se navega en la ventana de Storybook, como los enlaces del MDX.
@@ -68,7 +77,7 @@ function CatalogCard({ item }: { item: CatalogItem }) {
         >
           {item.name}
         </a>
-      </h2>
+      </Title>
       {item.description && <p className="mt-1 text-sm text-secondary">{item.description}</p>}
     </li>
   );

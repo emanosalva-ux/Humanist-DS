@@ -4,8 +4,15 @@ Los cambios relevantes de Humanist DS, de lo más reciente a lo más antiguo. Ca
 
 ## Sin publicar
 
+- **Tablas de la documentación:** todas comparten un solo diseño, también la de Props: marco de esquinas rectas, cabecera `bg-surface` y una línea entre filas. Vive en `.storybook/docs.css`.
+- **Text y Heading:** los dos primeros componentes. `Text` elige tamaño, peso y color solo entre las combinaciones del sistema; `Heading` separa el estilo del título (`type`) de su etiqueta HTML (`as`). Los dos cortan el texto con `maxLines` y, si se corta, muestran el texto completo al pasar el mouse. Tienen su propio grupo, Text, en la barra lateral y salen en Catalog. Aún no se publican en el paquete.
+- **Typography:** página reorganizada en Fonts, Type styles, Usage y Related components, con todos los estilos en una tabla: la muestra, su clase y su tamaño. Reglas nuevas: destacar con el peso y no con otro tamaño, y no cortar datos clínicos críticos.
+- **Páginas de Text y Heading:** secciones Usage, Variants, Do's and don'ts y Related components.
+- **Vistas previas de la documentación:** los títulos dentro de una vista previa usan su propio estilo, y el marco y la tabla de Props se leen en dark.
+- **Accessibility:** corrige que la revisión de accesibilidad de las stories ya es bloqueante.
 - **Código en línea de la documentación:** el badge usa el interlineado de `text-xs` y ya no crece con el del párrafo.
 - **Welcome:** abre con un banner de 280 px de alto y del ancho de la página (`.page-banner` en `.storybook/docs.css`). Las imágenes de la documentación viven en `.storybook/public/images/`.
+- **Barra lateral, componentes:** la flecha que abre las stories de un componente se ve siempre, no solo al pasar el mouse.
 - **Barra lateral, carpetas:** todas empiezan cerradas; se abre sola la de la página que se visita. Hay un hueco entre las páginas de la raíz y la primera carpeta, y el mismo hueco antes de la carpeta que sigue a una carpeta abierta (parche en `patches/`).
 - **Cabecera y footer en todas las páginas:** cada página abre con su título y una descripción de una o dos frases (`PageHeader`) y cierra con un footer (`PageFooter`) sobre `bg-surface`, de borde a borde: ¿Falta algo? y Relacionadas a la izquierda, y las tarjetas Siguiente y GitHub a la derecha. La descripción es un párrafo normal. El orden de las páginas vive en `src/docs/pages.ts`, que también ordena la barra lateral. El servidor MCP muestra la cabecera como título y las relacionadas como enlaces.
 - **UX writing:** la guía de textos de la interfaz (antes Guides/Writing) cambia de nombre y suma la base que guía las reglas: los principios Acompañar y Avistar, Personality, Voice, Tone y Golden rules, escritos a partir de las reglas que ya existían. La terminología y los copys recurrentes pasan a páginas propias (Terminology y Recurring copy), y salen las secciones Do / Don't y Tokens relacionados, que repetían reglas. «Voz y tono» pasa a esas secciones y las reglas de uso se renumeran. Voice y Tone entran en el Glossary.
@@ -28,7 +35,7 @@ Los cambios relevantes de Humanist DS, de lo más reciente a lo más antiguo. Ca
 - **Equivalences:** pasa a Reference.
 - **Light and dark mode:** cómo se activa pasa a Getting started › Modo.
 - **Language retirada:** la regla de idioma de la documentación pasa a `CLAUDE.md`.
-- **Código en la documentación:** todo el código, en línea y en bloque, usa la mono del sistema (JetBrains Mono) en lugar de la de Storybook. Regla añadida en Typography › Mono.
+- **Código en la documentación:** todo el código, en línea y en bloque, usa la mono del sistema (JetBrains Mono) en lugar de la de Storybook.
 - **Títulos de la documentación:** sin la línea divisora debajo y con más peso: pasan de bold (700) a extrabold (800).
 - **Radios:** nuevo radio de 6 px para badges y etiquetas pequeñas de texto. `rounded-xs` pasa de 4 a 6 px; el radio de 4 px ahora es `rounded-2xs`. Si usabas `rounded-xs` y quieres conservar los 4 px, cámbialo a `rounded-2xs`.
 

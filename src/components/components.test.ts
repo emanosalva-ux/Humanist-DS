@@ -1,0 +1,94 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { compile } from "@tailwindcss/node";
+import { fileURLToPath } from "node:url";
+import { TYPE_VARIANTS } from "../tokens/type-variants";
+import { model } from "../tokens/load-theme.node";
+import { FOREGROUND_CLASSES } from "./internal/foreground";
+import { Heading, Text } from "./index";
+
+const html = (component: unknown, props: object = {}) =>
+  renderToStaticMarkup(createElement(component as React.FC, props, "Texto"));
+const classesOf = (markup: string) => markup.match(/class="([^"]*)"/)![1]!.split(" ");
+const tagOf = (markup: string) => markup.match(/^<(\w+)/)![1];
+
+describe("Text", () => {
+  it("por defecto es un span en base, normal y default, sin corte", () => {
+    expect(html(Text)).toBe('<span class="text-base font-normal text-default">Texto</span>');
+  });
+
+  it("aplica cada tamaño con cada peso permitido", () => {
+    for (const [size, variants] of Object.entries(TYPE_VARIANTS)) {
+      for (const { weight } of variants) {
+        expect(classesOf(html(Text, { size, weight }))).toEqual([`text-${size}`, `font-${weight}`, "text-default"]);
+      }
+    }
+  });
+
+  it("el peso por defecto existe en su tamaño: medium en xs y normal en el resto", () => {
+    for (const [size, variants] of Object.entries(TYPE_VARIANTS)) {
+      const weight = size === "xs" ? "medium" : "normal";
+      expect(classesOf(html(Text, { size }))).toContain(`font-${weight}`);
+      expect(variants.map((v) => v.weight)).toContain(weight);
+    }
+  });
+
+  it("mono va siempre en normal, también en xs", () => {
+    for (const size of Object.keys(TYPE_VARIANTS)) {
+      expect(classesOf(html(Text, { size, mono: true }))).toEqual([`text-${size}`, "font-normal", "font-mono", "text-default"]);
+    }
+  });
+
+  it("cambia la etiqueta sin cambiar las clases", () => {
+    for (const as of ["p", "div", "label", "small", "strong", "em", "li", "dt", "dd"]) {
+      expect(tagOf(html(Text, { as }))).toBe(as);
+      expect(classesOf(html(Text, { as }))).toEqual(classesOf(html(Text)));
+    }
+  });
+
+  it("pasa los atributos HTML, className y style", () => {
+    const out = html(Text, { as: "label", htmlFor: "campo", id: "a", className: "mt-2", style: { order: 1 }, maxLines: 2 });
+    expect(out).toContain('for="campo"');
+    expect(out).toContain('id="a"');
+    expect(classesOf(out).at(-1)).toBe("mt-2");
+    expect(out).toContain('style="order:1;--max-lines:2"');
+  });
+});
+
+describe("Heading", () => {
+  it("por defecto es un h2 con el estilo h2", () => {
+    expect(html(Heading)).toBe('<h2 class="text-h2 text-heading">Texto</h2>');
+  });
+
+  it("la etiqueta sigue a type, y as la cambia sin tocar el estilo", () => {
+    for (const type of ["h1", "h2", "h3"]) {
+      expect(tagOf(html(Heading, { type }))).toBe(type);
+      expect(html(Heading, { type, as: "h5" })).toBe(`<h5 class="text-${type} text-heading">Texto</h5>`);
+    }
+  });
+});
+
+describe("clases compartidas", () => {
+  it("foreground: los tokens de theme.css, sin placeholder, action ni los de fondos sólidos", () => {
+    const tokens = model.tokens
+      .filter((t) => t.category === "foreground")
+      .map((t) => t.name.replace("foreground-", ""))
+      .filter((n) => n !== "placeholder" && !n.startsWith("action-") && !/(^|-)on-/.test(n));
+    expect(Object.keys(FOREGROUND_CLASSES).sort()).toEqual([...tokens, "inherit"].sort());
+    for (const [name, cls] of Object.entries(FOREGROUND_CLASSES)) expect(cls).toBe(`text-${name}`);
+  });
+
+  it("todas las clases existen en Tailwind con theme.css", async () => {
+    const used = new Set([
+      ...Object.values(FOREGROUND_CLASSES),
+      ...Object.entries(TYPE_VARIANTS).flatMap(([size, l]) => l.flatMap(({ weight }) => classesOf(html(Text, { size, weight })))),
+      ...["h1", "h2", "h3"].flatMap((type) => classesOf(html(Heading, { type }))),
+      ...[1, 2].flatMap((maxLines) => classesOf(html(Text, { mono: true, maxLines }))),
+    ]);
+    const base = fileURLToPath(new URL("../styles/", import.meta.url));
+    const compiler = await compile(`@import "tailwindcss";\n@import "./theme.css";`, { base, onDependency: () => {} });
+    const css = compiler.build([...used]).replaceAll("\\", "");
+    for (const c of used) expect(css, `falta .${c}`).toContain(`.${c} {`);
+  });
+});

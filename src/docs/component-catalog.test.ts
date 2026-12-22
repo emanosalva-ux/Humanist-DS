@@ -9,13 +9,14 @@ const modules = {
   },
   "b.stories.tsx": { default: { title: "Components/Dialogo", parameters: {} }, Default: {}, __namedExportsOrder: ["Default"] },
   "c.stories.tsx": { default: { title: "Reference/Utilities check" }, Default: {} },
+  "d.stories.tsx": { default: { title: "Text/Heading" }, Default: {} },
 };
 
 describe("Catalog", () => {
   const items = catalogItems(modules);
 
-  it("toma solo los componentes, ordenados por nombre", () => {
-    expect(items.map((i) => i.name)).toEqual(["Button", "Dialogo"]);
+  it("toma los componentes de Components y de Text, ordenados por nombre", () => {
+    expect(items.map((i) => i.name)).toEqual(["Button", "Dialogo", "Heading"]);
   });
 
   it("enlaza a la página Docs del componente", () => {
@@ -23,13 +24,13 @@ describe("Catalog", () => {
   });
 
   it("usa la story Catalog como vista previa; si no hay, la primera", () => {
-    expect(items.map((i) => i.previewExport)).toEqual(["Catalog", "Default"]);
+    expect(items.map((i) => i.previewExport)).toEqual(["Catalog", "Default", "Default"]);
   });
 
   it("busca en nombre y descripción, sin mayúsculas ni tildes", () => {
     expect(searchCatalog(items, "ACCION").map((i) => i.name)).toEqual(["Button"]);
     expect(searchCatalog(items, "diálogo").map((i) => i.name)).toEqual(["Dialogo"]);
-    expect(searchCatalog(items, "  ")).toHaveLength(2);
+    expect(searchCatalog(items, "  ")).toHaveLength(3);
     expect(searchCatalog(items, "button modal")).toEqual([]);
   });
 });

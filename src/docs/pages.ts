@@ -43,9 +43,12 @@ export const PAGES: Page[] = [
   page("Reference/Equivalences", "reference/Equivalences.mdx"),
 ];
 
+/** Grupos de componentes: sus páginas viven junto a cada componente, no en PAGES. Van antes de Reference. */
+const COMPONENT_GROUPS = ["Text", "Components"];
+
 /**
  * Orden para `storySorts` de Storybook: las páginas sueltas y cada grupo seguido de
- * sus hijas. `extra` añade al final de un grupo lo que no es una página (stories).
+ * sus hijas, con los grupos de componentes antes de Reference. `extra` añade al final de un grupo lo que no es una página (stories).
  */
 export function sidebarOrder(extra: Record<string, string[]> = {}): (string | string[])[] {
   const order: (string | string[])[] = [];
@@ -55,7 +58,10 @@ export function sidebarOrder(extra: Record<string, string[]> = {}): (string | st
       order.push(name!);
       continue;
     }
-    if (order.at(-2) !== group) order.push(group, []);
+    if (order.at(-2) !== group) {
+      if (group === "Reference") order.push(...COMPONENT_GROUPS);
+      order.push(group, []);
+    }
     (order.at(-1) as string[]).push(name!);
   }
   for (const [group, names] of Object.entries(extra)) {

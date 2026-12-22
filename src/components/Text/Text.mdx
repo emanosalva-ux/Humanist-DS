@@ -1,0 +1,138 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { RelatedComponents } from "../../docs/Catalog";
+import { DoDont } from "../../docs/DoDont";
+import { PageHeader } from "../../docs/PageFrame";
+import { Text } from "./Text";
+import * as TextStories from "./Text.stories";
+
+<Meta of={TextStories} />
+
+<PageHeader title="Text">
+
+Muestra texto con los tamaños, pesos y colores del sistema, y lo corta si no cabe. Para títulos usa
+[Heading](?path=/docs/text-heading--docs).
+
+</PageHeader>
+
+<Canvas of={TextStories.Default} />
+
+## Props
+
+Acepta también los atributos HTML de la etiqueta elegida, `ref` y `className`. Usa `className` solo para colocar el
+texto (márgenes, ancho), no para cambiar su tamaño, peso o color.
+
+<Controls of={TextStories.Default} />
+
+## Usage
+
+- Úsalo para cualquier texto que no sea un título, de una palabra a varios párrafos.
+- Por defecto es un `span`. Para un párrafo, usa `as="p"`.
+- Para qué sirve cada tamaño y qué texto no se puede cortar está en
+  [Typography](?path=/docs/foundations-typography--docs).
+
+## Variants
+
+### Sizes and weights
+
+Hay cuatro tamaños. `weight` solo acepta los pesos que existen para ese `size`: con otro, TypeScript da error.
+
+<Canvas of={TextStories.SizesAndWeights} />
+
+### Color
+
+Elige `foreground` por su función, como explica [Colors](?path=/docs/foundations-colors--docs). Sobre un fondo sólido usa
+`inherit`: el contenedor pone el color que corresponde a ese fondo.
+
+<Canvas of={TextStories.Foregrounds} />
+
+### Mono
+
+Solo para identificadores y códigos que alguien copia, dicta o compara. Ej.: el número de historia clínica. Las cifras
+normales, como dosis o montos, van sin `mono`.
+
+<Canvas of={TextStories.Mono} />
+
+### Overflow
+
+`maxLines` corta el texto con «…». El texto completo aparece al pasar el mouse, solo si de verdad se cortó; si pasas tu
+propio `title`, se usa el tuyo. Con `maxLines`, el texto ocupa su propia línea aunque la etiqueta sea `span`.
+
+<Canvas of={TextStories.MaxLines} />
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: <Text>La cita es <Text weight="bold">mañana a las 8:30</Text></Text>,
+    text: "Destaca una parte de la frase con el peso.",
+  }}
+  bad={{
+    example: <Text size="sm">La cita es <Text size="lg">mañana a las 8:30</Text></Text>,
+    text: "No uses dos tamaños en la misma frase.",
+  }}
+/>
+
+<DoDont
+  good={{
+    example: (
+      <>
+        <Text as="p" size="xs" foreground="caption">Última atención</Text>
+        <Text as="p">Control de medicina general, sin novedades.</Text>
+      </>
+    ),
+    text: "Usa xs para metadatos y textos de apoyo cortos.",
+  }}
+  bad={{
+    example: (
+      <Text as="p" size="xs">
+        El paciente asiste a control de medicina general. Refiere sentirse bien y no presenta síntomas nuevos desde la última
+        atención.
+      </Text>
+    ),
+    text: "No uses xs para el texto principal.",
+  }}
+/>
+
+<DoDont
+  good={{
+    example: (
+      <>
+        <Text as="p" size="sm" maxLines={2}>
+          El paciente asiste a control de medicina general. Refiere sentirse bien y no presenta síntomas nuevos.
+        </Text>
+        <Text as="p" size="sm" weight="semibold" className="mt-2">Ver más</Text>
+      </>
+    ),
+    text: "Si cortas un texto, ofrece una forma visible de leerlo completo.",
+  }}
+  bad={{
+    example: (
+      <Text as="p" size="sm" maxLines={2}>
+        El paciente asiste a control de medicina general. Refiere sentirse bien y no presenta síntomas nuevos.
+      </Text>
+    ),
+    text: "No cortes un texto sin dar forma de leer el resto.",
+  }}
+/>
+
+<DoDont
+  good={{
+    example: <Text as="p" size="sm">Alergias: penicilina, ácido acetilsalicílico, látex y mariscos</Text>,
+    text: "Muestra completos los datos clínicos críticos, en las líneas que necesiten.",
+  }}
+  bad={{
+    example: <Text as="p" size="sm" maxLines={1}>Alergias: penicilina, ácido acetilsalicílico, látex y mariscos</Text>,
+    text: "No cortes alergias ni dosis: lo que no se ve puede causar un error.",
+  }}
+/>
+
+## Accessibility
+
+- **Elige `as` por el significado del texto:** `p` para un párrafo, `label` con `htmlFor` para la etiqueta de un campo,
+  `li` dentro de una lista. Por defecto es `span`, que no añade significado y es válido dentro de celdas y botones.
+- **Un texto cortado sigue completo en el HTML,** así que el lector de pantalla lo lee entero. Quien usa teclado o
+  pantalla táctil no puede ver la parte cortada.
+
+## Related components
+
+<RelatedComponents names="Heading" />

@@ -1,213 +1,85 @@
-import { useState } from "react";
+import type { ReactNode } from "react";
+import { Text } from "../components";
+import { TYPE_VARIANTS, variantClasses } from "../tokens/type-variants";
 import { model, px } from "./model";
-import { TYPE_USAGE, TYPE_VARIANT_USAGE } from "../tokens/type-usage";
-import { TYPE_VARIANTS, variantClasses, type TypeVariant } from "../tokens/type-variants";
-import { Code } from "./ui";
+import { Code, Table, Td } from "./ui";
 
 /* Todo sale de theme.css (vía `model`); aquí no hay valores copiados a mano. */
 
-type Mode = "desktop" | "mobile";
 type Style = (typeof model.text)[number];
 
-const TITLES = new Set(["h1", "h2", "h3"]);
-const num = (v?: string) => (v ? parseFloat(v) : NaN);
-/** `0.0155em` → `1.55%` */
-const tracking = (v?: string) => (v ? `${+(num(v) * 100).toFixed(2)}%` : "0%");
-const weightOf = (t: Style) => (t.weight?.startsWith("var(") ? 700 : Number(t.weight ?? 400));
+const TITLES = ["h1", "h2", "h3"] as const;
 
-function valuesFor(t: Style, mode: Mode) {
-  const m = mode === "mobile" ? t.mobile : undefined;
-  return { size: m?.size ?? t.size, lineHeight: m?.lineHeight ?? t.lineHeight, letterSpacing: t.letterSpacing };
-}
+const FONTS = [
+  { name: "sans", label: "Manrope", use: "Toda la interfaz: títulos, textos, controles y cifras." },
+  { name: "mono", label: "JetBrains Mono", use: "Solo identificadores y códigos." },
+] as const;
 
-function Segmented({ mode, onChange }: { mode: Mode; onChange: (m: Mode) => void }) {
-  const opts: Array<[Mode, string]> = [
-    ["desktop", "Desktop"],
-    ["mobile", "Mobile · < 640px"],
-  ];
+/** Las dos familias: muestra, clase y variable. */
+export function FontFamilies() {
   return (
-    <div role="group" aria-label="Modo" className="sb-unstyled inline-flex rounded-md border border-default bg-surface p-1">
-      {opts.map(([m, label]) => (
-        <button
-          key={m}
-          type="button"
-          aria-pressed={mode === m}
-          onClick={() => onChange(m)}
-          className={`rounded-sm px-3 py-1 text-xs font-bold ${
-            mode === m ? "bg-raised text-heading shadow-xs" : "text-secondary"
-          }`}
-        >
-          {label}
-        </button>
+    <div className="sb-unstyled my-6 grid gap-4 sm:grid-cols-2">
+      {FONTS.map((f) => (
+        <div key={f.name} className="rounded-md border border-default p-6">
+          <p className={`${f.name === "mono" ? "font-mono" : "font-sans"} text-h1 font-normal text-heading`}>{f.label}</p>
+          <p className="mt-2 text-sm text-secondary">{f.use}</p>
+          <p className="mt-4 flex flex-wrap gap-2">
+            <Code>font-{f.name}</Code>
+            <Code>--font-{f.name}</Code>
+          </p>
+        </div>
       ))}
     </div>
   );
 }
 
-function Row({ t, mode, variant }: { t: Style; mode: Mode; variant?: TypeVariant }) {
-  const v = valuesFor(t, mode);
-  const titulo = TITLES.has(t.name);
-  const w = variant ? model.weights.find((x) => x.name === variant.weight) : undefined;
-  const weight = variant ? Number((mode === "mobile" ? w?.mobile : undefined) ?? w?.value ?? 400) : weightOf(t);
+/** `24px, 22px en móvil` */
+function sizeOf(name: string) {
+  const t = model.text.find((x) => x.name === name)!;
+  const mobile = t.mobile?.size;
+  return `${px(t.size)}${mobile && px(mobile) !== px(t.size) ? `, ${px(mobile)} en móvil` : ""}`;
+}
+
+/** Un estilo: cómo se ve, su clase y su tamaño. */
+function StyleRow({ sample, classes, size }: { sample: ReactNode; classes: string; size: string }) {
   return (
     <tr>
-      <td className="whitespace-nowrap px-4 py-4 align-middle">
-        <Code>{variant ? variantClasses(t.name, variant) : `text-${t.name}`}</Code>
-      </td>
-      <td className="px-4 py-4 align-middle">
-        <div
-          className="whitespace-nowrap text-heading"
-          style={{
-            fontSize: v.size,
-            lineHeight: v.lineHeight,
-            letterSpacing: v.letterSpacing,
-            fontWeight: weight,
-          }}
-        >
-          Diseño con criterio
-        </div>
-      </td>
-      <td className="whitespace-nowrap px-4 py-4 align-middle text-secondary">{px(v.size)}</td>
-      <td className="whitespace-nowrap px-4 py-4 align-middle text-secondary">{px(v.lineHeight)}</td>
-      <td className="whitespace-nowrap px-4 py-4 align-middle text-secondary">{tracking(v.letterSpacing)}</td>
-      {titulo && <td className="whitespace-nowrap px-4 py-4 align-middle text-secondary">{weightOf(t)}</td>}
-      <td className="px-4 py-4 align-middle text-secondary">{(variant && TYPE_VARIANT_USAGE[`${t.name}/${variant.weight}`]) || TYPE_USAGE[t.name]}</td>
+      <Td className="whitespace-nowrap">{sample}</Td>
+      <Td className="whitespace-nowrap">
+        <Code>{classes}</Code>
+      </Td>
+      <Td className="whitespace-nowrap text-secondary">{size}</Td>
     </tr>
   );
 }
 
-function Group({ title, note, styles, mode }: { title: string; note: string; styles: Style[]; mode: Mode }) {
-  const titulo = styles.some((s) => TITLES.has(s.name));
-  const head = ["Clase", "Muestra", "Tamaño", "Interlineado", "Tracking", ...(titulo ? ["Peso"] : []), "Uso"];
+/** Todos los estilos en una tabla, de mayor a menor: primero los títulos y luego los textos. */
+export function TypeStyles() {
   return (
-    <section className="sb-unstyled my-6">
-      <h3 className="text-lg font-extrabold text-heading">{title}</h3>
-      <p className="mb-3 text-sm text-secondary">{note}</p>
-      <div className="overflow-x-auto rounded-md border border-default">
-        <table className="w-full border-collapse text-left text-sm">
-          <thead className="bg-surface">
-            <tr>
-              {head.map((h) => (
-                <th key={h} className="px-4 py-2 text-xs font-bold text-secondary">
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-caption">
-            {styles.flatMap((t) => {
-              const variants = TYPE_VARIANTS[t.name];
-              return variants
-                ? variants.map((v, i) => (
-                    <Row key={`${t.name}-${i}`} t={t} mode={mode} variant={v} />
-                  ))
-                : [<Row key={t.name} t={t} mode={mode} />];
-            })}
-          </tbody>
-        </table>
-      </div>
-    </section>
-  );
-}
-
-/** Escala completa con muestra real y conmutador Desktop / Mobile. */
-export function TypeScale() {
-  const [mode, setMode] = useState<Mode>("desktop");
-  const titles = model.text.filter((t) => TITLES.has(t.name));
-  const sizes = model.text.filter((t) => !TITLES.has(t.name)).sort((a, b) => num(b.size) - num(a.size));
-  return (
-    <div>
-      <Segmented mode={mode} onChange={setMode} />
-      <Group
-        title="Títulos"
-        note="Estilos completos: una sola clase aplica tamaño, interlineado, tracking y peso."
-        styles={titles}
-        mode={mode}
-      />
-      <Group
-        title="Tamaños"
-        note="Tamaño, interlineado y tracking van juntos; el uso de un tamaño aplica a todos sus pesos (lo que cambia es el énfasis), salvo donde se indica otro. Underline no forma parte de ningún estilo: se añade aparte."
-        styles={sizes}
-        mode={mode}
-      />
-    </div>
-  );
-}
-
-/** Resumen de la cabecera: familia, base y rango, calculados de la escala. */
-export function TypeSummary() {
-  const base = model.text.find((t) => t.name === "base");
-  const sizes = model.text.map((t) => num(px(t.size).replace("px", ""))).filter((n) => !Number.isNaN(n));
-  const sans = model.fonts.find((f) => f.name === "sans");
-  const family = sans?.value.split(",")[0]?.replace(/["']/g, "").trim() ?? "—";
-  const items: Array<[string, string]> = [
-    ["Familia", `${family} · variable`],
-    ["Base", `${base ? px(base.size) : "—"} / ${base ? px(base.lineHeight) : "—"}`],
-    ["Rango", `${Math.min(...sizes)}–${Math.max(...sizes)} px`],
-    ["Estilos", `${model.text.length} tamaños · ${model.weights.length} pesos`],
-  ];
-  return (
-    <dl className="sb-unstyled my-6 grid grid-cols-2 gap-4 rounded-md border border-default bg-surface p-5 sm:grid-cols-4">
-      {items.map(([k, v]) => (
-        <div key={k}>
-          <dt className="text-xs font-bold text-caption">{k}</dt>
-          <dd className="mt-1 text-base font-bold text-heading">{v}</dd>
-        </div>
+    <Table head={["Estilo", "Clase", "Tamaño"]}>
+      {TITLES.map((type) => (
+        <StyleRow
+          key={type}
+          // span: es una muestra, no un título de la página.
+          sample={<span className={`text-${type} text-heading`}>{type.toUpperCase()}</span>}
+          classes={`text-${type}`}
+          size={sizeOf(type)}
+        />
       ))}
-    </dl>
-  );
-}
-
-/** Banda con los pesos: muestra, valor desktop y valor mobile. */
-export function WeightBand() {
-  return (
-    <div className="sb-unstyled my-4 grid grid-cols-2 gap-4 sm:grid-cols-5">
-      {model.weights.map((w) => (
-        <div key={w.name} className="rounded-md border border-default p-4">
-          <div className="text-lg text-heading" style={{ fontWeight: Number(w.value) }}>
-            Aa
-          </div>
-          <div className="mt-2">
-            <Code>font-{w.name}</Code>
-          </div>
-          <div className="mt-1 text-xs text-secondary">
-            {w.value}
-            {w.mobile && <span className="text-caption"> · mobile {w.mobile}</span>}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-const LOREM =
-  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut tristique sodales dui vel efficitur. Curabitur posuere efficitur elit ac vulputate. Suspendisse porta vitae tellus non varius. Sed dictum commodo condimentum. Aliquam mattis scelerisque libero, ut auctor ipsum pulvinar vitae.";
-const BOLD = "Donec varius suscipit lectus fringilla rhoncus. Morbi sed urna et turpis ullamcorper ornare.";
-const TAIL = "Vivamus et felis nec purus sagittis rutrum non vel mauris.";
-
-/** Párrafos largos por tamaño, con las clases reales (responden al viewport). */
-export function ReadingSamples() {
-  const sizes = [
-    ["xs", "text-xs"],
-    ["sm", "text-sm"],
-    ["base", "text-base"],
-    ["lg", "text-lg"],
-  ] as const;
-  return (
-    <div className="sb-unstyled my-4 space-y-8">
-      {sizes.map(([name, cls]) => (
-        <div key={name} className="border-t border-caption pt-4">
-          <div className="mb-2">
-            <Code>{cls}</Code>
-          </div>
-          <p className={`${cls} mb-3 text-default`}>
-            {LOREM} <strong className="font-bold text-heading">{BOLD} {TAIL}</strong>
-          </p>
-          <p className={`${cls} text-default`}>
-            {LOREM} {BOLD} {TAIL}
-          </p>
-        </div>
-      ))}
-    </div>
+      {Object.entries(TYPE_VARIANTS).flatMap(([size, variants]) =>
+        variants.map((v) => (
+          <StyleRow
+            key={`${size}-${v.weight}`}
+            sample={
+              <Text {...({ size, weight: v.weight } as object)} foreground="heading">
+                Text {size} {v.weight}
+              </Text>
+            }
+            classes={variantClasses(size, v)}
+            size={sizeOf(size)}
+          />
+        )),
+      )}
+    </Table>
   );
 }

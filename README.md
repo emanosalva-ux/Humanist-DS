@@ -17,6 +17,7 @@ npm run build-storybook  # storybook-static/
 
 - `src/styles/theme.css` — tokens. `index.css` es el CSS de entrada (Tailwind + fuente + tokens).
 - `src/tokens/` — parser de `theme.css`, cálculo de contraste y sus tests. Lo usan la documentación y los tests.
+- `src/components/` — componentes del sistema, cada uno con su página y sus stories. Aún no se publican en el paquete.
 - `src/docs/` — componentes de la documentación, generados desde `theme.css`.
 - `src/stories/` — la wiki: `Welcome`, `GettingStarted`, `Catalog`, `AIAgents`, `Contributing` y `Changelog` en la raíz, y las secciones `foundations/`, `guides/` y `reference/`.
 - `src/mcp/` — servidor MCP para agentes de IA. Se compila con `npm run build:mcp` a `mcp/server.js`, que se sube al repo (un test avisa si quedó desactualizado).

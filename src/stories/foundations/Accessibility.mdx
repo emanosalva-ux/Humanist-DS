@@ -73,6 +73,6 @@ animación (variante `motion-reduce:` de Tailwind). Ver [Motion](?path=/docs/fou
 ## 9. Cómo se verifica
 
 - Antes de publicar un componente: revisión de accesibilidad (WCAG 2.2 AA).
-- El addon de accesibilidad de Storybook revisa cada story; hoy está en modo informativo y pasará a bloqueante cuando haya componentes.
+- El addon de accesibilidad de Storybook revisa cada story; es bloqueante: `npm run test:stories` falla si encuentra un error.
 
 <PageFooter related={["Foundations/Colors", "Guides/Hotkeys"]} />

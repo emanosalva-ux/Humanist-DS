@@ -1,0 +1,62 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { RelatedComponents } from "../../docs/Catalog";
+import { DoDont } from "../../docs/DoDont";
+import { PageHeader } from "../../docs/PageFrame";
+import { Heading } from "./Heading";
+import * as HeadingStories from "./Heading.stories";
+
+<Meta of={HeadingStories} />
+
+<PageHeader title="Heading">
+
+Titula una pantalla, una sección o una subsección. Para el resto del texto usa [Text](?path=/docs/text-text--docs).
+
+</PageHeader>
+
+<Canvas of={HeadingStories.Default} />
+
+## Props
+
+Acepta también los atributos HTML de un título, `ref` y `className`. Usa `className` solo para colocar el título
+(márgenes, ancho), no para cambiar su tamaño, peso o color.
+
+<Controls of={HeadingStories.Default} />
+
+## Usage
+
+- **Un solo `h1` por pantalla:** el título de la pantalla.
+- Para qué sirve cada estilo está en [Typography](?path=/docs/foundations-typography--docs).
+
+## Variants
+
+### Types
+
+`type` elige cómo se ve el título y ya incluye el peso.
+
+<Canvas of={HeadingStories.Types} />
+
+### Level
+
+`as` elige la etiqueta HTML, que es el nivel del título en la página. Por defecto es la misma que `type`. Cámbiala cuando
+el aspecto y el nivel no coincidan.
+
+<Canvas of={HeadingStories.As} />
+
+## Do's and don'ts
+
+Más sobre mayúsculas en [UX writing](?path=/docs/guides-ux-writing--docs).
+
+<DoDont
+  good={{
+    example: <Heading as="h3">Datos personales</Heading>,
+    text: "Mayúscula solo en la primera palabra y en los nombres propios.",
+  }}
+  bad={{
+    example: <Heading as="h3">Datos Personales</Heading>,
+    text: "No pongas mayúscula en cada palabra.",
+  }}
+/>
+
+## Related components
+
+<RelatedComponents names="Text" />

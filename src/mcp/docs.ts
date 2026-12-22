@@ -47,9 +47,9 @@ const GENERATED: Record<string, (props: Record<string, string>) => string> = {
   ShadowScale: () => tokensNote("shadow"),
   EaseScale: () => tokensNote("ease"),
   OpacityScale: () => tokensNote("opacity"),
-  TypeSummary: () => tokensNote("text"),
-  TypeScale: () => tokensNote("text"),
-  WeightBand: () => tokensNote("font"),
+  TypeStyles: () => tokensNote("text"),
+  FontFamilies: () => tokensNote("font"),
+  RelatedComponents: (p) => `_[Enlaces a los componentes: ${p.names ?? ""}.]_`,
   Catalog: () => "_[Buscador de componentes generado desde sus stories.]_",
   ContrastSummary: () => "_[Resumen de contraste generado desde `theme.css`; los pares se comprueban en los tests.]_",
 };

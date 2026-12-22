@@ -12,8 +12,14 @@ cambio en el mensaje del commit: el historial queda en git.
 - [ ] **Chart:** implementar los patrones de las series `chart-primary-1…6`.
 - [ ] **Skeleton:** construir `Skeleton`, `SkeletonText`, `SkeletonGroup` y
       `useSkeleton` según Guides/Skeleton loading (especificación y tests).
-- [ ] **Sección Components en Storybook:** crearla con el primer componente
-      (Overview, Usage, Props y Accessibility por componente).
+- [ ] **Tooltip, antes de tablas y cards:** construirlo y usarlo en `Text` y
+      `Heading` para mostrar el texto cortado. Sustituye al `title` nativo, que
+      no llega a teclado ni a pantallas táctiles.
+- [ ] **Publicar los componentes en el paquete:** hoy solo publica CSS,
+      documentación y el servidor MCP. Faltan React como `peerDependency` (19 o
+      superior: `ref` llega como prop), cómo se compilan, su entrada en
+      `exports` y que el Tailwind de la app lea sus clases (`@source`). Al
+      hacerlo, quitar el aviso de la página Catalog y del `README.md`.
 - [ ] **Estado `loading` en los componentes de datos** (Card, List, Table, Chart),
       cuando se construyan: compuesto con las piezas del Skeleton sobre el
       layout del propio componente. Sin `CardSkeleton` ni similares.
@@ -28,7 +34,7 @@ cambio en el mensaje del commit: el historial queda en git.
 
 ## Servidor MCP (AI agents)
 
-- [ ] **Fase 2, componentes:** con el primer componente, añadir al servidor
+- [ ] **Fase 2, componentes:** ya existen los primeros; añadir al servidor
       (`src/mcp`) herramientas para listar componentes y leer sus props,
       ejemplos y accesibilidad. Desde entonces, cada componente nuevo sale
       también en el MCP; anotarlo en el agente `componentes`.
@@ -42,12 +48,15 @@ cambio en el mensaje del commit: el historial queda en git.
       cambia el alto de las filas del sidebar de 28 a 32 px. Al subir de versión
       Storybook, rehacer el parche (`npx patch-package storybook`) o quitarlo si
       Storybook ya permite elegir el alto.
-- [ ] **Estado en la cabecera de los componentes:** con el primer componente,
+- [ ] **Estado en la cabecera de los componentes:** ya existen los primeros;
       añadir a `PageHeader` (en `src/docs/PageFrame.tsx`) el estado del componente.
 - [ ] **Colors › Usage and examples:** cuando haya componentes, añadir al final
       de Foundations/Colors ejemplos reales (p. ej. un menú y una card) que
       muestren qué clase de color lleva cada parte.
 
+- [ ] **Typography › Usage, ejemplos:** cuando existan los componentes (diálogo,
+      pestañas, aviso), añadir ejemplos hechos con ellos, con etiquetas que
+      señalen el estilo de cada texto, y su explicación en prosa.
 - [ ] **Banners en las páginas principales:** añadir un banner a cada página
       principal, como el de Welcome (`.page-banner`). Las imágenes miden
       1000 × 280 px y van en `.storybook/public/images/`.

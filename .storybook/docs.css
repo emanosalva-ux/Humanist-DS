@@ -6,7 +6,9 @@
   background-color: var(--background-page-1);
   color: var(--foreground-default);
 }
-.sbdocs h1, .sbdocs h2, .sbdocs h3, .sbdocs h4 { color: var(--foreground-heading); }
+/* Solo los títulos de la página: en los bloques propios y las vistas previas (.sb-unstyled)
+   mandan las clases de cada elemento. */
+.sbdocs :is(h1, h2, h3, h4):not(.sb-unstyled *) { color: var(--foreground-heading); }
 .sbdocs h1, .sbdocs h2, .sbdocs h3, .sbdocs h4 { border-bottom: 0; }
 /* Dentro de los bloques propios (.sb-unstyled) manda la clase de cada elemento. */
 .sbdocs p:not(.sb-unstyled *), .sbdocs li:not(.sb-unstyled *) { color: var(--foreground-default); }
@@ -70,14 +72,41 @@
   font-family: var(--font-mono);
   font-weight: 400;
 }
-.sbdocs h1, .sbdocs h2, .sbdocs h3, .sbdocs h4 { font-weight: var(--font-weight-extrabold); }
+.sbdocs :is(h1, h2, h3, h4):not(.sb-unstyled *) { font-weight: var(--font-weight-extrabold); }
 
-/* Tablas de markdown en el MDX: mismo aspecto que la tabla de src/docs/ui.tsx. */
-.sbdocs table:not(.sb-unstyled table) { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.875rem; }
-.sbdocs table:not(.sb-unstyled table) th { background: var(--background-surface); color: var(--foreground-secondary); text-align: left; font-weight: 700; font-size: 0.75rem; padding: 0.5rem 0.75rem; border: 0; border-bottom: 1px solid var(--border-default); }
-.sbdocs table:not(.sb-unstyled table) td { padding: 0.5rem 0.75rem; border: 0; border-bottom: 1px solid var(--border-caption); color: var(--foreground-default); background: transparent; }
-.sbdocs table:not(.sb-unstyled table) tr { background: transparent; border: 0; }
-.sbdocs table:not(.sb-unstyled table) tr:nth-of-type(2n) { background: transparent; }
+/* Tablas: un solo diseño para las de markdown, las propias (Table en src/docs/ui.tsx, con
+   .docs-table) y la de Props de Storybook. Marco recto, cabecera bg-surface y una línea
+   entre filas. Las tablas de las vistas previas (.sb-unstyled) no cambian. Los selectores
+   van con thead/tbody/tr para ganar a los estilos de la tabla de Props. */
+.sbdocs.sbdocs-content :is(table:not(.sb-unstyled table), table.docs-table) {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border-default);
+  border-radius: 0;
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  text-align: left;
+}
+.sbdocs.sbdocs-content table:not(.sb-unstyled table) { margin: var(--spacing-4) 0; }
+.sbdocs.sbdocs-content :is(table:not(.sb-unstyled table), table.docs-table) > :is(thead, tbody) > tr { background: transparent; border: 0; }
+.sbdocs.sbdocs-content :is(table:not(.sb-unstyled table), table.docs-table) > :is(thead, tbody) > tr > :is(th, td) { border: 0; }
+/* :nth-child(n) solo suma peso: Storybook cambia el padding y el radio de las celdas de los extremos. */
+.sbdocs.sbdocs-content :is(table:not(.sb-unstyled table), table.docs-table) > :is(thead, tbody) > tr > :is(th, td):nth-child(n) {
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: 0;
+}
+.sbdocs.sbdocs-content :is(table:not(.sb-unstyled table), table.docs-table) > thead > tr > th {
+  background: var(--background-surface);
+  color: var(--foreground-secondary);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  font-weight: var(--font-weight-bold);
+  text-align: left;
+  border-bottom: 1px solid var(--border-default);
+}
+.sbdocs.sbdocs-content :is(table:not(.sb-unstyled table), table.docs-table) > tbody > tr:not(:last-child) > td { border-bottom: 1px solid var(--border-caption); }
+/* El color de la celda, solo aquí: en las tablas propias lo ponen las clases de cada una. */
+.sbdocs.sbdocs-content table:not(.sb-unstyled table) > tbody > tr > td { color: var(--foreground-default); background: transparent; }
 
 /* Footer de cada página (PageFooter): una banda bg-surface de borde a borde de la
    ventana, pegada abajo, con el contenido alineado a la columna de la página.
@@ -99,3 +128,10 @@
   border-radius: var(--radius-lg);
   margin-bottom: var(--spacing-8);
 }
+
+/* Páginas de componentes: el marco de las vistas previas y los valores de la tabla de Props.
+   Storybook los pinta con colores fijos que no se leen en dark. */
+.sbdocs .sbdocs-preview { background-color: var(--background-page-1); border: 1px solid var(--border-default); box-shadow: none; }
+.sbdocs .docblock-argstable tbody td:not(:last-child) :is(span, button) { color: var(--foreground-secondary); background-color: transparent; border-color: var(--border-caption); }
+/* La primera columna, alineada con su cabecera: Storybook fija ese padding con !important. */
+.sbdocs.sbdocs-content .docblock-argstable > tbody > tr > td:first-child { padding-left: var(--spacing-3) !important; }

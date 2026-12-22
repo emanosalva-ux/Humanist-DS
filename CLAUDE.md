@@ -1,6 +1,6 @@
 # Humanist DS
 
-Sistema de diseño: tokens para Tailwind v4 y documentación en Storybook. Aún no hay componentes.
+Sistema de diseño: tokens para Tailwind v4, primeros componentes (`src/components/`, aún sin publicar en el paquete) y documentación en Storybook.
 
 ## Fuente de verdad
 

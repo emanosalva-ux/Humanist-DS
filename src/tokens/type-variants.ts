@@ -8,7 +8,7 @@ export interface TypeVariant {
   weight: string;
 }
 
-export const TYPE_VARIANTS: Record<string, TypeVariant[]> = {
+const VARIANTS = {
   lg: [{ weight: "normal" }, { weight: "semibold" }, { weight: "bold" }],
   base: [{ weight: "normal" }, { weight: "semibold" }, { weight: "bold" }],
   sm: [
@@ -18,7 +18,13 @@ export const TYPE_VARIANTS: Record<string, TypeVariant[]> = {
     { weight: "bold" },
   ],
   xs: [{ weight: "medium" }, { weight: "semibold" }, { weight: "bold" }],
-};
+} as const satisfies Record<string, readonly TypeVariant[]>;
+
+export const TYPE_VARIANTS: Record<string, readonly TypeVariant[]> = VARIANTS;
+
+/** Tamaños de texto y, para cada uno, sus pesos: los tipos que usa el componente `Text`. */
+export type TextSize = keyof typeof VARIANTS;
+export type TextWeight<S extends TextSize = TextSize> = (typeof VARIANTS)[S][number]["weight"];
 
 export const variantClasses = (size: string, v: TypeVariant) =>
   `text-${size} font-${v.weight}`;

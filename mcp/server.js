@@ -410,7 +410,6 @@ var TYPE_VARIANT_USAGE = {
 	"sm/semibold": "Texto dentro de un componente: acciones, celdas y estados. Ej.: botón, tabla, badge",
 	"sm/bold": "Énfasis dentro de un cuerpo de texto y etiqueta que nombra un campo"
 };
-// src/tokens/type-variants.ts
 var TYPE_VARIANTS = {
 	lg: [
 		{ weight: "normal" },
@@ -642,9 +641,9 @@ var GENERATED = {
 	ShadowScale: () => tokensNote("shadow"),
 	EaseScale: () => tokensNote("ease"),
 	OpacityScale: () => tokensNote("opacity"),
-	TypeSummary: () => tokensNote("text"),
-	TypeScale: () => tokensNote("text"),
-	WeightBand: () => tokensNote("font"),
+	TypeStyles: () => tokensNote("text"),
+	FontFamilies: () => tokensNote("font"),
+	RelatedComponents: (p) => `_[Enlaces a los componentes: ${p.names ?? ""}.]_`,
 	Catalog: () => "_[Buscador de componentes generado desde sus stories.]_",
 	ContrastSummary: () => "_[Resumen de contraste generado desde `theme.css`; los pares se comprueban en los tests.]_"
 };

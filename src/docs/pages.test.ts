@@ -30,6 +30,7 @@ describe("pages", () => {
     const order = sidebarOrder({ Reference: ["Utilities check"] });
     expect(order.slice(0, 6)).toEqual(["Welcome", "Getting started", "Catalog", "AI agents", "Contributing", "Changelog"]);
     expect(order[order.indexOf("Reference") + 1]).toEqual(["Glossary", "Equivalences", "Utilities check"]);
+    expect(order.filter((o) => typeof o === "string").slice(6)).toEqual(["Foundations", "Guides", "Text", "Components", "Reference"]);
   });
 
   it("da la página siguiente y la página de un id", () => {
