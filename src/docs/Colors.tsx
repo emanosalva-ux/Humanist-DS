@@ -1,6 +1,6 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import { COLOR_USAGE } from "../tokens/color-usage";
-import type { Category, SemanticToken } from "../tokens/parse-theme";
+import { colorUseOf, type Category, type ColorUse, type SemanticToken } from "../tokens/parse-theme";
 import { model } from "./model";
 
 const CATEGORY_TITLES: Record<Category, string> = {
@@ -11,35 +11,22 @@ const CATEGORY_TITLES: Record<Category, string> = {
   effect: "Effect",
 };
 
-const GROUP_TITLES: Record<string, Record<string, string>> = {
-  background: { base: "Página y superficies", accent: "Acentos", feedback: "Feedback", action: "Acciones" },
-  foreground: { base: "Jerarquía de texto", feedback: "Feedback", accent: "Acentos", action: "Acciones", "on-color": "Sobre fondos de color" },
-  border: { base: "Generales", accent: "Acentos", feedback: "Feedback", action: "Acciones" },
-  effect: { focus: "Anillo de foco", shadow: "Color de sombras" },
-};
-
-const groupTitle = (category: Category, group: string) =>
-  GROUP_TITLES[category]?.[group] ?? group.charAt(0).toUpperCase() + group.slice(1);
+const PROPERTY_TITLES: Partial<Record<Category, string>> = { background: "Fondo", foreground: "Texto", border: "Borde" };
 
 /**
- * Fondo sólido sobre el que va un token `on-*`. Es el mismo par que verifica
- * contrast-pairs.ts: accent-on-<x> → accent-<x>-solid, feedback-on-<x> →
- * feedback-<x>-solid, action-on-base → action-base-solid, on-color-* →
- * action-base-solid y action-on-disabled → disabled.
+ * Fondo sobre el que va un token `on-*`: `on-<x>` → `background-<x>`. Es el mismo par que
+ * verifica contrast-pairs.ts. `border-on-color` se muestra sobre el fondo de marca.
  */
 function solidBackgroundFor(name: string): string | undefined {
-  const m = name.match(/^(?:foreground|border)-(accent|feedback)-on-(.+)$/);
-  if (m) return `--background-${m[1]}-${m[2]}-solid`;
-  if (name === "foreground-action-on-base") return "--background-action-base-solid";
-  if (name === "foreground-action-on-disabled") return "--background-disabled";
-  if (/^(foreground|border)-on-color(-|$)/.test(name)) return "--background-action-base-solid";
-  return undefined;
+  if (name === "border-on-color") return "--background-brand";
+  const on = name.match(/^foreground-on-(.+)$/)?.[1];
+  return on && `--background-${on}`;
 }
 
 /** Vista previa del token, pintada con el CSS real. Sigue el tema elegido en la barra de Storybook. */
 function Preview({ token }: { token: SemanticToken }) {
   const v = `var(${token.cssVar})`;
-  const checker = "repeating-conic-gradient(var(--border-caption) 0% 25%, var(--background-page-1) 0% 50%) 50% / 10px 10px";
+  const checker = "repeating-conic-gradient(var(--border-subtle) 0% 25%, var(--background-primary) 0% 50%) 50% / 10px 10px";
   const box: CSSProperties = { width: 48, height: 48, flexShrink: 0 };
   const solid = solidBackgroundFor(token.name);
   const surface: CSSProperties = solid ? { background: `var(${solid})` } : {};
@@ -47,7 +34,7 @@ function Preview({ token }: { token: SemanticToken }) {
   if (token.category === "foreground") {
     return (
       <div
-        className={`flex items-center justify-center rounded-2xs border border-caption text-base font-bold ${solid ? "" : "bg-page-1"}`}
+        className={`flex items-center justify-center rounded-2xs border border-subtle text-base font-bold ${solid ? "" : "bg-primary"}`}
         style={{ ...box, ...surface, color: v }}
       >
         Aa
@@ -55,13 +42,13 @@ function Preview({ token }: { token: SemanticToken }) {
     );
   }
   if (token.category === "border") {
-    return <div className={`rounded-2xs ${solid ? "" : "bg-page-1"}`} style={{ ...box, ...surface, border: `2px solid ${v}` }} />;
+    return <div className={`rounded-2xs ${solid ? "" : "bg-primary"}`} style={{ ...box, ...surface, border: `2px solid ${v}` }} />;
   }
   if (token.name === "effect-focus") {
-    return <div className="rounded-2xs bg-page-1" style={{ ...box, boxShadow: `0 0 0 2px var(--background-page-1), 0 0 0 4px ${v}` }} />;
+    return <div className="rounded-2xs bg-primary" style={{ ...box, boxShadow: `0 0 0 2px var(--background-primary), 0 0 0 4px ${v}` }} />;
   }
   return (
-    <div className="rounded-2xs border border-caption" style={{ ...box, background: `linear-gradient(${v}, ${v}), ${checker}` }} />
+    <div className="rounded-2xs border border-subtle" style={{ ...box, background: `linear-gradient(${v}, ${v}), ${checker}` }} />
   );
 }
 
@@ -76,29 +63,20 @@ function Usage({ text }: { text: string }) {
 }
 
 /**
- * Todos los tokens de una categoría, agrupados. Cada token es una fila sin
- * borde ni fondo: la muestra a la izquierda y su clase y su uso a la derecha.
+ * Los tokens de una sección, separados por fondo, texto y borde. Cada token es una fila sin borde ni fondo: la muestra a la izquierda y
+ * su clase y su uso a la derecha.
  */
-export function ColorCategory({
-  category,
-  groups: only,
-  notes = {},
-}: {
-  category: Category;
-  /** Si se indica, solo muestra esos grupos (p. ej. `effect` sin los ingredientes de `shadow-*`). */
-  groups?: string[];
-  notes?: Record<string, ReactNode>;
-}) {
+export function ColorList({ use }: { use: ColorUse }) {
   const groups = new Map<string, SemanticToken[]>();
-  for (const t of model.tokens.filter((t) => t.category === category && (!only || only.includes(t.group)))) {
-    groups.set(t.group, [...(groups.get(t.group) ?? []), t]);
+  for (const t of model.tokens.filter((t) => colorUseOf(t) === use)) {
+    const title = PROPERTY_TITLES[t.category] ?? t.group;
+    groups.set(title, [...(groups.get(title) ?? []), t]);
   }
   return (
     <div className="sb-unstyled">
-      {[...groups].map(([group, tokens]) => (
-        <section key={group} className="mt-8">
-          <h3 className="mb-1 text-base font-extrabold text-heading">{groupTitle(category, group)}</h3>
-          {notes[group]}
+      {[...groups].map(([title, tokens]) => (
+        <section key={title} className="mt-6">
+          {groups.size > 1 && <h3 className="mb-1 text-base font-bold text-default">{title}</h3>}
           <ul className="my-4 flex flex-col gap-2">
             {tokens.map((t) => (
               <li key={t.name} className="flex items-center gap-6 py-2">

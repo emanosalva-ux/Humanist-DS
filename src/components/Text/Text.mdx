@@ -10,7 +10,7 @@ import * as TextStories from "./Text.stories";
 <PageHeader title="Text">
 
 Muestra texto con los tamaños, pesos y colores del sistema, y lo corta si no cabe. Para títulos usa
-[Heading](?path=/docs/text-heading--docs).
+[Heading](?path=/docs/text-heading--docs) y para códigos, [TextMono](?path=/docs/text-textmono--docs).
 
 </PageHeader>
 
@@ -27,37 +27,24 @@ texto (márgenes, ancho), no para cambiar su tamaño, peso o color.
 
 - Úsalo para cualquier texto que no sea un título, de una palabra a varios párrafos.
 - Por defecto es un `span`. Para un párrafo, usa `as="p"`.
-- Para qué sirve cada tamaño y qué texto no se puede cortar está en
-  [Typography](?path=/docs/foundations-typography--docs).
+- **El peso lo define el componente.** Dentro de un componente no se cambia, salvo que tenga una propiedad para ello.
+- **Destaca con el peso, no con otro tamaño.** No mezcles dos tamaños en la misma línea.
+- **Subraya solo los links** (`underline`).
+- **La etiqueta de un campo** va en `size="sm"` y `weight="bold"`.
+- **`xs` es solo para metadatos,** ayudas y contadores; nunca para texto principal.
+- **Corta solo lo que se puede leer completo en otro sitio.** Ej.: el nombre de un convenio en una tabla, que se lee
+  entero al abrir el registro.
+- **No cortes datos clínicos críticos,** como alergias o dosis: van completos, en las líneas que necesiten. Un dato
+  cortado no se entiende de un vistazo, y eso rompe el principio [Avistar](?path=/docs/guides-ux-writing--docs).
+- Para qué sirve cada tamaño está en [Typography](?path=/docs/foundations-typography--docs).
 
 ## Variants
 
 ### Sizes and weights
 
-Hay cuatro tamaños. `weight` solo acepta los pesos que existen para ese `size`: con otro, TypeScript da error.
+Hay tres tamaños. `weight` solo acepta los pesos que existen para ese `size`: con otro, TypeScript da error.
 
 <Canvas of={TextStories.SizesAndWeights} />
-
-### Color
-
-Elige `foreground` por su función, como explica [Colors](?path=/docs/foundations-colors--docs). Sobre un fondo sólido usa
-`inherit`: el contenedor pone el color que corresponde a ese fondo.
-
-<Canvas of={TextStories.Foregrounds} />
-
-### Mono
-
-Solo para identificadores y códigos que alguien copia, dicta o compara. Ej.: el número de historia clínica. Las cifras
-normales, como dosis o montos, van sin `mono`.
-
-<Canvas of={TextStories.Mono} />
-
-### Overflow
-
-`maxLines` corta el texto con «…». El texto completo aparece al pasar el mouse, solo si de verdad se cortó; si pasas tu
-propio `title`, se usa el tuyo. Con `maxLines`, el texto ocupa su propia línea aunque la etiqueta sea `span`.
-
-<Canvas of={TextStories.MaxLines} />
 
 ## Do's and don'ts
 
@@ -67,7 +54,7 @@ propio `title`, se usa el tuyo. Con `maxLines`, el texto ocupa su propia línea 
     text: "Destaca una parte de la frase con el peso.",
   }}
   bad={{
-    example: <Text size="sm">La cita es <Text size="lg">mañana a las 8:30</Text></Text>,
+    example: <Text size="sm">La cita es <Text>mañana a las 8:30</Text></Text>,
     text: "No uses dos tamaños en la misma frase.",
   }}
 />
@@ -100,7 +87,7 @@ propio `title`, se usa el tuyo. Con `maxLines`, el texto ocupa su propia línea 
         <Text as="p" size="sm" maxLines={2}>
           El paciente asiste a control de medicina general. Refiere sentirse bien y no presenta síntomas nuevos.
         </Text>
-        <Text as="p" size="sm" weight="semibold" className="mt-2">Ver más</Text>
+        <Text as="p" size="sm" weight="bold" className="mt-2">Ver más</Text>
       </>
     ),
     text: "Si cortas un texto, ofrece una forma visible de leerlo completo.",
@@ -135,4 +122,4 @@ propio `title`, se usa el tuyo. Con `maxLines`, el texto ocupa su propia línea 
 
 ## Related components
 
-<RelatedComponents names="Heading" />
+<RelatedComponents names="Heading, TextMono" />

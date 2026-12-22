@@ -24,6 +24,7 @@ export const PAGES: Page[] = [
   page("Contributing", "Contributing.mdx"),
   page("Changelog", "Changelog.mdx"),
   page("Foundations/Colors", "foundations/Colors.mdx"),
+  page("Foundations/Charts", "foundations/Charts.mdx"),
   page("Foundations/Typography", "foundations/Typography.mdx"),
   page("Foundations/Spacing", "foundations/Spacing.mdx"),
   page("Foundations/Layout", "foundations/Layout.mdx"),

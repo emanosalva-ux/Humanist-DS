@@ -18,12 +18,12 @@ Lee en la rama en la que trabajas (`git branch --show-current`), nunca de memori
 
 | Tipo | Página de uso | Dónde se aplica en `theme.css` | Archivo que lo acompaña |
 |---|---|---|---|
-| Color (`background`, `foreground`, `border`, `chart`, `effect`) | `foundations/Colors.mdx`, `foundations/Accessibility.mdx` | Primitivo en 1.1–1.8 si falta el tono · valor light en 2.x **y** dark en 3.x · clase en 4.2–4.6 | `src/tokens/contrast-pairs.ts` si es `--foreground-*`, `--border-*` o `--effect-focus` (par o exento con motivo) · `src/tokens/color-usage.ts` (frase de uso) |
+| Color (`background`, `foreground`, `border`, `chart`, `effect`) | `foundations/Colors.mdx`, `foundations/Charts.mdx` (gráficos), `foundations/Accessibility.mdx` | Primitivo en 1.1–1.8 si falta el tono · valor light en 2.x **y** dark en 3.x · clase en 4.2–4.6 | `src/tokens/contrast-pairs.ts` si es `--foreground-*`, `--border-*` o `--effect-focus` (par o exento con motivo) · `src/tokens/color-usage.ts` (frase de uso) |
 | Sombra | `foundations/Shadows.mdx` | Color en 2.5 y 3.5 (`--effect-shadow-*`) · sombra en 4.7 | — |
 | Espaciado o tamaño fijo | `foundations/Spacing.mdx` | Paso en 1.9 si falta · 5.10 | — |
 | Radio | `foundations/Radius.mdx` | 5.5 | — |
 | Layout | `foundations/Layout.mdx` | 5.8 (y la sección 6 si necesita una utilidad propia) | `src/tokens/layout-usage.ts` (uso escrito como regla) |
-| Texto | `foundations/Typography.mdx` | 5.2–5.4 · Mobile en 5.9 | `src/tokens/type-usage.ts` |
+| Texto | `foundations/Typography.mdx` | 5.2–5.4 | `src/tokens/type-usage.ts` |
 | Opacidad | `foundations/Opacity.mdx` | Paso en 1.10 si falta · 5.11 | — |
 | Movimiento | `foundations/Motion.mdx` | 5.6 | — |
 | Grosor de borde, duración, breakpoint | `foundations/Border.mdx`, `Motion.mdx`, `Layout.mdx` | No se crean: son de Tailwind (sección 7, solo referencia) | — |
@@ -38,7 +38,7 @@ De la más básica a la más concreta:
 
 1. **Primitives** (`--palette-*`, `--scale-*`, `--alpha-*`): la paleta, las medidas y la opacidad. No generan clases y nunca se usan fuera de `theme.css`.
 2. **Semantic tokens** por modo (`--background-*`, `--foreground-*`, `--border-*`, `--chart-*`, `--effect-*`): los roles, con un valor para light y otro para dark, que apunta a un primitivo.
-3. **Tema de Tailwind** (`@theme`): conecta cada rol con su clase (`bg-surface`, `text-heading`, `border-default`…). Incluye valores compuestos como `--shadow-*`.
+3. **Tema de Tailwind** (`@theme`): conecta cada rol con su clase (`bg-surface`, `text-default`, `border-default`…). Incluye valores compuestos como `--shadow-*`.
 
 Los componentes solo usan la capa 3, a través de la clase. Cambiar un primitivo cambia todo lo que depende de él; cambiar un token semántico cambia solo ese rol.
 
@@ -61,31 +61,33 @@ Se repiten en `background`, `foreground` y `border`. Se elige por lo que comunic
 
 | Grupo | Para qué sirve |
 |---|---|
-| *(raíz)* | Estructura neutra de la interfaz (page, surface, default, heading…) |
-| `accent` | Color de categoría o etiquetado, sin significado de estado (badges, tags, avatares) |
-| `feedback` | Estados del sistema: `success`, `warning`, `error`, `info` |
-| `action` | Elementos interactivos: botones, links, controles |
-| `on-color` | Contenido sobre fondos de color sólidos o saturados |
+| Raíz | Estructura neutra de la interfaz (primary, secondary, surface, default…) |
+| `brand` | Color de marca: la acción principal y lo que se destaca con ella |
+| Colores: `green`, `orange`, `gray`, `red`, `purple`, `blue`, `yellow` | Categoría o etiquetado, sin significado de estado (badges, tags, avatares) |
+| Estados: `success`, `warning`, `error`, `info` | Estados del sistema |
+| Interacción: `destructive`, `link`, `disabled` | Elementos interactivos: botones, links, controles, filas |
+| `on-<fondo>` | Contenido sobre ese fondo de color: `foreground-on-green` va sobre `background-green` |
 
-Nombres de acento: `primary`, `green`, `orange`, `gray`, `red`, `purple`, `blue`, `yellow`. En gráficos solo se usan los `chart-*`; no se reutilizan los de `background` ni `feedback`.
+El nombre del grupo no va en el token: es `background-success`, no `background-estado-success`. En gráficos solo se usan los `chart-*`; no se reutilizan los de `background`, `foreground` ni `border`.
 
 ### Sufijos y prefijos
 
 | Sufijo / prefijo | Significado | Ejemplo |
 |---|---|---|
-| `-solid` | Versión fuerte del fondo | `background-accent-green-solid` |
+| *(sin sufijo)* | Versión fuerte del color, o la única si solo hay una | `background-green`, `background-destructive` |
+| `-subtle` | Versión suave. Solo si el token también tiene una fuerte | `background-green-subtle` |
+| `-strong` | Borde con más contraste. Nunca en estados de interacción | `border-strong` |
 | `-alpha` | Con transparencia, para rellenos de gráficos. Se define con `color-mix()` y un paso `alpha-N`, nunca con `opacity-*` | `chart-gray-alpha` |
-| `-hover` | Estado de interacción de un control | `background-action-base-solid-hover` |
+| `-hover`, `-pressed`, `-selected` | Estados de interacción | `background-brand-hover` |
 | `-active` | Serie seleccionada o destacada en gráficos | `chart-green-active` |
-| `on-<x>` | Contenido que va encima del fondo `<x>` | `foreground-accent-on-green` |
-| `-small` | Para componentes de 24 px o menos de alto **o** de ancho. Si ambas medidas superan 24 px, el token sin sufijo | `background-action-secondary-small` |
-| `-1`, `-2`… | Niveles jerárquicos dentro de un rol | `page-1`, `chart-primary-3` |
+| `on-<x>` | Contenido que va encima del fondo `<x>` | `foreground-on-green` |
+| `-1`, `-2`… | Niveles jerárquicos dentro de un rol | `chart-brand-3` |
 
-`background-action-secondary-hover` y `background-action-secondary-small` tienen el mismo valor a propósito: uno es para superficies amplias (filas, ítems de menú) y el otro para pequeñas (botones compactos). No los unifiques.
+`primary` y `secondary` nombran niveles, no la marca (eso es `brand`). En `background` cada uno lleva sus propios estados: lo que va sobre `background-primary` usa `background-primary-hover`, y lo que va sobre `background-secondary` o lo tiene de fondo (como los controles de 24 px o menos), `background-secondary-hover`, un paso más visible.
 
 ### Cómo se nombran
 
-- Formato: `grupo-propiedad-rol-variante`, como variable (`--background-action-base-solid-hover`) y como clase (`bg-action-base-solid-hover`). La clase usa el namespace de una sola propiedad (`bg-*`, `text-*`, `border-*`).
+- Formato: `propiedad-rol-variante`, como variable (`--background-brand-hover`) y como clase (`bg-brand-hover`). La clase usa el namespace de una sola propiedad (`bg-*`, `text-*`, `border-*`).
 - Donde Tailwind tiene un nombre equivalente, se usa el de Tailwind. Tipografía, radios y sombras: `xs · sm · base · lg`. Easing: `ease-out` (lo que aparece) y `ease-in` (lo que sale).
 - **Espaciado y tamaños fijos:** numeración de Tailwind (`p-4`, `gap-6`, `size-8`) con una lista cerrada de pasos de 2 a 96 px. Añadir un paso es una decisión de diseño.
 - **Layout:** por rol (`content-md`, `sidebar`) o por talla (`overlay-md`), nunca por componente ni por valor. Un token solo existe si tiene un uso. Una talla intermedia es una talla nueva (`overlay-xl`), no una variante `-wide`.

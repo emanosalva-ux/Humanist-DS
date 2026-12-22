@@ -32,17 +32,16 @@ export interface Pair {
 export const MIN: Record<Kind, number> = { text: 4.5, ui: 3 };
 
 /** Fondos de página y superficies sobre los que va casi todo. */
-export const BASES = ["background-page-1", "background-page-2", "background-surface", "background-raised"] as const;
+export const BASES = ["background-primary", "background-secondary", "background-surface", "background-raised"] as const;
 
 /**
- * Lo que va sobre `page-2` es solo `foreground-action-default` y
- * `foreground-action-primary-hover` (el fondo del frame del UI Shell). El resto
- * del texto se mide sobre estos tres.
+ * Lo que va sobre `secondary` es solo `foreground-default`, `foreground-brand`
+ * y `foreground-caption` (frame del UI Shell y controles pequeños). El resto del texto se mide sobre estos tres.
  */
-export const BASES_SIN_PAGE_2 = ["background-page-1", "background-surface", "background-raised"] as const;
+export const BASES_SIN_SECONDARY = ["background-primary", "background-surface", "background-raised"] as const;
 
-const ACCENTS = ["primary", "green", "orange", "gray", "red", "purple", "blue", "yellow"] as const;
-const FEEDBACK = ["success", "warning", "error", "info"] as const;
+const COLORS = ["green", "orange", "gray", "red", "purple", "blue", "yellow"] as const;
+const STATUS = ["success", "warning", "error", "info"] as const;
 
 const pairs: Pair[] = [];
 const add = (fg: string, bgs: readonly string[], kind: Kind, extra: Partial<Pair> = {}) => {
@@ -51,99 +50,90 @@ const add = (fg: string, bgs: readonly string[], kind: Kind, extra: Partial<Pair
 
 // ── Texto sobre página y superficies ──────────────────────────────────────
 for (const fg of [
-  "foreground-heading",
-  "foreground-default",
   "foreground-secondary",
   "foreground-caption",
-  "foreground-action-primary",
-  "foreground-action-link",
-  "foreground-action-destructive",
-  ...FEEDBACK.map((f) => `foreground-feedback-${f}`),
-  ...ACCENTS.map((a) => `foreground-accent-${a}`),
+  "foreground-caption-selected",
+  "foreground-link",
+  "foreground-destructive",
+  ...STATUS.map((s) => `foreground-${s}`),
+  ...COLORS.map((c) => `foreground-${c}`),
 ]) {
-  add(fg, BASES_SIN_PAGE_2, "text");
+  add(fg, BASES_SIN_SECONDARY, "text");
 }
-// Sobre page-2 (y el resto de fondos) solo van estas dos acciones.
-add("foreground-action-default", BASES, "text");
+// Estos van sobre todos los fondos, también secondary.
+add("foreground-default", BASES, "text");
+add("foreground-brand", BASES, "text");
 // El placeholder va únicamente sobre surface (campos de formulario). No está
 // exento: WCAG 1.4.3 aplica al texto de un campo activo.
 add("foreground-placeholder", ["background-surface"], "text");
 
-// ── Texto de acento sobre su fondo tintado (badges, tags) ─────────────────
-for (const a of ACCENTS) add(`foreground-accent-${a}`, [`background-accent-${a}`], "text");
+// ── Estados y colores: su texto sobre el fondo suave y sobre el fuerte ────
+for (const x of [...STATUS, ...COLORS]) {
+  add(`foreground-${x}`, [`background-${x}-subtle`], "text");
+  add(`foreground-on-${x}`, [`background-${x}`], "text");
+}
+for (const s of STATUS) add("foreground-default", [`background-${s}-subtle`], "text");
 // Los fondos translúcidos de verde y gris son tokens de chart (chart-*-alpha):
 // solo se usan como relleno de gráficos, nunca como fondo de texto.
 
-// ── Texto sobre fondos sólidos de acento y feedback ───────────────────────
-for (const a of ACCENTS) add(`foreground-accent-on-${a}`, [`background-accent-${a}-solid`], "text");
-for (const f of FEEDBACK) add(`foreground-feedback-on-${f}`, [`background-feedback-${f}-solid`], "text");
-
-// ── Feedback: texto propio y texto de cuerpo sobre su fondo tintado ───────
-for (const f of FEEDBACK) {
-  add(`foreground-feedback-${f}`, [`background-feedback-${f}`], "text");
-  add("foreground-default", [`background-feedback-${f}`], "text");
+// ── Marca e interacción ───────────────────────────────────────────────────
+add("foreground-on-brand", ["background-brand", "background-brand-hover", "background-brand-pressed"], "text");
+for (const fg of ["foreground-default", "foreground-brand"]) {
+  add(
+    fg,
+    [
+      "background-primary-hover",
+      "background-primary-pressed",
+      "background-primary-selected",
+      "background-secondary-hover",
+      "background-secondary-pressed",
+    ],
+    "text",
+  );
 }
-
-// ── Acciones ──────────────────────────────────────────────────────────────
-add("foreground-action-on-base", ["background-action-base-solid", "background-action-base-solid-hover"], "text");
+add("foreground-secondary", ["background-primary-selected"], "text");
+add("foreground-caption", ["background-secondary"], "text");
+add("foreground-caption-selected", ["background-primary-selected"], "text");
 add(
-  "foreground-action-default",
-  [
-    "background-action-secondary-hover",
-    "background-action-secondary-small",
-    "background-action-secondary-small-hover",
-    "background-action-primary-hover",
-    "background-action-primary-small-hover",
-  ],
+  "foreground-destructive",
+  ["background-destructive", "background-destructive-hover", "background-destructive-pressed"],
   "text",
 );
-add("foreground-action-primary-hover", ["background-action-primary-hover", "background-action-primary-small-hover"], "text");
-add("foreground-action-primary-hover", BASES, "text");
-add("foreground-action-destructive", ["background-action-destructive", "background-action-destructive-hover"], "text");
-
-// ── Texto sobre fondos de color ───────────────────────────────────────────
-// REGLA (confirmada): on-color-* va sobre fondos de color sólidos o saturados,
-// y no cambia entre modos. Se mide contra el fondo de marca (action-base-solid).
-// Los fondos *-solid de acento y feedback ya tienen su propio texto
-// (accent-on-*, feedback-on-*), así que no se miden con estos.
-add(
-  "foreground-on-color-default",
-  ["background-action-base-solid"],
-  "text",
-);
-add("foreground-on-color-secondary", ["background-action-base-solid"], "text");
-add("foreground-on-color-caption", ["background-action-base-solid"], "text");
 
 // ── Elementos de interfaz (3:1) ───────────────────────────────────────────
 for (const fg of [
-  "border-action-default",
-  "border-feedback-error",
-  "border-feedback-success",
-  ...ACCENTS.map((a) => `border-accent-${a}`),
+  "border-default",
+  "border-brand",
+  ...STATUS.map((s) => `border-${s}`),
+  ...COLORS.map((c) => `border-${c}`),
   "effect-focus",
 ]) {
   add(fg, BASES, "ui");
 }
 
-// ── Fallos conocidos (pendientes de decisión; ver PENDIENTES.md) ──────────
+// ── Fallos conocidos (excepciones aceptadas o pendientes) ──────────
 const known = (fg: string, bg: string, reasons: Partial<Record<Mode, string>>, over?: string) => {
   const pair = pairs.find((p) => p.fg === fg && p.bg === bg && p.over === over);
   if (!pair) throw new Error(`Par inexistente: ${fg} / ${bg}`);
   pair.known = reasons;
 };
 
+// El borde de los campos y checkbox es border-default, por debajo de 3:1.
+for (const bg of BASES) {
+  known("border-default", bg, {
+    light: "Es el borde de los campos y no llega a 3:1. Excepción aceptada.",
+    dark: "Es el borde de los campos y no llega a 3:1. Excepción aceptada.",
+  });
+}
 
 export const PAIRS: readonly Pair[] = pairs;
 
 /** Tokens de texto/borde que NO se verifican, con el motivo. */
 export const EXEMPT: Readonly<Record<string, string>> = {
-  "foreground-action-disabled": "Elemento deshabilitado: WCAG lo exceptúa.",
-  "foreground-action-on-disabled": "Elemento deshabilitado: WCAG lo exceptúa.",
-  "border-default": "Divisor/borde de tarjeta decorativo; el contenido se entiende sin él.",
-  "border-secondary": "Divisor decorativo.",
-  "border-caption": "Divisor decorativo.",
+  "foreground-disabled": "Elemento deshabilitado: WCAG lo exceptúa.",
+  "foreground-on-disabled": "Elemento deshabilitado: WCAG lo exceptúa.",
+  "border-subtle": "Divisor decorativo.",
+  "border-default-hover": "Estado hover; el control ya se identifica en reposo.",
+  "border-strong": "Divisor decorativo.",
   "border-on-color": "Borde decorativo sobre fondos de color.",
-  "border-action-secondary": "El botón se identifica por su texto, no por el borde.",
-  "border-action-secondary-hover": "Estado hover; el botón se identifica por su texto.",
-  "border-action-primary-hover": "Estado hover; el botón se identifica por su texto.",
 };

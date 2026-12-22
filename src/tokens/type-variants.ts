@@ -9,15 +9,9 @@ export interface TypeVariant {
 }
 
 const VARIANTS = {
-  lg: [{ weight: "normal" }, { weight: "semibold" }, { weight: "bold" }],
-  base: [{ weight: "normal" }, { weight: "semibold" }, { weight: "bold" }],
-  sm: [
-    { weight: "normal" },
-    { weight: "medium" },
-    { weight: "semibold" },
-    { weight: "bold" },
-  ],
-  xs: [{ weight: "medium" }, { weight: "semibold" }, { weight: "bold" }],
+  base: [{ weight: "normal" }, { weight: "bold" }],
+  sm: [{ weight: "normal" }, { weight: "bold" }],
+  xs: [{ weight: "medium" }, { weight: "bold" }],
 } as const satisfies Record<string, readonly TypeVariant[]>;
 
 export const TYPE_VARIANTS: Record<string, readonly TypeVariant[]> = VARIANTS;
@@ -28,3 +22,7 @@ export type TextWeight<S extends TextSize = TextSize> = (typeof VARIANTS)[S][num
 
 export const variantClasses = (size: string, v: TypeVariant) =>
   `text-${size} font-${v.weight}`;
+
+/** Tamaños de la fuente mono, que usa `TextMono`. Siempre en peso normal. */
+export const MONO_SIZES = ["base", "sm"] as const satisfies readonly TextSize[];
+export type MonoSize = (typeof MONO_SIZES)[number];

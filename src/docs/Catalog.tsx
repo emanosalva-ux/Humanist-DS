@@ -23,7 +23,7 @@ export function Catalog() {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Nombre o para qué sirve"
-        className="w-full rounded-sm border border-action-default bg-surface px-4 py-2 text-base text-default placeholder:text-placeholder focus:outline-none focus:ring-2 focus:ring-focus"
+        className="w-full rounded-sm border border-default bg-surface px-4 py-2 text-base text-default placeholder:text-placeholder focus:outline-none focus:ring-2 focus:ring-focus"
       />
       <p role="status" className="mt-2 text-xs text-caption">
         {results.length === 1 ? "1 componente" : `${results.length} componentes`}
@@ -61,11 +61,11 @@ function CatalogCard({ item, as: Title = "h2" }: { item: CatalogItem; as?: "h2" 
       {/* La vista previa es solo para mirar: inert la saca del orden de Tab y del lector de pantalla. */}
       <div
         inert
-        className="flex aspect-video items-center justify-center overflow-hidden rounded-md border border-default bg-page-1 p-4"
+        className="flex aspect-video items-center justify-center overflow-hidden rounded-md border border-default bg-primary p-4"
       >
         <Preview item={item} />
       </div>
-      <Title className="mt-3 text-base font-extrabold">
+      <Title className="mt-3 text-base font-bold">
         <a
           href={item.href}
           // La página vive en un iframe: se navega en la ventana de Storybook, como los enlaces del MDX.
@@ -73,7 +73,7 @@ function CatalogCard({ item, as: Title = "h2" }: { item: CatalogItem; as?: "h2" 
             e.preventDefault();
             window.top!.location.search = item.href.replace(/^\?/, "");
           }}
-          className="rounded-2xs text-action-link no-underline hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+          className="rounded-2xs text-link no-underline hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
         >
           {item.name}
         </a>
@@ -108,7 +108,7 @@ class PreviewBoundary extends Component<{ children: ReactNode }, { failed: boole
 function Empty({ title, text }: { title: string; text: string }) {
   return (
     <div className="sb-unstyled my-6 rounded-md border border-default bg-surface p-6">
-      <p className="text-base font-bold text-heading">{title}</p>
+      <p className="text-base font-bold text-default">{title}</p>
       <p className="mt-1 text-sm text-secondary">{text}</p>
     </div>
   );

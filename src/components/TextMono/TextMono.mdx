@@ -1,0 +1,60 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { RelatedComponents } from "../../docs/Catalog";
+import { DoDont } from "../../docs/DoDont";
+import { PageHeader } from "../../docs/PageFrame";
+import { Text } from "../Text/Text";
+import { TextMono } from "./TextMono";
+import * as TextMonoStories from "./TextMono.stories";
+
+<Meta of={TextMonoStories} />
+
+<PageHeader title="TextMono">
+
+Muestra identificadores y códigos en la fuente mono, donde un carácter mal leído es un error. Para el resto del texto usa
+[Text](?path=/docs/text-text--docs).
+
+</PageHeader>
+
+<Canvas of={TextMonoStories.Default} />
+
+## Props
+
+Acepta también los atributos HTML de la etiqueta elegida, `ref` y `className`. Usa `className` solo para colocar el
+texto (márgenes, ancho), no para cambiar su tamaño, peso o color.
+
+<Controls of={TextMonoStories.Default} />
+
+## Usage
+
+- Solo para identificadores y códigos que alguien copia, dicta o compara. Ej.: el número de historia clínica o el lote.
+- Las cifras normales, como dosis o montos, van en `Text`.
+- Dentro de una frase, usa el mismo `size` que el texto que lo rodea.
+
+## Variants
+
+### Sizes
+
+Hay dos tamaños, siempre en peso normal: `base` (16 px) y `sm` (14 px).
+
+<Canvas of={TextMonoStories.Sizes} />
+
+### In text
+
+<Canvas of={TextMonoStories.InText} />
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: <Text>Lote <TextMono>L1O0-8821</TextMono></Text>,
+    text: "Usa mono solo en el código, no en toda la frase.",
+  }}
+  bad={{
+    example: <Text>Dosis: <TextMono>500 mg cada 8 horas</TextMono></Text>,
+    text: "No uses mono para dosis, montos ni fechas.",
+  }}
+/>
+
+## Related components
+
+<RelatedComponents names="Text, Heading" />

@@ -27,7 +27,7 @@ export interface HeadingProps extends Omit<ComponentPropsWithRef<"h2">, "color">
 export function Heading({
   type = "h2",
   as: Tag = type,
-  foreground = "heading",
+  foreground = "default",
   maxLines,
   ref,
   className,

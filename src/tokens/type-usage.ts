@@ -10,7 +10,6 @@ export const TYPE_USAGE: Record<string, string> = {
   xs: "Captions, helpers y metadatos. Nunca para texto principal",
   sm: "Interfaz densa: texto de controles y datos en poco espacio. Ej.: tabla, label, campo",
   base: "Cuerpo por defecto",
-  lg: "Texto destacado",
   h1: "Título de pantalla",
   h2: "Título de sección",
   h3: "Título de subsección. Ej.: grupo de campos de un formulario largo",
@@ -22,6 +21,5 @@ export const TYPE_USAGE: Record<string, string> = {
  * tamaño (el peso solo cambia el énfasis).
  */
 export const TYPE_VARIANT_USAGE: Record<string, string> = {
-  "sm/semibold": "Texto dentro de un componente: acciones, celdas y estados. Ej.: botón, tabla, badge",
-  "sm/bold": "Énfasis dentro de un cuerpo de texto y etiqueta que nombra un campo",
+  "sm/bold": "Énfasis, acciones, estados y etiqueta que nombra un campo. Ej.: botón, badge",
 };

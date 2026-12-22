@@ -31,7 +31,7 @@ const meta = {
       control: "select",
       options: FOREGROUNDS,
       description: "Color del texto. `inherit` toma el del elemento que lo contiene.",
-      table: { type: { summary: FOREGROUNDS.join(" | ") }, defaultValue: { summary: "heading" } },
+      table: { type: { summary: FOREGROUNDS.join(" | ") }, defaultValue: { summary: "default" } },
     },
     maxLines: {
       control: { type: "number", min: 1 },
@@ -41,7 +41,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div className="bg-page-1 p-6">
+      <div className="bg-primary p-6">
         <Story />
       </div>
     ),

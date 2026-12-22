@@ -10,8 +10,8 @@ export function DoDont({
 }) {
   return (
     <div className="sb-unstyled my-6 grid gap-6 sm:grid-cols-2">
-      <Side label="Do" mark="✓" tone="bg-feedback-success text-feedback-success" {...good} />
-      <Side label="Don't" mark="✕" tone="bg-feedback-error text-feedback-error" {...bad} />
+      <Side label="Do" mark="✓" tone="bg-success-subtle text-success" {...good} />
+      <Side label="Don't" mark="✕" tone="bg-error-subtle text-error" {...bad} />
     </div>
   );
 }
@@ -23,7 +23,7 @@ function Side({ label, mark, tone, example, text }: { label: string; mark: strin
         <div className="w-full max-w-sidebar">{example}</div>
       </div>
       <figcaption className="mt-3">
-        <p className="flex items-center gap-2 text-base font-bold text-heading">
+        <p className="flex items-center gap-2 text-base font-bold text-default">
           <span aria-hidden className={`flex size-5 items-center justify-center rounded-xs text-xs font-bold ${tone}`}>
             {mark}
           </span>

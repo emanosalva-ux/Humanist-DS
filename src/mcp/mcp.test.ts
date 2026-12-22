@@ -67,14 +67,16 @@ describe("páginas de la documentación", () => {
         'import { X } from "y";',
         '<Meta title="A/B" />',
         "# B",
-        '<ColorCategory category="border" />',
+        '<ChartSeries />',
+        '<ColorList use="surface" />',
         "```html",
         '<html data-theme="dark">',
         "```",
         "Ver <code>bg-surface</code> en [Colors](?path=/docs/foundations-colors--docs).",
       ].join("\n"),
     );
-    expect(md).toContain('`group: "border"`');
+    expect(md).toContain('`group: "chart"`');
+    expect(md).toContain("los grupos `background`, `foreground` y `border`");
     expect(md).toContain('<html data-theme="dark">');
     expect(md).toContain("Ver `bg-surface` en [Colors](doc:foundations-colors).");
     expect(md).not.toContain("import");

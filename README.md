@@ -21,7 +21,8 @@ npm run build-storybook  # storybook-static/
 - `src/docs/` — componentes de la documentación, generados desde `theme.css`.
 - `src/stories/` — la wiki: `Welcome`, `GettingStarted`, `Catalog`, `AIAgents`, `Contributing` y `Changelog` en la raíz, y las secciones `foundations/`, `guides/` y `reference/`.
 - `src/mcp/` — servidor MCP para agentes de IA. Se compila con `npm run build:mcp` a `mcp/server.js`, que se sube al repo (un test avisa si quedó desactualizado).
-- `CHANGELOG.md` — los cambios por versión; la página Changelog lo muestra.
+- `tools/tokens/` — gestor de tokens de color, herramienta interna y local (`npm run tokens`). Ver su [README](tools/tokens/README.md).
+- `CHANGELOG.md` — los cambios por versión. La página Changelog muestra las versiones publicadas; lo que está en `Sin publicar` solo se ve en el repositorio.
 - `CONTRIBUTING.md` — enlaza a la guía Contributing.
 - `PENDIENTES.md` — registro de pendientes.
 

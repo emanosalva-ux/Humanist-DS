@@ -24,15 +24,15 @@ const meta = {
     children: { control: "text", description: "El texto." },
     size: {
       control: "select",
-      options: ["lg", "base", "sm", "xs"],
+      options: ["base", "sm", "xs"],
       description: "Tamaño del texto.",
-      table: { type: { summary: "lg | base | sm | xs" }, defaultValue: { summary: "base" } },
+      table: { type: { summary: "base | sm | xs" }, defaultValue: { summary: "base" } },
     },
     weight: {
       control: "select",
-      options: ["normal", "medium", "semibold", "bold"],
+      options: ["normal", "medium", "bold"],
       description: "Peso. Solo los que existen para cada tamaño: TypeScript rechaza los demás.",
-      table: { type: { summary: "normal | medium | semibold | bold" }, defaultValue: { summary: "normal; en xs, medium" } },
+      table: { type: { summary: "normal | medium | bold" }, defaultValue: { summary: "normal; en xs, medium" } },
     },
     foreground: {
       control: "select",
@@ -45,11 +45,6 @@ const meta = {
       description: "Líneas visibles antes de cortar con «…». Sin valor, el texto no se corta.",
       table: { type: { summary: "number" } },
     },
-    mono: {
-      control: "boolean",
-      description: "Usa la fuente mono. Solo para identificadores y códigos, y solo con peso normal.",
-      table: { type: { summary: "boolean" }, defaultValue: { summary: "false" } },
-    },
     as: {
       control: "select",
       options: ["span", "p", "div", "label", "small", "strong", "em", "li", "dt", "dd"],
@@ -59,7 +54,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div className="bg-page-1 p-6">
+      <div className="bg-primary p-6">
         <Story />
       </div>
     ),
@@ -74,7 +69,7 @@ export const Default: Story = {};
 export const Catalog: Story = {
   render: () => (
     <div className="flex flex-col gap-2">
-      <Text size="lg" weight="semibold">Texto destacado</Text>
+      <Text weight="bold">Texto destacado</Text>
       <Text>Cuerpo por defecto</Text>
       <Text size="xs" foreground="caption">Metadatos</Text>
     </div>
@@ -103,23 +98,9 @@ export const Foregrounds: Story = {
           {f}
         </Text>
       ))}
-      <div className="rounded-md bg-action-base-solid p-4 text-action-on-base">
+      <div className="rounded-md bg-brand p-4 text-on-brand">
         <Text foreground="inherit">inherit</Text>
       </div>
-    </div>
-  ),
-};
-
-/** Mono solo para identificadores y códigos. */
-export const Mono: Story = {
-  render: () => (
-    <div className="flex flex-col gap-2">
-      <Text as="p">
-        Historia clínica <Text mono foreground="inherit">HC-004518</Text>
-      </Text>
-      <Text as="p" size="xs" foreground="caption">
-        Lote <Text size="xs" mono foreground="inherit">L1O0-8821</Text>
-      </Text>
     </div>
   ),
 };
@@ -178,7 +159,7 @@ export const TestTitle: Story = {
       <Text as="p" maxLines={1} title="Propio" data-testid="propio">{LONG}</Text>
       <Text as="p" maxLines={1} data-testid="palabra">{"HC".repeat(80)}</Text>
       <Text as="p" maxLines={1} data-testid="anidado">
-        Historia <Text mono>{"0".repeat(80)}</Text>
+        Historia <Text weight="bold">{"0".repeat(80)}</Text>
       </Text>
     </div>
   ),

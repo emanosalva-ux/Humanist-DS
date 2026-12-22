@@ -5,6 +5,27 @@ import { dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 // src/tokens/parse-theme.ts
+/** Estados del sistema y colores de categoría: primera palabra del rol (`success-subtle`, `green`). */
+var STATUS$1 = [
+	"success",
+	"warning",
+	"error",
+	"info"
+];
+var COLORS$1 = [
+	"green",
+	"orange",
+	"gray",
+	"red",
+	"purple",
+	"blue",
+	"yellow"
+];
+var INTERACTION = [
+	"destructive",
+	"link",
+	"disabled"
+];
 var CATEGORIES = [
 	"background",
 	"foreground",
@@ -80,11 +101,12 @@ function groupOf(name, category) {
 	if (category === "chart") return second;
 	if (category === "effect") return second === "focus" ? "focus" : "shadow";
 	if (category === "foreground" && second === "on") return "on-color";
-	if ([
-		"accent",
-		"feedback",
-		"action"
-	].includes(second)) return second;
+	if (second === "brand") return category === "background" ? "brand" : category === "border" ? "interaction" : "base";
+	if (name === "background-disabled") return "base";
+	if (name === "border-default-hover" || name === "foreground-caption-selected") return "interaction";
+	if (INTERACTION.includes(second) || /^background-(primary|secondary)-/.test(name)) return "interaction";
+	if (STATUS$1.includes(second)) return "status";
+	if (COLORS$1.includes(second)) return "color";
 	return "base";
 }
 var NAMESPACES = {
@@ -110,7 +132,6 @@ function parseTheme(source) {
 	let dark = {};
 	let theme = {};
 	let inline = {};
-	let mobile = {};
 	for (const rule of top) {
 		const p = norm(rule.prelude);
 		if (p === ":root") {
@@ -127,12 +148,6 @@ function parseTheme(source) {
 			...inline,
 			...toRecord(parseDecls(rule.body))
 		};
-		else if (p.startsWith("@media")) {
-			for (const inner of parseRules(rule.body)) if (norm(inner.prelude) === ":root") mobile = {
-				...mobile,
-				...toRecord(parseDecls(inner.body))
-			};
-		}
 	}
 	const classesByTarget = /* @__PURE__ */ new Map();
 	for (const [name, value] of Object.entries(inline)) {
@@ -165,17 +180,11 @@ function parseTheme(source) {
 		name,
 		size: value,
 		lineHeight: theme[`--text-${name}--line-height`],
-		letterSpacing: theme[`--text-${name}--letter-spacing`],
-		weight: theme[`--text-${name}--font-weight`],
-		mobile: mobile[`--text-${name}`] || mobile[`--text-${name}--line-height`] ? {
-			size: mobile[`--text-${name}`],
-			lineHeight: mobile[`--text-${name}--line-height`]
-		} : void 0
+		weight: theme[`--text-${name}--font-weight`]
 	}));
 	const weights = pick("--font-weight-", theme).map(({ name, value }) => ({
 		name,
-		value,
-		mobile: mobile[`--font-weight-${name}`]
+		value
 	}));
 	const shadows = Object.entries(inline).filter(([n]) => n.startsWith("--shadow-") && !n.includes("*")).map(([n, value]) => ({
 		name: n.slice(9),
@@ -202,8 +211,7 @@ function parseTheme(source) {
 		fonts: pick("--font-", theme).filter((f) => !f.name.startsWith("weight-")),
 		raw: {
 			theme,
-			inline,
-			mobile
+			inline
 		}
 	};
 }
@@ -234,8 +242,7 @@ function resolveScale(value, scale) {
 * El uso se escribe como regla (cuándo aplica); los componentes, solo como
 * ejemplo. Clave: nombre del token sin los guiones iniciales.
 */
-var ACCENTS = [
-	"primary",
+var COLORS = [
 	"green",
 	"orange",
 	"gray",
@@ -244,7 +251,7 @@ var ACCENTS = [
 	"blue",
 	"yellow"
 ];
-var FEEDBACK = {
+var STATUS = {
 	success: "éxito",
 	warning: "advertencia",
 	error: "error",
@@ -259,61 +266,55 @@ var CHART_SERIES = [
 	"blue"
 ];
 var each = (keys, entry) => Object.fromEntries(keys.map(entry));
-var FEEDBACK_KEYS = Object.keys(FEEDBACK);
+var STATUS_KEYS = Object.keys(STATUS);
 var COLOR_USAGE = {
-	"background-page-1": "Lienzo de la pantalla. Es el fondo por defecto",
-	"background-page-2": "Solo el fondo del frame del UI Shell. Encima solo van text-action-default y text-action-primary-hover",
+	"background-primary": "Fondo principal: el lienzo de la pantalla. No es el color de marca, que es bg-brand",
+	"background-secondary": "Fondo secundario: el frame del UI Shell y los controles de 24 px o menos de alto o de ancho. Encima solo van text-default, text-brand y text-caption",
 	"background-surface": "Capa de contenido sobre la página. Ej.: card, panel, tabla",
-	"background-raised": "Elementos elevados sobre la página. Siempre con una sombra (shadow-sm a shadow-lg), porque tiene el mismo color que page-1. Ej.: menú, popover, modal, toast",
-	"background-disabled": "Fondo de un control deshabilitado. El texto encima es text-action-on-disabled",
+	"background-raised": "Elementos elevados sobre la página. Siempre con una sombra (shadow-sm a shadow-lg), porque tiene el mismo color que bg-primary. Ej.: menú, popover, modal, toast",
+	"background-disabled": "Fondo de un control deshabilitado. El texto encima es text-on-disabled",
 	"background-overlay": "Velo detrás de modales y drawers",
 	"background-loading": "Bloque que ocupa el lugar de un contenido que aún no llega. Sin texto encima. Ej.: skeleton, imagen en carga",
 	"background-loading-highlight": "Franja que recorre bg-loading mientras carga. Siempre junto a ella y más clara que ella",
-	...each(ACCENTS, (c) => [`background-accent-${c}`, `Fondo suave de la categoría ${c}, sin significado de estado. Ej.: badge, tag, avatar`]),
-	...each(ACCENTS, (c) => [`background-accent-${c}-solid`, `Fondo fuerte de la categoría ${c}. El texto encima es text-accent-on-${c}`]),
-	...each(FEEDBACK_KEYS, (s) => [`background-feedback-${s}`, `Fondo suave de ${FEEDBACK[s]}. Ej.: alerta, toast, banner`]),
-	...each(FEEDBACK_KEYS, (s) => [`background-feedback-${s}-solid`, `Fondo fuerte de ${FEEDBACK[s]}. El texto encima es text-feedback-on-${s}`]),
-	"background-action-base-solid": "Fondo de la acción principal (CTA). El texto encima es text-action-on-base",
-	"background-action-base-solid-hover": "Hover de la acción principal (CTA)",
-	"background-action-primary-hover": "Hover de los controles primary, que no tienen fondo en reposo",
-	"background-action-primary-small-hover": "Hover de los controles primary de 24 px o menos de alto o de ancho",
-	"background-action-secondary-hover": "Hover de superficies interactivas amplias, que no tienen fondo en reposo. Ej.: botón secondary, fila, ítem de menú",
-	"background-action-secondary-small": "Fondo en reposo de los controles secondary de 24 px o menos de alto o de ancho",
-	"background-action-secondary-small-hover": "Hover de los controles secondary de 24 px o menos de alto o de ancho",
-	"background-action-destructive": "Fondo de una acción que borra o no se puede deshacer",
-	"background-action-destructive-hover": "Hover de una acción destructiva",
-	"foreground-heading": "Títulos. El nivel más alto de la jerarquía de lectura",
-	"foreground-default": "Texto e iconos por defecto",
+	"background-brand": "Fondo de la acción principal (CTA) y de lo que lleva el color de marca. El texto encima es text-on-brand",
+	"background-brand-hover": "Hover de bg-brand",
+	"background-brand-pressed": "bg-brand mientras se presiona",
+	"background-primary-hover": "Hover de lo interactivo que va sobre bg-primary y no tiene fondo en reposo. Ej.: botón secondary, fila, ítem de menú",
+	"background-primary-pressed": "Esos mismos elementos mientras se presionan. El texto encima es text-default o text-brand",
+	"background-primary-selected": "Fila, opción o ítem seleccionado. Siempre con otra señal, como un check o texto en bold. El texto encima es text-default, text-secondary o text-caption-selected",
+	"background-secondary-hover": "Hover de lo que tiene bg-secondary o va sobre él. Ej.: control de 24 px o menos, ítem del UI Shell. El texto encima es text-default o text-brand",
+	"background-secondary-pressed": "Esos mismos elementos mientras se presionan. El texto encima es text-default o text-brand",
+	"background-destructive": "Fondo de una acción que borra o no se puede deshacer. El texto encima es text-destructive",
+	"background-destructive-hover": "Hover de una acción destructiva",
+	"background-destructive-pressed": "Acción destructiva mientras se presiona",
+	...each(STATUS_KEYS, (s) => [`background-${s}`, `Fondo fuerte de ${STATUS[s]}. El texto encima es text-on-${s}`]),
+	...each(STATUS_KEYS, (s) => [`background-${s}-subtle`, `Fondo suave de ${STATUS[s]}. Ej.: alerta, toast, banner`]),
+	...each(COLORS, (c) => [`background-${c}`, `Fondo fuerte de la categoría ${c}, sin significado de estado. El texto encima es text-on-${c}`]),
+	...each(COLORS, (c) => [`background-${c}-subtle`, `Fondo suave de la categoría ${c}, sin significado de estado. Ej.: badge, tag, avatar`]),
+	"foreground-default": "Texto e iconos por defecto, también los títulos y los controles neutros",
 	"foreground-secondary": "Texto de apoyo, un nivel por debajo de default",
-	"foreground-caption": "Captions, helpers y metadatos. El nivel más bajo de lectura",
+	"foreground-caption": "Captions, helpers y metadatos, y el texto e icono de un control en reposo. Ej.: ítem de navegación, pestaña. El nivel más bajo de lectura",
 	"foreground-placeholder": "Placeholder de un campo. Solo sobre bg-surface",
-	...each(FEEDBACK_KEYS, (s) => [`foreground-feedback-${s}`, `Texto o icono de ${FEEDBACK[s]} sobre un fondo neutro o suave`]),
-	...each(FEEDBACK_KEYS, (s) => [`foreground-feedback-on-${s}`, `Texto o icono sobre bg-feedback-${s}-solid`]),
-	...each(ACCENTS, (c) => [`foreground-accent-${c}`, `Texto o icono de la categoría ${c}`]),
-	...each(ACCENTS, (c) => [`foreground-accent-on-${c}`, `Texto o icono sobre bg-accent-${c}-solid`]),
-	"foreground-action-default": "Texto e icono de un control neutro en reposo",
-	"foreground-action-primary": "Texto e icono de un control primary",
-	"foreground-action-primary-hover": "Hover del texto e icono de un control primary",
-	"foreground-action-on-base": "Texto e icono sobre bg-action-base-solid (la acción principal)",
-	"foreground-action-disabled": "Texto e icono de un control deshabilitado sin fondo",
-	"foreground-action-on-disabled": "Texto e icono sobre bg-disabled",
-	"foreground-action-link": "Links",
-	"foreground-action-destructive": "Texto e icono de una acción destructiva",
-	"foreground-on-color-default": "Texto principal sobre un fondo de color sólido u oscuro, como bg-action-base-solid. No cambia entre modos. Nunca sobre superficies neutras ni fondos -alpha",
-	"foreground-on-color-secondary": "Texto de apoyo sobre un fondo de color sólido u oscuro. No cambia entre modos",
-	"foreground-on-color-caption": "Captions sobre un fondo de color sólido u oscuro. No cambia entre modos",
-	"border-default": "Divisores y contornos por defecto",
-	"border-secondary": "Contornos con más contraste que border-default",
-	"border-caption": "Contornos sutiles",
+	"foreground-brand": "Texto o icono con el color de marca. También el hover de un control",
+	"foreground-caption-selected": "Texto e icono de lo seleccionado que en reposo usa text-caption. Ej.: pestaña o ítem de navegación activos",
+	"foreground-link": "Links",
+	"foreground-destructive": "Texto e icono de una acción destructiva",
+	"foreground-disabled": "Texto e icono de un control deshabilitado sin fondo",
+	...each(STATUS_KEYS, (s) => [`foreground-${s}`, `Texto o icono de ${STATUS[s]} sobre un fondo neutro o sobre bg-${s}-subtle`]),
+	...each(COLORS, (c) => [`foreground-${c}`, `Texto o icono de la categoría ${c}, sin significado de estado`]),
+	"foreground-on-brand": "Texto o icono sobre bg-brand",
+	...each(COLORS, (c) => [`foreground-on-${c}`, `Texto o icono sobre bg-${c}`]),
+	...each(STATUS_KEYS, (s) => [`foreground-on-${s}`, `Texto o icono sobre bg-${s}`]),
+	"foreground-on-disabled": "Texto e icono sobre bg-disabled",
+	"border-subtle": "Contornos sutiles",
+	"border-default": "Borde por defecto: divisores, contornos y controles en reposo. Ej.: card, campo, checkbox, botón secondary",
+	"border-strong": "Contornos con más contraste que border-default",
 	"border-on-color": "Bordes sobre un fondo de color sólido u oscuro",
-	...each(ACCENTS, (c) => [`border-accent-${c}`, `Contorno de un elemento de la categoría ${c}`]),
-	"border-feedback-error": "Campo con error o alerta de error con borde",
-	"border-feedback-success": "Alerta de éxito con borde",
-	"border-action-default": "Borde de un control en reposo. Ej.: campo, checkbox",
-	"border-action-secondary": "Borde de un control secondary en reposo",
-	"border-action-secondary-hover": "Hover del borde de un control secondary",
-	"border-action-primary-hover": "Hover del borde de un control primary",
-	"chart-primary": "Serie de marca en reposo",
+	"border-default-hover": "Hover de border-default en algo interactivo. Ej.: campo, botón secondary, card con enlace",
+	"border-brand": "Contorno con el color de marca. También el hover de un control de marca",
+	...each(STATUS_KEYS, (s) => [`border-${s}`, s === "error" ? "Campo con error o alerta de error con borde" : `Alerta de ${STATUS[s]} con borde`]),
+	...each(COLORS, (c) => [`border-${c}`, `Contorno de un elemento de la categoría ${c}, sin significado de estado`]),
+	"chart-brand": "Serie de marca en reposo",
 	...each([
 		"1",
 		"2",
@@ -321,8 +322,8 @@ var COLOR_USAGE = {
 		"4",
 		"5",
 		"6"
-	], (n) => [`chart-primary-${n}`, `Paso ${n} de 6 de la escala secuencial de marca, de claro a oscuro. Para datos ordenados`]),
-	"chart-primary-active": "Serie de marca resaltada o seleccionada",
+	], (n) => [`chart-brand-${n}`, `Paso ${n} de 6 de la escala secuencial de marca, de claro a oscuro. Para datos ordenados`]),
+	"chart-brand-active": "Serie de marca resaltada o seleccionada",
 	...each(CHART_SERIES, (c) => [`chart-${c}`, `Serie ${c} en reposo`]),
 	...each(CHART_SERIES, (c) => [`chart-${c}-active`, `Serie ${c} resaltada o seleccionada`]),
 	"chart-green-alpha": "Relleno translúcido de la serie green. Ej.: área bajo una línea",
@@ -396,7 +397,6 @@ var TYPE_USAGE = {
 	xs: "Captions, helpers y metadatos. Nunca para texto principal",
 	sm: "Interfaz densa: texto de controles y datos en poco espacio. Ej.: tabla, label, campo",
 	base: "Cuerpo por defecto",
-	lg: "Texto destacado",
 	h1: "Título de pantalla",
 	h2: "Título de sección",
 	h3: "Título de subsección. Ej.: grupo de campos de un formulario largo"
@@ -406,32 +406,11 @@ var TYPE_USAGE = {
 * tamaño. Clave: `<tamaño>/<peso>`. Sin entrada, la variante hereda el uso del
 * tamaño (el peso solo cambia el énfasis).
 */
-var TYPE_VARIANT_USAGE = {
-	"sm/semibold": "Texto dentro de un componente: acciones, celdas y estados. Ej.: botón, tabla, badge",
-	"sm/bold": "Énfasis dentro de un cuerpo de texto y etiqueta que nombra un campo"
-};
+var TYPE_VARIANT_USAGE = { "sm/bold": "Énfasis, acciones, estados y etiqueta que nombra un campo. Ej.: botón, badge" };
 var TYPE_VARIANTS = {
-	lg: [
-		{ weight: "normal" },
-		{ weight: "semibold" },
-		{ weight: "bold" }
-	],
-	base: [
-		{ weight: "normal" },
-		{ weight: "semibold" },
-		{ weight: "bold" }
-	],
-	sm: [
-		{ weight: "normal" },
-		{ weight: "medium" },
-		{ weight: "semibold" },
-		{ weight: "bold" }
-	],
-	xs: [
-		{ weight: "medium" },
-		{ weight: "semibold" },
-		{ weight: "bold" }
-	]
+	base: [{ weight: "normal" }, { weight: "bold" }],
+	sm: [{ weight: "normal" }, { weight: "bold" }],
+	xs: [{ weight: "medium" }, { weight: "bold" }]
 };
 // src/mcp/catalog.ts
 /**
@@ -461,7 +440,7 @@ var GROUP_DOC = {
 	background: "foundations-colors",
 	foreground: "foundations-colors",
 	border: "foundations-colors",
-	chart: "foundations-colors",
+	chart: "foundations-charts",
 	effect: "foundations-colors",
 	text: "foundations-typography",
 	font: "foundations-typography",
@@ -591,9 +570,13 @@ function formatEntry(e) {
 	return `- ${e.classes.length ? e.classes.map((c) => `\`${c}\``).join(", ") : `\`${e.name}\` (sin clase)`}${e.value ? ` · ${e.value}` : ""}${e.usage ? ` · ${e.usage}` : ""}`;
 }
 // src/docs/repo-markdown.ts
-/** Lo que va desde el primer `## `: el título y la intro del archivo los pone la página. */
-var fromFirstSection = (source) => {
-	const text = source.replace(/\r\n/g, "\n");
+/**
+* Lo que se muestra de un archivo del repositorio: desde el primer `## ` (el título y la
+* intro los pone la página) y sin la sección `## Sin publicar` del CHANGELOG, que solo
+* interesa en el repositorio. Al publicar una versión, `/release` le pone su número y sale sola.
+*/
+var publicSections = (source) => {
+	const text = source.replace(/\r\n/g, "\n").replace(/^## Sin publicar\n[\s\S]*?(?=^## |(?![\s\S]))/m, "");
 	const start = text.search(/^## /m);
 	return start < 0 ? text : text.slice(start);
 };
@@ -634,20 +617,27 @@ function readDoc(root, page) {
 }
 /** Qué herramienta da los datos de cada tabla generada. */
 var GENERATED = {
-	ColorCategory: (p) => tokensNote(p.category ?? "background"),
+	ColorList: (p) => colorsNote(p.use),
+	ChartScale: () => tokensNote("chart"),
+	ChartSeries: () => tokensNote("chart"),
+	ChartExamples: () => "_[Dos gráficos de ejemplo: uno de barras con la escala `chart-brand-1` a `chart-brand-4` y uno de líneas con `chart-green-active` y `chart-gray-active`.]_",
 	SpacingScale: () => tokensNote("spacing"),
 	LayoutScale: () => tokensNote("layout"),
 	RadiiScale: () => tokensNote("radius"),
 	ShadowScale: () => tokensNote("shadow"),
 	EaseScale: () => tokensNote("ease"),
 	OpacityScale: () => tokensNote("opacity"),
-	TypeStyles: () => tokensNote("text"),
+	HeadingStyles: () => tokensNote("text"),
+	TextStyles: () => tokensNote("text"),
+	MonoStyles: () => tokensNote("text"),
 	FontFamilies: () => tokensNote("font"),
 	RelatedComponents: (p) => `_[Enlaces a los componentes: ${p.names ?? ""}.]_`,
 	Catalog: () => "_[Buscador de componentes generado desde sus stories.]_",
 	ContrastSummary: () => "_[Resumen de contraste generado desde `theme.css`; los pares se comprueban en los tests.]_"
 };
 var tokensNote = (group) => `_[Tabla generada desde \`theme.css\`: consúltala con \`list_tokens\` y \`group: "${group}"\`.]_`;
+/** Las secciones de Colors reúnen fondo, texto y borde; `focus` es de un solo grupo. */
+var colorsNote = (use = "") => use === "focus" ? tokensNote("effect") : "_[Tabla generada desde `theme.css`: consúltala con `list_tokens` y los grupos `background`, `foreground` y `border`.]_";
 var attrs = (raw) => Object.fromEntries([...raw.matchAll(/(\w+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
 /** `?path=/docs/foundations-colors--docs` → `doc:foundations-colors` (se lee con get_doc). */
 var docLink = (href) => href.replace(/^\?path=\/docs\/([a-z0-9-]+)--docs(#.*)?$/, "doc:$1");
@@ -662,7 +652,7 @@ function mdxToMarkdown(source, readRaw) {
 	const parts = source.replace(/\r\n/g, "\n").replace(/<RepoMarkdown\s+source=\{(\w+)\}\s*\/>/g, (_, name) => {
 		const path = raws.get(name);
 		if (!path || !readRaw) return "";
-		return `\u0001${inserts.push(fromFirstSection(readRaw(path))) - 1}\u0001`;
+		return `\u0001${inserts.push(publicSections(readRaw(path))) - 1}\u0001`;
 	}).split(/(^```[\s\S]*?^```)/m);
 	const title = source.match(/<Meta\s+title="([^"]+)"/)?.[1] ?? "";
 	return parts.map((part, i) => i % 2 === 1 ? part : convertProse(part, title)).join("").replace(/\u0001(\d+)\u0001/g, (_, n) => inserts[Number(n)]).replace(/\n{3,}/g, "\n\n").trim() + "\n";

@@ -37,9 +37,7 @@ export interface TextStyle {
   name: string;
   size: string;
   lineHeight?: string;
-  letterSpacing?: string;
   weight?: string;
-  mobile?: { size?: string; lineHeight?: string };
 }
 
 export interface ThemeModel {
@@ -52,16 +50,21 @@ export interface ThemeModel {
   spacing: Array<{ name: string; value: string }>;
   tokens: SemanticToken[];
   text: TextStyle[];
-  weights: Array<{ name: string; value: string; mobile?: string }>;
+  weights: Array<{ name: string; value: string }>;
   radii: Array<{ name: string; value: string }>;
   shadows: Array<{ name: string; value: string }>;
   ease: Array<{ name: string; value: string }>;
   opacity: Array<{ name: string; value: string }>;
   containers: Array<{ name: string; value: string }>;
   fonts: Array<{ name: string; value: string }>;
-  /** Todas las variables de @theme y del bloque Mobile, por si hacen falta. */
-  raw: { theme: Record<string, string>; inline: Record<string, string>; mobile: Record<string, string> };
+  /** Todas las variables de @theme, por si hacen falta. */
+  raw: { theme: Record<string, string>; inline: Record<string, string> };
 }
+
+/** Estados del sistema y colores de categoría: primera palabra del rol (`success-subtle`, `green`). */
+export const STATUS = ["success", "warning", "error", "info"] as const;
+export const COLORS = ["green", "orange", "gray", "red", "purple", "blue", "yellow"] as const;
+const INTERACTION = ["destructive", "link", "disabled"];
 
 const CATEGORIES: Category[] = ["background", "foreground", "border", "chart", "effect"];
 
@@ -132,11 +135,34 @@ function categoryOf(name: string): Category | undefined {
 export function groupOf(name: string, category: Category): string {
   const parts = name.split("-");
   const second = parts[1] ?? "";
-  if (category === "chart") return second; // primary, green, orange…
+  if (category === "chart") return second; // brand, green, orange…
   if (category === "effect") return second === "focus" ? "focus" : "shadow";
   if (category === "foreground" && second === "on") return "on-color";
-  if (["accent", "feedback", "action"].includes(second)) return second;
+  if (second === "brand") return category === "background" ? "brand" : category === "border" ? "interaction" : "base";
+  if (name === "background-disabled") return "base";
+  if (name === "border-default-hover" || name === "foreground-caption-selected") return "interaction";
+  if (INTERACTION.includes(second) || /^background-(primary|secondary)-/.test(name)) return "interaction";
+  if ((STATUS as readonly string[]).includes(second)) return "status";
+  if ((COLORS as readonly string[]).includes(second)) return "color";
   return "base";
+}
+
+/**
+ * Secciones de Foundations/Colors: juntan el fondo, el texto y el borde que se usan
+ * en el mismo sitio. Un test comprueba que la página las muestra todas.
+ */
+export const COLOR_USES = ["surface", "text", "border", "interaction", "focus"] as const;
+export type ColorUse = (typeof COLOR_USES)[number];
+
+/** Sección en la que se muestra un token. No tienen: las sombras (no se aplican como color), los estados y las categorías. Los de `chart` están en Foundations/Charts. */
+export function colorUseOf({ name, category, group }: Pick<SemanticToken, "name" | "category" | "group">): ColorUse | undefined {
+  if (category === "chart") return undefined;
+  if (category === "effect") return group === "focus" ? "focus" : undefined;
+  if (name === "border-brand") return "border";
+  if (group === "interaction" || name.startsWith("background-brand-") || /^(background|foreground-on)-disabled$/.test(name)) return "interaction";
+  const on = group === "on-color" ? name.replace("foreground-on-", "") : undefined;
+  if (group === "status" || group === "color" || [...STATUS, ...COLORS].some((c) => c === on)) return undefined;
+  return category === "background" ? "surface" : category === "foreground" ? "text" : "border";
 }
 
 const NAMESPACES: Record<string, (n: string) => string[]> = {
@@ -160,7 +186,6 @@ export function parseTheme(source: string): ThemeModel {
   let dark: Record<string, string> = {};
   let theme: Record<string, string> = {};
   let inline: Record<string, string> = {};
-  let mobile: Record<string, string> = {};
 
   for (const rule of top) {
     const p = norm(rule.prelude);
@@ -174,11 +199,6 @@ export function parseTheme(source: string): ThemeModel {
     else if (p === '[data-theme="dark"]') dark = toRecord(parseDecls(rule.body));
     else if (p === "@theme") theme = { ...theme, ...toRecord(parseDecls(rule.body)) };
     else if (p === "@themeinline") inline = { ...inline, ...toRecord(parseDecls(rule.body)) };
-    else if (p.startsWith("@media")) {
-      for (const inner of parseRules(rule.body)) {
-        if (norm(inner.prelude) === ":root") mobile = { ...mobile, ...toRecord(parseDecls(inner.body)) };
-      }
-    }
   }
 
   // Clases por token: @theme inline conecta `--background-color-x` con `--background-x`.
@@ -217,18 +237,12 @@ export function parseTheme(source: string): ThemeModel {
     name,
     size: value,
     lineHeight: theme[`--text-${name}--line-height`],
-    letterSpacing: theme[`--text-${name}--letter-spacing`],
     weight: theme[`--text-${name}--font-weight`],
-    mobile:
-      mobile[`--text-${name}`] || mobile[`--text-${name}--line-height`]
-        ? { size: mobile[`--text-${name}`], lineHeight: mobile[`--text-${name}--line-height`] }
-        : undefined,
   }));
 
   const weights = pick("--font-weight-", theme).map(({ name, value }) => ({
     name,
     value,
-    mobile: mobile[`--font-weight-${name}`],
   }));
 
   const shadows = Object.entries(inline)
@@ -252,7 +266,7 @@ export function parseTheme(source: string): ThemeModel {
     opacity: pick("--opacity-", theme),
     containers,
     fonts: pick("--font-", theme).filter((f) => !f.name.startsWith("weight-")),
-    raw: { theme, inline, mobile },
+    raw: { theme, inline },
   };
 }
 

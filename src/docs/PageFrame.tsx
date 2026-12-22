@@ -51,9 +51,9 @@ export function PageFooter({ related = [] }: { related?: string[] }) {
   if (!page) return null;
   const next = nextPage(page.title);
   const links = related.filter((t) => findPage(t));
-  const link = "text-action-link underline";
+  const link = "text-link underline";
   const card =
-    "flex flex-col rounded-lg border border-default bg-page-1 p-6 no-underline hover:border-action-secondary-hover";
+    "flex flex-col rounded-lg border border-default bg-primary p-6 no-underline hover:border-default-hover";
   return (
     // page-footer (docs.css): banda de borde a borde, pegada al final de la página.
     <footer className="sb-unstyled page-footer mt-16 bg-surface py-12 text-base text-default">
@@ -61,7 +61,7 @@ export function PageFooter({ related = [] }: { related?: string[] }) {
         <div className="space-y-6">
           {page.title !== "Contributing" && (
             <div>
-              <p className="text-h2 text-heading">¿Falta algo?</p>
+              <p className="text-h2 text-default">¿Falta algo?</p>
               <p className="mt-2 text-secondary">
                 Cuéntalo como explica{" "}
                 <PageLink title="Contributing" className={link}>
@@ -73,7 +73,7 @@ export function PageFooter({ related = [] }: { related?: string[] }) {
           )}
           {links.length > 0 && (
             <nav aria-label="Páginas relacionadas">
-              <p className="font-bold text-heading">Relacionadas</p>
+              <p className="font-bold text-default">Relacionadas</p>
               <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
                 {links.map((t) => (
                   <li key={t}>
@@ -89,15 +89,15 @@ export function PageFooter({ related = [] }: { related?: string[] }) {
         <div className="grid gap-4 sm:grid-cols-2 md:col-span-2">
           {next && (
             <PageLink title={next.title} className={card}>
-              <span className="font-bold text-heading">Siguiente</span>
+              <span className="font-bold text-default">Siguiente</span>
               <span className="mt-2 text-secondary">{pageName(next.title)}</span>
-              <span className="mt-6 self-end text-heading">Abrir →</span>
+              <span className="mt-6 self-end text-default">Abrir →</span>
             </PageLink>
           )}
           <a href={`${REPO_URL}/blob/main/${page.file}`} target="_blank" rel="noopener noreferrer" className={card}>
-            <span className="font-bold text-heading">GitHub</span>
+            <span className="font-bold text-default">GitHub</span>
             <span className="mt-2 text-secondary">El código de esta página</span>
-            <span className="mt-6 self-end text-heading">Ver el código ↗</span>
+            <span className="mt-6 self-end text-default">Ver el código ↗</span>
           </a>
         </div>
       </div>

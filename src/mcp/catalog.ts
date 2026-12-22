@@ -45,7 +45,7 @@ export const GROUP_DOC: Record<Group, string> = {
   background: "foundations-colors",
   foreground: "foundations-colors",
   border: "foundations-colors",
-  chart: "foundations-colors",
+  chart: "foundations-charts",
   effect: "foundations-colors",
   text: "foundations-typography",
   font: "foundations-typography",

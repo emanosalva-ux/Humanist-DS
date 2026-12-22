@@ -9,9 +9,9 @@ export function RadiiScale() {
     <div className="sb-unstyled my-4 flex flex-wrap gap-6">
       {model.radii.map((r) => (
         <figure key={r.name} className="m-0 w-[8rem]">
-          <div className="h-20 w-[8rem] border-2 border-accent-primary bg-accent-primary" style={{ borderRadius: r.value }} />
+          <div className="h-20 w-[8rem] border-2 border-brand bg-secondary" style={{ borderRadius: r.value }} />
           <figcaption className="mt-2 text-xs leading-4 text-default">
-            <div className="font-bold text-heading">rounded-{r.name}</div>
+            <div className="font-bold text-default">rounded-{r.name}</div>
             <div className="text-caption">{r.name === "full" ? "píldora o círculo" : px(r.value)}</div>
           </figcaption>
         </figure>
@@ -26,14 +26,14 @@ export function ShadowScale() {
   return (
     <div className="sb-unstyled my-4 grid gap-4 md:grid-cols-2">
       {(["light", "dark"] as const).map((mode) => (
-        <div key={mode} data-theme={mode} className="rounded-md bg-page-1 p-6">
+        <div key={mode} data-theme={mode} className="rounded-md bg-primary p-6">
           <p className="mb-4 text-xs font-bold text-secondary">{mode === "light" ? "Light" : "Dark"}</p>
           <div className="flex flex-wrap gap-6">
             {model.shadows.map((s) => (
               <figure key={s.name} className="m-0 w-[7rem]">
                 <div className="h-20 w-[7rem] rounded-md bg-raised" style={{ boxShadow: s.value }} />
                 <figcaption className="mt-3 text-xs leading-4">
-                  <div className="font-bold text-heading">shadow-{s.name}</div>
+                  <div className="font-bold text-default">shadow-{s.name}</div>
                 </figcaption>
               </figure>
             ))}
@@ -58,7 +58,7 @@ export function LayoutScale() {
     <div className="sb-unstyled">
       {groups.map((g) => (
         <section key={g.title} className="mt-6">
-          <h3 className="mb-2 text-base font-extrabold text-heading">{g.title}</h3>
+          <h3 className="mb-2 text-base font-bold text-default">{g.title}</h3>
           <Table head={["Clase", "Valor", "", "Uso"]}>
             {g.items.map((c) => {
               const fluid = c.value.endsWith("%");
@@ -73,7 +73,7 @@ export function LayoutScale() {
                   </Td>
                   <Td className="whitespace-nowrap">{fluid ? "fluido (100%)" : px(c.value)}</Td>
                   <Td className="w-[10rem]">
-                    <div className="h-3 rounded-2xs bg-accent-primary-solid" style={{ width: `${Math.min(100, (w / max) * 100)}%` }} />
+                    <div className="h-3 rounded-2xs bg-brand" style={{ width: `${Math.min(100, (w / max) * 100)}%` }} />
                   </Td>
                   <Td className="min-w-[14rem] text-xs">{LAYOUT_USAGE[c.name]}</Td>
                 </tr>
@@ -83,7 +83,7 @@ export function LayoutScale() {
         </section>
       ))}
       <section className="mt-6">
-        <h3 className="mb-2 text-base font-extrabold text-heading">Alto máximo de un overlay</h3>
+        <h3 className="mb-2 text-base font-bold text-default">Alto máximo de un overlay</h3>
         <Table head={["Clase", "Valor", "Uso"]}>
           <tr>
             <Td>
@@ -114,7 +114,7 @@ function Curve({ value }: { value: string }) {
   return (
     <svg width={s + 16} height={s + 16} role="img" aria-label={`Curva ${value}`} className="rounded-md bg-surface">
       <path d={`M${X(0)} ${Y(0)} L${X(1)} ${Y(1)}`} className="stroke-chart-gray" strokeDasharray="3 3" fill="none" />
-      <path d={`M${X(0)} ${Y(0)} C${X(x1)} ${Y(y1)} ${X(x2)} ${Y(y2)} ${X(1)} ${Y(1)}`} className="stroke-chart-primary-3" strokeWidth={2.5} fill="none" />
+      <path d={`M${X(0)} ${Y(0)} C${X(x1)} ${Y(y1)} ${X(x2)} ${Y(y2)} ${X(1)} ${Y(1)}`} className="stroke-chart-brand-3" strokeWidth={2.5} fill="none" />
     </svg>
   );
 }
@@ -126,7 +126,7 @@ export function EaseScale() {
         <figure key={e.name} className="m-0">
           <Curve value={e.value} />
           <figcaption className="mt-2 text-xs leading-4">
-            <div className="font-bold text-heading">ease-{e.name}</div>
+            <div className="font-bold text-default">ease-{e.name}</div>
             <div className="font-mono text-caption">{e.value}</div>
           </figcaption>
         </figure>
@@ -147,7 +147,7 @@ export function OpacityScale() {
           </Td>
           <Td>{model.alpha[alphaStep(o.value) ?? ""] ?? o.value}</Td>
           <Td>
-            <span className="rounded-sm bg-action-base-solid px-3 py-1 text-sm font-medium text-action-on-base" style={{ opacity: o.value }}>
+            <span className="rounded-sm bg-brand px-3 py-1 text-sm font-bold text-on-brand" style={{ opacity: o.value }}>
               Deshabilitado
             </span>
           </Td>

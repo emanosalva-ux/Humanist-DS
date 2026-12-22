@@ -3,6 +3,7 @@ import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { model, THEME_PATH } from "./load-theme.node";
+import { COLORS, COLOR_USES, STATUS, colorUseOf } from "./parse-theme";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 /** Páginas y componentes que documentan los primitivos y por eso los nombran. */
@@ -32,8 +33,8 @@ describe("parser de theme.css", () => {
   });
 
   it("lee tipografía, pesos, radios, sombras, easing y layout", () => {
-    expect(model.text.map((t) => t.name)).toEqual(["xs", "sm", "base", "lg", "h1", "h2", "h3"]);
-    expect(model.weights.map((w) => w.name)).toEqual(["normal", "medium", "semibold", "bold", "extrabold"]);
+    expect(model.text.map((t) => t.name)).toEqual(["xs", "sm", "base", "h1", "h2", "h3"]);
+    expect(model.weights.map((w) => w.name)).toEqual(["normal", "medium", "bold", "extrabold"]);
     expect(model.radii.map((r) => r.name)).toEqual(["2xs", "xs", "sm", "md", "lg", "xl", "full"]);
     expect(model.shadows.map((s) => s.name)).toEqual(["xs", "sm", "md", "md-left", "lg"]);
     expect(model.ease.map((e) => e.name)).toEqual(["out", "in"]);
@@ -43,11 +44,30 @@ describe("parser de theme.css", () => {
     ]);
   });
 
-  it("Mobile sobrescribe tamaños (no pesos), y xs/sm/base/h3 quedan iguales", () => {
-    const byName = Object.fromEntries(model.text.map((t) => [t.name, t]));
-    for (const n of ["xs", "sm", "base", "h3"]) expect(byName[n]!.mobile).toBeUndefined();
-    for (const n of ["lg", "h1", "h2"]) expect(byName[n]!.mobile?.size).toBeTruthy();
-    for (const w of model.weights) expect(w.mobile, `font-${w.name}`).toBeUndefined();
+  it("los tamaños de texto salen de la escala minor third desde 14px, en múltiplos de 4", () => {
+    const px = (rem: string) => parseFloat(rem) * 16;
+    const steps = [-1, 0, 1, 2, 3, 4].map((n) => 14 * 1.2 ** n);
+    for (const { name, size, lineHeight } of model.text) {
+      const value = px(size);
+      expect(value === 14 || value % 4 === 0, `${name}: ${value}px`).toBe(true);
+      expect(px(lineHeight!) % 4, `${name}: interlineado`).toBe(0);
+      expect(Math.min(...steps.map((s) => Math.abs(s - value))), `${name} está lejos de la escala`).toBeLessThan(1.1);
+    }
+  });
+});
+
+describe("Foundations/Colors", () => {
+  it("muestra todas las secciones de uso", () => {
+    const mdx = readFileSync(join(ROOT, "src/stories/foundations/Colors.mdx"), "utf8");
+    expect([...mdx.matchAll(/<ColorList use="(\w+)"/g)].map((m) => m[1])).toEqual([...COLOR_USES]);
+  });
+
+  it("solo los estados y las categorías quedan fuera de la página", () => {
+    const fuera = model.tokens.filter((t) => t.classes.length && t.category !== "chart" && !colorUseOf(t)).map((t) => t.name).sort();
+    const esperados = [...STATUS, ...COLORS]
+      .flatMap((n) => [`background-${n}`, `background-${n}-subtle`, `foreground-${n}`, `foreground-on-${n}`, `border-${n}`])
+      .sort();
+    expect(fuera).toEqual(esperados);
   });
 });
 

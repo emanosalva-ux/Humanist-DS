@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { Text } from "../components";
-import { TYPE_VARIANTS, variantClasses } from "../tokens/type-variants";
+import { Text, TextMono } from "../components";
+import { MONO_SIZES, TYPE_VARIANTS, variantClasses } from "../tokens/type-variants";
 import { model, px } from "./model";
 import { Code, Table, Td } from "./ui";
 
@@ -21,7 +21,7 @@ export function FontFamilies() {
     <div className="sb-unstyled my-6 grid gap-4 sm:grid-cols-2">
       {FONTS.map((f) => (
         <div key={f.name} className="rounded-md border border-default p-6">
-          <p className={`${f.name === "mono" ? "font-mono" : "font-sans"} text-h1 font-normal text-heading`}>{f.label}</p>
+          <p className={`${f.name === "mono" ? "font-mono" : "font-sans"} text-h1 font-normal text-default`}>{f.label}</p>
           <p className="mt-2 text-sm text-secondary">{f.use}</p>
           <p className="mt-4 flex flex-wrap gap-2">
             <Code>font-{f.name}</Code>
@@ -33,45 +33,50 @@ export function FontFamilies() {
   );
 }
 
-/** `24px, 22px en móvil` */
-function sizeOf(name: string) {
-  const t = model.text.find((x) => x.name === name)!;
-  const mobile = t.mobile?.size;
-  return `${px(t.size)}${mobile && px(mobile) !== px(t.size) ? `, ${px(mobile)} en móvil` : ""}`;
-}
+const sizeOf = (name: string) => px(model.text.find((x) => x.name === name)!.size);
 
 /** Un estilo: cómo se ve, su clase y su tamaño. */
 function StyleRow({ sample, classes, size }: { sample: ReactNode; classes: string; size: string }) {
   return (
     <tr>
-      <Td className="whitespace-nowrap">{sample}</Td>
-      <Td className="whitespace-nowrap">
+      <Td className="w-1/3 whitespace-nowrap">{sample}</Td>
+      <Td className="w-1/3 whitespace-nowrap">
         <Code>{classes}</Code>
       </Td>
-      <Td className="whitespace-nowrap text-secondary">{size}</Td>
+      <Td className="w-1/3 whitespace-nowrap text-secondary">{size}</Td>
     </tr>
   );
 }
 
-/** Todos los estilos en una tabla, de mayor a menor: primero los títulos y luego los textos. */
-export function TypeStyles() {
+const HEAD = ["Estilo", "Clase", "Tamaño"];
+
+/** Los títulos: una sola clase cada uno. */
+export function HeadingStyles() {
   return (
-    <Table head={["Estilo", "Clase", "Tamaño"]}>
+    <Table head={HEAD}>
       {TITLES.map((type) => (
         <StyleRow
           key={type}
           // span: es una muestra, no un título de la página.
-          sample={<span className={`text-${type} text-heading`}>{type.toUpperCase()}</span>}
+          sample={<span className={`text-${type} text-default`}>{type.toUpperCase()}</span>}
           classes={`text-${type}`}
           size={sizeOf(type)}
         />
       ))}
+    </Table>
+  );
+}
+
+/** Los textos: cada tamaño con sus pesos, de mayor a menor. */
+export function TextStyles() {
+  return (
+    <Table head={HEAD}>
       {Object.entries(TYPE_VARIANTS).flatMap(([size, variants]) =>
         variants.map((v) => (
           <StyleRow
             key={`${size}-${v.weight}`}
             sample={
-              <Text {...({ size, weight: v.weight } as object)} foreground="heading">
+              <Text {...({ size, weight: v.weight } as object)} foreground="default">
                 Text {size} {v.weight}
               </Text>
             }
@@ -80,6 +85,22 @@ export function TypeStyles() {
           />
         )),
       )}
+    </Table>
+  );
+}
+
+/** La fuente mono: sus tamaños, siempre en peso normal. */
+export function MonoStyles() {
+  return (
+    <Table head={HEAD}>
+      {MONO_SIZES.map((size) => (
+        <StyleRow
+          key={size}
+          sample={<TextMono size={size}>Mono {size}</TextMono>}
+          classes={`text-${size} font-mono`}
+          size={sizeOf(size)}
+        />
+      ))}
     </Table>
   );
 }

@@ -60,7 +60,7 @@ Equivale a importar, en este orden, Tailwind, la fuente y los tokens. Si la app 
 @import "humanist-ds/theme.css";
 ```
 
-Desde ahí funcionan clases como `bg-surface`, `text-heading` o `p-4`. Las clases de la paleta por defecto de Tailwind (`bg-red-500`…) no existen: solo las de Humanist.
+Desde ahí funcionan clases como `bg-surface`, `text-default` o `p-4`. Las clases de la paleta por defecto de Tailwind (`bg-red-500`…) no existen: solo las de Humanist.
 
 ### 3. Modo
 
@@ -92,11 +92,11 @@ Con los tokens instalados, una tarjeta con título, texto y botón se escribe so
 
 ```html
 <html data-theme="light">
-  <body class="bg-page-1">
+  <body class="bg-primary">
     <div class="w-overlay-md rounded-md border border-default bg-surface p-4 shadow-sm">
-      <h2 class="text-h2 text-heading">Título</h2>
+      <h2 class="text-h2 text-default">Título</h2>
       <p class="mt-2 text-base text-default">Texto de la tarjeta.</p>
-      <button class="mt-4 rounded-sm bg-action-base-solid px-4 py-2 text-sm font-semibold text-action-on-base">
+      <button class="mt-4 rounded-sm bg-brand px-4 py-2 text-sm font-bold text-on-brand">
         Guardar
       </button>
     </div>
@@ -106,9 +106,9 @@ Con los tokens instalados, una tarjeta con título, texto y botón se escribe so
 
 ### Qué pasa aquí
 
-- **Colores por rol, no por valor.** `bg-surface`, `text-heading` o `border-default` describen para qué sirve el color. Cambian solos entre light y dark. No hay `bg-red-500`: la paleta de Tailwind está desactivada.
+- **Colores por rol, no por valor.** `bg-surface`, `text-default` o `border-default` describen para qué sirve el color. Cambian solos entre light y dark. No hay `bg-red-500`: la paleta de Tailwind está desactivada.
 - **Espaciado de una lista cerrada.** `p-4`, `mt-2` y `px-4` salen de la escala de espaciado; un valor fuera de la lista no genera clase.
-- **Tamaño de texto con su interlineado.** `text-base` y `text-sm` ya incluyen el interlineado. El peso va aparte (`font-semibold`), salvo en los títulos (`text-h2`).
+- **Tamaño de texto con su interlineado.** `text-base` y `text-sm` ya incluyen el interlineado. El peso va aparte (`font-bold`), salvo en los títulos (`text-h2`).
 - **Radios y sombras con los nombres de Tailwind.** `rounded-md` y `shadow-sm` tienen los valores de Humanist.
 - **Anchos con nombre.** `w-overlay-md` es el ancho de un toast. Los anchos grandes viven en [Layout](?path=/docs/foundations-layout--docs).
 

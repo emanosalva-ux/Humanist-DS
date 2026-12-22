@@ -5,6 +5,6 @@
 
 @layer base {
   body {
-    @apply bg-page-1 text-default font-sans;
+    @apply bg-primary text-default font-sans;
   }
 }

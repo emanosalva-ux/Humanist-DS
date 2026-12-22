@@ -28,7 +28,7 @@ export function ContrastSummary() {
         funcionales y foco ≥ {MIN.ui}:1. Un test falla si un token nuevo de texto, borde o foco no está en la tabla ni
         exento.
       </p>
-      <h3 className="mt-6 mb-2 text-base font-extrabold text-heading">Fallos conocidos (pendientes de decisión)</h3>
+      <h3 className="mt-6 mb-2 text-base font-bold text-default">Fallos conocidos</h3>
       <Table head={["Par", "Modo", "Contraste", "Mínimo"]}>
         {known.map(({ p, m, r }) => (
           <tr key={`${label(p)}-${m}`}>
@@ -36,12 +36,12 @@ export function ContrastSummary() {
               <Code>{label(p)}</Code>
             </Td>
             <Td>{m === "light" ? "Light" : "Dark"}</Td>
-            <Td className="font-bold text-feedback-error">{r.toFixed(2)}:1</Td>
+            <Td className="font-bold text-error">{r.toFixed(2)}:1</Td>
             <Td>{MIN[p.kind]}:1</Td>
           </tr>
         ))}
       </Table>
-      <h3 className="mt-6 mb-2 text-base font-extrabold text-heading">Exentos</h3>
+      <h3 className="mt-6 mb-2 text-base font-bold text-default">Exentos</h3>
       <Table head={["Token", "Motivo"]}>
         {Object.entries(EXEMPT).map(([n, why]) => (
           <tr key={n}>

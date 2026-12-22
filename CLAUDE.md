@@ -27,7 +27,7 @@ Términos clave en inglés y explicaciones en español, para que los nombres de 
 | Va en inglés | Va en español |
 |---|---|
 | Títulos de página y de sección que nombran un concepto: `Colors`, `Spacing`, `Getting started` | Las explicaciones, las reglas y los ejemplos en prosa |
-| Nombres de tokens, clases y variables: `background`, `text-heading` | Títulos de sección que describen una acción: «Reglas de uso», «Cuándo usar cada tamaño» |
+| Nombres de tokens, clases y variables: `background`, `text-default` | Títulos de sección que describen una acción: «Reglas de uso», «Cuándo usar cada tamaño» |
 | Términos de diseño que el equipo usa tal cual: `token`, `primitive`, `semantic`, `layout`, `overlay` | Los textos de interfaz de la aplicación (ver `guides/UXWriting.mdx`) |
 
 - **Nombres de código:** en formato de código y tal como están en `theme.css`. Si difieren en otro sitio, gana el del código.

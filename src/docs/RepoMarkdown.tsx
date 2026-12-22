@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import { Markdown } from "@storybook/addon-docs/blocks";
-import { fromFirstSection } from "./repo-markdown";
+import { publicSections } from "./repo-markdown";
 
 /**
  * Muestra un archivo Markdown del repositorio (p. ej. CHANGELOG.md) dentro de
@@ -17,7 +17,7 @@ export function RepoMarkdown({ source }: { source: string }) {
         },
       }}
     >
-      {fromFirstSection(source)}
+      {publicSections(source)}
     </Markdown>
   );
 }

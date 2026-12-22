@@ -9,7 +9,7 @@ cambio en el mensaje del commit: el historial queda en git.
 
 ## Componentes
 
-- [ ] **Chart:** implementar los patrones de las series `chart-primary-1…6`.
+- [ ] **Chart:** implementar los patrones de las series `chart-brand-1…6`.
 - [ ] **Skeleton:** construir `Skeleton`, `SkeletonText`, `SkeletonGroup` y
       `useSkeleton` según Guides/Skeleton loading (especificación y tests).
 - [ ] **Tooltip, antes de tablas y cards:** construirlo y usarlo en `Text` y
@@ -41,6 +41,18 @@ cambio en el mensaje del commit: el historial queda en git.
 - [ ] **Comprobar clases:** valorar una herramienta que revise un `className`
       y avise de clases que no existen en el sistema (`bg-red-500`, `p-7`),
       como el ESLint del sistema de WordPress.
+
+## Foundations
+
+- [ ] **Colores de `chart`:** revisar las series y sus nombres con los criterios
+      de los demás colores (hoy solo cambió `chart-primary` a `chart-brand`).
+      Encontrado al escribir Foundations/Charts:
+      - En light, los colores normales de serie no llegan a 3:1 sobre la página
+        (de 1,43:1 en green a 2,24:1 en gray).
+      - Con daltonismo, red y green se confunden, y red y orange se parecen.
+      - En dark, `chart-brand-5` y `-6` casi no se ven (2,07:1 y 1,62:1).
+      - No hay serie yellow, y solo green y gray tienen `-alpha`.
+- [ ] **Páginas de Foundations:** revisarlas todas, una por una.
 
 ## Arquitectura de la documentación
 

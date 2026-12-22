@@ -1,6 +1,5 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { SpacingScale } from "../../docs/Spacing";
-import { Callout } from "../../docs/ui";
 import { PageFooter, PageHeader } from "../../docs/PageFrame";
 
 <Meta title="Foundations/Spacing" />
@@ -10,18 +9,6 @@ import { PageFooter, PageHeader } from "../../docs/PageFrame";
 La lista cerrada de espaciados y tamaños fijos, de 2 a 96 px, con la numeración de Tailwind.
 
 </PageHeader>
-
-<Callout title="Una lista cerrada, con la numeración de Tailwind">
-  <p>
-    Las clases son las de Tailwind (<code>p-4</code>, <code>gap-2</code>, <code>w-10</code>, <code>size-5</code>) y la
-    clase es <strong>px ÷ 4</strong>: 16 px = <code>p-4</code>, 32 px = <code>p-8</code>, 2 px = <code>p-0.5</code>.
-    Pero solo existen los pasos de la tabla, de 2 px a 96 px.
-  </p>
-  <p>
-    Las clases fuera de la lista (<code>p-7</code>, <code>p-1.5</code>, <code>w-100</code>) <strong>no se generan</strong>:
-    la cuadrícula se cierra en el sistema y no en la disciplina de quien escribe la clase. Un test lo comprueba.
-  </p>
-</Callout>
 
 ## Dónde se usa
 
@@ -47,6 +34,9 @@ cuadrícula y no se puede auditar. Úsalo solo si de verdad no hay un paso que s
 | `AvatarGroup` · slot `avatars` | −12 px (`-space-x-3`) | Superposición de los avatares |
 
 ## Pasos
+
+La clase es el valor en px dividido entre 4: 16 px es `p-4`. Si una clase no está en la tabla, como `p-7`, no existe y no
+hace nada.
 
 <SpacingScale />
 

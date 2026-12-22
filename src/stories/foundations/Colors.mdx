@@ -1,5 +1,5 @@
 import { Meta } from "@storybook/addon-docs/blocks";
-import { ColorCategory } from "../../docs/Colors";
+import { ColorList } from "../../docs/Colors";
 import { PageFooter, PageHeader } from "../../docs/PageFrame";
 
 <Meta title="Foundations/Colors" />
@@ -11,33 +11,45 @@ urgente de lo informativo y sepa dónde actuar, sin cansar la vista en jornadas 
 
 </PageHeader>
 
-Por eso cada clase se elige por
-lo que comunica y no por su tono, y nunca es la única señal (ver [Accessibility](?path=/docs/foundations-accessibility--docs)).
+## Cómo se lee una clase
 
-## Background
+`{propiedad}-{rol}-{variante}`
 
-<ColorCategory category="background" />
+| Parte | Qué dice | Ejemplos |
+|---|---|---|
+| **Propiedad** | Dónde se aplica: fondo, texto e iconos, o borde | `bg`, `text`, `border` |
+| **Rol** | Qué comunica | `brand`, `surface`, `success` |
+| **Variante** (opcional) | La intensidad o el estado | `subtle`, `hover`, `pressed` |
 
-## Foreground
+## Surfaces
 
-<ColorCategory category="foreground" />
+<ColorList use="surface" />
 
-## Border
+---
 
-<ColorCategory category="border" />
+## Text
 
-## Chart
+<ColorList use="text" />
 
-En gráficos solo se usan estas clases; no se reutilizan las de `bg-*` ni `feedback`. Son iguales en ambos modos salvo
-la escala `primary`.
+---
 
-<ColorCategory category="chart" />
+## Borders
 
-## Effect
+<ColorList use="border" />
 
-Solo el anillo de foco es un color que se aplica. El color de las sombras va dentro de `shadow-*` (ver
+---
+
+## Interaction
+
+<ColorList use="interaction" />
+
+---
+
+## Focus
+
+El único color de `effect` que se aplica directamente. El color de las sombras va dentro de `shadow-*` (ver
 [Shadows](?path=/docs/foundations-shadows--docs)).
 
-<ColorCategory category="effect" groups={["focus"]} />
+<ColorList use="focus" />
 
-<PageFooter related={["Foundations/Accessibility", "Foundations/Border", "Foundations/Opacity"]} />
+<PageFooter related={["Foundations/Charts", "Foundations/Accessibility", "Foundations/Border", "Foundations/Opacity"]} />

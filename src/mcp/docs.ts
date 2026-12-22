@@ -5,7 +5,7 @@
  */
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { fromFirstSection } from "../docs/repo-markdown";
+import { publicSections } from "../docs/repo-markdown";
 import { storyId } from "../docs/storybook-id";
 
 export interface DocPage {
@@ -40,14 +40,19 @@ export function readDoc(root: string, page: DocPage): string {
 
 /** Qué herramienta da los datos de cada tabla generada. */
 const GENERATED: Record<string, (props: Record<string, string>) => string> = {
-  ColorCategory: (p) => tokensNote(p.category ?? "background"),
+  ColorList: (p) => colorsNote(p.use),
+  ChartScale: () => tokensNote("chart"),
+  ChartSeries: () => tokensNote("chart"),
+  ChartExamples: () => "_[Dos gráficos de ejemplo: uno de barras con la escala `chart-brand-1` a `chart-brand-4` y uno de líneas con `chart-green-active` y `chart-gray-active`.]_",
   SpacingScale: () => tokensNote("spacing"),
   LayoutScale: () => tokensNote("layout"),
   RadiiScale: () => tokensNote("radius"),
   ShadowScale: () => tokensNote("shadow"),
   EaseScale: () => tokensNote("ease"),
   OpacityScale: () => tokensNote("opacity"),
-  TypeStyles: () => tokensNote("text"),
+  HeadingStyles: () => tokensNote("text"),
+  TextStyles: () => tokensNote("text"),
+  MonoStyles: () => tokensNote("text"),
   FontFamilies: () => tokensNote("font"),
   RelatedComponents: (p) => `_[Enlaces a los componentes: ${p.names ?? ""}.]_`,
   Catalog: () => "_[Buscador de componentes generado desde sus stories.]_",
@@ -56,6 +61,12 @@ const GENERATED: Record<string, (props: Record<string, string>) => string> = {
 
 const tokensNote = (group: string) =>
   `_[Tabla generada desde \`theme.css\`: consúltala con \`list_tokens\` y \`group: "${group}"\`.]_`;
+
+/** Las secciones de Colors reúnen fondo, texto y borde; `focus` es de un solo grupo. */
+const colorsNote = (use = "") =>
+  use === "focus"
+    ? tokensNote("effect")
+    : '_[Tabla generada desde `theme.css`: consúltala con `list_tokens` y los grupos `background`, `foreground` y `border`.]_';
 
 const attrs = (raw: string): Record<string, string> =>
   Object.fromEntries([...raw.matchAll(/(\w+)="([^"]*)"/g)].map((m) => [m[1]!, m[2]!]));
@@ -76,7 +87,7 @@ export function mdxToMarkdown(source: string, readRaw?: (path: string) => string
     .replace(/<RepoMarkdown\s+source=\{(\w+)\}\s*\/>/g, (_, name: string) => {
       const path = raws.get(name);
       if (!path || !readRaw) return "";
-      return `\u0001${inserts.push(fromFirstSection(readRaw(path))) - 1}\u0001`;
+      return `\u0001${inserts.push(publicSections(readRaw(path))) - 1}\u0001`;
     });
   // Los bloques de código se dejan tal cual: pueden llevar HTML de ejemplo.
   const parts = text.split(/(^```[\s\S]*?^```)/m);

@@ -6,85 +6,78 @@
  * ejemplo. Clave: nombre del token sin los guiones iniciales.
  */
 
-const ACCENTS = ["primary", "green", "orange", "gray", "red", "purple", "blue", "yellow"] as const;
-const FEEDBACK = { success: "éxito", warning: "advertencia", error: "error", info: "información" } as const;
+const COLORS = ["green", "orange", "gray", "red", "purple", "blue", "yellow"] as const;
+const STATUS = { success: "éxito", warning: "advertencia", error: "error", info: "información" } as const;
 const CHART_SERIES = ["green", "orange", "red", "gray", "purple", "blue"] as const;
 
 const each = <K extends string>(keys: readonly K[], entry: (k: K) => [string, string]) =>
   Object.fromEntries(keys.map(entry));
-const FEEDBACK_KEYS = Object.keys(FEEDBACK) as (keyof typeof FEEDBACK)[];
+const STATUS_KEYS = Object.keys(STATUS) as (keyof typeof STATUS)[];
 
 export const COLOR_USAGE: Record<string, string> = {
   // · Background: página y superficies
-  "background-page-1": "Lienzo de la pantalla. Es el fondo por defecto",
-  "background-page-2": "Solo el fondo del frame del UI Shell. Encima solo van text-action-default y text-action-primary-hover",
+  "background-primary": "Fondo principal: el lienzo de la pantalla. No es el color de marca, que es bg-brand",
+  "background-secondary": "Fondo secundario: el frame del UI Shell y los controles de 24 px o menos de alto o de ancho. Encima solo van text-default, text-brand y text-caption",
   "background-surface": "Capa de contenido sobre la página. Ej.: card, panel, tabla",
   "background-raised":
-    "Elementos elevados sobre la página. Siempre con una sombra (shadow-sm a shadow-lg), porque tiene el mismo color que page-1. Ej.: menú, popover, modal, toast",
-  "background-disabled": "Fondo de un control deshabilitado. El texto encima es text-action-on-disabled",
+    "Elementos elevados sobre la página. Siempre con una sombra (shadow-sm a shadow-lg), porque tiene el mismo color que bg-primary. Ej.: menú, popover, modal, toast",
+  "background-disabled": "Fondo de un control deshabilitado. El texto encima es text-on-disabled",
   "background-overlay": "Velo detrás de modales y drawers",
   "background-loading": "Bloque que ocupa el lugar de un contenido que aún no llega. Sin texto encima. Ej.: skeleton, imagen en carga",
   "background-loading-highlight": "Franja que recorre bg-loading mientras carga. Siempre junto a ella y más clara que ella",
 
-  // · Background: acentos, feedback y acciones
-  ...each(ACCENTS, (c) => [`background-accent-${c}`, `Fondo suave de la categoría ${c}, sin significado de estado. Ej.: badge, tag, avatar`]),
-  ...each(ACCENTS, (c) => [`background-accent-${c}-solid`, `Fondo fuerte de la categoría ${c}. El texto encima es text-accent-on-${c}`]),
-  ...each(FEEDBACK_KEYS, (s) => [`background-feedback-${s}`, `Fondo suave de ${FEEDBACK[s]}. Ej.: alerta, toast, banner`]),
-  ...each(FEEDBACK_KEYS, (s) => [`background-feedback-${s}-solid`, `Fondo fuerte de ${FEEDBACK[s]}. El texto encima es text-feedback-on-${s}`]),
-  "background-action-base-solid": "Fondo de la acción principal (CTA). El texto encima es text-action-on-base",
-  "background-action-base-solid-hover": "Hover de la acción principal (CTA)",
-  "background-action-primary-hover": "Hover de los controles primary, que no tienen fondo en reposo",
-  "background-action-primary-small-hover": "Hover de los controles primary de 24 px o menos de alto o de ancho",
-  "background-action-secondary-hover":
-    "Hover de superficies interactivas amplias, que no tienen fondo en reposo. Ej.: botón secondary, fila, ítem de menú",
-  "background-action-secondary-small": "Fondo en reposo de los controles secondary de 24 px o menos de alto o de ancho",
-  "background-action-secondary-small-hover": "Hover de los controles secondary de 24 px o menos de alto o de ancho",
-  "background-action-destructive": "Fondo de una acción que borra o no se puede deshacer",
-  "background-action-destructive-hover": "Hover de una acción destructiva",
+  // · Background: marca, interacción, estados y colores
+  "background-brand": "Fondo de la acción principal (CTA) y de lo que lleva el color de marca. El texto encima es text-on-brand",
+  "background-brand-hover": "Hover de bg-brand",
+  "background-brand-pressed": "bg-brand mientras se presiona",
+  "background-primary-hover": "Hover de lo interactivo que va sobre bg-primary y no tiene fondo en reposo. Ej.: botón secondary, fila, ítem de menú",
+  "background-primary-pressed": "Esos mismos elementos mientras se presionan. El texto encima es text-default o text-brand",
+  "background-primary-selected":
+    "Fila, opción o ítem seleccionado. Siempre con otra señal, como un check o texto en bold. El texto encima es text-default, text-secondary o text-caption-selected",
+  "background-secondary-hover": "Hover de lo que tiene bg-secondary o va sobre él. Ej.: control de 24 px o menos, ítem del UI Shell. El texto encima es text-default o text-brand",
+  "background-secondary-pressed": "Esos mismos elementos mientras se presionan. El texto encima es text-default o text-brand",
+  "background-destructive": "Fondo de una acción que borra o no se puede deshacer. El texto encima es text-destructive",
+  "background-destructive-hover": "Hover de una acción destructiva",
+  "background-destructive-pressed": "Acción destructiva mientras se presiona",
+  ...each(STATUS_KEYS, (s) => [`background-${s}`, `Fondo fuerte de ${STATUS[s]}. El texto encima es text-on-${s}`]),
+  ...each(STATUS_KEYS, (s) => [`background-${s}-subtle`, `Fondo suave de ${STATUS[s]}. Ej.: alerta, toast, banner`]),
+  ...each(COLORS, (c) => [`background-${c}`, `Fondo fuerte de la categoría ${c}, sin significado de estado. El texto encima es text-on-${c}`]),
+  ...each(COLORS, (c) => [`background-${c}-subtle`, `Fondo suave de la categoría ${c}, sin significado de estado. Ej.: badge, tag, avatar`]),
 
   // · Foreground (texto e iconos)
-  "foreground-heading": "Títulos. El nivel más alto de la jerarquía de lectura",
-  "foreground-default": "Texto e iconos por defecto",
+  "foreground-default": "Texto e iconos por defecto, también los títulos y los controles neutros",
   "foreground-secondary": "Texto de apoyo, un nivel por debajo de default",
-  "foreground-caption": "Captions, helpers y metadatos. El nivel más bajo de lectura",
+  "foreground-caption": "Captions, helpers y metadatos, y el texto e icono de un control en reposo. Ej.: ítem de navegación, pestaña. El nivel más bajo de lectura",
   "foreground-placeholder": "Placeholder de un campo. Solo sobre bg-surface",
-  ...each(FEEDBACK_KEYS, (s) => [`foreground-feedback-${s}`, `Texto o icono de ${FEEDBACK[s]} sobre un fondo neutro o suave`]),
-  ...each(FEEDBACK_KEYS, (s) => [`foreground-feedback-on-${s}`, `Texto o icono sobre bg-feedback-${s}-solid`]),
-  ...each(ACCENTS, (c) => [`foreground-accent-${c}`, `Texto o icono de la categoría ${c}`]),
-  ...each(ACCENTS, (c) => [`foreground-accent-on-${c}`, `Texto o icono sobre bg-accent-${c}-solid`]),
-  "foreground-action-default": "Texto e icono de un control neutro en reposo",
-  "foreground-action-primary": "Texto e icono de un control primary",
-  "foreground-action-primary-hover": "Hover del texto e icono de un control primary",
-  "foreground-action-on-base": "Texto e icono sobre bg-action-base-solid (la acción principal)",
-  "foreground-action-disabled": "Texto e icono de un control deshabilitado sin fondo",
-  "foreground-action-on-disabled": "Texto e icono sobre bg-disabled",
-  "foreground-action-link": "Links",
-  "foreground-action-destructive": "Texto e icono de una acción destructiva",
-  "foreground-on-color-default":
-    "Texto principal sobre un fondo de color sólido u oscuro, como bg-action-base-solid. No cambia entre modos. Nunca sobre superficies neutras ni fondos -alpha",
-  "foreground-on-color-secondary": "Texto de apoyo sobre un fondo de color sólido u oscuro. No cambia entre modos",
-  "foreground-on-color-caption": "Captions sobre un fondo de color sólido u oscuro. No cambia entre modos",
+  "foreground-brand": "Texto o icono con el color de marca. También el hover de un control",
+  "foreground-caption-selected": "Texto e icono de lo seleccionado que en reposo usa text-caption. Ej.: pestaña o ítem de navegación activos",
+  "foreground-link": "Links",
+  "foreground-destructive": "Texto e icono de una acción destructiva",
+  "foreground-disabled": "Texto e icono de un control deshabilitado sin fondo",
+  ...each(STATUS_KEYS, (s) => [`foreground-${s}`, `Texto o icono de ${STATUS[s]} sobre un fondo neutro o sobre bg-${s}-subtle`]),
+  ...each(COLORS, (c) => [`foreground-${c}`, `Texto o icono de la categoría ${c}, sin significado de estado`]),
+  "foreground-on-brand": "Texto o icono sobre bg-brand",
+  ...each(COLORS, (c) => [`foreground-on-${c}`, `Texto o icono sobre bg-${c}`]),
+  ...each(STATUS_KEYS, (s) => [`foreground-on-${s}`, `Texto o icono sobre bg-${s}`]),
+  "foreground-on-disabled": "Texto e icono sobre bg-disabled",
 
   // · Border
-  "border-default": "Divisores y contornos por defecto",
-  "border-secondary": "Contornos con más contraste que border-default",
-  "border-caption": "Contornos sutiles",
+  "border-subtle": "Contornos sutiles",
+  "border-default": "Borde por defecto: divisores, contornos y controles en reposo. Ej.: card, campo, checkbox, botón secondary",
+  "border-strong": "Contornos con más contraste que border-default",
   "border-on-color": "Bordes sobre un fondo de color sólido u oscuro",
-  ...each(ACCENTS, (c) => [`border-accent-${c}`, `Contorno de un elemento de la categoría ${c}`]),
-  "border-feedback-error": "Campo con error o alerta de error con borde",
-  "border-feedback-success": "Alerta de éxito con borde",
-  "border-action-default": "Borde de un control en reposo. Ej.: campo, checkbox",
-  "border-action-secondary": "Borde de un control secondary en reposo",
-  "border-action-secondary-hover": "Hover del borde de un control secondary",
-  "border-action-primary-hover": "Hover del borde de un control primary",
+  "border-default-hover": "Hover de border-default en algo interactivo. Ej.: campo, botón secondary, card con enlace",
+  "border-brand": "Contorno con el color de marca. También el hover de un control de marca",
+  ...each(STATUS_KEYS, (s) => [`border-${s}`, s === "error" ? "Campo con error o alerta de error con borde" : `Alerta de ${STATUS[s]} con borde`]),
+  ...each(COLORS, (c) => [`border-${c}`, `Contorno de un elemento de la categoría ${c}, sin significado de estado`]),
 
   // · Chart
-  "chart-primary": "Serie de marca en reposo",
+  "chart-brand": "Serie de marca en reposo",
   ...each(["1", "2", "3", "4", "5", "6"], (n) => [
-    `chart-primary-${n}`,
+    `chart-brand-${n}`,
     `Paso ${n} de 6 de la escala secuencial de marca, de claro a oscuro. Para datos ordenados`,
   ]),
-  "chart-primary-active": "Serie de marca resaltada o seleccionada",
+  "chart-brand-active": "Serie de marca resaltada o seleccionada",
   ...each(CHART_SERIES, (c) => [`chart-${c}`, `Serie ${c} en reposo`]),
   ...each(CHART_SERIES, (c) => [`chart-${c}-active`, `Serie ${c} resaltada o seleccionada`]),
   "chart-green-alpha": "Relleno translúcido de la serie green. Ej.: área bajo una línea",

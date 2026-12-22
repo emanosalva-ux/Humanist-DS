@@ -33,13 +33,13 @@ function themeFor(mode: Mode) {
   const c = (token: string) => resolveColor(`var(--${token})`, mode, model).hex;
   return {
     base: mode,
-    colorPrimary: c("foreground-accent-primary"),
-    colorSecondary: c("background-action-base-solid"),
+    colorPrimary: c("foreground-brand"),
+    colorSecondary: c("background-brand"),
 
-    appBg: c("background-page-1"),
-    appContentBg: c("background-page-1"),
-    appHoverBg: c("background-action-secondary-hover"),
-    appPreviewBg: c("background-page-1"),
+    appBg: c("background-primary"),
+    appContentBg: c("background-primary"),
+    appHoverBg: c("background-primary-hover"),
+    appPreviewBg: c("background-primary"),
     appBorderColor: c("border-default"),
     appBorderRadius: px("--radius-sm"),
 
@@ -47,20 +47,20 @@ function themeFor(mode: Mode) {
     fontCode: font("--font-mono"),
 
     textColor: c("foreground-default"),
-    textInverseColor: c("foreground-on-color-default"),
+    textInverseColor: c("foreground-on-brand"),
     textMutedColor: c("foreground-caption"),
 
     barTextColor: c("foreground-secondary"),
-    barHoverColor: c("foreground-action-primary-hover"),
-    barSelectedColor: c("foreground-accent-primary"),
-    barBg: c("background-page-1"),
+    barHoverColor: c("foreground-brand"),
+    barSelectedColor: c("foreground-brand"),
+    barBg: c("background-primary"),
 
     buttonBg: c("background-raised"),
-    buttonBorder: c("border-action-secondary"),
+    buttonBorder: c("border-default"),
     booleanBg: c("background-surface"),
     booleanSelectedBg: c("background-raised"),
     inputBg: c("background-raised"),
-    inputBorder: c("border-action-secondary"),
+    inputBorder: c("border-default"),
     inputTextColor: c("foreground-default"),
     inputBorderRadius: px("--radius-sm"),
 
@@ -85,11 +85,11 @@ export const managerThemes = { light: themeFor("light"), dark: themeFor("dark") 
 function sidebarFor(mode: Mode) {
   const c = (token: string) => resolveColor(`var(--${token})`, mode, model).hex;
   return {
-    text: c("foreground-action-primary"),
-    hoverBg: c("background-action-secondary-hover"),
-    selectedText: c("foreground-action-default"),
-    menuHoverBg: c("background-action-secondary-hover"),
-    menuHoverText: c("foreground-action-default"),
+    text: c("foreground-caption"),
+    hoverBg: c("background-primary-hover"),
+    selectedText: c("foreground-default"),
+    menuHoverBg: c("background-primary-hover"),
+    menuHoverText: c("foreground-default"),
     focus: c("effect-focus"),
   };
 }
@@ -99,7 +99,7 @@ const vars = (mode: Mode) =>
     .map(([k, v]) => `--humanist-sidebar-${k}: ${v};`)
     .join(" ");
 
-/** CSS del sidebar: colores por modo, radio de control, peso del seleccionado (semibold) y sin iconos. */
+/** CSS del sidebar: colores por modo, radio de control, peso del seleccionado (bold) e iconos solo dentro de los componentes. */
 // Los grupos (Foundations, Guides…) se ven igual que sus hijos: mismo texto, hover y botón «…».
 // [data-sticky-item-id] es la copia del grupo que Storybook deja fija arriba al hacer scroll.
 const row = (sel = "") =>
@@ -134,7 +134,7 @@ export const sidebarCss = `
   ${fill(":hover")}, ${fill("[data-focus-visible]")} { background: var(--humanist-sidebar-hoverBg) !important; }
   ${row("[data-selected=\"true\"]")} {
     color: var(--humanist-sidebar-selectedText) !important;
-    font-weight: ${model.raw.theme["--font-weight-semibold"] ?? "600"} !important;
+    font-weight: ${model.raw.theme["--font-weight-bold"] ?? "700"} !important;
   }
   /* Más aire entre el buscador y la primera página: 16 px de Storybook + spacing-4 = 32 px (spacing-8). */
   #storybook-explorer-tree { margin-top: ${px("--spacing-4")}px !important; }
@@ -147,8 +147,9 @@ export const sidebarCss = `
   [data-indent-line] { display: none !important; }
   /* Los grupos y las páginas de la raíz llevan el texto un paso más grande que las páginas de un grupo (text-base). */
   .sidebar-subheading, .sidebar-subheading span, [data-sticky-item-id], [data-sticky-item-id] span, .sidebar-item[aria-level="1"], .sidebar-item[aria-level="1"] span { font-size: ${px("--text-base")}px !important; }
-  /* Storybook pinta de blanco los svg del ítem seleccionado: los iconos siguen el color del texto. */
-  ${row(" svg")} { color: inherit !important; }
+  /* Las flechas siguen el color del texto. El icono de tipo (svg[type]) conserva el suyo, salvo en el ítem
+     seleccionado: Storybook lo pinta de blanco y no se vería. */
+  ${row(" svg:not([type])")}, ${row("[data-selected=\"true\"] svg")} { color: inherit !important; }
   /* Botón «…» (menú de acciones): sin fondo en reposo, ni siquiera en el ítem seleccionado. */
   ${menu()} {
     width: ${px("--spacing-6")}px !important;
@@ -164,9 +165,9 @@ export const sidebarCss = `
     color: var(--humanist-sidebar-menuHoverText) !important;
   }
   ${menu(":focus-visible")} { outline: 2px solid var(--humanist-sidebar-focus) !important; }
-  /* Sin iconos de página, componente o story. La flecha de carpetas y componentes se ve siempre: Storybook
+  /* El icono de tipo (docs o story) solo se ve dentro de un componente, que es el tercer nivel. La flecha de carpetas y componentes se ve siempre: Storybook
      solo muestra la de los componentes al pasar el mouse, en lugar del icono. */
   ${row(" .hover-only")} { display: contents !important; }
   ${row(" .static-only")} { display: none !important; }
-  .sidebar-item svg[type] { display: none !important; }
+  .sidebar-item:is([aria-level="1"], [aria-level="2"]) svg[type] { display: none !important; }
 `;

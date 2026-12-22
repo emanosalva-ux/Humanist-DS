@@ -1,0 +1,66 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ChartExamples, ChartScale, ChartSeries } from "../../docs/Charts";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+
+<Meta title="Foundations/Charts" />
+
+<PageHeader>
+
+Los gráficos tienen sus propios colores, los tokens `chart`. Se eligen por el tipo de dato y no se mezclan con los del
+resto de la interfaz.
+
+</PageHeader>
+
+## Cómo elegir el color
+
+| Los datos | Qué usar | Ejemplo |
+|---|---|---|
+| Tienen un orden | La escala `chart-brand-1` a `chart-brand-6` | Grupos de edad |
+| Son categorías sin orden | Un color de serie para cada una: `chart-green`, `chart-purple`… | Citas por servicio |
+| Son una sola serie | `chart-brand` | Atenciones por día |
+
+Una categoría conserva su color en todos los gráficos, aunque cambie su posición o se filtren las demás.
+
+## Brand scale
+
+Va de claro a oscuro. Empieza por el paso 1 y usa pasos seguidos.
+
+<ChartScale />
+
+## Series colors
+
+El color **destacado** (`-active`) es para la serie seleccionada o bajo el mouse, y para las líneas, porque el normal es muy
+claro para un trazo fino. El **translúcido** (`-alpha`), para el área bajo una línea.
+
+<ChartSeries />
+
+## Qué clase usar
+
+El color es el mismo; el prefijo dice en qué parte del gráfico se aplica.
+
+| Clase | Dónde |
+|---|---|
+| `fill-chart-*` | Barras, áreas y puntos |
+| `stroke-chart-*` | Líneas y ejes |
+| `bg-chart-*` | El cuadro de color de la leyenda |
+
+Los textos del gráfico usan los colores de texto normales, como `text-secondary`, y no el color de la serie.
+
+## Example
+
+Datos inventados, en light y en dark.
+
+<ChartExamples />
+
+- **Pacientes por edad:** las edades tienen un orden, así que usa la escala.
+- **Citas por mes:** son dos categorías. Cada línea lleva su nombre al lado, y la segunda además es discontinua.
+
+## Accessibility
+
+- **El color nunca es la única señal.** Pon el nombre o el valor junto a cada serie; si no cabe, usa una leyenda y un
+  patrón o una línea discontinua.
+- **Da los datos también en texto:** un `aria-label` con el resumen o una tabla.
+
+Más en [Accessibility](?path=/docs/foundations-accessibility--docs).
+
+<PageFooter related={["Foundations/Colors", "Foundations/Accessibility"]} />

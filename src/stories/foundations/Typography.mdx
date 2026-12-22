@@ -1,8 +1,7 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { RelatedComponents } from "../../docs/Catalog";
-import { FontFamilies, TypeStyles } from "../../docs/Typography";
+import { FontFamilies, HeadingStyles, MonoStyles, TextStyles } from "../../docs/Typography";
 import { PageFooter, PageHeader } from "../../docs/PageFrame";
-import { Callout } from "../../docs/ui";
 
 <Meta title="Foundations/Typography" />
 
@@ -19,33 +18,34 @@ El sistema usa dos familias.
 
 <FontFamilies />
 
-<Callout title="¿Hay que instalarlas?">
-  No. Las dos llegan con Humanist DS al importar su CSS.
-</Callout>
-
 ## Type styles
 
-Hay dos tipos de estilo: **heading** (títulos) y **text** (el resto). Un título es una sola clase, que ya trae su peso.
-En los textos, el tamaño y el peso son dos clases, y cada tamaño admite solo los pesos de la tabla. El interlineado y el
-tracking van incluidos en el tamaño. En móvil (menos de 640px) algunos estilos bajan de tamaño solos.
+Los tamaños salen de una escala: cada paso es 1,2 veces el anterior (**minor third**), a partir de 14px. Se ajustan a
+múltiplos de 4, menos el 14 de partida: 12, 14, 16, 20 y 24. Son los mismos en móvil.
 
-<TypeStyles />
+El interlineado y el espacio entre letras van incluidos en el tamaño. El segundo es un poco más abierto que el
+original de la fuente: 0,01em, y 0,02em en `xs` para que se lea mejor.
 
-## Usage
+### Heading
 
-- **El peso lo define el componente.** Dentro de un componente no se cambia, salvo que tenga una propiedad para ello.
-- **Destaca con el peso, no con otro tamaño.** No mezcles dos tamaños en la misma línea.
-- **Subraya solo los links** (`underline`).
-- **La etiqueta de un campo** va en `text-sm font-bold`.
-- **`text-xs` es solo para metadatos,** ayudas y contadores; nunca para texto principal.
-- **Corta solo lo que se puede leer completo en otro sitio.** Ej.: el nombre de un convenio en una tabla, que se lee
-  entero al abrir el registro. El texto completo aparece al pasar el mouse, pero no llega a quien usa teclado o pantalla
-  táctil.
-- **No cortes datos clínicos críticos,** como alergias o dosis: van completos, en las líneas que necesiten. Un dato
-  cortado no se entiende de un vistazo, y eso rompe el principio [Avistar](?path=/docs/guides-ux-writing--docs).
+Para los títulos. Cada uno es una sola clase, que ya trae su peso.
+
+<HeadingStyles />
+
+### Text
+
+Para el resto de la interfaz. El tamaño y el peso son dos clases, y cada tamaño admite solo los pesos de la tabla.
+
+<TextStyles />
+
+### Mono
+
+Para identificadores y códigos. Siempre en peso normal.
+
+<MonoStyles />
 
 ## Related components
 
-<RelatedComponents names="Text, Heading" />
+<RelatedComponents names="Text, TextMono, Heading" />
 
 <PageFooter related={["Foundations/Colors", "Guides/UX writing"]} />

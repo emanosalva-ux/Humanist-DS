@@ -3,10 +3,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { compile } from "@tailwindcss/node";
 import { fileURLToPath } from "node:url";
-import { TYPE_VARIANTS } from "../tokens/type-variants";
+import { MONO_SIZES, TYPE_VARIANTS } from "../tokens/type-variants";
 import { model } from "../tokens/load-theme.node";
 import { FOREGROUND_CLASSES } from "./internal/foreground";
-import { Heading, Text } from "./index";
+import { Heading, Text, TextMono } from "./index";
 
 const html = (component: unknown, props: object = {}) =>
   renderToStaticMarkup(createElement(component as React.FC, props, "Texto"));
@@ -34,12 +34,6 @@ describe("Text", () => {
     }
   });
 
-  it("mono va siempre en normal, también en xs", () => {
-    for (const size of Object.keys(TYPE_VARIANTS)) {
-      expect(classesOf(html(Text, { size, mono: true }))).toEqual([`text-${size}`, "font-normal", "font-mono", "text-default"]);
-    }
-  });
-
   it("cambia la etiqueta sin cambiar las clases", () => {
     for (const as of ["p", "div", "label", "small", "strong", "em", "li", "dt", "dd"]) {
       expect(tagOf(html(Text, { as }))).toBe(as);
@@ -56,25 +50,39 @@ describe("Text", () => {
   });
 });
 
+describe("TextMono", () => {
+  it("por defecto es un span en base", () => {
+    expect(html(TextMono)).toBe('<span class="text-base font-normal font-mono text-default">Texto</span>');
+  });
+
+  it("va siempre en normal y cambia de tamaño, color y etiqueta", () => {
+    for (const size of MONO_SIZES) {
+      expect(html(TextMono, { size, as: "dd", foreground: "inherit" })).toBe(
+        `<dd class="text-${size} font-normal font-mono text-inherit">Texto</dd>`,
+      );
+    }
+  });
+});
+
 describe("Heading", () => {
   it("por defecto es un h2 con el estilo h2", () => {
-    expect(html(Heading)).toBe('<h2 class="text-h2 text-heading">Texto</h2>');
+    expect(html(Heading)).toBe('<h2 class="text-h2 text-default">Texto</h2>');
   });
 
   it("la etiqueta sigue a type, y as la cambia sin tocar el estilo", () => {
     for (const type of ["h1", "h2", "h3"]) {
       expect(tagOf(html(Heading, { type }))).toBe(type);
-      expect(html(Heading, { type, as: "h5" })).toBe(`<h5 class="text-${type} text-heading">Texto</h5>`);
+      expect(html(Heading, { type, as: "h5" })).toBe(`<h5 class="text-${type} text-default">Texto</h5>`);
     }
   });
 });
 
 describe("clases compartidas", () => {
-  it("foreground: los tokens de theme.css, sin placeholder, action ni los de fondos sólidos", () => {
+  it("foreground: los tokens de theme.css, sin placeholder, interacción ni los que van sobre un fondo de color", () => {
     const tokens = model.tokens
-      .filter((t) => t.category === "foreground")
+      .filter((t) => t.category === "foreground" && ["base", "status", "color"].includes(t.group))
       .map((t) => t.name.replace("foreground-", ""))
-      .filter((n) => n !== "placeholder" && !n.startsWith("action-") && !/(^|-)on-/.test(n));
+      .filter((n) => n !== "placeholder");
     expect(Object.keys(FOREGROUND_CLASSES).sort()).toEqual([...tokens, "inherit"].sort());
     for (const [name, cls] of Object.entries(FOREGROUND_CLASSES)) expect(cls).toBe(`text-${name}`);
   });
@@ -84,7 +92,7 @@ describe("clases compartidas", () => {
       ...Object.values(FOREGROUND_CLASSES),
       ...Object.entries(TYPE_VARIANTS).flatMap(([size, l]) => l.flatMap(({ weight }) => classesOf(html(Text, { size, weight })))),
       ...["h1", "h2", "h3"].flatMap((type) => classesOf(html(Heading, { type }))),
-      ...[1, 2].flatMap((maxLines) => classesOf(html(Text, { mono: true, maxLines }))),
+      ...[1, 2].flatMap((maxLines) => classesOf(html(TextMono, { maxLines }))),
     ]);
     const base = fileURLToPath(new URL("../styles/", import.meta.url));
     const compiler = await compile(`@import "tailwindcss";\n@import "./theme.css";`, { base, onDependency: () => {} });

@@ -36,11 +36,11 @@ function buildRows(): Row[] {
       section: "Typography",
       cssVar: `--text-${t.name}`,
       classes: [`text-${t.name}`],
-      light: `${px(t.size)} / ${px(t.lineHeight)}${t.mobile ? ` → Mobile ${px(t.mobile.size ?? t.size)} / ${px(t.mobile.lineHeight ?? t.lineHeight)}` : ""}`,
+      light: `${px(t.size)} / ${px(t.lineHeight)}`,
     });
   }
   for (const w of model.weights) {
-    rows.push({ section: "Typography", cssVar: `--font-weight-${w.name}`, classes: [`font-${w.name}`], light: w.mobile ? `${w.value} → Mobile ${w.mobile}` : w.value });
+    rows.push({ section: "Typography", cssVar: `--font-weight-${w.name}`, classes: [`font-${w.name}`], light: w.value });
   }
   for (const r of model.radii) rows.push({ section: "Radius", cssVar: `--radius-${r.name}`, classes: [`rounded-${r.name}`], light: [px(r.value), step(r.value)].filter(Boolean).join(" · ") });
   for (const s of model.spacing.filter((x) => x.name !== "0"))
@@ -81,13 +81,13 @@ export function EquivalenceTable() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Buscar por variable, clase o valor…"
           aria-label="Buscar token"
-          className="w-[24rem] max-w-full rounded-sm border border-action-default bg-raised px-3 py-2 text-sm text-default placeholder:text-placeholder"
+          className="w-[24rem] max-w-full rounded-sm border border-default bg-raised px-3 py-2 text-sm text-default placeholder:text-placeholder"
         />
         <select
           value={section}
           onChange={(e) => setSection(e.target.value)}
           aria-label="Filtrar por sección"
-          className="rounded-sm border border-action-default bg-raised px-3 py-2 text-sm text-default"
+          className="rounded-sm border border-default bg-raised px-3 py-2 text-sm text-default"
         >
           <option value="">Todas las secciones</option>
           {sections.map((s) => (
@@ -101,7 +101,7 @@ export function EquivalenceTable() {
       <Table head={["Variable CSS", "Clase Tailwind", "Valor (light)", "Valor (dark)"]}>
         {visible.map((r) => (
           <tr key={r.cssVar}>
-            <Td className="whitespace-nowrap font-medium">{r.cssVar}</Td>
+            <Td className="whitespace-nowrap font-bold">{r.cssVar}</Td>
             <Td>
               <span className="flex flex-wrap gap-1">
                 {r.classes.length ? r.classes.map((c) => <Code key={c}>{c}</Code>) : <span className="text-caption">var(…)</span>}
@@ -128,7 +128,7 @@ export function TailwindReference() {
   const duration: Array<[string, string, string]> = [100, 150, 200, 300, 400].map((ms) => [`${ms}ms`, "—", `duration-${ms}`]);
   const Block = ({ title, head, rows }: { title: string; head: string[]; rows: Array<[string, string, string]> }) => (
     <section className="mt-6">
-      <h3 className="mb-2 text-base font-extrabold text-heading">{title}</h3>
+      <h3 className="mb-2 text-base font-bold text-default">{title}</h3>
       <Table head={head}>
         {rows.map(([v, step, c]) => (
           <tr key={c}>

@@ -1,11 +1,19 @@
 import type { ReactNode } from "react";
 
-/** Aviso destacado: fondo y borde azules (feedback info y acento azul). */
+/** Aviso destacado: fondo neutro, sin borde, con el icono `info` de Lucide a la izquierda. */
 export function Callout({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <aside className="sb-unstyled my-4 rounded-md border border-accent-blue bg-feedback-info px-4 py-3 text-sm text-default">
-      <p className="mb-1 font-bold text-heading">{title}</p>
-      <div className="space-y-2">{children}</div>
+    <aside className="docs-callout sb-unstyled my-4 flex gap-3 rounded-md bg-surface p-4 text-sm text-default">
+      {/* El trazado de Lucide va aquí: la documentación no instala su paquete por un solo icono. */}
+      <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-caption">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 16v-4" />
+        <path d="M12 8h.01" />
+      </svg>
+      <div className="min-w-0">
+        <p className="mb-1 font-bold text-default">{title}</p>
+        <div className="space-y-2">{children}</div>
+      </div>
     </aside>
   );
 }
@@ -17,7 +25,7 @@ export function Callout({ title, children }: { title: string; children: ReactNod
 export function SectionCard({ title, href, children }: { title: string; href?: string; children: ReactNode }) {
   const body = (
     <>
-      <p className="font-bold text-base text-heading">{title}</p>
+      <p className="font-bold text-base text-default">{title}</p>
       {/* div y no p: MDX ya envuelve el texto en un <p>. */}
       <div className="mt-3 text-sm text-secondary [&_p]:m-0 [&_p]:text-secondary">{children}</div>
     </>
@@ -31,7 +39,7 @@ export function SectionCard({ title, href, children }: { title: string; href?: s
         e.preventDefault();
         window.top!.location.search = href.replace(/^\?/, "");
       }}
-      className={`${base} hover:border-action-secondary-hover`}
+      className={`${base} hover:border-default-hover`}
     >
       {body}
     </a>
@@ -48,7 +56,7 @@ export function SectionCards({ children }: { children: ReactNode }) {
 export function TeamMember({ name, role }: { name: string; role: string }) {
   return (
     <div>
-      <p className="font-bold text-base text-heading">{name}</p>
+      <p className="font-bold text-base text-default">{name}</p>
       <p className="mt-1 text-sm text-secondary">{role}</p>
     </div>
   );
@@ -59,7 +67,7 @@ export function Team({ children }: { children: ReactNode }) {
 }
 
 export function Code({ children }: { children: ReactNode }) {
-  return <code className="rounded-2xs border border-caption bg-surface px-1 py-0.5 font-mono text-xs text-default">{children}</code>;
+  return <code className="rounded-2xs border border-subtle bg-surface px-1 py-0.5 font-mono text-xs text-default">{children}</code>;
 }
 
 /** Tabla de la documentación. Su diseño (.docs-table) vive en .storybook/docs.css, con el de las tablas de markdown. */

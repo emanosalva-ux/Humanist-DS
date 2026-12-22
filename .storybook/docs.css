@@ -3,35 +3,48 @@
    por los tokens de Humanist, así que cambian con data-theme. */
 .sbdocs.sbdocs-wrapper,
 .sbdocs .sbdocs-content {
-  background-color: var(--background-page-1);
+  background-color: var(--background-primary);
   color: var(--foreground-default);
 }
 /* Solo los títulos de la página: en los bloques propios y las vistas previas (.sb-unstyled)
    mandan las clases de cada elemento. */
-.sbdocs :is(h1, h2, h3, h4):not(.sb-unstyled *) { color: var(--foreground-heading); }
+.sbdocs :is(h1, h2, h3, h4):not(.sb-unstyled *) { color: var(--foreground-default); }
 .sbdocs h1, .sbdocs h2, .sbdocs h3, .sbdocs h4 { border-bottom: 0; }
 /* Dentro de los bloques propios (.sb-unstyled) manda la clase de cada elemento. */
 .sbdocs p:not(.sb-unstyled *), .sbdocs li:not(.sb-unstyled *) { color: var(--foreground-default); }
 /* Texto base de la documentación en text-base (16 px); Storybook trae 14 px. */
 .sbdocs.sbdocs-content,
-.sbdocs :is(p, li, dd, blockquote):not(.sb-unstyled *) {
+.sbdocs :is(p, dd, blockquote):not(.sb-unstyled *) {
   font-size: var(--text-base);
   line-height: var(--text-base--line-height);
 }
-.sbdocs a { color: var(--foreground-action-link); }
+/* Las listas, un paso más pequeñas: text-sm (14 px). */
+.sbdocs li:not(.sb-unstyled *),
+.sbdocs li p:not(.sb-unstyled *) {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+.sbdocs a { color: var(--foreground-link); }
 /* Código en línea: el mismo badge en el MDX y en los bloques propios (.sb-unstyled),
    que Storybook deja sin estilo. Igual que Code en src/docs/ui.tsx. */
 .sbdocs :not(pre) > code {
   background-color: var(--background-surface);
   color: var(--foreground-default);
-  border: 1px solid var(--border-caption);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-2xs);
   padding: var(--spacing-0_5) var(--spacing-1);
   font-size: var(--text-xs);
   /* Su propio interlineado: si no, hereda el del párrafo y el badge crece. */
   line-height: var(--text-xs--line-height);
 }
-.sbdocs hr { border-color: var(--border-caption); }
+/* El código dentro de un texto (párrafos, listas y avisos) lleva un gris más marcado, para que se
+   distinga de la frase. En las tablas y listas de clases se queda como arriba. */
+.sbdocs :is(p, li, dd, blockquote) code:not(.sb-unstyled *),
+.sbdocs .docs-callout code {
+  background-color: var(--background-primary-pressed);
+  border-color: var(--border-default);
+}
+.sbdocs hr { border-color: var(--border-default); }
 .sbdocs pre { background-color: var(--background-surface); }
 /* Bloques de código: siempre en dark (el pre lleva data-theme="dark", ver preview.tsx),
    con el fondo y el borde del código en línea. Storybook los pinta en blanco. */
@@ -40,25 +53,28 @@
 .sbdocs .docblock-source button {
   background-color: var(--background-surface);
 }
-.sbdocs .docblock-source { border: 1px solid var(--border-caption); box-shadow: none; }
+.sbdocs .docblock-source { border: 1px solid var(--border-subtle); box-shadow: none; }
 .sbdocs .docblock-source pre,
 .sbdocs .docblock-source code { color: var(--foreground-default); }
 /* Resaltado de sintaxis con los acentos del sistema: los colores de Storybook son
    para fondo claro y no se leen sobre el bloque oscuro. */
 .sbdocs.sbdocs-content .docblock-source pre .token { color: inherit; }
 .sbdocs.sbdocs-content .docblock-source pre .token.comment { color: var(--foreground-secondary); }
-.sbdocs.sbdocs-content .docblock-source pre :is(.token.function, .token.tag, .token.selector) { color: var(--foreground-accent-blue); }
-.sbdocs.sbdocs-content .docblock-source pre :is(.token.keyword, .token.atrule, .token.rule, .token.builtin) { color: var(--foreground-accent-purple); }
-.sbdocs.sbdocs-content .docblock-source pre :is(.token.string, .token.attr-value, .token.url) { color: var(--foreground-accent-green); }
-.sbdocs.sbdocs-content .docblock-source pre :is(.token.attr-name, .token.property, .token.number, .token.boolean) { color: var(--foreground-accent-orange); }
+.sbdocs.sbdocs-content .docblock-source pre :is(.token.function, .token.tag, .token.selector) { color: var(--foreground-blue); }
+.sbdocs.sbdocs-content .docblock-source pre :is(.token.keyword, .token.atrule, .token.rule, .token.builtin) { color: var(--foreground-purple); }
+.sbdocs.sbdocs-content .docblock-source pre :is(.token.string, .token.attr-value, .token.url) { color: var(--foreground-green); }
+.sbdocs.sbdocs-content .docblock-source pre :is(.token.attr-name, .token.property, .token.number, .token.boolean) { color: var(--foreground-orange); }
 .sbdocs.sbdocs-content .docblock-source pre .token.punctuation { color: var(--foreground-secondary); }
-.sbdocs .docblock-source button { color: var(--foreground-secondary); border-color: var(--border-caption); }
+.sbdocs .docblock-source button { color: var(--foreground-secondary); border-color: var(--border-subtle); }
 
 /* Espacio sobre cada título de sección (h2 y h3), salvo en los bloques propios. */
 .sbdocs.sbdocs-content :is(h2, h3):not(.sb-unstyled *) { margin-top: var(--spacing-9); }
 /* Espacio entre el h2 y lo que le sigue. */
 .sbdocs.sbdocs-content h2:not(.sb-unstyled *) { margin-bottom: 0; }
 .sbdocs.sbdocs-content h2:not(.sb-unstyled *) + * { margin-top: var(--spacing-3); }
+/* Línea entre secciones (`---` en el MDX): el mismo espacio arriba y abajo. */
+.sbdocs.sbdocs-content hr:not(.sb-unstyled *) { margin: var(--spacing-9) 0; }
+.sbdocs.sbdocs-content hr:not(.sb-unstyled *) + h2 { margin-top: 0; }
 
 /* Tipografía de la documentación = la del sistema (Manrope). Storybook trae
    Nunito Sans en tablas, listas, botones y bloques; se fuerza en todo menos en
@@ -72,7 +88,7 @@
   font-family: var(--font-mono);
   font-weight: 400;
 }
-.sbdocs :is(h1, h2, h3, h4):not(.sb-unstyled *) { font-weight: var(--font-weight-extrabold); }
+.sbdocs :is(h1, h2, h3, h4):not(.sb-unstyled *) { font-weight: var(--font-weight-bold); }
 
 /* Tablas: un solo diseño para las de markdown, las propias (Table en src/docs/ui.tsx, con
    .docs-table) y la de Props de Storybook. Marco recto, cabecera bg-surface y una línea
@@ -104,7 +120,7 @@
   text-align: left;
   border-bottom: 1px solid var(--border-default);
 }
-.sbdocs.sbdocs-content :is(table:not(.sb-unstyled table), table.docs-table) > tbody > tr:not(:last-child) > td { border-bottom: 1px solid var(--border-caption); }
+.sbdocs.sbdocs-content :is(table:not(.sb-unstyled table), table.docs-table) > tbody > tr:not(:last-child) > td { border-bottom: 1px solid var(--border-subtle); }
 /* El color de la celda, solo aquí: en las tablas propias lo ponen las clases de cada una. */
 .sbdocs.sbdocs-content table:not(.sb-unstyled table) > tbody > tr > td { color: var(--foreground-default); background: transparent; }
 
@@ -131,7 +147,7 @@
 
 /* Páginas de componentes: el marco de las vistas previas y los valores de la tabla de Props.
    Storybook los pinta con colores fijos que no se leen en dark. */
-.sbdocs .sbdocs-preview { background-color: var(--background-page-1); border: 1px solid var(--border-default); box-shadow: none; }
-.sbdocs .docblock-argstable tbody td:not(:last-child) :is(span, button) { color: var(--foreground-secondary); background-color: transparent; border-color: var(--border-caption); }
+.sbdocs .sbdocs-preview { background-color: var(--background-primary); border: 1px solid var(--border-default); box-shadow: none; }
+.sbdocs .docblock-argstable tbody td:not(:last-child) :is(span, button) { color: var(--foreground-secondary); background-color: transparent; border-color: var(--border-subtle); }
 /* La primera columna, alineada con su cabecera: Storybook fija ese padding con !important. */
 .sbdocs.sbdocs-content .docblock-argstable > tbody > tr > td:first-child { padding-left: var(--spacing-3) !important; }

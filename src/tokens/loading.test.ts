@@ -15,7 +15,7 @@ const lum = (name: string, mode: Mode) => wcagLuminance(rgb(name, mode));
 
 /** Separación mínima del bloque con su fondo: que se vea la forma, sin ser texto. */
 const MIN_SEPARATION = 1.1;
-const BACKGROUNDS = ["background-page-1", "background-surface", "background-raised"];
+const BACKGROUNDS = ["background-primary", "background-surface", "background-raised"];
 
 describe("rol de carga", () => {
   for (const mode of ["light", "dark"] as const) {
