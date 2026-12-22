@@ -27,6 +27,7 @@
   "scripts": {
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
+    "tokens": "vite --config tools/tokens/vite.config.ts --open",
     "test": "vitest run --project unit",
     "test:watch": "vitest --project unit",
     "test:stories": "vitest run --project storybook",

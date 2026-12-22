@@ -1,0 +1,30 @@
+@import "../../src/styles/index.css";
+@source not "./proyectos";
+@source not "./salida";
+
+/* Cuadros bajo las muestras, para que se note la transparencia. */
+.swatch {
+  background: conic-gradient(var(--border-default) 25%, transparent 0 50%, var(--border-default) 0 75%, transparent 0) 0 0 / 50% 50%;
+}
+
+dialog::backdrop {
+  background: transparent;
+}
+dialog[data-centered]::backdrop {
+  background: var(--background-overlay);
+}
+
+/* Medidas propias de esta herramienta, a partir de un ancho del sistema. */
+.column,
+.search {
+  width: calc(var(--container-sidebar) * 0.75);
+}
+.column-mode {
+  width: var(--container-sidebar);
+}
+.scroll-list {
+  max-height: calc(var(--container-sidebar) * 0.75);
+}
+.scroll-tall {
+  max-height: 60vh;
+}
