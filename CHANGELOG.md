@@ -50,6 +50,13 @@ Los cambios relevantes de Humanist DS, de lo más reciente a lo más antiguo. Ca
 - **Títulos de la documentación:** sin la línea divisora debajo.
 - **Radios:** nuevo radio de 6 px para badges y etiquetas pequeñas de texto. `rounded-xs` pasa de 4 a 6 px; el radio de 4 px ahora es `rounded-2xs`. Si usabas `rounded-xs` y quieres conservar los 4 px, cámbialo a `rounded-2xs`.
 
+## [0.2.0](https://github.com/emanosalva-ux/Humanist-DS/releases/tag/v0.2.0) · 22 de diciembre de 2026
+
+Reorganiza la documentación y añade UX writing, Terminology y Recurring copy.
+
+- **Nuevo:** `text-h3`, la fuente mono (`font-mono`) y un servidor para que los agentes de IA consulten el sistema.
+- **Cambia una clase:** `rounded-xs` pasa de 4 a 6 px. Para conservar los 4 px, usa `rounded-2xs`.
+
 ## [0.1.1](https://github.com/emanosalva-ux/Humanist-DS/releases/tag/v0.1.1) · 19 de diciembre de 2026
 
 Solo documentación: los tokens y las clases no cambian. Aclara que el código es la única fuente de verdad y cómo se nombran los componentes. Reemplaza a la 0.1.0, que se retira.
