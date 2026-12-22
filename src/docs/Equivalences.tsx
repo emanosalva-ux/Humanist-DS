@@ -50,7 +50,7 @@ function buildRows(): Row[] {
   for (const o of model.opacity) rows.push({ section: "Opacity", cssVar: `--opacity-${o.name}`, classes: [`opacity-${o.name}`], light: [model.alpha[step(o.value)?.replace("alpha-", "") ?? ""] ?? o.value, step(o.value)].filter(Boolean).join(" · ") });
   for (const c of model.containers) {
     rows.push({
-      section: "Layout",
+      section: "Widths",
       cssVar: c.name === "overlay-max-height" ? "--overlay-max-height" : `--container-${c.name}`,
       classes: c.name === "overlay-max-height" ? ["max-h-overlay"] : [`w-${c.name}`, `max-w-${c.name}`],
       light: c.value.endsWith("%") ? "100%" : [px(c.value), step(c.value)].filter(Boolean).join(" · "),

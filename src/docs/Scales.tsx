@@ -44,9 +44,9 @@ export function ShadowScale() {
   );
 }
 
-/* ── Layout ──────────────────────────────────────────────────────────────── */
+/* ── Anchos ──────────────────────────────────────────────────────────────── */
 
-export function LayoutScale() {
+export function WidthScale() {
   const all = model.containers.filter((c) => c.name !== "overlay-max-height");
   const groups = [
     { title: "Marco de página · contenido", items: all.filter((c) => c.name.startsWith("content-")), util: "max-w", min: false },

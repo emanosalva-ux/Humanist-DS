@@ -45,7 +45,7 @@ const GENERATED: Record<string, (props: Record<string, string>) => string> = {
   ChartSeries: () => tokensNote("chart"),
   ChartExamples: () => "_[Dos gráficos de ejemplo: uno de barras con la escala `chart-brand-1` a `chart-brand-4` y uno de líneas con `chart-green-active` y `chart-gray-active`.]_",
   SpacingScale: () => tokensNote("spacing"),
-  LayoutScale: () => tokensNote("layout"),
+  WidthScale: () => tokensNote("widths"),
   RadiiScale: () => tokensNote("radius"),
   ShadowScale: () => tokensNote("shadow"),
   EaseScale: () => tokensNote("ease"),

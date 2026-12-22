@@ -34,7 +34,7 @@ export const GROUPS = [
   "spacing",
   "radius",
   "shadow",
-  "layout",
+  "widths",
   "ease",
   "opacity",
 ] as const;
@@ -52,7 +52,7 @@ export const GROUP_DOC: Record<Group, string> = {
   spacing: "foundations-spacing",
   radius: "foundations-radius",
   shadow: "foundations-shadows",
-  layout: "foundations-layout",
+  widths: "foundations-widths",
   ease: "foundations-motion",
   opacity: "foundations-opacity",
 };
@@ -124,12 +124,12 @@ export function buildCatalog(model: ThemeModel): CatalogEntry[] {
     classes: [`shadow-${s.name}`],
   }));
 
-  const layout: CatalogEntry[] = model.containers.map((c) => {
+  const widths: CatalogEntry[] = model.containers.map((c) => {
     if (c.name === "overlay-max-height") {
-      return { name: c.name, group: "layout", classes: ["max-h-overlay"], usage: LAYOUT_USAGE[c.name], value: px(c.value) };
+      return { name: c.name, group: "widths", classes: ["max-h-overlay"], usage: LAYOUT_USAGE[c.name], value: px(c.value) };
     }
     const classes = c.name.startsWith("content-") ? [`max-w-${c.name}`] : [`w-${c.name}`, `max-w-${c.name}`];
-    return { name: `container-${c.name}`, group: "layout", classes, usage: LAYOUT_USAGE[c.name], value: px(c.value) };
+    return { name: `container-${c.name}`, group: "widths", classes, usage: LAYOUT_USAGE[c.name], value: px(c.value) };
   });
 
   const ease: CatalogEntry[] = model.ease.map((e) => ({
@@ -146,7 +146,7 @@ export function buildCatalog(model: ThemeModel): CatalogEntry[] {
     value: model.alpha[o.value.match(/--alpha-(\d+)/)?.[1] ?? ""] ?? o.value,
   }));
 
-  return [...colors, ...text, ...fonts, ...spacing, ...radius, ...shadow, ...layout, ...ease, ...opacity];
+  return [...colors, ...text, ...fonts, ...spacing, ...radius, ...shadow, ...widths, ...ease, ...opacity];
 }
 
 /** Filtra por grupo y por texto (en nombre, clases y uso, sin distinguir mayúsculas). */

@@ -431,7 +431,7 @@ var GROUPS = [
 	"spacing",
 	"radius",
 	"shadow",
-	"layout",
+	"widths",
 	"ease",
 	"opacity"
 ];
@@ -447,7 +447,7 @@ var GROUP_DOC = {
 	spacing: "foundations-spacing",
 	radius: "foundations-radius",
 	shadow: "foundations-shadows",
-	layout: "foundations-layout",
+	widths: "foundations-widths",
 	ease: "foundations-motion",
 	opacity: "foundations-opacity"
 };
@@ -515,10 +515,10 @@ function buildCatalog(model) {
 		group: "shadow",
 		classes: [`shadow-${s.name}`]
 	}));
-	const layout = model.containers.map((c) => {
+	const widths = model.containers.map((c) => {
 		if (c.name === "overlay-max-height") return {
 			name: c.name,
-			group: "layout",
+			group: "widths",
 			classes: ["max-h-overlay"],
 			usage: LAYOUT_USAGE[c.name],
 			value: px(c.value)
@@ -526,7 +526,7 @@ function buildCatalog(model) {
 		const classes = c.name.startsWith("content-") ? [`max-w-${c.name}`] : [`w-${c.name}`, `max-w-${c.name}`];
 		return {
 			name: `container-${c.name}`,
-			group: "layout",
+			group: "widths",
 			classes,
 			usage: LAYOUT_USAGE[c.name],
 			value: px(c.value)
@@ -551,7 +551,7 @@ function buildCatalog(model) {
 		...spacing,
 		...radius,
 		...shadow,
-		...layout,
+		...widths,
 		...ease,
 		...opacity
 	];
@@ -622,7 +622,7 @@ var GENERATED = {
 	ChartSeries: () => tokensNote("chart"),
 	ChartExamples: () => "_[Dos gráficos de ejemplo: uno de barras con la escala `chart-brand-1` a `chart-brand-4` y uno de líneas con `chart-green-active` y `chart-gray-active`.]_",
 	SpacingScale: () => tokensNote("spacing"),
-	LayoutScale: () => tokensNote("layout"),
+	WidthScale: () => tokensNote("widths"),
 	RadiiScale: () => tokensNote("radius"),
 	ShadowScale: () => tokensNote("shadow"),
 	EaseScale: () => tokensNote("ease"),

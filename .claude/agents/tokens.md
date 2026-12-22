@@ -22,11 +22,11 @@ Lee en la rama en la que trabajas (`git branch --show-current`), nunca de memori
 | Sombra | `foundations/Shadows.mdx` | Color en 2.5 y 3.5 (`--effect-shadow-*`) · sombra en 4.7 | — |
 | Espaciado o tamaño fijo | `foundations/Spacing.mdx` | Paso en 1.9 si falta · 5.10 | — |
 | Radio | `foundations/Radius.mdx` | 5.5 | — |
-| Layout | `foundations/Layout.mdx` | 5.8 (y la sección 6 si necesita una utilidad propia) | `src/tokens/layout-usage.ts` (uso escrito como regla) |
+| Anchos (layout) | `foundations/Widths.mdx` | 5.8 (y la sección 6 si necesita una utilidad propia) | `src/tokens/layout-usage.ts` (uso escrito como regla) |
 | Texto | `foundations/Typography.mdx` | 5.2–5.4 | `src/tokens/type-usage.ts` |
 | Opacidad | `foundations/Opacity.mdx` | Paso en 1.10 si falta · 5.11 | — |
 | Movimiento | `foundations/Motion.mdx` | 5.6 | — |
-| Grosor de borde, duración, breakpoint | `foundations/Border.mdx`, `Motion.mdx`, `Layout.mdx` | No se crean: son de Tailwind (sección 7, solo referencia) | — |
+| Grosor de borde, duración, breakpoint | `foundations/Border.mdx`, `Motion.mdx`, `Widths.mdx` | No se crean: son de Tailwind (sección 7, solo referencia) | — |
 
 Los números de sección son los de hoy. Compruébalos en las cabeceras de `theme.css` antes de editar.
 

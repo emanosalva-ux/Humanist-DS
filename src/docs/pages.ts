@@ -27,7 +27,7 @@ export const PAGES: Page[] = [
   page("Foundations/Charts", "foundations/Charts.mdx"),
   page("Foundations/Typography", "foundations/Typography.mdx"),
   page("Foundations/Spacing", "foundations/Spacing.mdx"),
-  page("Foundations/Layout", "foundations/Layout.mdx"),
+  page("Foundations/Widths", "foundations/Widths.mdx"),
   page("Foundations/Border", "foundations/Border.mdx"),
   page("Foundations/Radius", "foundations/Radius.mdx"),
   page("Foundations/Shadows", "foundations/Shadows.mdx"),
