@@ -2,6 +2,10 @@
 
 Los cambios relevantes de Humanist DS, de lo más reciente a lo más antiguo. Cada versión enlaza a sus notas en GitHub Releases; el detalle completo está en el historial de git.
 
+## Sin publicar
+
+- **Documentación:** las barras de las tablas de Spacing y Widths ya no tienen las esquinas redondeadas. El código dentro de los textos usa un fondo más claro; el oscuro queda solo para cuando va sobre un `surface`.
+
 ## [0.3.0](https://github.com/emanosalva-ux/Humanist-DS/releases/tag/v0.3.0) · 22 de diciembre de 2026
 
 Nombres de color más simples, seis estilos de texto y los primeros componentes: Text, TextMono y Heading, aún fuera del paquete.

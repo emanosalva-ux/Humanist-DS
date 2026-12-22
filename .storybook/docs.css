@@ -37,10 +37,9 @@
   /* Su propio interlineado: si no, hereda el del párrafo y el badge crece. */
   line-height: var(--text-xs--line-height);
 }
-/* El código dentro de un texto (párrafos, listas y avisos) lleva un gris más marcado, para que se
-   distinga de la frase. En las tablas y listas de clases se queda como arriba. */
-.sbdocs :is(p, li, dd, blockquote) code:not(.sb-unstyled *),
-.sbdocs .docs-callout code {
+/* Sobre un bg-surface (avisos y cabeceras de tabla) lleva un gris más marcado: con el de arriba
+   se confundiría con el fondo. */
+.sbdocs :is(.docs-callout, thead) code {
   background-color: var(--background-primary-pressed);
   border-color: var(--border-default);
 }

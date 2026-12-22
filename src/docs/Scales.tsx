@@ -73,7 +73,7 @@ export function WidthScale() {
                   </Td>
                   <Td className="whitespace-nowrap">{fluid ? "fluido (100%)" : px(c.value)}</Td>
                   <Td className="w-[10rem]">
-                    <div className="h-3 rounded-2xs bg-brand" style={{ width: `${Math.min(100, (w / max) * 100)}%` }} />
+                    <div className="h-3 bg-brand" style={{ width: `${Math.min(100, (w / max) * 100)}%` }} />
                   </Td>
                   <Td className="min-w-[14rem] text-xs">{LAYOUT_USAGE[c.name]}</Td>
                 </tr>
