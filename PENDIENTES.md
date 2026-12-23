@@ -15,6 +15,9 @@ cambio en el mensaje del commit: el historial queda en git.
 - [ ] **Tooltip, antes de tablas y cards:** construirlo y usarlo en `Text` y
       `Heading` para mostrar el texto cortado. Sustituye al `title` nativo, que
       no llega a teclado ni a pantallas táctiles.
+- [ ] **AvatarGroup:** al construirlo, superponer los avatares del slot `avatars`
+      con −12 px (`-space-x-3`), la única excepción a la escala de espaciado, y
+      explicarla en su página.
 - [ ] **Publicar los componentes en el paquete:** hoy solo publica CSS,
       documentación y el servidor MCP. Faltan React como `peerDependency` (19 o
       superior: `ref` llega como prop), cómo se compilan, su entrada en

@@ -20,13 +20,13 @@ Lee en la rama en la que trabajas (`git branch --show-current`), nunca de memori
 |---|---|---|---|
 | Color (`background`, `foreground`, `border`, `chart`, `effect`) | `foundations/Colors.mdx`, `foundations/Charts.mdx` (gráficos), `foundations/Accessibility.mdx` | Primitivo en 1.1–1.8 si falta el tono · valor light en 2.x **y** dark en 3.x · clase en 4.2–4.6 | `src/tokens/contrast-pairs.ts` si es `--foreground-*`, `--border-*` o `--effect-focus` (par o exento con motivo) · `src/tokens/color-usage.ts` (frase de uso) |
 | Sombra | `foundations/Shadows.mdx` | Color en 2.5 y 3.5 (`--effect-shadow-*`) · sombra en 4.7 | — |
-| Espaciado o tamaño fijo | `foundations/Spacing.mdx` | Paso en 1.9 si falta · 5.10 | — |
+| Espaciado o tamaño fijo | `foundations/Spacing.mdx`, `foundations/Sizing.mdx` | Paso en 1.9 si falta · 5.10 | — |
 | Radio | `foundations/Radius.mdx` | 5.5 | — |
-| Anchos (layout) | `foundations/Widths.mdx` | 5.8 (y la sección 6 si necesita una utilidad propia) | `src/tokens/layout-usage.ts` (uso escrito como regla) |
+| Anchos (layout) | `foundations/Sizing.mdx` | 5.8 (y la sección 6 si necesita una utilidad propia) | `src/tokens/layout-usage.ts` (uso escrito como regla) |
 | Texto | `foundations/Typography.mdx` | 5.2–5.4 | `src/tokens/type-usage.ts` |
 | Opacidad | `foundations/Opacity.mdx` | Paso en 1.10 si falta · 5.11 | — |
 | Movimiento | `foundations/Motion.mdx` | 5.6 | — |
-| Grosor de borde, duración, breakpoint | `foundations/Border.mdx`, `Motion.mdx`, `Widths.mdx` | No se crean: son de Tailwind (sección 7, solo referencia) | — |
+| Grosor de borde, duración, breakpoint | `foundations/Border.mdx`, `Motion.mdx`, `Sizing.mdx` | No se crean: son de Tailwind (sección 7, solo referencia) | — |
 
 Los números de sección son los de hoy. Compruébalos en las cabeceras de `theme.css` antes de editar.
 

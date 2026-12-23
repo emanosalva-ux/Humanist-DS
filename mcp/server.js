@@ -447,7 +447,7 @@ var GROUP_DOC = {
 	spacing: "foundations-spacing",
 	radius: "foundations-radius",
 	shadow: "foundations-shadows",
-	widths: "foundations-widths",
+	widths: "foundations-sizing",
 	ease: "foundations-motion",
 	opacity: "foundations-opacity"
 };
@@ -622,7 +622,7 @@ var GENERATED = {
 	ChartSeries: () => tokensNote("chart"),
 	ChartExamples: () => "_[Dos gráficos de ejemplo: uno de barras con la escala `chart-brand-1` a `chart-brand-4` y uno de líneas con `chart-green-active` y `chart-gray-active`.]_",
 	SpacingScale: () => tokensNote("spacing"),
-	WidthScale: () => tokensNote("widths"),
+	SizingScale: () => "_[Tabla generada desde `theme.css`: consúltala con `list_tokens` y los grupos `spacing` (pasos) y `widths` (anchos con nombre).]_",
 	RadiiScale: () => tokensNote("radius"),
 	ShadowScale: () => tokensNote("shadow"),
 	EaseScale: () => tokensNote("ease"),

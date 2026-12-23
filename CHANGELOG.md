@@ -4,7 +4,9 @@ Los cambios relevantes de Humanist DS, de lo más reciente a lo más antiguo. Ca
 
 ## Sin publicar
 
-- **Documentación:** las barras de las tablas de Spacing y Widths ya no tienen las esquinas redondeadas. El código dentro de los textos usa un fondo más claro; el oscuro queda solo para cuando va sobre un `surface`.
+- **Documentación:** las barras de las tablas de Spacing y Sizing ya no tienen las esquinas redondeadas. El código dentro de los textos usa un fondo más claro; el oscuro queda solo para cuando va sobre un `surface`.
+- **Welcome y Catalog:** quedan más breves, sin los textos de introducción. El buscador de Catalog ahora indica «Buscar por nombre».
+- **Spacing y Sizing:** Spacing explica solo el espaciado. Widths pasa a llamarse Sizing y reúne en una tabla los tamaños fijos y los anchos con nombre, con su uso. Las tablas muestran el token y los prefijos van en el texto. Las clases no cambian.
 
 ## [0.3.0](https://github.com/emanosalva-ux/Humanist-DS/releases/tag/v0.3.0) · 22 de diciembre de 2026
 

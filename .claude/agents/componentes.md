@@ -14,7 +14,7 @@ Este archivo es la fuente de las reglas de **nombres de componentes y props**. L
 Lee en la rama en la que trabajas (`git branch --show-current`), nunca de memoria ni de la web publicada:
 
 1. `src/stories/foundations/Accessibility.mdx`: siempre.
-2. Las páginas de Foundations de lo que use el componente (Colors, Spacing, Typography, Radius, Shadows, Motion, Widths…).
+2. Las páginas de Foundations de lo que use el componente (Colors, Spacing, Typography, Radius, Shadows, Motion, Sizing…).
 3. Si el componente muestra texto al usuario: `src/stories/guides/UXWriting.mdx`, `guides/Terminology.mdx` y `guides/RecurringCopy.mdx`.
 4. Las guías que apliquen: `guides/SkeletonLoading.mdx` (estados de carga) y `guides/Hotkeys.mdx` (atajos).
 5. `PENDIENTES.md`, sección Componentes: puede haber decisiones ya tomadas sobre el componente.

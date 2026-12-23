@@ -52,7 +52,7 @@ export const GROUP_DOC: Record<Group, string> = {
   spacing: "foundations-spacing",
   radius: "foundations-radius",
   shadow: "foundations-shadows",
-  widths: "foundations-widths",
+  widths: "foundations-sizing",
   ease: "foundations-motion",
   opacity: "foundations-opacity",
 };

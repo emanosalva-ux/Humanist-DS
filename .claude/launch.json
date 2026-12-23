@@ -12,6 +12,12 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": ["storybook", "dev", "-p", "6007", "--no-open"],
       "port": 6007
+    },
+    {
+      "name": "tokens",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "--config", "tools/tokens/vite.config.ts"],
+      "port": 6100
     }
   ]
 }

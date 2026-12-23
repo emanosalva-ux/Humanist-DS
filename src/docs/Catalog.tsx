@@ -14,15 +14,12 @@ export function Catalog() {
 
   return (
     <div className="sb-unstyled my-6">
-      <label htmlFor={inputId} className="mb-2 block text-sm font-bold text-default">
-        Buscar componentes
-      </label>
       <input
         id={inputId}
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Nombre o para qué sirve"
+        placeholder="Buscar por nombre"
         className="w-full rounded-sm border border-default bg-surface px-4 py-2 text-base text-default placeholder:text-placeholder focus:outline-none focus:ring-2 focus:ring-focus"
       />
       <p role="status" className="mt-2 text-xs text-caption">

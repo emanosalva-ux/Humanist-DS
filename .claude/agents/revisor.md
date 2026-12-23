@@ -34,8 +34,8 @@ Léelas siempre en los archivos de la rama que revisas (`git branch --show-curre
 | Clases de color | `foundations/Colors.mdx` |
 | Gráficos (`chart-*`) | `foundations/Charts.mdx` |
 | Componentes o sus props | `.claude/agents/componentes.md` |
-| Espaciado o tamaños fijos (`p-*`, `gap-*`, `size-*`…) | `foundations/Spacing.mdx` |
-| Anchos de página, columnas u overlays | `foundations/Widths.mdx` |
+| Espaciado (`p-*`, `m-*`, `gap-*`…) | `foundations/Spacing.mdx` |
+| Tamaños fijos (`w-*`, `h-*`, `size-*`…) y anchos de página, columnas u overlays | `foundations/Sizing.mdx` |
 | Texto (`text-*`, `font-*`) | `foundations/Typography.mdx` y `src/components/Text/Text.mdx` (reglas de uso) |
 | Sombras o elevación (`shadow-*`, `bg-raised`) | `foundations/Shadows.mdx` |
 | Radios, bordes u opacidad | `foundations/Radius.mdx`, `Border.mdx`, `Opacity.mdx` |

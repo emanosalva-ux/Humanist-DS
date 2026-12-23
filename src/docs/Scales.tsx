@@ -1,5 +1,4 @@
 import { model, px } from "./model";
-import { LAYOUT_USAGE } from "../tokens/layout-usage";
 import { Code, Table, Td } from "./ui";
 
 /* ── Radios ──────────────────────────────────────────────────────────────── */
@@ -40,60 +39,6 @@ export function ShadowScale() {
           </div>
         </div>
       ))}
-    </div>
-  );
-}
-
-/* ── Anchos ──────────────────────────────────────────────────────────────── */
-
-export function WidthScale() {
-  const all = model.containers.filter((c) => c.name !== "overlay-max-height");
-  const groups = [
-    { title: "Marco de página · contenido", items: all.filter((c) => c.name.startsWith("content-")), util: "max-w", min: false },
-    { title: "Marco de página · columnas", items: all.filter((c) => c.name.startsWith("sidebar")), util: "w", min: true },
-    { title: "Marco de overlays · tallas", items: all.filter((c) => c.name.startsWith("overlay-")), util: "w", min: true },
-  ];
-  const max = 1024;
-  return (
-    <div className="sb-unstyled">
-      {groups.map((g) => (
-        <section key={g.title} className="mt-6">
-          <h3 className="mb-2 text-base font-bold text-default">{g.title}</h3>
-          <Table head={["Clase", "Valor", "", "Uso"]}>
-            {g.items.map((c) => {
-              const fluid = c.value.endsWith("%");
-              const w = fluid ? max : Number.parseFloat(px(c.value));
-              return (
-                <tr key={c.name}>
-                  <Td>
-                    <span className="flex flex-wrap gap-1 whitespace-nowrap">
-                      <Code>{g.util}-{c.name}</Code>
-                      {g.min && <Code>min-w-{c.name}</Code>}
-                    </span>
-                  </Td>
-                  <Td className="whitespace-nowrap">{fluid ? "fluido (100%)" : px(c.value)}</Td>
-                  <Td className="w-[10rem]">
-                    <div className="h-3 bg-brand" style={{ width: `${Math.min(100, (w / max) * 100)}%` }} />
-                  </Td>
-                  <Td className="min-w-[14rem] text-xs">{LAYOUT_USAGE[c.name]}</Td>
-                </tr>
-              );
-            })}
-          </Table>
-        </section>
-      ))}
-      <section className="mt-6">
-        <h3 className="mb-2 text-base font-bold text-default">Alto máximo de un overlay</h3>
-        <Table head={["Clase", "Valor", "Uso"]}>
-          <tr>
-            <Td>
-              <Code>max-h-overlay</Code>
-            </Td>
-            <Td>{px(model.raw.theme["--overlay-max-height"])}</Td>
-            <Td className="text-xs">{LAYOUT_USAGE["overlay-max-height"]}</Td>
-          </tr>
-        </Table>
-      </section>
     </div>
   );
 }

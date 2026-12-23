@@ -1,0 +1,34 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { SizingScale } from "../../docs/Spacing";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+
+<Meta title="Foundations/Sizing" />
+
+<PageHeader>
+
+El ancho y el alto de los elementos. Empieza con los mismos pasos que [Spacing](?path=/docs/foundations-spacing--docs) y sigue
+con los anchos con nombre de las zonas de la pantalla.
+
+</PageHeader>
+
+La clase es un prefijo más el token de la tabla: `size-5`, `w-overlay-md`.
+
+- **Los números** funcionan con `w-*`, `h-*`, `size-*` (ancho y alto a la vez), `min-w-*`, `max-w-*`, `min-h-*`, `max-h-*` y `basis-*`.
+- **Los nombres** son solo anchos: funcionan con `w-*`, `min-w-*`, `max-w-*` y `basis-*`. `max-h-overlay` ya es la clase completa.
+
+<SizingScale />
+
+## Reglas de uso
+
+- **Contenido de la página:** va centrado y con ancho máximo, como `max-w-content-md`. En pantallas más grandes solo crecen los márgenes.
+- **Columna lateral:** una pantalla usa un solo ancho; no mezcles `w-sidebar` y `w-sidebar-wide`.
+- **Overlays:** la talla la decide su comportamiento, no el nombre del componente. Todos llevan también `max-h-overlay`.
+- **Tablas:** entre 3 y 12 columnas, contando todas (selección y acciones incluidas).
+- **Si el contenido no cabe,** primero revísalo (abreviar, agrupar) y después pide un ancho nuevo.
+- **El ancho propio de un componente** (Card, Tooltip, DatePicker…) no va en esta tabla: se define al construirlo.
+- **Líneas de 1 px:** usa `border` o `divide-y`, no `h-px`.
+- **Valores sueltos** como `w-[18px]`: evítalos. Si un paso falta y se repite, pide uno nuevo.
+- **De Tailwind:** los contenedores (`max-w-md`, `@md`…) y los breakpoints (sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536) son los
+  suyos por defecto.
+
+<PageFooter related={["Foundations/Spacing"]} />

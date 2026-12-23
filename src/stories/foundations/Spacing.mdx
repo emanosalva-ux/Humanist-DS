@@ -6,38 +6,23 @@ import { PageFooter, PageHeader } from "../../docs/PageFrame";
 
 <PageHeader>
 
-La lista cerrada de espaciados y tamaños fijos, de 2 a 96 px, con la numeración de Tailwind.
+El espacio entre y dentro de los elementos: una lista cerrada de pasos, de 2 a 96 px, con la numeración de Tailwind.
 
 </PageHeader>
 
-## Dónde se usa
-
-- **Espaciado** (entre y dentro de elementos): `p-*`, `m-*`, `gap-*`, `space-x-*`, `space-y-*`.
-  ✅ Padding de un campo con `px-6 py-4`.
-- **Tamaños fijos** (anchos y altos de controles, iconos, avatares): `w-*`, `h-*`, `size-*`, `min-w-*`, `max-w-*`.
-  `size-5` aplica ancho y alto a la vez. ✅ Icono de 16 px con `size-4`. Padding y ancho comparten la misma lista.
-- **Más de 96 px** no es espaciado ni tamaño fijo: son los anchos de [Widths](?path=/docs/foundations-widths--docs), con nombre.
-- **Líneas de 1 px:** usa bordes (`border`, `border-t`, `divide-y`), no una caja de 1 px de alto. 1 px no es un paso de espaciado
-  (Tailwind genera `p-px`, `w-px` y `h-px` por su cuenta, pero no forman parte del sistema).
-
-### Vía de escape
-
-Un valor arbitrario (`p-[6px]`) sigue funcionando porque Tailwind no puede bloquearlo, pero **no es lo ideal**: rompe la
-cuadrícula y no se puede auditar. Úsalo solo si de verdad no hay un paso que sirva, y si se repite, pide el paso nuevo.
-
-### Excepciones
-
-Únicos valores de espaciado fuera de la escala. Si aparece otra, se añade aquí.
-
-| Dónde | Valor | Por qué |
-|---|---|---|
-| `AvatarGroup` · slot `avatars` | −12 px (`-space-x-3`) | Superposición de los avatares |
-
-## Pasos
-
-La clase es el valor en px dividido entre 4: 16 px es `p-4`. Si una clase no está en la tabla, como `p-7`, no existe y no
+La clase es un prefijo más el token de la tabla: `p-4` son 16 px. Si un número no está, como en `p-7`, la clase no existe y no
 hace nada.
+
+- **Padding:** `p-*`, y por lado `px-*`, `py-*`, `pt-*`, `pr-*`, `pb-*`, `pl-*`.
+- **Margin:** `m-*`, y por lado `mx-*`, `my-*`, `mt-*`, `mr-*`, `mb-*`, `ml-*`.
+- **Entre elementos:** `gap-*`, `gap-x-*`, `gap-y-*`, `space-x-*`, `space-y-*`.
+- **Posición:** `inset-*`, `top-*`, `right-*`, `bottom-*`, `left-*`.
 
 <SpacingScale />
 
-<PageFooter related={["Foundations/Widths", "Foundations/Radius"]} />
+## Reglas de uso
+
+- Solo aplica para espaciados. Si necesitas dimensiones (ancho y alto), usa [Sizing](?path=/docs/foundations-sizing--docs).
+- Evita valores sueltos como `p-[6px]`. Si un paso falta y se repite, pide uno nuevo.
+
+<PageFooter related={["Foundations/Sizing", "Foundations/Radius"]} />
