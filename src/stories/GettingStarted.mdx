@@ -101,12 +101,15 @@ Si ninguna clase sirve, pide un token nuevo como explica [Contributing](?path=/d
 
 ### Actualizar
 
-1. Lee en el [Changelog](?path=/docs/changelog--docs) qué cambia entre tu versión y la nueva. Un cambio de versión *major* puede obligarte a cambiar código.
+1. Lee en el [Changelog](?path=/docs/changelog--docs) qué cambia entre tu versión y la nueva. Mientras la versión empiece por `0.`, un cambio del segundo número (de `0.3` a `0.4`) puede obligarte a cambiar código.
 2. Cambia el tag:
 
-```bash
-npm install github:emanosalva-ux/Humanist-DS#v0.4.0
-```
+   ```bash
+   npm install github:emanosalva-ux/Humanist-DS#v0.4.0
+   ```
+
+3. Busca en la app las clases que cambiaron y sustitúyelas. Una clase que ya no existe no da error: el estilo simplemente no se aplica.
+4. Si usas la `skill` para agentes, cópiala de nuevo (ver [AI agents](?path=/docs/ai-agents--docs)).
 
 ## Quick start
 
