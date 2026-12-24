@@ -3,7 +3,7 @@
  * Cabecera: título y descripción de una o dos frases. Footer: Siguiente,
  * Relacionadas, ¿Falta algo? y Ver el código en GitHub.
  */
-import type { ReactNode } from "react";
+import { type ReactNode, useLayoutEffect, useRef } from "react";
 import { docsHref } from "./storybook-id";
 import { REPO_URL, findPage, nextPage, pageById, pageName } from "./pages";
 
@@ -11,6 +11,21 @@ import { REPO_URL, findPage, nextPage, pageById, pageName } from "./pages";
 function currentPage() {
   const id = new URLSearchParams(window.location.search).get("id") ?? "";
   return pageById(id);
+}
+
+/** Escribe el alto del elemento en una variable CSS: el índice de la página (docs.css) va entre la cabecera y el footer. */
+function usePublishedHeight<T extends HTMLElement>(name: string) {
+  const ref = useRef<T>(null);
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() => root.style.setProperty(name, `${ref.current?.offsetHeight ?? 0}px`));
+    if (ref.current) observer.observe(ref.current);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty(name);
+    };
+  }, [name]);
+  return ref;
 }
 
 /** Enlace a otra página: navega en la ventana de Storybook, como los enlaces del MDX. */
@@ -35,9 +50,11 @@ function PageLink({ title, className, children }: { title: string; className?: s
  * muestra «Humanist DS»). El estado de los componentes está en PENDIENTES.md.
  */
 export function PageHeader({ title, children }: { title?: string; children: ReactNode }) {
+  const ref = usePublishedHeight<HTMLElement>("--docs-header-height");
   const heading = title ?? pageName(currentPage()?.title ?? "");
   return (
-    <header>
+    // page-header (docs.css): banda de borde a borde, separada del contenido por una línea.
+    <header ref={ref} className="page-header">
       <h1>{heading}</h1>
       {/* La descripción es un párrafo normal: MDX ya la envuelve en un <p>. */}
       {children}
@@ -47,6 +64,7 @@ export function PageHeader({ title, children }: { title?: string; children: Reac
 
 /** `related`: títulos de otras páginas sobre lo mismo (`Foundations/Colors`). */
 export function PageFooter({ related = [] }: { related?: string[] }) {
+  const ref = usePublishedHeight<HTMLElement>("--docs-footer-height");
   const page = currentPage();
   if (!page) return null;
   const next = nextPage(page.title);
@@ -56,7 +74,7 @@ export function PageFooter({ related = [] }: { related?: string[] }) {
     "flex flex-col rounded-lg border border-default bg-primary p-6 no-underline hover:border-default-hover";
   return (
     // page-footer (docs.css): banda de borde a borde, pegada al final de la página.
-    <footer className="sb-unstyled page-footer mt-16 bg-surface py-12 text-base text-default">
+    <footer ref={ref} className="sb-unstyled page-footer mt-16 bg-surface py-12 text-base text-default">
       <div className="grid gap-8 md:grid-cols-3">
         <div className="space-y-6">
           {page.title !== "Contributing" && (
@@ -86,7 +104,7 @@ export function PageFooter({ related = [] }: { related?: string[] }) {
             </nav>
           )}
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 md:col-span-2">
+        <div className="grid gap-4 md:col-span-2 md:grid-cols-2">
           {next && (
             <PageLink title={next.title} className={card}>
               <span className="font-bold text-default">Siguiente</span>

@@ -9,13 +9,13 @@ const modules = {
   },
   "b.stories.tsx": { default: { title: "Components/Dialogo", parameters: {} }, Default: {}, __namedExportsOrder: ["Default"] },
   "c.stories.tsx": { default: { title: "Reference/Utilities check" }, Default: {} },
-  "d.stories.tsx": { default: { title: "Text/Heading" }, Default: {} },
+  "d.stories.tsx": { default: { title: "Components/Text/Heading" }, Default: {} },
 };
 
 describe("Catalog", () => {
   const items = catalogItems(modules);
 
-  it("toma los componentes de Components y de Text, ordenados por nombre", () => {
+  it("toma los componentes de Components y de sus carpetas, ordenados por nombre", () => {
     expect(items.map((i) => i.name)).toEqual(["Button", "Dialogo", "Heading"]);
   });
 

@@ -1,0 +1,2 @@
+/* Las clases que usan los componentes: Tailwind no mira dentro de node_modules si no se le indica. */
+@source "../../lib/index.js";

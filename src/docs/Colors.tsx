@@ -45,7 +45,7 @@ function Preview({ token }: { token: SemanticToken }) {
     return <div className={`rounded-2xs ${solid ? "" : "bg-primary"}`} style={{ ...box, ...surface, border: `2px solid ${v}` }} />;
   }
   if (token.name === "effect-focus") {
-    return <div className="rounded-2xs bg-primary" style={{ ...box, boxShadow: `0 0 0 2px var(--background-primary), 0 0 0 4px ${v}` }} />;
+    return <div className="rounded-2xs bg-primary" style={{ ...box, outline: `2px solid ${v}` }} />;
   }
   return (
     <div className="rounded-2xs border border-subtle" style={{ ...box, background: `linear-gradient(${v}, ${v}), ${checker}` }} />
@@ -54,7 +54,7 @@ function Preview({ token }: { token: SemanticToken }) {
 
 /** El uso, con las clases que nombra en tipografía mono. */
 function Usage({ text }: { text: string }) {
-  const parts = text.split(/(\b(?:bg|text|border|ring|shadow)-[a-z0-9-]*[a-z0-9])/g);
+  const parts = text.split(/(\b(?:bg|text|border|outline|shadow)-[a-z0-9-]*[a-z0-9])/g);
   return (
     <p className="text-sm text-caption">
       {parts.map((p, i) => (i % 2 ? <span key={i} className="font-mono">{p}</span> : p))}

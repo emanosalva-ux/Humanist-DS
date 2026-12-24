@@ -1,25 +1,18 @@
 import { Meta } from "@storybook/addon-docs/blocks";
+import { BorderWidthScale } from "../../docs/Scales";
 import { PageFooter, PageHeader } from "../../docs/PageFrame";
 
 <Meta title="Foundations/Border" />
 
 <PageHeader>
 
-Los grosores de borde son los de Tailwind y siguen la escala de diseño. El color del borde
+Los grosores de borde: 1, 2, 4 y 8 px. El color del borde
 viene de los tokens `border-*` (ver [Colors](?path=/docs/foundations-colors--docs)); el redondeo
 de las esquinas, de [Radius](?path=/docs/foundations-radius--docs).
 
 </PageHeader>
 
-| Valor | Clase |
-|---|---|
-| 1 px | `border` |
-| 2 px | `border-2` |
-| 4 px | `border-4` |
-| 8 px | `border-8` |
-
-Tailwind fija estos grosores como valores literales, así que no hay variable ni test: la tabla es la referencia. No uses
-grosores con valores fijos en px (`border-[3px]`).
+<BorderWidthScale />
 
 ## Reglas de uso
 

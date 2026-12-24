@@ -1,11 +1,12 @@
 /**
- * Herramientas del servidor MCP. Solo leen: tokens de theme.css y páginas de
- * la documentación, tal como están en la versión instalada del paquete.
+ * Herramientas del servidor MCP. Solo leen: tokens de theme.css, componentes y
+ * páginas de la documentación, tal como están en la versión instalada del paquete.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseTheme } from "../tokens/parse-theme";
 import { GROUPS, GROUP_DOC, buildCatalog, filterCatalog, formatEntry } from "./catalog";
+import { formatComponent, listComponents } from "./components";
 import { listDocs, readDoc } from "./docs";
 
 export interface ToolDef {
@@ -36,6 +37,13 @@ export const TOOLS: ToolDef[] = [
     },
   },
   {
+    name: "list_components",
+    description:
+      "Lista los componentes de Humanist DS con su descripción y el id de su página. Úsala antes de escribir una pantalla, " +
+      "para saber qué existe y qué falta. Las props y los ejemplos de cada uno están en su página: léela con get_doc.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+  },
+  {
     name: "list_docs",
     description: "Lista las páginas de la documentación de Humanist DS con el id que se pasa a get_doc.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
@@ -43,7 +51,7 @@ export const TOOLS: ToolDef[] = [
   {
     name: "get_doc",
     description:
-      "Devuelve una página de la documentación en Markdown: reglas de uso, accesibilidad y guías de textos. " +
+      "Devuelve una página de la documentación en Markdown: reglas de uso, accesibilidad, guías de textos, y las props y ejemplos de cada componente. " +
       "Los enlaces `doc:<id>` apuntan a otras páginas que también se leen con get_doc.",
     inputSchema: {
       type: "object",
@@ -60,6 +68,11 @@ export function callTool(root: string, name: string, args: Record<string, unknow
   switch (name) {
     case "list_tokens":
       return listTokens(root, str(args.group), str(args.query));
+    case "list_components":
+      return text(
+        `${listComponents(root).map(formatComponent).join("\n")}\n\nSe importan de \`humanist-ds/components\`. Si falta el que necesitas, ` +
+          "no lo construyas: para y pregúntale a la persona (ver get_doc «contributing»).",
+      );
     case "list_docs":
       return text(listDocs(root).map((p) => `- \`${p.id}\` · ${p.title}`).join("\n"));
     case "get_doc": {

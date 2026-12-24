@@ -10,7 +10,7 @@ export interface TypeVariant {
 
 const VARIANTS = {
   base: [{ weight: "normal" }, { weight: "bold" }],
-  sm: [{ weight: "normal" }, { weight: "bold" }],
+  sm: [{ weight: "normal" }, { weight: "semibold" }, { weight: "bold" }],
   xs: [{ weight: "medium" }, { weight: "bold" }],
 } as const satisfies Record<string, readonly TypeVariant[]>;
 

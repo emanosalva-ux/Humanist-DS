@@ -19,13 +19,11 @@ Se completa a medida que las pantallas los incorporan.
 
 ## Reglas de uso
 
-- Un atajo representa una acción que ya existe con el ratón; nunca es la única vía (WCAG 2.1.1).
 - El mismo atajo no puede significar dos acciones en la misma pantalla. En cada fila de la tabla se indica dónde vale.
 - Si el atajo se muestra en la interfaz (por ejemplo, en un `ContextualMenuItem`), debe funcionar de verdad. No se muestran atajos de relleno.
 - No se usan atajos que el navegador o el sistema ya reservan (Ctrl+T, Ctrl+W, Ctrl+R, F5, F12, etc.).
-- Los atajos que son solo una letra, con o sin Shift, se desactivan mientras el foco está en un campo de texto (`InputField`, `TextArea`, `Search`); si no, escribir esa letra los dispararía.
-- Los atajos de una sola tecla de carácter deben poder desactivarse o cambiarse, o valer solo con el foco en el componente que los usa (WCAG 2.1.4). Pendiente decidir cuál de las dos vías se aplica.
-- Cada atajo se anuncia a los lectores de pantalla con `aria-keyshortcuts` en el elemento.
+
+Las reglas de accesibilidad de los atajos están en [Accessibility](?path=/docs/foundations-accessibility--docs).
 
 ## Formato
 
@@ -42,9 +40,5 @@ Se completa a medida que las pantallas los incorporan.
 | Activar / Desactivar | `Shift+A` | Opciones de una fila de tabla | Sí, en el `ContextualMenu` | Por validar |
 | Exportar | `Ctrl+Enter` | Opciones de una fila de tabla | Sí, en el `ContextualMenu` | Por validar |
 | Ir al registro de seguridad | `Shift+R` | Opciones de una fila de tabla | No | Por validar |
-
-## Referencias
-
-WCAG 2.2: 2.1.1 Teclado, 2.1.4 Atajos de teclado de un solo carácter.
 
 <PageFooter related={["Foundations/Accessibility", "Guides/UX writing"]} />

@@ -1,0 +1,62 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ChartScale, ChartSeries } from "../../docs/Charts";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+
+<Meta title="Foundations/Charts color" />
+
+<PageHeader>
+
+Los gráficos tienen sus propios colores, los tokens `chart`. Se eligen por el tipo de dato y no se mezclan con los del
+resto de la interfaz.
+
+</PageHeader>
+
+## Cómo elegir el color
+
+| Los datos | Qué usar | Ejemplo |
+|---|---|---|
+| Tienen un orden | La escala `chart-scale-1` a `chart-scale-6` | Grupos de edad |
+| Son categorías sin orden | Un color de serie para cada una: `chart-green`, `chart-purple`… | Citas por servicio |
+| Son una sola serie | `chart-scale-3` | Atenciones por día |
+
+Una categoría conserva su color en todos los gráficos, aunque cambie su posición o se filtren las demás.
+
+## Scale
+
+Hasta seis niveles. El paso 1 es el que menos destaca sobre el fondo y el 6, el que más: en light va de claro a oscuro y en dark, al
+revés. Empieza por el 1 y usa pasos seguidos.
+
+<ChartScale />
+
+## Series colors
+
+Son cinco categorías como máximo. Si hay más, agrupa las menores en «Otras», con `chart-gray`, que también sirve para lo que es
+solo contexto.
+
+<ChartSeries />
+
+El área bajo una línea usa el color de su serie al 20 %: `fill-chart-green/20`. Es la única transparencia permitida.
+
+## Destacar un elemento
+
+No hay colores de destacado. Al señalar o seleccionar una barra, una línea o una serie de la leyenda, los demás elementos se atenúan
+con `opacity-dimmed`.
+
+## Qué clase usar
+
+El color es el mismo; el prefijo dice en qué parte del gráfico se aplica.
+
+| Clase | Dónde |
+|---|---|
+| `fill-chart-*` | Barras, áreas y puntos |
+| `stroke-chart-*` | Líneas y ejes |
+| `bg-chart-*` | El cuadro de color de la leyenda |
+
+Los textos del gráfico usan los colores de texto normales, como `text-secondary`, y no el color de la serie.
+
+## Examples
+
+Los ejemplos estarán en los componentes de gráfico, que aún no existen. Cuando se construyan, aparecerán en
+[Catalog](?path=/docs/catalog--docs).
+
+<PageFooter related={["Foundations/Colors", "Foundations/Accessibility"]} />

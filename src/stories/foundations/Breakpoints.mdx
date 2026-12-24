@@ -1,0 +1,41 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { Breakpoints } from "../../docs/Spacing";
+
+<Meta title="Foundations/Breakpoints" />
+
+<PageHeader>
+
+Los anchos de pantalla desde los que cambia el diseño. El de referencia es **1440 px** (`xl`): se diseña a ese ancho y después se
+adapta a los demás.
+
+</PageHeader>
+
+<Breakpoints />
+
+## Cómo se usan
+
+El `breakpoint` es un prefijo delante de la clase, y vale desde ese ancho en adelante. Lo que no lleva prefijo vale para todas
+las pantallas, también las de menos de 412 px.
+
+```html
+<!-- Tres columnas a 1440 px; dos por debajo de 1280 px y una por debajo de 744 px -->
+<div class="grid grid-cols-3 gap-4 max-lg:grid-cols-2 max-md:grid-cols-1">…</div>
+```
+
+| Para que valga… | Ejemplo |
+|---|---|
+| Solo por debajo de un ancho | `max-md:flex-col` |
+| Desde un ancho | `2xl:grid-cols-4` |
+| Solo entre dos anchos | `md:max-lg:grid-cols-2` |
+
+## Reglas de uso
+
+- **Empieza por 1440 px.** Las clases sin prefijo son el diseño a ese ancho. Adapta las pantallas más pequeñas con `max-*:` y las más
+  grandes con `2xl:`.
+- **No hacen falta los cinco.** Usa un `breakpoint` cuando el contenido lo pida, no uno por cada tipo de pantalla.
+- **El contenido no desaparece** en pantallas pequeñas: se reordena o se pliega. No ocultes información ni acciones con `max-md:hidden` si
+  no se puede llegar a ellas de otra forma.
+- **Nunca anchos sueltos** como `min-[900px]:`.
+
+<PageFooter related={["Foundations/Sizing", "Foundations/Spacing"]} />

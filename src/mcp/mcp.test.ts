@@ -1,8 +1,12 @@
 import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { model } from "../tokens/load-theme.node";
 import { GROUPS, buildCatalog } from "./catalog";
+import { storyId } from "../docs/storybook-id";
+import { listComponents } from "./components";
 import { listDocs, mdxToMarkdown, readDoc } from "./docs";
 import { handleLine } from "./protocol";
 import { TOOLS, callTool } from "./tools";
@@ -61,6 +65,19 @@ describe("páginas de la documentación", () => {
     }
   });
 
+  it("la página de un componente trae cómo importarlo, sus props y el código de sus ejemplos", () => {
+    for (const { component, ...page } of pages.filter((p) => p.component)) {
+      const md = readDoc(ROOT, { ...page, component });
+      expect(md).toMatch(new RegExp(`^# ${component!.name}\\n`));
+      expect(md).toContain(`import { ${component!.name} } from "humanist-ds/components";`);
+      for (const p of component!.props) expect(md, page.id).toContain(`| \`${p.name}\` |`);
+      expect(md, page.id).toContain(`\`\`\`tsx\n${component!.examples.Default}\n`);
+      // Cada Do/Don't de la página sale entero: su texto y su código.
+      const pairs = readFileSync(join(ROOT, page.file), "utf8").match(/<DoDont\b/g)?.length ?? 0;
+      expect(md.match(/^\*\*(Do|Don't):\*\* .+\n\n```tsx\n/gm)?.length ?? 0, page.id).toBe(pairs * 2);
+    }
+  });
+
   it("deja intactos los bloques de código y cambia las tablas generadas por una nota", () => {
     const md = mdxToMarkdown(
       [
@@ -86,7 +103,6 @@ describe("páginas de la documentación", () => {
 describe("herramientas", () => {
   it("list_tokens busca por función", () => {
     const out = textOf(call("list_tokens", { query: "modal" }));
-    expect(out).toContain("`w-overlay-lg`");
     expect(out).toContain("`bg-raised`");
   });
 
@@ -94,9 +110,34 @@ describe("herramientas", () => {
     expect(call("list_tokens", { group: "colores" }).isError).toBe(true);
   });
 
+  it("list_components da todos los componentes con su descripción y una página que existe", () => {
+    const out = textOf(call("list_components"));
+    const ids = [...out.matchAll(/página: `([^`]+)`/g)].map((m) => m[1]!);
+    expect(ids).toEqual(listComponents(ROOT).map((c) => storyId(c.title)));
+    for (const id of ids) expect(call("get_doc", { id }).isError, id).toBeUndefined();
+    for (const c of listComponents(ROOT)) expect(c.description, c.name).not.toBe("");
+  });
+
   it("get_doc devuelve la página y avisa si no existe", () => {
     expect(textOf(call("get_doc", { id: "foundations-colors" }))).toMatch(/^# Colors/);
     expect(call("get_doc", { id: "no-existe" }).isError).toBe(true);
+  });
+});
+
+describe("skill", () => {
+  const skill = readFileSync(join(ROOT, "skills/humanist-ds/SKILL.md"), "utf8");
+
+  it("solo nombra herramientas y páginas que existen", () => {
+    const tools = [...skill.matchAll(/`((?:list|get)_\w+)`/g)].map((m) => m[1]);
+    expect(new Set(tools)).toEqual(new Set(TOOLS.map((t) => t.name)));
+    const ids = new Set(listDocs(ROOT).map((p) => p.id));
+    const named = [...skill.matchAll(/`((?:foundations|guides|components|reference)-[a-z-]+)`|id: "([a-z-]+)"/g)].map((m) => m[1] ?? m[2]!);
+    expect(named.length).toBeGreaterThan(3);
+    for (const id of named) expect(ids.has(id), id).toBe(true);
+  });
+
+  it("la sección que manda leer existe", () => {
+    expect(readFileSync(join(ROOT, "src/stories/AIAgents.mdx"), "utf8")).toMatch(/^## Instalación$/m);
   });
 });
 
@@ -124,6 +165,8 @@ describe("mcp/server.js (lo que se instala)", () => {
       { jsonrpc: "2.0", method: "notifications/initialized" },
       { jsonrpc: "2.0", id: 2, method: "tools/list" },
       ...GROUPS.map((group, i) => ({ jsonrpc: "2.0", id: 10 + i, method: "tools/call", params: { name: "list_tokens", arguments: { group } } })),
+      { jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "list_components", arguments: {} } },
+      { jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "get_doc", arguments: { id: "components-button" } } },
       { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "get_doc", arguments: { id: "foundations-typography" } } },
     ];
     const run = spawnSync(process.execPath, [SERVER], { input: requests.map((r) => JSON.stringify(r)).join("\n") + "\n", encoding: "utf8" });
@@ -136,6 +179,6 @@ describe("mcp/server.js (lo que se instala)", () => {
     // La versión la lee de package.json; lo demás debe coincidir.
     const strip = (r: object) => JSON.parse(JSON.stringify(r).replace(/"version":"[^"]*"/, '"version":"x"'));
     expect(responses.map(strip)).toEqual(expected.map(strip));
-    expect(TOOLS.length).toBe(3);
+    expect(TOOLS.length).toBe(4);
   });
 });

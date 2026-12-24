@@ -1,12 +1,13 @@
 /**
  * Las páginas de la documentación (src/stories/**\/*.mdx) como Markdown legible
- * por un agente: sin imports ni JSX. Las tablas que Storybook genera desde
+ * por un agente: sin imports ni JSX. Incluye las de los componentes, que están junto a cada uno. Las tablas que Storybook genera desde
  * theme.css se cambian por una nota que dice qué herramienta da esos datos.
  */
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { publicSections } from "../docs/repo-markdown";
 import { storyId } from "../docs/storybook-id";
+import { type ComponentInfo, componentBlocks, componentFile, listComponents } from "./components";
 
 export interface DocPage {
   /** Id de Storybook, el mismo de la URL: `foundations-colors`. */
@@ -15,6 +16,8 @@ export interface DocPage {
   title: string;
   /** Ruta relativa a la raíz del paquete. */
   file: string;
+  /** Si es la página de un componente, sus datos. */
+  component?: ComponentInfo;
 }
 
 export const docId = storyId;
@@ -30,12 +33,18 @@ export function listDocs(root: string): DocPage[] {
     const title = readFileSync(join(root, file), "utf8").match(/<Meta\s+title="([^"]+)"/)?.[1];
     if (title) pages.push({ id: docId(title), title, file });
   }
+  for (const component of listComponents(root)) {
+    const { name, title } = component;
+    pages.push({ id: docId(title), title, file: componentFile(name), component });
+  }
   return pages.sort((a, b) => a.title.localeCompare(b.title));
 }
 
 export function readDoc(root: string, page: DocPage): string {
   const file = join(root, page.file);
-  return mdxToMarkdown(readFileSync(file, "utf8"), (spec) => readFileSync(resolve(dirname(file), spec), "utf8"));
+  const raw = readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+  const source = page.component ? componentBlocks(raw, page.component, listComponents(root)) : raw;
+  return mdxToMarkdown(source, (spec) => readFileSync(resolve(dirname(file), spec), "utf8"));
 }
 
 /** Qué herramienta da los datos de cada tabla generada. */
@@ -43,20 +52,22 @@ const GENERATED: Record<string, (props: Record<string, string>) => string> = {
   ColorList: (p) => colorsNote(p.use),
   ChartScale: () => tokensNote("chart"),
   ChartSeries: () => tokensNote("chart"),
-  ChartExamples: () => "_[Dos gráficos de ejemplo: uno de barras con la escala `chart-brand-1` a `chart-brand-4` y uno de líneas con `chart-green-active` y `chart-gray-active`.]_",
   SpacingScale: () => tokensNote("spacing"),
-  SizingScale: () => '_[Tabla generada desde `theme.css`: consúltala con `list_tokens` y los grupos `spacing` (pasos) y `widths` (anchos con nombre).]_',
+  ContentSizes: () => tokensNote("container"),
+  Breakpoints: () => tokensNote("breakpoint"),
   RadiiScale: () => tokensNote("radius"),
   ShadowScale: () => tokensNote("shadow"),
   EaseScale: () => tokensNote("ease"),
+  DurationScale: () => tokensNote("duration"),
+  BorderWidthScale: () => tokensNote("border-width"),
   OpacityScale: () => tokensNote("opacity"),
   HeadingStyles: () => tokensNote("text"),
   TextStyles: () => tokensNote("text"),
   MonoStyles: () => tokensNote("text"),
   FontFamilies: () => tokensNote("font"),
-  RelatedComponents: (p) => `_[Enlaces a los componentes: ${p.names ?? ""}.]_`,
-  Catalog: () => "_[Buscador de componentes generado desde sus stories.]_",
-  ContrastSummary: () => "_[Resumen de contraste generado desde `theme.css`; los pares se comprueban en los tests.]_",
+  FocusExample: () => "- **Do:** el botón con foco lleva un anillo pegado a su borde.\n- **Don't:** el botón con foco se ve igual que los demás.",
+  ErrorExample: () => "- **Do:** el campo con error lleva el borde rojo y un texto que dice cómo corregirlo.\n- **Don't:** el campo con error solo lleva el borde rojo.",
+  Catalog: () => "_[Buscador de componentes: consúltalos con `list_components`.]_",
 };
 
 const tokensNote = (group: string) =>

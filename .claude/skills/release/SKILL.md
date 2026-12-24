@@ -26,9 +26,9 @@ Mientras la versión empiece por `0.`, el sistema aún se está definiendo: un c
 ## 2. Ver qué cambió desde el último tag
 
 - `git log <tag>..HEAD --oneline` y `git diff <tag>..HEAD --stat`.
-- Mira en detalle `git diff <tag>..HEAD -- src/styles package.json`. Es lo que reciben las apps.
-  - Token o clase quitados o renombrados, cambio en `exports`, en `peerDependencies` o en cómo se activa el modo → **rompe**.
-  - Token, paso de escala o guía nuevos → **nuevo**.
+- Mira en detalle `git diff <tag>..HEAD -- src/styles lib package.json`. Es lo que reciben las apps.
+  - Token, clase, componente o prop quitados o renombrados, cambio en `exports`, en `peerDependencies` o en cómo se activa el modo → **rompe**.
+  - Token, componente, prop, paso de escala o guía nuevos → **nuevo**.
   - Un rol con otro valor, o solo documentación → **ajuste**.
 - Si no hay commits desde el tag, dilo y para.
 

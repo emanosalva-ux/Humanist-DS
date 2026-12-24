@@ -1,0 +1,51 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { RelatedComponents } from "../../docs/Catalog";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import * as IconButtonStories from "./IconButton.stories";
+
+<Meta of={IconButtonStories} />
+
+<PageHeader title="IconButton">
+
+Ejecuta una acción con solo un icono, cuando no cabe un texto. Si cabe, usa
+[Button](?path=/docs/components-button--docs).
+
+</PageHeader>
+
+<Canvas of={IconButtonStories.Default} />
+
+## Props
+
+Acepta también los atributos HTML de un botón, `ref` y `className`. Usa `className` solo para colocarlo
+(márgenes), no para cambiar su color o su tamaño.
+
+<Controls of={IconButtonStories.Default} />
+
+## Usage
+
+- `aria-label` es obligatorio y dice qué hace el botón, no qué icono es: «Nuevo paciente», no «Más».
+- El icono es de Lucide (ver [Iconography](?path=/docs/foundations-iconography--docs)).
+
+## Variants
+
+### Types
+
+Los mismos que en [Button](?path=/docs/components-button--docs).
+
+<Canvas of={IconButtonStories.Types} />
+
+### Sizes
+
+`sm` mide 28 × 28 px; `md`, 36 × 36, y `lg`, 44 × 44. El icono mide siempre 20 px.
+
+<Canvas of={IconButtonStories.Sizes} />
+
+### Disabled
+
+<Canvas of={IconButtonStories.Disabled} />
+
+## Related components
+
+<RelatedComponents names="Button" />
+
+<PageFooter related={["Foundations/Iconography", "Foundations/Accessibility"]} />

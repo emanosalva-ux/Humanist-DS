@@ -1,45 +1,30 @@
 import { Meta } from "@storybook/addon-docs/blocks";
-import { EaseScale } from "../../docs/Scales";
+import { DurationScale, EaseScale } from "../../docs/Scales";
 import { PageFooter, PageHeader } from "../../docs/PageFrame";
 
 <Meta title="Foundations/Motion" />
 
 <PageHeader>
 
-Duraciones y curvas de las animaciones de la interfaz, y las reglas para usarlas.
+Duraciones y curvas de las animaciones de la interfaz.
 
 </PageHeader>
 
-## Reglas de uso
-
-- Si el usuario tiene activado `prefers-reduced-motion`, los cambios son inmediatos, sin animación (`motion-reduce:`).
-- La salida de un elemento es su entrada reproducida al revés: misma duración, misma distancia y curva invertida.
-- Duraciones y curvas siempre con tokens, nunca con valores sueltos.
-- **Excepción: los bucles de carga.** Una animación que se repite mientras algo carga no es una transición: no usa la escala `duration-*` ni `ease-out`/`ease-in`. Su duración y su curva las fija el componente, en una constante documentada. Ej.: [Skeleton loading](?path=/docs/guides-skeleton-loading--docs), 1600 ms `ease-in-out`.
-- Los tokens se nombran por escala o por rol, no por componente: la animación la define el movimiento, y todo elemento que se mueve igual la comparte.
-
-## Animación definida: entrada desde un borde
-
-Para todo elemento que entra desde un borde de la pantalla. Ej.: sidebar, sheet.
-
-| | Entrada | Salida |
-|---|---|---|
-| Qué se mueve | El elemento se desplaza en horizontal (`translateX`) | Igual, en sentido contrario |
-| Distancia | El ancho del elemento (ej.: `w-sidebar`) | El mismo |
-| Duración | `duration-300` | `duration-300` |
-| Curva | `ease-out` (desacelera al llegar) | `ease-in` (la de entrada al revés: acelera al irse) |
-
-El contenido se mueve con el elemento; no tiene fundido propio.
-
 ## Curvas
 
-Mismos nombres que Tailwind, con las curvas de Humanist. `ease-out` desacelera: para elementos que aparecen.
-`ease-in` acelera: para los que salen.
+| Clase | Para qué |
+|---|---|
+| `ease-out` | Lo que aparece: empieza rápido y frena al llegar. Es la de por defecto |
+| `ease-in` | Lo que sale: empieza lento y acelera al irse |
+| `ease-in-out` | Lo que se mueve o cambia de tamaño sin aparecer ni salir |
+| `ease-bounce` | Lo que aparece y debe llamar la atención: se pasa un poco del final y vuelve. Solo para el tamaño o la posición de elementos pequeños; nunca para lo que entra desde un borde |
 
 <EaseScale />
 
 ## Duraciones
 
-Usan las clases de Tailwind: `duration-100`, `150`, `200`, `300` y `400`
+<DurationScale />
+
+Las clases `duration-*` solo cambian transiciones. En una animación con `@keyframes`, usa la variable: `var(--transition-duration-1600)`.
 
 <PageFooter related={["Foundations/Accessibility", "Guides/Skeleton loading"]} />

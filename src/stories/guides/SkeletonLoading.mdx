@@ -9,7 +9,8 @@ Un skeleton es un bloque que ocupa el lugar de un contenido que aún no ha llega
 
 </PageHeader>
 
-Esta guía es la especificación del patrón. El componente se construirá en la fase de componentes siguiendo estas reglas; hasta entonces, cualquier implementación las sigue igual.
+Esta guía es la especificación del patrón. El componente se construirá en la fase de componentes siguiendo estas reglas y las de
+[Accessibility](?path=/docs/foundations-accessibility--docs); hasta entonces, cualquier implementación las sigue igual.
 
 <div style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "352px", padding: "24px", borderRadius: "12px", background: "var(--background-surface)" }} aria-hidden="true">
   {["100%", "100%", "66%"].map((w, i) => (
@@ -47,7 +48,6 @@ Esta guía es la especificación del patrón. El componente se construirá en la
 | **Salida** | El contenido sustituye al skeleton en el mismo espacio, sin fundido | El skeleton tiene la forma del contenido: el cambio es directo |
 | **Sin final** | Si la carga falla, se sustituye por un estado de error; si no hay datos, por un estado vacío | Un skeleton infinito dice "cargando" cuando ya no es verdad |
 | **Sin interacción** | Nada dentro se puede pulsar ni enfocar | No hay nada que hacer hasta que llegue el contenido |
-| **Movimiento reducido** | Sin franja, bloque estático con el color base | WCAG 2.3.3 |
 
 ## Forma
 
@@ -63,10 +63,10 @@ Esta guía es la especificación del patrón. El componente se construirá en la
 | `text-base` | 24 px | `h-4` (16 px) |
 
 - **Formas y radio:**
-  - Línea de texto: `rounded-xs`.
+  - Línea de texto: `rounded-2xs`.
   - Imagen, gráfico, tarjeta o control: `rounded-sm`, como los controles.
   - Avatar o icono: `rounded-full`.
-- **Tamaño:** con las clases de Humanist (`h-*`, `size-*`, fracciones `w-1/2` y anchos con nombre `max-w-overlay-*`), nunca con valores sueltos.
+- **Tamaño:** con las clases de Humanist (`h-*`, `size-*`, fracciones `w-1/2` y anchos `max-w-*`), nunca con valores sueltos.
 
 ### Recetas
 
@@ -76,17 +76,9 @@ Esta guía es la especificación del patrón. El componente se construirá en la
 
 ## Motion
 
-- Un barrido dura **1600 ms** con `ease-in-out`, en bucle. Es un bucle de carga, no una transición: por eso no usa la escala `duration-*` ni `ease-out`/`ease-in` (ver la excepción en [Motion](?path=/docs/foundations-motion--docs)).
+- Un barrido dura `duration-1600` con `ease-in-out`, y se repite sin pausa hasta que termina la carga.
 - La franja va de izquierda a derecha y entra y sale por completo del bloque.
-- **Sincronía:** todos los bloques de la página barren a la vez, aunque se monten en momentos distintos. Cada bloque se desfasa según el reloj de la página (`animation-delay` negativo igual a `performance.now() % 1600`).
-
-## Accessibility
-
-- Los bloques son decorativos (`aria-hidden="true"`): el lector de pantalla no recorre bloques vacíos.
-- Cada zona que carga es una región `role="status"` con un texto oculto, concreto si se puede ("Cargando mensajes"): la carga se anuncia una sola vez, de forma no intrusiva. Durante el retardo de 300 ms no se anuncia.
-- La región `status` **no** lleva `aria-busy`. En una región viva, `aria-busy="true"` hace que el lector espere y silencia el aviso. `aria-busy` va en la zona que recibe el contenido final, mientras carga.
-- Cuando llega el contenido, el skeleton desaparece y el contenido ocupa su lugar sin mover el foco.
-- La franja no transmite información, así que no se mide su contraste.
+- **Sincronía:** para que todos los bloques barran a la vez, cada uno se desfasa según el reloj de la página (`animation-delay` negativo igual a `performance.now() % 1600`).
 
 ## Especificación para implementar
 
@@ -116,7 +108,7 @@ Un preset solo existe si aporta una regla, no una forma: un avatar es el primiti
   );
   background-size: 200% 100%;   /* franja = 0,8 × el ancho del bloque */
   background-repeat: no-repeat;
-  animation: skeleton-sweep 1600ms ease-in-out infinite;
+  animation: skeleton-sweep var(--transition-duration-1600) var(--ease-in-out) infinite;
 }
 
 @keyframes skeleton-sweep {
@@ -134,4 +126,4 @@ Un preset solo existe si aporta una regla, no una forma: un avatar es el primiti
 - Si una forma trae un alto o un radio por defecto, el que se pase por clase debe sustituirlo, no convivir con él: con `h-4` y `h-3` a la vez gana el que Tailwind ordena después, no el que se pidió.
 - Tests: los altos de `SkeletonText` por estilo, una carga de menos de 300 ms que nunca muestra skeleton y una lenta que lo muestra, lo anuncia y lo sustituye.
 
-<PageFooter related={["Foundations/Motion", "Foundations/Colors"]} />
+<PageFooter related={["Foundations/Accessibility", "Foundations/Motion", "Foundations/Colors"]} />

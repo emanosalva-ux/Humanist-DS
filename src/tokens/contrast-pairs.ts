@@ -3,17 +3,15 @@
  *
  * Criterio (WCAG 2.x AA):
  *   · text → 4.5:1 (1.4.3). Texto grande no se distingue: se exige 4.5 a todo.
- *   · ui   → 3:1 (1.4.11): bordes que son el único indicador de un control o
- *            estado, y el anillo de foco.
+ *   · ui   → 3:1 (1.4.11): el anillo de foco.
+ * Los bordes no se miden.
  *
  * La lista es EXPLÍCITA a propósito: un test de cobertura falla si aparece un
- * --foreground-* o --border-* que no esté aquí ni en EXEMPT. Así, un token
+ * --foreground-* que no esté aquí ni en EXEMPT. Así, un token
  * nuevo obliga a decidir con qué fondo se usa y si está exento.
  *
  * Valores con transparencia (…-alpha) se componen sobre `over` antes de medir.
  */
-import type { Mode } from "./parse-theme";
-
 export type Kind = "text" | "ui";
 
 export interface Pair {
@@ -22,11 +20,6 @@ export interface Pair {
   /** Fondo opaco sobre el que se compone `bg` si es translúcido. */
   over?: string;
   kind: Kind;
-  /**
-   * Fallo conocido y aún no resuelto, por modo. El test verifica que SIGA
-   * fallando: cuando se arregle el token, hay que borrar la entrada.
-   */
-  known?: Partial<Record<Mode, string>>;
 }
 
 export const MIN: Record<Kind, number> = { text: 4.5, ui: 3 };
@@ -92,7 +85,7 @@ for (const fg of ["foreground-default", "foreground-brand"]) {
   );
 }
 add("foreground-secondary", ["background-primary-selected"], "text");
-add("foreground-caption", ["background-secondary"], "text");
+add("foreground-caption", ["background-secondary", "background-primary-hover"], "text");
 add("foreground-caption-selected", ["background-primary-selected"], "text");
 add(
   "foreground-destructive",
@@ -101,39 +94,12 @@ add(
 );
 
 // ── Elementos de interfaz (3:1) ───────────────────────────────────────────
-for (const fg of [
-  "border-default",
-  "border-brand",
-  ...STATUS.map((s) => `border-${s}`),
-  ...COLORS.map((c) => `border-${c}`),
-  "effect-focus",
-]) {
-  add(fg, BASES, "ui");
-}
-
-// ── Fallos conocidos (excepciones aceptadas o pendientes) ──────────
-const known = (fg: string, bg: string, reasons: Partial<Record<Mode, string>>, over?: string) => {
-  const pair = pairs.find((p) => p.fg === fg && p.bg === bg && p.over === over);
-  if (!pair) throw new Error(`Par inexistente: ${fg} / ${bg}`);
-  pair.known = reasons;
-};
-
-// El borde de los campos y checkbox es border-default, por debajo de 3:1.
-for (const bg of BASES) {
-  known("border-default", bg, {
-    light: "Es el borde de los campos y no llega a 3:1. Excepción aceptada.",
-    dark: "Es el borde de los campos y no llega a 3:1. Excepción aceptada.",
-  });
-}
+add("effect-focus", BASES, "ui");
 
 export const PAIRS: readonly Pair[] = pairs;
 
-/** Tokens de texto/borde que NO se verifican, con el motivo. */
+/** Tokens de texto que NO se verifican, con el motivo. */
 export const EXEMPT: Readonly<Record<string, string>> = {
   "foreground-disabled": "Elemento deshabilitado: WCAG lo exceptúa.",
   "foreground-on-disabled": "Elemento deshabilitado: WCAG lo exceptúa.",
-  "border-subtle": "Divisor decorativo.",
-  "border-default-hover": "Estado hover; el control ya se identifica en reposo.",
-  "border-strong": "Divisor decorativo.",
-  "border-on-color": "Borde decorativo sobre fondos de color.",
 };

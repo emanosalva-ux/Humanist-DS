@@ -6,23 +6,24 @@ import { PageFooter, PageHeader } from "../docs/PageFrame";
 <PageHeader>
 
 Humanist DS incluye un servidor **MCP** (Model Context Protocol, el estándar con el que un agente de IA consulta
-fuentes externas). Con él, un agente como Claude Code, Cursor o Copilot puede consultar los tokens y las reglas de
+fuentes externas). Con él, un agente como Claude Code, Cursor o Copilot puede consultar los tokens, los componentes y las reglas de
 esta documentación en texto, sin abrir Storybook.
 
 </PageHeader>
 
 El servidor viene dentro del paquete `humanist-ds`. Por eso el agente consulta exactamente la versión instalada en
-tu app: si actualizas el paquete, el agente ve los tokens nuevos.
+tu app: si actualizas el paquete, el agente ve los tokens y los componentes nuevos.
 
 ## Qué puede consultar
 
 | Herramienta | Para qué sirve |
 |---|---|
 | `list_tokens` | Busca la clase de un estilo por su función y devuelve su uso y, si es una medida, su valor en px. Ej.: el fondo de una card o el padding de 16 px. |
+| `list_components` | Lista los componentes que existen y para qué sirve cada uno. |
 | `list_docs` | Lista las páginas de esta documentación. |
-| `get_doc` | Devuelve una página en Markdown: reglas de uso, accesibilidad y guías de textos. |
+| `get_doc` | Devuelve una página en Markdown: reglas de uso, accesibilidad y guías de textos. La de un componente incluye sus props y sus ejemplos. |
 
-Solo leen: el servidor no cambia nada en tu proyecto. El servidor aún no incluye los componentes.
+Solo leen: el servidor no cambia nada en tu proyecto.
 
 ## Instalación
 
@@ -62,16 +63,27 @@ configuración va en un archivo del repositorio de la app, así que todo el equi
 Para comprobar que funciona, pídele al agente: «¿Qué grupos de tokens tiene Humanist DS?». Debe responder con la
 lista de grupos.
 
+## Skill
+
+El paquete incluye también una **skill**: el proceso que sigue el agente al diseñar una pantalla con Humanist. Comprueba que
+el servidor está conectado, mira qué existe, y si falta algo para y lo dice antes de escribir código.
+
+En **Claude Code**, copia la carpeta `node_modules/humanist-ds/skills/humanist-ds` dentro de `.claude/skills/` de tu app y
+súbela al repositorio. Al actualizar Humanist, cópiala de nuevo.
+
+El agente la usa solo cuando le pides algo de interfaz. También puedes llamarla con `/humanist-ds`.
+
 ## Ejemplos
 
 | Le pides al agente | Qué consulta | Qué responde |
 |---|---|---|
+| «Pon un botón para cancelar» | `list_components` y la página de Button | `<Button type="secondary">Cancelar</Button>` |
 | «¿Qué fondo lleva una card?» | `list_tokens` con «card» | `bg-surface`, la capa de contenido sobre la página |
 | «Necesito 16 px de padding» | `list_tokens` del grupo `spacing` | `p-4` |
-| «¿Qué ancho tiene un modal?» | `list_tokens` con «modal» y la página de Sizing | `w-overlay-lg` y `max-h-overlay` |
+| «¿Qué ancho lleva un formulario?» | `list_tokens` con «formularios» | `max-w-sm`, centrado en la página |
 | «Escribe el mensaje de error de este campo» | `get_doc` de UX writing y de Recurring copy | Un texto que sigue la guía de textos |
 
-## Cuando ningún token sirve
+## Cuando falta un token o un componente
 
 El agente no lo resuelve por su cuenta: para, explica qué falta y deja que la persona decida. Cómo hacerlo está en
 [Contributing › Si eres un agente de IA](?path=/docs/contributing--docs).
@@ -82,7 +94,7 @@ Si tu app tiene un archivo de instrucciones para agentes (`CLAUDE.md`, `AGENTS.m
 línea que remita al servidor, sin copiar las reglas:
 
 ```md
-Para estilos usa el MCP `humanist-ds`: elige cada clase con `list_tokens` y lee sus reglas con `get_doc` antes de escribirla.
+Para la interfaz usa el MCP `humanist-ds`: mira qué componentes hay con `list_components`, elige cada clase con `list_tokens` y lee sus reglas con `get_doc` antes de escribir.
 ```
 
 Así las reglas siguen viviendo solo en esta documentación, y el agente siempre lee las de la versión instalada.

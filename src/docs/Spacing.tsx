@@ -1,10 +1,12 @@
-import { LAYOUT_USAGE } from "../tokens/layout-usage";
+import breakpointTokens from "../../tokens/semantic/breakpoint.tokens.json";
+import { descriptions } from "../tokens/descriptions";
+import { CONTENT_SIZES } from "../tokens/sizing-usage";
 import { model, px } from "./model";
 import { Code, Table, Td } from "./ui";
 
 const steps = model.spacing
   .filter((s) => s.name !== "0")
-  .map((s) => ({ token: s.name.replace("_", "."), value: Number.parseFloat(px(s.value)) }));
+  .map((s) => ({ token: s.name, value: Number.parseFloat(px(s.value)) }));
 
 /** Una medida dibujada a escala; `max` es la mayor de la tabla. */
 function Bar({ value, max }: { value: number; max: number }) {
@@ -31,31 +33,36 @@ export function SpacingScale() {
   );
 }
 
-/** El ancho y el alto: los pasos de `--spacing-*` y las medidas con nombre, de menor a mayor. */
-export function SizingScale() {
-  const named = model.containers.map((c) => ({
-    // El alto máximo no es un token de ancho: solo existe como la clase max-h-overlay.
-    token: c.name === "overlay-max-height" ? "max-h-overlay" : c.name,
-    // Un ancho en % ocupa todo el espacio disponible: va al final.
-    value: c.value.endsWith("%") ? Infinity : Number.parseFloat(px(c.value)),
-    usage: LAYOUT_USAGE[c.name],
-  }));
-  const rows = [...steps.map((s) => ({ ...s, usage: undefined })), ...named].sort((a, b) =>
-    a.value === b.value ? 0 : a.value - b.value,
-  );
-  const max = Math.max(...rows.map((r) => r.value).filter(Number.isFinite));
+/** Los anchos del contenido de la página, con su uso. */
+export function ContentSizes() {
+  const rows = [...model.containers.map((c) => ({ token: c.name, value: px(c.value).replace("px", " px") })), { token: "full", value: "100%" }];
   return (
-    <Table head={["Token", "Valor", "", "Uso"]}>
-      {rows.map((r) => (
-        <tr key={r.token}>
+    <Table head={["Clase", "Valor", "Uso"]}>
+      {rows.map((s) => (
+        <tr key={s.token}>
           <Td className="whitespace-nowrap">
-            <Code>{r.token}</Code>
+            <Code>max-w-{s.token}</Code>
           </Td>
-          <Td className="whitespace-nowrap">{Number.isFinite(r.value) ? `${r.value} px` : "100%"}</Td>
-          <Td className="w-1/3">
-            <Bar value={r.value} max={max} />
+          <Td className="whitespace-nowrap">{s.value}</Td>
+          <Td className="text-xs">{CONTENT_SIZES[s.token]}</Td>
+        </tr>
+      ))}
+    </Table>
+  );
+}
+
+/** Los breakpoints, con su prefijo. */
+export function Breakpoints() {
+  const usage = descriptions(breakpointTokens.breakpoint);
+  return (
+    <Table head={["Prefijo", "Desde", "Pantalla"]}>
+      {model.breakpoints.map((b) => (
+        <tr key={b.name}>
+          <Td>
+            <Code>{b.name}:</Code>
           </Td>
-          <Td className="text-xs">{r.usage}</Td>
+          <Td className="whitespace-nowrap">{b.value.replace("px", " px")}</Td>
+          <Td>{usage[b.name]}</Td>
         </tr>
       ))}
     </Table>

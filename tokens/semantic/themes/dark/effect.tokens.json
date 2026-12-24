@@ -1,7 +1,7 @@
 {
   "effect": {
     "$type": "color",
-    "focus": { "$value": "{color.primary.400}" },
+    "focus": { "$value": "{color.primary.400}", "$extensions": { "alpha": "{alpha.80}" } },
     "shadow-subtle": { "$value": "{color.neutral.1000}", "$extensions": { "alpha": "{alpha.40}" } },
     "shadow-default": { "$value": "{color.neutral.1000}", "$extensions": { "alpha": "{alpha.60}" } },
     "shadow-strong": { "$value": "{color.neutral.1000}", "$extensions": { "alpha": "{alpha.80}" } }

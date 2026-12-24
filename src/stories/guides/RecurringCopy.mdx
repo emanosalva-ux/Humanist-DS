@@ -5,11 +5,33 @@ import { PageFooter, PageHeader } from "../../docs/PageFrame";
 
 <PageHeader>
 
-Textos que se repiten en varias pantallas. Se usan tal cual, cambiando solo el objeto (paciente, agenda, cita…).
+Textos que se repiten en varias pantallas. Se usan tal cual, cambiando solo el objeto (paciente, agenda, cita…). Si el texto que buscas no está, escríbelo con las reglas de UX writing.
 
 </PageHeader>
 
-Siguen las reglas de [UX writing](?path=/docs/guides-ux-writing--docs): los botones salen de la regla 3 y las descripciones llevan punto final (regla 8). Los textos del sistema no nombran al producto ni usan "nosotros": se redactan de forma directa o impersonal.
+Siguen las reglas de [UX writing](?path=/docs/guides-ux-writing--docs): la regla 3 para los botones y la 8 para la puntuación, con punto final en las descripciones. Los textos del sistema no nombran al producto ni usan "nosotros": se redactan de forma directa o impersonal.
+
+## Botones y acciones
+
+| Acción | Palabra | Ejemplo |
+|---|---|---|
+| Crear un registro nuevo | **Nuevo**, sin objeto | "Nuevo". El título del formulario sí nombra el objeto: "Nuevo paciente", "Nueva agenda" |
+| Sumar una card dentro de un formulario o vista | **Agregar** + objeto | "Agregar antecedente" |
+| Guardar un registro nuevo | **Guardar** | "Guardar" |
+| Guardar la edición de un registro existente | **Guardar cambios** | "Guardar cambios". Al guardar, el botón pasa a **Guardado** y queda deshabilitado hasta el siguiente cambio |
+| Descartar sin guardar | **Cancelar** | "Cancelar" |
+| Eliminar algo de forma irreversible | **Eliminar** + objeto | "Eliminar agenda" (no "Cancelar agenda") |
+| Exportar datos a un archivo | **Exportar** | "Exportar", "Exportar seleccionados" |
+
+**Excepción (split button):** cuando el botón que abre el formulario de un registro nuevo es un split button, el botón dice lo mismo que la primera palabra de su opción en el menú del split button.
+
+Para moverse entre pantallas, pasos y páginas:
+
+| Palabra | Cuándo |
+|---|---|
+| **Volver** | Salir de una pantalla y regresar a la anterior |
+| **Atrás** / **Siguiente** | Moverse entre los pasos de un formulario |
+| **Anterior** / **Siguiente** | Paginación de tablas y listados |
 
 ## Errores de campo (helper)
 

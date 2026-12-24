@@ -3,8 +3,8 @@
     "$type": "color",
     "focus": {
       "$value": "{color.primary.500}",
-      "$description": "Anillo de foco de todo elemento interactivo: 2 px de grosor, por fuera y separado 4 px. En los campos donde se escribe, 2 px sin separación",
-      "$extensions": { "group": "focus" }
+      "$description": "Anillo de foco de todo elemento interactivo: 2 px de grosor, por fuera y pegado a su borde",
+      "$extensions": { "group": "focus", "alpha": "{alpha.80}" }
     },
     "shadow-subtle": {
       "$value": "{color.neutral.950}",

@@ -1,10 +1,12 @@
 # Humanist DS
 
-Sistema de diseño: tokens para Tailwind v4, primeros componentes (`src/components/`, aún sin publicar en el paquete) y documentación en Storybook.
+Sistema de diseño: tokens para Tailwind v4, componentes de React (`src/components/`) y documentación en Storybook.
 
 ## Fuente de verdad
 
-- **El código manda.** Los tokens viven en `src/styles/theme.css`; si un nombre difiere en otro sitio, vale el del código.
+- **El código manda.** Los tokens viven en los JSON de `tokens/`; si un nombre difiere en otro sitio, vale el de los JSON.
+- **`src/styles/theme.css` se genera** con `npm run build:tokens`. No lo edites: cambia el JSON, genera y guarda los dos juntos. Un test avisa si no coinciden.
+- **`lib/` se genera** con `npm run build:components`: es lo que reciben las apps y el servidor MCP. No lo edites; ejecútalo al cambiar un componente o sus stories.
 - **Cada regla vive en un solo sitio.** Léela en la rama en la que trabajas antes de actuar. Enlázala; no la copies.
   - **Uso** (qué clase va en cada sitio, accesibilidad, textos): en las páginas `src/stories/**/*.mdx`.
   - **Tokens** (capas, nombres, grupos, sufijos, cómo se añaden): en `.claude/agents/tokens.md`.
@@ -15,7 +17,7 @@ Sistema de diseño: tokens para Tailwind v4, primeros componentes (`src/componen
 ## Reglas
 
 - En código se usa la **clase** del token (`bg-surface`), elegida por su función y no por su aspecto. Nada para el modo dark: el color cambia solo.
-- Nunca primitivos (`--palette-*`, `--scale-*`, `--alpha-*`) ni valores sueltos fuera de `theme.css`.
+- Nunca primitivos (`--palette-*`, `--scale-*`, `--alpha-*`) ni valores sueltos fuera de los JSON.
 - Crear o renombrar un token requiere aprobación. Los tokens se renombran, no se eliminan. Sin tokens para un solo componente.
 - Componentes en PascalCase, sin espacios, barras ni prefijos.
 - La documentación es para personas y para agentes de IA: frases claras y completas, sin depender de imágenes.

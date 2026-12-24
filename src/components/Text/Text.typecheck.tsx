@@ -13,6 +13,7 @@ declare const labelRef: React.RefObject<HTMLLabelElement | null>;
 export const allowed = [
   <Text>a</Text>,
   <Text weight="bold">a</Text>,
+  <Text size="sm" weight="semibold">a</Text>,
   <Text size="sm" weight="bold">a</Text>,
   <Text size="xs" weight="medium">a</Text>,
   <Text size={size}>a</Text>,
@@ -29,7 +30,7 @@ export const rejected = [
   <Text weight="medium">a</Text>,
   // @ts-expect-error lg no existe
   <Text size="lg">a</Text>,
-  // @ts-expect-error semibold no existe en ningún tamaño
+  // @ts-expect-error semibold solo existe en sm
   <Text weight="semibold">a</Text>,
   // @ts-expect-error sm no tiene medium
   <Text size="sm" weight="medium">a</Text>,

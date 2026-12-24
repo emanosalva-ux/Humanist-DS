@@ -1,0 +1,80 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { RelatedComponents } from "../../docs/Catalog";
+import { DoDont } from "../../docs/DoDont";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { Button } from "./Button";
+import * as ButtonStories from "./Button.stories";
+
+<Meta of={ButtonStories} />
+
+<PageHeader title="Button">
+
+Ejecuta una acción: guardar, crear, cancelar o eliminar. Si no cabe un texto, usa
+[IconButton](?path=/docs/components-iconbutton--docs).
+
+</PageHeader>
+
+<Canvas of={ButtonStories.Default} />
+
+## Props
+
+Acepta también los atributos HTML de un botón, `ref` y `className`. Usa `className` solo para colocarlo
+(márgenes, ancho), no para cambiar su color o su tamaño.
+
+<Controls of={ButtonStories.Default} />
+
+## Usage
+
+- Los textos de las acciones comunes están en [Recurring copy](?path=/docs/guides-recurring-copy--docs). Los demás siguen la regla 3 de
+  [UX writing](?path=/docs/guides-ux-writing--docs).
+- `type` es la jerarquía visual. El `type` de HTML es `htmlType`: para enviar un formulario, usa `htmlType="submit"`.
+
+## Variants
+
+### Types
+
+| `type` | Para qué |
+|---|---|
+| `primary` | La acción principal |
+| `secondary` | Una acción alternativa, con borde |
+| `tertiary` | Una acción de menos peso, sin borde ni fondo |
+| `quaternary` | La de menos peso, con el texto más suave |
+| `destructive` | Borrar, o lo que no se puede deshacer |
+
+<Canvas of={ButtonStories.Types} />
+
+### Sizes
+
+`sm` mide 28 px de alto; `md`, 36 px, y `lg`, 44 px.
+
+<Canvas of={ButtonStories.Sizes} />
+
+### Icons
+
+`iconLeft` e `iconRight` ponen un icono de 20 px a cada lado del texto. Los iconos son de Lucide (ver
+[Iconography](?path=/docs/foundations-iconography--docs)).
+
+<Canvas of={ButtonStories.Icons} />
+
+### Disabled
+
+<Canvas of={ButtonStories.Disabled} />
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: <Button>Guardar cambios</Button>,
+    text: "Di qué hace el botón.",
+  }}
+  bad={{
+    example: <Button>Aceptar</Button>,
+    text: "No uses un texto genérico si la acción se puede nombrar.",
+  }}
+/>
+
+## Related components
+
+<RelatedComponents names="IconButton" />
+
+<PageFooter related={["Guides/UX writing", "Foundations/Accessibility"]} />

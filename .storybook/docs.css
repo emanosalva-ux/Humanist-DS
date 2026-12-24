@@ -6,6 +6,8 @@
   background-color: var(--background-primary);
   color: var(--foreground-default);
 }
+/* Ancho máximo del contenido: 880 px, para que las líneas no se hagan largas. Storybook trae 1000. */
+.sbdocs.sbdocs-content { max-width: var(--width-220); }
 /* Solo los títulos de la página: en los bloques propios y las vistas previas (.sb-unstyled)
    mandan las clases de cada elemento. */
 .sbdocs :is(h1, h2, h3, h4):not(.sb-unstyled *) { color: var(--foreground-default); }
@@ -24,6 +26,9 @@
   font-size: var(--text-sm);
   line-height: var(--text-sm--line-height);
 }
+/* Espacio entre los elementos de una lista: el `listSpacing` de text-sm, 8 px. */
+.sbdocs.sbdocs-content li:not(.sb-unstyled *) + li,
+.sbdocs.sbdocs-content li:not(.sb-unstyled *) > :is(ul, ol) { margin-top: var(--spacing-2); }
 .sbdocs a { color: var(--foreground-link); }
 /* Código en línea: el mismo badge en el MDX y en los bloques propios (.sb-unstyled),
    que Storybook deja sin estilo. Igual que Code en src/docs/ui.tsx. */
@@ -32,7 +37,7 @@
   color: var(--foreground-default);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-2xs);
-  padding: var(--spacing-0_5) var(--spacing-1);
+  padding: 0 var(--spacing-1);
   font-size: var(--text-xs);
   /* Su propio interlineado: si no, hereda el del párrafo y el badge crece. */
   line-height: var(--text-xs--line-height);
@@ -66,13 +71,19 @@
 .sbdocs.sbdocs-content .docblock-source pre .token.punctuation { color: var(--foreground-secondary); }
 .sbdocs .docblock-source button { color: var(--foreground-secondary); border-color: var(--border-subtle); }
 
-/* Espacio sobre cada título de sección (h2 y h3), salvo en los bloques propios. */
-.sbdocs.sbdocs-content :is(h2, h3):not(.sb-unstyled *) { margin-top: var(--spacing-9); }
-/* Espacio entre el h2 y lo que le sigue. */
-.sbdocs.sbdocs-content h2:not(.sb-unstyled *) { margin-bottom: 0; }
-.sbdocs.sbdocs-content h2:not(.sb-unstyled *) + * { margin-top: var(--spacing-3); }
+/* Espacio sobre cada título, salvo en los bloques propios. El de una sección (h2) es el mismo que
+   separa la cabecera de la página de su contenido (.page-header), y baja en cada nivel: 56, 36 y 24 px. */
+.sbdocs.sbdocs-content h2:not(.sb-unstyled *) { margin-top: var(--spacing-14); }
+.sbdocs.sbdocs-content h3:not(.sb-unstyled *) { margin-top: var(--spacing-9); }
+.sbdocs.sbdocs-content h4:not(.sb-unstyled *) { margin-top: var(--spacing-6); }
+/* Espacio entre un título y lo que le sigue, igual que en la cabecera. */
+.sbdocs.sbdocs-content :is(h2, h3, h4):not(.sb-unstyled *) { margin-bottom: 0; }
+/* Dos títulos seguidos, sin texto en medio, van más juntos: el segundo depende del primero. */
+.sbdocs.sbdocs-content h2:not(.sb-unstyled *) + h3 { margin-top: var(--spacing-5); }
+.sbdocs.sbdocs-content h3:not(.sb-unstyled *) + h4 { margin-top: var(--spacing-4); }
+.sbdocs.sbdocs-content :is(h2, h3, h4):not(.sb-unstyled *) + :not(h2, h3, h4) { margin-top: var(--spacing-3); }
 /* Línea entre secciones (`---` en el MDX): el mismo espacio arriba y abajo. */
-.sbdocs.sbdocs-content hr:not(.sb-unstyled *) { margin: var(--spacing-9) 0; }
+.sbdocs.sbdocs-content hr:not(.sb-unstyled *) { margin: var(--spacing-14) 0; }
 .sbdocs.sbdocs-content hr:not(.sb-unstyled *) + h2 { margin-top: 0; }
 
 /* Tipografía de la documentación = la del sistema (Manrope). Storybook trae
@@ -103,6 +114,7 @@
   text-align: left;
 }
 .sbdocs.sbdocs-content table:not(.sb-unstyled table) { margin: var(--spacing-4) 0; }
+.sbdocs.sbdocs-content :is(h2, h3, h4) + table:not(.sb-unstyled table) { margin-top: var(--spacing-3); }
 .sbdocs.sbdocs-content :is(table:not(.sb-unstyled table), table.docs-table) > :is(thead, tbody) > tr { background: transparent; border: 0; }
 .sbdocs.sbdocs-content :is(table:not(.sb-unstyled table), table.docs-table) > :is(thead, tbody) > tr > :is(th, td) { border: 0; }
 /* :nth-child(n) solo suma peso: Storybook cambia el padding y el radio de las celdas de los extremos. */
@@ -123,13 +135,91 @@
 /* El color de la celda, solo aquí: en las tablas propias lo ponen las clases de cada una. */
 .sbdocs.sbdocs-content table:not(.sb-unstyled table) > tbody > tr > td { color: var(--foreground-default); background: transparent; }
 
+/* Índice de la página («En esta página»), a la derecha del contenido. Se ve desde 1024 px de ancho y
+   solo si la página tiene dos secciones o más. --docs-toc-width es el sitio que ocupa, y corrige los márgenes de la
+   cabecera y del footer, que van de borde a borde. */
+.sbdocs.sbdocs-wrapper { --docs-toc-width: 0px; column-gap: 0; }
+.sbdocs.sbdocs-toc--custom { display: none; }
+@media (min-width: 1024px) {
+  .sbdocs.sbdocs-wrapper:has(.sbdocs-content :is(h2, h3):not(.sb-unstyled *) ~ :is(h2, h3)) { --docs-toc-width: 288px; }
+  .sbdocs.sbdocs-wrapper:has(.sbdocs-content :is(h2, h3):not(.sb-unstyled *) ~ :is(h2, h3)) > .sbdocs-toc--custom {
+    display: block;
+    flex: none;
+    box-sizing: border-box;
+    width: var(--docs-toc-width);
+    /* Empieza bajo la cabecera y termina antes del footer; PageFrame.tsx escribe sus altos. */
+    padding: calc(var(--docs-header-height, 0px) + var(--spacing-14)) 0 var(--docs-footer-height, 0px) var(--spacing-20);
+  }
+}
+.sbdocs.sbdocs-toc--custom > nav {
+  position: sticky;
+  top: 0;
+  width: auto;
+  max-height: 100vh;
+  padding: var(--spacing-6) 0;
+  /* Sin esto, el título queda más bajo que el primer texto del contenido. */
+  margin-top: calc(-1 * var(--spacing-6));
+}
+.sbdocs.sbdocs-toc--custom > nav > h2 {
+  margin: 0 0 var(--spacing-3);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  font-weight: var(--font-weight-bold);
+  text-transform: none;
+  color: var(--foreground-caption);
+}
+/* Una sola línea para toda la lista; las subsecciones se distinguen por la sangría. */
+.sbdocs.sbdocs-toc--custom > nav .toc-wrapper > .toc-list { margin: 0; border-left: 2px solid var(--border-subtle); }
+.sbdocs.sbdocs-toc--custom > nav .toc-wrapper > .toc-list .toc-list .toc-list,
+.sbdocs.sbdocs-toc--custom > nav .toc-wrapper > .toc-list .toc-list { margin: 0; border-left: 0; }
+.sbdocs.sbdocs-toc--custom > nav .toc-list-item { margin: 0; padding: 0; }
+.sbdocs.sbdocs-toc--custom > nav .toc-list-item::before { content: none; }
+.sbdocs.sbdocs-toc--custom > nav .toc-list-item > a {
+  position: relative;
+  display: block;
+  padding: var(--spacing-2) 0 var(--spacing-2) var(--spacing-4);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  font-weight: var(--font-weight-normal);
+  color: var(--foreground-secondary);
+}
+.sbdocs.sbdocs-toc--custom > nav .toc-list .toc-list a { padding-left: calc(var(--spacing-4) + var(--spacing-3)); }
+.sbdocs.sbdocs-toc--custom > nav .toc-list-item > a:hover { color: var(--foreground-default); }
+.sbdocs.sbdocs-toc--custom > nav .toc-list-item > a:focus-visible { outline: 2px solid var(--effect-focus); outline-offset: -2px; }
+/* La sección que se está leyendo: en bold y con una marca sobre la línea. */
+.sbdocs.sbdocs-toc--custom > nav .toc-list-item > a.is-active-link { font-weight: var(--font-weight-bold); color: var(--foreground-default); }
+.sbdocs.sbdocs-toc--custom > nav .toc-list-item > a.is-active-link::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: -2px;
+  width: 2px;
+  background-color: var(--border-brand);
+}
+
+/* Cabecera de cada página (PageHeader): el título y la descripción, con una línea debajo de
+   borde a borde de la ventana. Los márgenes laterales, como en el footer. */
+.sbdocs .page-header {
+  margin-inline: calc(50% - 50vw + var(--docs-toc-width) / 2) calc(50% - 50vw - var(--docs-toc-width) / 2);
+  padding-inline: calc(50vw - 50% - var(--docs-toc-width) / 2) calc(50vw - 50% + var(--docs-toc-width) / 2);
+  padding-bottom: var(--spacing-14);
+  margin-bottom: var(--spacing-14);
+  border-bottom: 1px solid var(--border-default);
+}
+.sbdocs.sbdocs-content .page-header > * { margin-block: 0; }
+.sbdocs.sbdocs-content .page-header > h1 { line-height: 1.25; }
+.sbdocs.sbdocs-content .page-header > h1 + * { margin-top: var(--spacing-3); }
+
 /* Footer de cada página (PageFooter): una banda bg-surface de borde a borde de la
    ventana, pegada abajo, con el contenido alineado a la columna de la página.
    Los márgenes negativos anulan el padding de Storybook (40 px a los lados, 64 abajo). */
 .sbdocs.sbdocs-wrapper { overflow-x: clip; }
 .sbdocs .page-footer {
-  margin-inline: calc(50% - 50vw);
-  padding-inline: calc(50vw - 50%);
+  /* En una página corta, baja hasta el final de la ventana; en una larga no cambia nada. */
+  position: sticky;
+  top: 100vh;
+  margin-inline: calc(50% - 50vw + var(--docs-toc-width) / 2) calc(50% - 50vw - var(--docs-toc-width) / 2);
+  padding-inline: calc(50vw - 50% - var(--docs-toc-width) / 2) calc(50vw - 50% + var(--docs-toc-width) / 2);
   margin-bottom: calc(-1 * var(--spacing-16));
 }
 

@@ -6,22 +6,11 @@ import { PageFooter, PageHeader } from "../../docs/PageFrame";
 
 <PageHeader>
 
-Hoy hay una sola clase: `opacity-disabled`, para los elementos deshabilitados.
+Dos clases con el mismo valor y distinto uso: `opacity-disabled`, para lo deshabilitado, y `opacity-dimmed`, para lo que pasa a
+segundo plano.
 
 </PageHeader>
 
 <OpacityScale />
-
-## Reglas de uso
-
-- `opacity-disabled` es solo para elementos deshabilitados. No se usa para atenuar contenido por estética ni para
-  transiciones (para eso, ver [Motion](?path=/docs/foundations-motion--docs)).
-- Los elementos deshabilitados están exentos de contraste (ver [Accessibility](?path=/docs/foundations-accessibility--docs)).
-- Nunca valores sueltos como `opacity-[0.4]`.
-
-## Transparencia en colores
-
-Los rellenos translúcidos de gráficos (`chart-*-alpha`) no usan esta clase: su transparencia va dentro del color, ver
-[Charts](?path=/docs/foundations-charts--docs).
 
 <PageFooter related={["Foundations/Colors", "Foundations/Accessibility"]} />

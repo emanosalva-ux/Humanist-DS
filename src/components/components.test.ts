@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { MONO_SIZES, TYPE_VARIANTS } from "../tokens/type-variants";
 import { model } from "../tokens/load-theme.node";
 import { FOREGROUND_CLASSES } from "./internal/foreground";
-import { Heading, Text, TextMono } from "./index";
+import { Button, Heading, IconButton, Text, TextMono } from "./index";
 
 const html = (component: unknown, props: object = {}) =>
   renderToStaticMarkup(createElement(component as React.FC, props, "Texto"));
@@ -74,6 +74,21 @@ describe("Heading", () => {
       expect(tagOf(html(Heading, { type }))).toBe(type);
       expect(html(Heading, { type, as: "h5" })).toBe(`<h5 class="text-${type} text-default">Texto</h5>`);
     }
+  });
+});
+
+describe("Button e IconButton", () => {
+  it("por defecto son un botón de HTML que no envía formularios; htmlType lo cambia", () => {
+    for (const component of [Button, IconButton]) {
+      expect(html(component)).toContain('type="button"');
+      expect(html(component, { type: "secondary", htmlType: "submit" })).toContain('type="submit"');
+    }
+  });
+
+  it("IconButton lleva el nombre en el botón y oculta el icono", () => {
+    const out = html(IconButton, { "aria-label": "Nuevo", icon: "+" });
+    expect(out).toContain('aria-label="Nuevo"');
+    expect(out).toMatch(/<span aria-hidden="true"[^>]*>\+<\/span>/);
   });
 });
 

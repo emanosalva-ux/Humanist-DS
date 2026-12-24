@@ -1,7 +1,7 @@
 import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
 import { RelatedComponents } from "../../docs/Catalog";
 import { DoDont } from "../../docs/DoDont";
-import { PageHeader } from "../../docs/PageFrame";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
 import { Heading } from "./Heading";
 import * as HeadingStories from "./Heading.stories";
 
@@ -9,7 +9,7 @@ import * as HeadingStories from "./Heading.stories";
 
 <PageHeader title="Heading">
 
-Titula una pantalla, una sección o una subsección. Para el resto del texto usa [Text](?path=/docs/text-text--docs).
+Titula una pantalla, una sección o una subsección. Para el resto del texto usa [Text](?path=/docs/components-text-text--docs).
 
 </PageHeader>
 
@@ -60,3 +60,5 @@ Más sobre mayúsculas en [UX writing](?path=/docs/guides-ux-writing--docs).
 ## Related components
 
 <RelatedComponents names="Text" />
+
+<PageFooter related={["Foundations/Typography", "Foundations/Accessibility"]} />

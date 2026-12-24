@@ -2,10 +2,10 @@ import { fileURLToPath } from "node:url";
 import { compile } from "@tailwindcss/node";
 import { describe, expect, it } from "vitest";
 import { model, themeSource } from "./load-theme.node";
-import { BORDER_WIDTHS, scaleSteps, SPACING_PX, spacingSteps, twSuffix } from "./scales";
+import { scaleSteps, sizingSteps, SPACING_PX, spacingSteps, twSuffix } from "./scales";
 import { resolveScale, scaleStep } from "./parse-theme";
 import { COLOR_USAGE } from "./color-usage";
-import { LAYOUT_USAGE } from "./layout-usage";
+import { CONTENT_SIZES } from "./sizing-usage";
 import { TYPE_USAGE, TYPE_VARIANT_USAGE } from "./type-usage";
 import { TYPE_VARIANTS } from "./type-variants";
 
@@ -41,27 +41,30 @@ describe("las medidas semánticas referencian la escala", () => {
 
   it("espaciado: solo los pasos de la lista, cada uno apuntando a su paso", () => {
     const got = model.spacing.map((s) => s.name).filter((n) => n !== "0");
-    expect(got).toEqual(spacingSteps().map((s) => s.cls.replace(".", "_")));
+    expect(got).toEqual(spacingSteps().map((s) => s.cls));
     for (const s of model.spacing) {
       exists(s.value);
       if (s.name === "0") continue;
-      const px = SPACING_PX[spacingSteps().findIndex((x) => x.cls.replace(".", "_") === s.name)];
+      const px = SPACING_PX[spacingSteps().findIndex((x) => x.cls === s.name)];
       expect(scaleStep(s.value), s.name).toBe(String(px));
     }
   });
 
   it("radios", () => {
-    for (const r of model.radii) exists(r.value);
-    expect(scaleStep(model.radii.find((r) => r.name === "full")!.value)).toBe("full");
+    for (const r of model.radii.filter((x) => x.name !== "full")) exists(r.value);
+    expect(model.radii.find((r) => r.name === "full")!.value).toBe("100%");
   });
 
-  it("layout (salvo el fluido)", () => {
-    for (const c of model.containers.filter((x) => x.value !== "100%")) exists(c.value);
+  it("ancho y alto: de 16 a 1440 px, y el número es px ÷ 4", () => {
+    for (const s of model.sizing) exists(s.value);
+    expect(model.sizing.map((s) => [s.name, scaleStep(s.value)])).toEqual(sizingSteps().map((px) => [twSuffix(px), String(px)]));
   });
 
-  it("todo token de layout tiene su uso documentado, y no hay usos huérfanos", () => {
-    expect(Object.keys(LAYOUT_USAGE).sort()).toEqual(model.containers.map((c) => c.name).sort());
+  it("los anchos del contenido de la página existen y tienen su uso", () => {
+    expect(Object.keys(CONTENT_SIZES)).toEqual([...model.containers.map((c) => c.name), "full"]);
+    expect(Object.values(CONTENT_SIZES)).not.toContain("");
   });
+
   it("las variantes de texto apuntan a tamaños y pesos que existen", () => {
     for (const [size, list] of Object.entries(TYPE_VARIANTS)) {
       expect(model.text.map((x) => x.name), size).toContain(size);
@@ -85,7 +88,7 @@ describe("las medidas semánticas referencian la escala", () => {
   it("las clases que nombra un uso de color existen", () => {
     const classes = new Set(model.tokens.flatMap((t) => t.classes));
     for (const [token, usage] of Object.entries(COLOR_USAGE)) {
-      for (const m of usage.matchAll(/\b(?:bg|text|border|ring)-[a-z0-9-]*[a-z0-9]/g)) {
+      for (const m of usage.matchAll(/\b(?:bg|text|border|outline)-[a-z0-9-]*[a-z0-9]/g)) {
         expect(classes, `${token}: ${m[0]}`).toContain(m[0]);
       }
     }
@@ -104,8 +107,8 @@ describe("las medidas semánticas referencian la escala", () => {
     expect(model.opacity.find((o) => o.name === "disabled")!.value).toBe("var(--alpha-35)");
   });
 
-  it("los anchos de borde de Tailwind coinciden con pasos de la escala", () => {
-    for (const b of BORDER_WIDTHS) expect(model.scale[String(b.px)], b.cls).toBeDefined();
+  it("grosores de borde", () => {
+    for (const b of model.borderWidths) exists(b.value);
   });
 
   it("resolveScale muestra el valor real", () => {
@@ -128,8 +131,8 @@ describe("el espaciado cierra la cuadrícula en Tailwind", () => {
   });
 
   it("las clases fuera de la lista no se generan", async () => {
-    const out = await build(["p-1.5", "p-7", "w-28", "w-32", "h-100", "gap-2.5", "size-13"]);
-    for (const c of [".p-1\\.5", ".p-7", ".w-28", ".w-32", ".h-100", ".gap-2\\.5", ".size-13"]) {
+    const out = await build(["p-1.5", "p-7", "p-28", "m-208", "w-7", "h-361", "gap-2.5", "size-13"]);
+    for (const c of [".p-1\\.5", ".p-7", ".p-28", ".m-208", ".w-7", ".h-361", ".gap-2\\.5", ".size-13"]) {
       expect(out, `no debería existir ${c}`).not.toContain(c + " ");
     }
   });
@@ -140,8 +143,9 @@ describe("el espaciado cierra la cuadrícula en Tailwind", () => {
     expect(await build(["p-[6px]"])).toContain(".p-\\[6px\\]");
   });
 
-  it("rounded-full usa scale-full y no 100%", async () => {
+  it("rounded-full es el 100%", async () => {
     const out = await build(["rounded-full"]);
-    expect(out).toContain("var(--radius-full)");
+    expect(out).toMatch(/--radius-full:\s*100%/);
+    expect(out).toMatch(/border-radius:\s*var\(--radius-full\)/);
   });
 });

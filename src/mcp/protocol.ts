@@ -1,16 +1,17 @@
 /**
  * Lo mínimo del Model Context Protocol para un servidor de herramientas por
  * stdio: JSON-RPC 2.0 con initialize, ping, tools/list y tools/call. Sin
- * dependencias, para que el paquete siga siendo solo CSS y este archivo.
+ * dependencias, para que el servidor sea un solo archivo.
  */
 import { TOOLS, callTool } from "./tools";
 
 const SUPPORTED = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
 export const INSTRUCTIONS =
-  "Humanist DS es el sistema de diseño de la app: tokens para Tailwind v4. " +
+  "Humanist DS es el sistema de diseño de la app: tokens para Tailwind v4 y componentes de React. " +
+  "Antes de escribir una pantalla, mira qué componentes hay con list_components y lee la página de cada uno que uses. " +
   "Antes de escribir clases de estilo, busca la clase por su función con list_tokens y lee sus reglas con get_doc. " +
-  "Si ningún token sirve, no inventes clases ni uses valores sueltos: para y pregúntale a la persona (get_doc «contributing»).";
+  "Si falta un componente o ningún token sirve, no lo construyas, no inventes clases ni uses valores sueltos: para y pregúntale a la persona (get_doc «contributing»).";
 
 interface Message {
   jsonrpc?: string;

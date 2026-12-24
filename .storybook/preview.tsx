@@ -39,7 +39,17 @@ const preview: Preview = {
     controls: { expanded: true },
     // Los bloques de código del MDX se ven siempre en dark: data-theme hace que
     // sus tokens tomen el valor de dark, sin tokens nuevos.
-    docs: { components: { pre: (props: ComponentProps<"pre">) => <pre {...props} data-theme="dark" /> } },
+    docs: {
+      components: { pre: (props: ComponentProps<"pre">) => <pre {...props} data-theme="dark" /> },
+      // Índice de cada página, con sus secciones (h2) y subsecciones (h3). Su aspecto está en docs.css.
+      toc: {
+        title: "En esta página",
+        headingSelector: "h2, h3",
+        ignoreSelector: ".sb-unstyled *, .docs-story *",
+        // Con movimiento reducido, salta a la sección sin desplazarse.
+        unsafeTocbotOptions: matchMedia("(prefers-reduced-motion: reduce)").matches ? { scrollSmoothDuration: 1 } : {},
+      },
+    },
     a11y: { test: "error" },
   },
 };

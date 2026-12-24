@@ -1,19 +1,11 @@
 /**
- * Para qué sirve cada estilo de texto. La documentación lo muestra como una
- * columna de la tabla generada, y un test exige que todo estilo de texto
- * tenga su uso.
- *
- * El uso se escribe como regla (cuándo aplica); los componentes, solo como
- * ejemplo.
+ * Para qué sirve cada estilo de texto: la descripción que lleva en los JSON. Un test exige que todo
+ * estilo la tenga.
  */
-export const TYPE_USAGE: Record<string, string> = {
-  xs: "Captions, helpers y metadatos. Nunca para texto principal",
-  sm: "Interfaz densa: texto de controles y datos en poco espacio. Ej.: tabla, label, campo",
-  base: "Cuerpo por defecto",
-  h1: "Título de pantalla",
-  h2: "Título de sección",
-  h3: "Título de subsección. Ej.: grupo de campos de un formulario largo",
-};
+import typography from "../../tokens/semantic/typography.tokens.json";
+import { descriptions } from "./descriptions";
+
+export const TYPE_USAGE: Record<string, string> = descriptions(typography.text);
 
 /**
  * Uso propio de una variante de peso, cuando difiere del uso general de su
@@ -21,5 +13,6 @@ export const TYPE_USAGE: Record<string, string> = {
  * tamaño (el peso solo cambia el énfasis).
  */
 export const TYPE_VARIANT_USAGE: Record<string, string> = {
-  "sm/bold": "Énfasis, acciones, estados y etiqueta que nombra un campo. Ej.: botón, badge",
+  "sm/semibold": "Texto de los botones y columna destacada de una tabla",
+  "sm/bold": "Énfasis, estados y etiqueta que nombra un campo. Ej.: badge",
 };

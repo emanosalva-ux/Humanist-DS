@@ -1,0 +1,11 @@
+{
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "El ancho de pantalla desde el que cambia el diseño. Lo que no lleva breakpoint vale para todas, también las de menos de 412 px.",
+    "sm": { "$value": { "value": 412, "unit": "px" }, "$description": "Teléfono" },
+    "md": { "$value": { "value": 744, "unit": "px" }, "$description": "Tablet" },
+    "lg": { "$value": { "value": 1280, "unit": "px" }, "$description": "Portátil" },
+    "xl": { "$value": { "value": 1440, "unit": "px" }, "$description": "Escritorio. Es el tamaño de referencia: se diseña a este ancho" },
+    "2xl": { "$value": { "value": 1920, "unit": "px" }, "$description": "Escritorio grande" }
+  }
+}

@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { resolveColor } from "../tokens/color";
 import { model, px, resolve } from "./model";
 import { CATEGORY_TITLES } from "./Colors";
-import { BORDER_WIDTHS } from "../tokens/scales";
 import { Code, Table, Td } from "./ui";
 
 interface Row {
@@ -44,18 +43,15 @@ function buildRows(): Row[] {
   }
   for (const r of model.radii) rows.push({ section: "Radius", cssVar: `--radius-${r.name}`, classes: [`rounded-${r.name}`], light: [px(r.value), step(r.value)].filter(Boolean).join(" · ") });
   for (const s of model.spacing.filter((x) => x.name !== "0"))
-    rows.push({ section: "Spacing", cssVar: `--spacing-${s.name}`, classes: [`p-${s.name.replace("_", ".")}`, `w-${s.name.replace("_", ".")}`, `size-${s.name.replace("_", ".")}`], light: `${px(s.value)} · ${step(s.value) ?? ""}`.replace(/ · $/, "") });
+    rows.push({ section: "Spacing", cssVar: `--spacing-${s.name}`, classes: [`p-${s.name}`, `m-${s.name}`, `gap-${s.name}`], light: `${px(s.value)} · ${step(s.value) ?? ""}`.replace(/ · $/, "") });
   for (const s of model.shadows) rows.push({ section: "Shadows", cssVar: `--shadow-${s.name}`, classes: [`shadow-${s.name}`], light: resolve(s.value) });
   for (const e of model.ease) rows.push({ section: "Motion", cssVar: `--ease-${e.name}`, classes: [`ease-${e.name}`], light: e.value });
   for (const o of model.opacity) rows.push({ section: "Opacity", cssVar: `--opacity-${o.name}`, classes: [`opacity-${o.name}`], light: [model.alpha[step(o.value)?.replace("alpha-", "") ?? ""] ?? o.value, step(o.value)].filter(Boolean).join(" · ") });
-  for (const c of model.containers) {
-    rows.push({
-      section: "Sizing",
-      cssVar: c.name === "overlay-max-height" ? "--overlay-max-height" : `--container-${c.name}`,
-      classes: c.name === "overlay-max-height" ? ["max-h-overlay"] : [`w-${c.name}`, `max-w-${c.name}`],
-      light: c.value.endsWith("%") ? "100%" : [px(c.value), step(c.value)].filter(Boolean).join(" · "),
-    });
-  }
+  for (const s of model.sizing) rows.push({ section: "Sizing", cssVar: `--width-${s.name}`, classes: [`w-${s.name}`, `h-${s.name}`, `size-${s.name}`], light: [px(s.value), step(s.value)].filter(Boolean).join(" · ") });
+  for (const c of model.containers) rows.push({ section: "Sizing", cssVar: `--container-${c.name}`, classes: [`max-w-${c.name}`, `@${c.name}:`], light: px(c.value) });
+  for (const b of model.breakpoints) rows.push({ section: "Breakpoints", cssVar: `--breakpoint-${b.name}`, classes: [`${b.name}:`], light: b.value });
+  for (const b of model.borderWidths) rows.push({ section: "Border", cssVar: `--border-width-${b.name}`, classes: [b.name === "1" ? "border" : `border-${b.name}`], light: [px(b.value), step(b.value)].filter(Boolean).join(" · ") });
+  for (const d of model.durations) rows.push({ section: "Motion", cssVar: `--transition-duration-${d.name}`, classes: [`duration-${d.name}`], light: d.value });
   return rows;
 }
 
@@ -81,7 +77,7 @@ export function EquivalenceTable() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Buscar por variable, clase o valor…"
           aria-label="Buscar token"
-          className="w-[24rem] max-w-full rounded-sm border border-default bg-raised px-3 py-2 text-sm text-default placeholder:text-placeholder"
+          className="w-96 max-w-full rounded-sm border border-default bg-raised px-3 py-2 text-sm text-default placeholder:text-placeholder"
         />
         <select
           value={section}
@@ -118,34 +114,6 @@ export function EquivalenceTable() {
           </tr>
         ))}
       </Table>
-    </div>
-  );
-}
-
-/** Tokens que cubre Tailwind por defecto (sección 7 de theme.css). */
-export function TailwindReference() {
-  const border: Array<[string, string, string]> = BORDER_WIDTHS.map((b) => [`${b.px}px`, `scale-${b.px}`, b.cls]);
-  const duration: Array<[string, string, string]> = [100, 150, 200, 300, 400].map((ms) => [`${ms}ms`, "—", `duration-${ms}`]);
-  const Block = ({ title, head, rows }: { title: string; head: string[]; rows: Array<[string, string, string]> }) => (
-    <section className="mt-6">
-      <h3 className="mb-2 text-base font-bold text-default">{title}</h3>
-      <Table head={head}>
-        {rows.map(([v, step, c]) => (
-          <tr key={c}>
-            <Td>{v}</Td>
-            <Td>{step}</Td>
-            <Td>
-              <Code>{c}</Code>
-            </Td>
-          </tr>
-        ))}
-      </Table>
-    </section>
-  );
-  return (
-    <div className="sb-unstyled">
-      <Block title="Border" head={["Valor", "Paso de la escala", "Clase Tailwind"]} rows={border} />
-      <Block title="Duration" head={["Valor", "Escala", "Clase Tailwind"]} rows={duration} />
     </div>
   );
 }

@@ -1,0 +1,9 @@
+{
+  "container": {
+    "$type": "dimension",
+    "$description": "El ancho máximo del contenido de la página, y el ancho desde el que un contenedor cambia su interior (@sm).",
+    "sm": { "$value": "{scale.720}", "$description": "Contenido enfocado: formularios" },
+    "md": { "$value": "{scale.832}", "$description": "Contenido enfocado: menús y tablas de menos de 4 columnas. Pantallas tipo menú que, aunque algunas sean tablas, tienen muchos registros que pueden seguir creciendo" },
+    "lg": { "$value": "{scale.1024}", "$description": "Contenido amplio: dashboards, consultas y vistas con datos más densos, sin tablas de 4 o más columnas" }
+  }
+}

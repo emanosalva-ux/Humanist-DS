@@ -1,7 +1,7 @@
 import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
 import { RelatedComponents } from "../../docs/Catalog";
 import { DoDont } from "../../docs/DoDont";
-import { PageHeader } from "../../docs/PageFrame";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
 import { Text } from "../Text/Text";
 import { TextMono } from "./TextMono";
 import * as TextMonoStories from "./TextMono.stories";
@@ -11,7 +11,7 @@ import * as TextMonoStories from "./TextMono.stories";
 <PageHeader title="TextMono">
 
 Muestra identificadores y códigos en la fuente mono, donde un carácter mal leído es un error. Para el resto del texto usa
-[Text](?path=/docs/text-text--docs).
+[Text](?path=/docs/components-text-text--docs).
 
 </PageHeader>
 
@@ -58,3 +58,5 @@ Hay dos tamaños, siempre en peso normal: `base` (16 px) y `sm` (14 px).
 ## Related components
 
 <RelatedComponents names="Text, Heading" />
+
+<PageFooter related={["Foundations/Typography"]} />

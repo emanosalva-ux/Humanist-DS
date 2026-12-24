@@ -14,7 +14,7 @@ const variants = Object.entries(TYPE_VARIANTS).flatMap(([size, list]) =>
 );
 
 const meta = {
-  title: "Text/Text",
+  title: "Components/Text/Text",
   component: Text,
   parameters: {
     docs: { description: { component: "Muestra texto con los tamaños, pesos y colores del sistema, y lo corta si no cabe." } },
@@ -30,9 +30,9 @@ const meta = {
     },
     weight: {
       control: "select",
-      options: ["normal", "medium", "bold"],
+      options: ["normal", "medium", "semibold", "bold"],
       description: "Peso. Solo los que existen para cada tamaño: TypeScript rechaza los demás.",
-      table: { type: { summary: "normal | medium | bold" }, defaultValue: { summary: "normal; en xs, medium" } },
+      table: { type: { summary: "normal | medium | semibold | bold" }, defaultValue: { summary: "normal; en xs, medium" } },
     },
     foreground: {
       control: "select",
@@ -108,7 +108,7 @@ export const Foregrounds: Story = {
 /** El mismo texto cortado en una y en dos líneas, y sin cortar. */
 export const MaxLines: Story = {
   render: () => (
-    <div className="flex w-sidebar flex-col gap-4">
+    <div className="flex w-72 flex-col gap-4">
       <Text maxLines={1}>{LONG}</Text>
       <Text maxLines={2}>{LONG}</Text>
       <Text>{LONG}</Text>
@@ -129,7 +129,7 @@ export const TestElements: Story = {
   tags: testOnly,
   parameters: { a11y: { test: "off" } }, // li, dt y dd sueltos: solo se mide el corte.
   render: () => (
-    <div className="w-sidebar">
+    <div className="w-72">
       {ELEMENTS.map((as) => (
         <Text key={as} as={as} size="sm" maxLines={2} data-testid={as}>
           {LONG}
@@ -152,7 +152,7 @@ export const TestElements: Story = {
 export const TestTitle: Story = {
   tags: testOnly,
   render: () => (
-    <div className="w-sidebar">
+    <div className="w-72">
       <Text as="p" maxLines={1} data-testid="cortado">{LONG}</Text>
       <Text as="p" maxLines={1} data-testid="cabe">Corto</Text>
       <Text as="p" data-testid="sin-corte">{LONG}</Text>
@@ -182,7 +182,7 @@ function Changing() {
   const [lines, setLines] = useState(1);
   return (
     <div>
-      <div className={wide ? "w-max" : "w-sidebar"}>
+      <div className={wide ? "w-max" : "w-72"}>
         <Text maxLines={lines} data-testid="texto">{text}</Text>
       </div>
       <button type="button" onClick={() => setWide(!wide)}>Ancho</button>

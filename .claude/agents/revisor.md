@@ -24,18 +24,19 @@ Léelas siempre en los archivos de la rama que revisas (`git branch --show-curre
 **Siempre:**
 
 1. `CLAUDE.md`: reglas generales.
-2. `src/stories/foundations/Accessibility.mdx`: contraste, foco y el resto de reglas de accesibilidad.
-3. Los valores reales, en `src/styles/theme.css`.
+2. `src/stories/foundations/Accessibility.mdx`: foco y el resto de reglas de accesibilidad.
+3. Los valores reales, en los JSON de `tokens/`. `src/styles/theme.css` se genera: si cambió sin su JSON, es un error.
 
 **Además, según lo que cambió:**
 
 | Si el cambio toca… | Lee también |
 |---|---|
 | Clases de color | `foundations/Colors.mdx` |
-| Gráficos (`chart-*`) | `foundations/Charts.mdx` |
+| Gráficos (`chart-*`) | `foundations/ChartsColor.mdx` |
 | Componentes o sus props | `.claude/agents/componentes.md` |
 | Espaciado (`p-*`, `m-*`, `gap-*`…) | `foundations/Spacing.mdx` |
 | Tamaños fijos (`w-*`, `h-*`, `size-*`…) y anchos de página, columnas u overlays | `foundations/Sizing.mdx` |
+| Breakpoints (`md:`, `max-md:`…) | `foundations/Breakpoints.mdx` |
 | Texto (`text-*`, `font-*`) | `foundations/Typography.mdx` y `src/components/Text/Text.mdx` (reglas de uso) |
 | Sombras o elevación (`shadow-*`, `bg-raised`) | `foundations/Shadows.mdx` |
 | Radios, bordes u opacidad | `foundations/Radius.mdx`, `Border.mdx`, `Opacity.mdx` |

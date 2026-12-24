@@ -9,7 +9,7 @@ export function DoDont({
   bad: { example: ReactNode; text: string };
 }) {
   return (
-    <div className="sb-unstyled my-6 grid gap-6 sm:grid-cols-2">
+    <div className="sb-unstyled my-6 grid gap-6 md:grid-cols-2">
       <Side label="Do" mark="✓" tone="bg-success-subtle text-success" {...good} />
       <Side label="Don't" mark="✕" tone="bg-error-subtle text-error" {...bad} />
     </div>
@@ -20,11 +20,11 @@ function Side({ label, mark, tone, example, text }: { label: string; mark: strin
   return (
     <figure className="m-0">
       <div className="flex aspect-5/2 items-center justify-center rounded-md bg-surface p-6">
-        <div className="w-full max-w-sidebar">{example}</div>
+        <div className="w-full max-w-72">{example}</div>
       </div>
       <figcaption className="mt-3">
         <p className="flex items-center gap-2 text-base font-bold text-default">
-          <span aria-hidden className={`flex size-5 items-center justify-center rounded-xs text-xs font-bold ${tone}`}>
+          <span aria-hidden className={`flex size-5 items-center justify-center rounded-2xs text-xs font-bold ${tone}`}>
             {mark}
           </span>
           {label}

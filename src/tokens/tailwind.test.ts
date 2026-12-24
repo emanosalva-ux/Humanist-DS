@@ -3,6 +3,7 @@ import { compile } from "@tailwindcss/node";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { model } from "./load-theme.node";
 
 const STYLES = fileURLToPath(new URL("../styles/", import.meta.url));
 
@@ -19,25 +20,48 @@ async function build(candidates: string[]) {
 describe("theme.css compila con Tailwind", () => {
   it("genera las utilidades de Humanist aunque se reinicie --color-*", async () => {
     const out = await build([
-      "bg-surface", "text-default", "border-default", "divide-default", "ring-2", "ring-focus",
-      "bg-transparent", "text-current", "fill-chart-green", "stroke-chart-brand-3",
-      "shadow-md", "rounded-md", "ease-out", "max-w-content-md", "w-overlay-md", "max-h-overlay",
-      "text-h1", "text-sm", "font-medium", "opacity-disabled", "bg-surface/50",
+      "bg-surface", "text-default", "border-default", "divide-default", "outline-2", "outline-focus",
+      "bg-transparent", "text-current", "fill-chart-green", "stroke-chart-scale-3", "fill-chart-green/20",
+      "shadow-md", "rounded-md", "ease-bounce", "duration-300", "border-2", "max-w-208", "w-112", "h-360",
+      "text-h1", "text-sm", "font-medium", "font-semibold", "opacity-dimmed", "bg-surface/50",
     ]);
     for (const needle of [
-      ".bg-surface", ".text-default", ".border-default", ".ring-focus", ".bg-transparent",
-      ".fill-chart-green", ".shadow-md", ".rounded-md", ".max-w-content-md", ".w-overlay-md", ".max-h-overlay",
-      ".text-h1", ".text-sm", ".font-medium",
+      ".bg-surface", ".text-default", ".border-default", ".outline-focus", ".bg-transparent",
+      ".fill-chart-green", ".shadow-md", ".rounded-md", ".ease-bounce", ".duration-300", ".border-2", ".max-w-208", ".w-112", ".h-360", ".opacity-dimmed",
+      ".text-h1", ".text-sm", ".font-medium", ".font-semibold",
     ]) {
       expect(out, `falta ${needle}`).toContain(needle);
     }
   });
 
   it("no genera colores ni tamaños por defecto de Tailwind", async () => {
-    const out = await build(["bg-red-500", "text-gray-700", "text-md", "text-lg", "text-xl", "text-5xl", "shadow-elevation-2", "shadow-2xl", "ease-enter", "w-dialog", "max-h-dialog", "font-black", "font-semibold", "rounded-3xl"]);
-    for (const needle of [".bg-red-500", ".text-gray-700", ".text-md", ".text-lg", ".text-xl", ".text-5xl", ".shadow-elevation-2", ".shadow-2xl", ".ease-enter", ".w-dialog", ".max-h-dialog", ".font-black", ".font-semibold"]) {
+    const out = await build(["bg-red-500", "text-gray-700", "text-md", "text-lg", "text-xl", "text-5xl", "shadow-elevation-2", "shadow-2xl", "ease-enter", "w-dialog", "max-h-dialog", "font-black", "rounded-3xl", "ring-focus", "max-w-xs", "max-w-2xl", "p-208", "p-0.5"]);
+    for (const needle of [".bg-red-500", ".text-gray-700", ".text-md", ".text-lg", ".text-xl", ".text-5xl", ".shadow-elevation-2", ".shadow-2xl", ".ease-enter", ".w-dialog", ".max-h-dialog", ".font-black", ".ring-focus", ".max-w-xs", ".max-w-2xl", ".p-208", ".p-0\\.5"]) {
       expect(out, `no debería existir ${needle}`).not.toContain(needle);
     }
+  });
+
+  it("los breakpoints son los de Humanist", async () => {
+    const out = await build(["sm:p-4", "md:p-4", "lg:p-4", "xl:p-4", "2xl:p-4", "max-md:p-2"]);
+    const widths = [...out.matchAll(/@media \(width >= ([^)]+)\)/g)].map((m) => m[1]);
+    expect(widths).toEqual(["412px", "744px", "1280px", "1440px", "1920px"]);
+    expect(out).toContain("@media (width < 744px)");
+  });
+
+  it("los anchos de contenedor limitan el contenido y crean sus variantes", async () => {
+    const names = model.containers.map((c) => c.name);
+    // `@7xl:` es de Tailwind y no de Humanist: no debe generar nada.
+    const out = await build([...names.flatMap((n) => [`max-w-${n}`, `@${n}:p-4`]), "@7xl:p-4"]);
+    for (const n of names) expect(out).toContain(`max-width: var(--container-${n})`);
+    expect([...out.matchAll(/@container \(width >= ([^)]+)\)/g)].map((m) => m[1])).toEqual(model.containers.map((c) => c.value));
+  });
+
+  it("al adaptar hacia abajo gana el breakpoint más pequeño", async () => {
+    const out = await build(["max-md:p-1", "max-lg:p-2", "p-4"]);
+    const at = (s: string) => out.indexOf(s);
+    expect(at(".p-4")).toBeGreaterThan(-1);
+    expect(at("(width < 1280px)")).toBeGreaterThan(at(".p-4"));
+    expect(at("(width < 744px)")).toBeGreaterThan(at("(width < 1280px)"));
   });
 
   it("los estilos de texto leen sus variables y no cambian en móvil", async () => {
@@ -53,7 +77,7 @@ void dirname; void resolve; void readFileSync;
 describe("los ejemplos de la documentación usan clases que existen", () => {
   it("Quick start", async () => {
     const mdx = readFileSync(fileURLToPath(new URL("../stories/GettingStarted.mdx", import.meta.url)), "utf8");
-    const classes = [...mdx.matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1]!.split(/\s+/));
+    const classes = [...mdx.matchAll(/class(?:Name)?="([^"]+)"/g)].flatMap((m) => m[1]!.split(/\s+/));
     expect(classes.length).toBeGreaterThan(5);
     const out = await build(classes);
     for (const c of classes) expect(out, `falta .${c}`).toContain(`.${c}`);

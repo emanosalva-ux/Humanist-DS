@@ -24,7 +24,7 @@ Los tamaños salen de una escala: cada paso es 1,2 veces el anterior (**minor th
 múltiplos de 4, menos el 14 de partida: 12, 14, 16, 20 y 24. Son los mismos en móvil.
 
 El interlineado y el espacio entre letras van incluidos en el tamaño. El segundo es un poco más abierto que el
-original de la fuente: 0,01em, y 0,02em en `xs` para que se lea mejor.
+original de la fuente: un 1 % del tamaño, y un 2 % en `xs` para que se lea mejor.
 
 ### Heading
 
@@ -34,7 +34,11 @@ Para los títulos. Cada uno es una sola clase, que ya trae su peso.
 
 ### Text
 
-Para el resto de la interfaz. El tamaño y el peso son dos clases, y cada tamaño admite solo los pesos de la tabla.
+Para el resto de la interfaz. El tamaño trae un peso por defecto: normal en `base` y `sm`, medium en `xs`. Se cambia con otra clase
+(`font-bold`), y cada tamaño admite solo los pesos de la tabla.
+
+`font-semibold` existe solo en `sm` y tiene dos usos: el texto de los botones y la columna destacada de una tabla. Para lo
+demás que haya que destacar, usa `font-bold`.
 
 <TextStyles />
 

@@ -2,7 +2,7 @@ import { Component, type ReactNode, useId, useMemo, useState } from "react";
 import { composeStory } from "@storybook/react-vite";
 import { type CatalogItem, type CsfModule, catalogItems, searchCatalog } from "./component-catalog";
 
-// Todas las stories del proyecto; catalogItems se queda con las de Components/ y Text/.
+// Todas las stories del proyecto; catalogItems se queda con las de Components/.
 const modules = import.meta.glob<CsfModule>("../**/*.stories.tsx", { eager: true });
 
 /** Buscador de componentes: un campo y una tarjeta por componente, con su vista previa. */
@@ -23,14 +23,14 @@ export function Catalog() {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Buscar por nombre"
-        className="w-full rounded-sm border border-default bg-surface px-4 py-2 text-base text-default placeholder:text-placeholder focus:outline-none focus:ring-2 focus:ring-focus"
+        className="w-full rounded-sm border border-default bg-surface px-4 py-2 text-base text-default placeholder:text-placeholder focus:outline-2 focus:outline-focus"
       />
       <p role="status" className="mt-2 text-xs text-caption">
         {results.length === 1 ? "1 componente" : `${results.length} componentes`}
       </p>
 
       {results.length ? (
-        <ul className="mt-6 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-6 grid list-none gap-6 p-0 md:grid-cols-2 lg:grid-cols-3">
           {results.map((item) => (
             <CatalogCard key={item.title} item={item} />
           ))}
@@ -47,7 +47,7 @@ export function RelatedComponents({ names }: { names: string }) {
   const items = catalogItems(modules);
   const related = names.split(",").flatMap((n) => items.find((i) => i.name === n.trim()) ?? []);
   return (
-    <ul className="sb-unstyled my-6 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="sb-unstyled my-6 grid list-none gap-6 p-0 md:grid-cols-2 lg:grid-cols-3">
       {related.map((item) => (
         <CatalogCard key={item.title} item={item} as="h3" />
       ))}
@@ -73,7 +73,7 @@ function CatalogCard({ item, as: Title = "h2" }: { item: CatalogItem; as?: "h2" 
             e.preventDefault();
             window.top!.location.search = item.href.replace(/^\?/, "");
           }}
-          className="rounded-2xs text-link no-underline hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+          className="rounded-2xs text-link no-underline hover:underline focus-visible:outline-2 focus-visible:outline-focus"
         >
           {item.name}
         </a>

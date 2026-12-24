@@ -21,7 +21,7 @@
     "purple": { "$value": "{color.purple.300}" },
     "blue": { "$value": "{color.blue.200}" },
     "yellow": { "$value": "{color.yellow.100}" },
-    "on-brand": { "$value": "{color.primary.50}" },
+    "on-brand": { "$value": "{color.neutral.10}" },
     "on-green": { "$value": "{color.green.850}" },
     "on-orange": { "$value": "{color.orange.850}" },
     "on-gray": { "$value": "{color.neutral.950}" },

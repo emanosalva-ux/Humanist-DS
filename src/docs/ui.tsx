@@ -48,8 +48,8 @@ export function SectionCard({ title, href, children }: { title: string; href?: s
   );
 }
 
-export function SectionCards({ children }: { children: ReactNode }) {
-  return <div className="sb-unstyled my-6 grid gap-4 sm:grid-cols-3">{children}</div>;
+export function SectionCards({ columns = 3, children }: { columns?: 2 | 3; children: ReactNode }) {
+  return <div className={`sb-unstyled my-6 grid gap-4 ${columns === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>{children}</div>;
 }
 
 /** Persona del equipo en la portada: nombre y rol, sin foto. */
@@ -63,11 +63,11 @@ export function TeamMember({ name, role }: { name: string; role: string }) {
 }
 
 export function Team({ children }: { children: ReactNode }) {
-  return <div className="sb-unstyled my-6 grid gap-6 sm:grid-cols-3">{children}</div>;
+  return <div className="sb-unstyled my-6 grid gap-6 md:grid-cols-3">{children}</div>;
 }
 
 export function Code({ children }: { children: ReactNode }) {
-  return <code className="rounded-2xs border border-subtle bg-surface px-1 py-0.5 font-mono text-xs text-default">{children}</code>;
+  return <code className="rounded-2xs border border-subtle bg-surface px-1 font-mono text-xs text-default">{children}</code>;
 }
 
 /** Tabla de la documentación. Su diseño (.docs-table) vive en .storybook/docs.css, con el de las tablas de markdown. */

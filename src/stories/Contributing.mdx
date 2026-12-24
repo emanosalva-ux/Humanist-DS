@@ -44,7 +44,7 @@ comentario junto a él con el enlace al issue, para que se pueda quitar cuando s
 
 ## Antes de reportar
 
-- **Busca la forma prevista** en el [Catalog](?path=/docs/catalog--docs), en Foundations o con `list_tokens` del
+- **Busca la forma prevista** en el [Catalog](?path=/docs/catalog--docs), en Foundations, o con `list_components` y `list_tokens` del
   servidor [MCP](?path=/docs/ai-agents--docs).
 - **Mira el [Changelog](?path=/docs/changelog--docs):** puede estar resuelto en una versión más nueva que la que tiene
   tu app.
@@ -76,8 +76,10 @@ ejemplo «Token: no hay fondo para una advertencia suave» o «Docs: Spacing no 
 ### Trabajar en local
 
 Prepara el repositorio con [Getting started › Ejecutar la documentación](?path=/docs/getting-started--docs). Cada
-página de esta documentación sale de un archivo `.mdx` de `src/stories/`, y los `token` viven en
-`src/styles/theme.css`.
+página de esta documentación sale de un archivo `.mdx` de `src/stories/`, y los `token` viven en los JSON de `tokens/`.
+
+Para cambiar un `token`, edita su JSON y ejecuta `npm run build:tokens`: **Style Dictionary**, la herramienta que convierte
+los JSON en CSS, genera `src/styles/theme.css`. Ese archivo no se edita a mano, y los dos van en el mismo commit.
 
 ### Antes del pull request
 
@@ -85,7 +87,8 @@ página de esta documentación sale de un archivo `.mdx` de `src/stories/`, y lo
 2. Si cambian stories o páginas con componentes, también `npm run test:stories`.
 3. Revisa el cambio en light y en dark.
 4. Si cambias `src/mcp/` o los textos de uso de los `token`, compila el servidor con `npm run build:mcp`.
-5. Anota el cambio en `CHANGELOG.md`, bajo `## Sin publicar`: una línea con el área en negrita y qué cambia para
+5. Si cambias un componente o sus stories, compila `lib/` con `npm run build:components`. Es lo que instalan las apps.
+6. Anota el cambio en `CHANGELOG.md`, bajo `## Sin publicar`: una línea con el área en negrita y qué cambia para
    quien usa el sistema. El número de versión se pone al publicar.
 
 Los mensajes de commit van en español, en infinitivo, y dicen qué cambia: «Añadir `text-h3`».
@@ -96,7 +99,7 @@ El repositorio trae agentes para el trabajo de mantenimiento. Todos proponen pri
 
 | Agente | Para qué |
 |---|---|
-| `tokens` | Crear o cambiar `token` en `theme.css`. |
+| `tokens` | Crear o cambiar `token` en los JSON de `tokens/`. |
 | `componentes` | Crear o cambiar componentes y sus stories. |
 | `revisor` | Revisar un cambio antes del commit, sin modificar nada. |
 | `/release` | Publicar una versión: número, Changelog, tag y GitHub Release. |

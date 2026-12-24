@@ -6,44 +6,17 @@ import { PageFooter, PageHeader } from "../../docs/PageFrame";
 
 <PageHeader>
 
-Cuatro niveles de elevación, de menor a mayor: `shadow-xs`, `shadow-sm`, `shadow-md` y `shadow-lg`, más
-`shadow-md-left` (la de `md` proyectada hacia la izquierda). Los nombres son los de Tailwind y la misma clase sirve en
-light y dark.
+Cuatro niveles de elevación, de menor a mayor: `shadow-xs`, `shadow-sm`, `shadow-md` y `shadow-lg`.
 
 </PageHeader>
 
-Ej.: `shadow-md`. Crear un nivel nuevo requiere aprobación.
+Ej.: `shadow-md`.
 
 <ShadowScale />
 
-## Composición
+## Superficies
 
-Cada sombra combina pasos de la escala (desplazamiento, desenfoque y expansión) con un color de sombra:
-`--effect-shadow-subtle`, `-default` o `-strong`. Ese color cambia por modo y lleva su transparencia dentro, con
-`color-mix()` y un paso de `alpha-N`. Por eso los `--effect-shadow-*` no tienen clase propia: no se aplican solos, y la
-clase es la sombra completa (`shadow-md`).
+Lo que flota lleva `bg-raised` y su sombra. Ej.: un menú usa `bg-raised` y `shadow-sm`. Detrás de un modal o un drawer va el velo
+`bg-overlay`.
 
-## Cuándo usar cada nivel
-
-El nombre es por nivel, no por componente: un componente nuevo usa un nivel que ya existe.
-
-| Clase | Uso | Ej. |
-|---|---|---|
-| `shadow-xs` | Elemento que se separa apenas del fondo dentro del mismo componente, sin flotar sobre la página | Segmento seleccionado en `SegmentedButton` |
-| `shadow-sm` | Overlay anclado al elemento que lo abre | Dropdown, menú, popover |
-| `shadow-md` | Aviso temporal que flota sobre la página sin bloquearla | Toast |
-| `shadow-md-left` | Panel pegado al borde derecho: la sombra cae hacia el contenido | Sheet |
-| `shadow-lg` | Overlay centrado que bloquea la página | Modal, diálogo |
-
-- La sombra sigue al comportamiento, igual que la talla en [Sizing](?path=/docs/foundations-sizing--docs): un overlay usa la sombra de la misma fila que su talla.
-- Un panel pegado al borde izquierdo usaría la sombra hacia la derecha; si hace falta, se añade como nivel nuevo.
-
-- El foco no es elevación: va con `ring-focus` (ver Foundations/Accessibility).
-
-### Superficies
-
-La elevación también se expresa con el fondo: `bg-primary` y `bg-surface` para capas de contenido,
-`bg-raised` para elementos elevados y `bg-overlay` para el velo detrás de modales y drawers.
-Ej.: un menú desplegable usa `shadow-sm` y `bg-raised`.
-
-<PageFooter related={["Foundations/Colors", "Foundations/Sizing"]} />
+<PageFooter related={["Foundations/Colors", "Foundations/Accessibility"]} />

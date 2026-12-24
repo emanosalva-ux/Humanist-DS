@@ -32,18 +32,6 @@ describe("parser de theme.css", () => {
     expect(dark).toBe(light);
   });
 
-  it("lee tipografía, pesos, radios, sombras, easing y layout", () => {
-    expect(model.text.map((t) => t.name)).toEqual(["xs", "sm", "base", "h1", "h2", "h3"]);
-    expect(model.weights.map((w) => w.name)).toEqual(["normal", "medium", "bold", "extrabold"]);
-    expect(model.radii.map((r) => r.name)).toEqual(["2xs", "xs", "sm", "md", "lg", "xl", "full"]);
-    expect(model.shadows.map((s) => s.name)).toEqual(["xs", "sm", "md", "md-left", "lg"]);
-    expect(model.ease.map((e) => e.name)).toEqual(["out", "in"]);
-    expect(model.containers.map((c) => c.name)).toEqual([
-      "content-sm", "content-md", "content-lg", "content-full", "sidebar", "sidebar-wide",
-      "overlay-xs", "overlay-sm", "overlay-md", "overlay-lg", "overlay-max-height",
-    ]);
-  });
-
   it("los tamaños de texto salen de la escala minor third desde 14px, en múltiplos de 4", () => {
     const px = (rem: string) => parseFloat(rem) * 16;
     const steps = [-1, 0, 1, 2, 3, 4].map((n) => 14 * 1.2 ** n);

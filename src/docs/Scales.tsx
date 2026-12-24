@@ -1,17 +1,21 @@
+import motion from "../../tokens/semantic/motion.tokens.json";
+import opacity from "../../tokens/semantic/opacity.tokens.json";
+import { descriptions } from "../tokens/descriptions";
 import { model, px } from "./model";
 import { Code, Table, Td } from "./ui";
 
 /* ── Radios ──────────────────────────────────────────────────────────────── */
 
+/** Solo una esquina de cada radio: es lo único que cambia. */
 export function RadiiScale() {
   return (
-    <div className="sb-unstyled my-4 flex flex-wrap gap-6">
+    <div className="sb-unstyled my-6 grid grid-cols-3 gap-x-4 gap-y-8">
       {model.radii.map((r) => (
-        <figure key={r.name} className="m-0 w-[8rem]">
-          <div className="h-20 w-[8rem] border-2 border-brand bg-secondary" style={{ borderRadius: r.value }} />
-          <figcaption className="mt-2 text-xs leading-4 text-default">
-            <div className="font-bold text-default">rounded-{r.name}</div>
-            <div className="text-caption">{r.name === "full" ? "píldora o círculo" : px(r.value)}</div>
+        <figure key={r.name} className="m-0">
+          <div className="size-20 border-t-2 border-l-2 border-brand" style={{ borderTopLeftRadius: r.value }} />
+          <figcaption className="mt-4 space-y-1 text-sm text-default">
+            <div className="font-bold whitespace-nowrap">rounded-{r.name}</div>
+            <div className="text-caption">{px(r.value)}</div>
           </figcaption>
         </figure>
       ))}
@@ -29,8 +33,8 @@ export function ShadowScale() {
           <p className="mb-4 text-xs font-bold text-secondary">{mode === "light" ? "Light" : "Dark"}</p>
           <div className="flex flex-wrap gap-6">
             {model.shadows.map((s) => (
-              <figure key={s.name} className="m-0 w-[7rem]">
-                <div className="h-20 w-[7rem] rounded-md bg-raised" style={{ boxShadow: s.value }} />
+              <figure key={s.name} className="m-0 w-28">
+                <div className="h-20 w-28 rounded-md bg-raised" style={{ boxShadow: s.value }} />
                 <figcaption className="mt-3 text-xs leading-4">
                   <div className="font-bold text-default">shadow-{s.name}</div>
                 </figcaption>
@@ -55,11 +59,12 @@ function Curve({ value }: { value: string }) {
   const [x1, y1, x2, y2] = bezier(value);
   const s = 120;
   const X = (v: number) => 8 + v * s;
-  const Y = (v: number) => 8 + (1 - v) * s;
+  // Alto extra por arriba para las curvas que se pasan del final (ease-bounce).
+  const Y = (v: number) => 20 + (1 - v) * s;
   return (
-    <svg width={s + 16} height={s + 16} role="img" aria-label={`Curva ${value}`} className="rounded-md bg-surface">
+    <svg width={s + 16} height={s + 32} role="img" aria-label={`Curva ${value}`} className="rounded-md bg-surface">
       <path d={`M${X(0)} ${Y(0)} L${X(1)} ${Y(1)}`} className="stroke-chart-gray" strokeDasharray="3 3" fill="none" />
-      <path d={`M${X(0)} ${Y(0)} C${X(x1)} ${Y(y1)} ${X(x2)} ${Y(y2)} ${X(1)} ${Y(1)}`} className="stroke-chart-brand-3" strokeWidth={2.5} fill="none" />
+      <path d={`M${X(0)} ${Y(0)} C${X(x1)} ${Y(y1)} ${X(x2)} ${Y(y2)} ${X(1)} ${Y(1)}`} className="stroke-chart-scale-3" strokeWidth={2.5} fill="none" />
     </svg>
   );
 }
@@ -80,22 +85,59 @@ export function EaseScale() {
   );
 }
 
+const durationUse = descriptions(motion.duration);
+
+/** Las duraciones, con su clase y su uso. */
+export function DurationScale() {
+  return (
+    <Table head={["Clase", "Valor", "Para qué"]}>
+      {model.durations.map((d) => (
+        <tr key={d.name}>
+          <Td>
+            <span className="whitespace-nowrap">
+              <Code>duration-{d.name}</Code>
+            </span>
+          </Td>
+          <Td>{d.value.replace("ms", "\u00a0ms")}</Td>
+          <Td>{durationUse[d.name] ?? "Por definir, con los componentes"}</Td>
+        </tr>
+      ))}
+    </Table>
+  );
+}
+
+/** Los grosores de borde, con su clase. */
+export function BorderWidthScale() {
+  return (
+    <Table head={["Clase", "Valor"]}>
+      {model.borderWidths.map((b) => (
+        <tr key={b.name}>
+          <Td>
+            <Code>{b.name === "1" ? "border" : `border-${b.name}`}</Code>
+          </Td>
+          <Td>{px(b.value).replace("px", " px")}</Td>
+        </tr>
+      ))}
+    </Table>
+  );
+}
+
+const opacityUse = descriptions(opacity.opacity);
+
 const alphaStep = (v: string) => v.match(/^var\(--alpha-(\d+)\)$/)?.[1];
 
 export function OpacityScale() {
   return (
-    <Table head={["Clase", "Valor", "Muestra"]}>
+    <Table head={["Clase", "Valor", "Para qué"]}>
       {model.opacity.map((o) => (
         <tr key={o.name}>
           <Td>
-            <Code>opacity-{o.name}</Code>
-          </Td>
-          <Td>{model.alpha[alphaStep(o.value) ?? ""] ?? o.value}</Td>
-          <Td>
-            <span className="rounded-sm bg-brand px-3 py-1 text-sm font-bold text-on-brand" style={{ opacity: o.value }}>
-              Deshabilitado
+            <span className="whitespace-nowrap">
+              <Code>opacity-{o.name}</Code>
             </span>
           </Td>
+          <Td>{model.alpha[alphaStep(o.value) ?? ""] ?? o.value}</Td>
+          <Td>{opacityUse[o.name]}</Td>
         </tr>
       ))}
     </Table>

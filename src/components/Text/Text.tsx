@@ -14,6 +14,7 @@ const SIZE_CLASSES: Record<TextSize, string> = {
 const WEIGHT_CLASSES: Record<TextWeight, string> = {
   normal: "font-normal",
   medium: "font-medium",
+  semibold: "font-semibold",
   bold: "font-bold",
 };
 

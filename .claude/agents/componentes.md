@@ -51,6 +51,7 @@ Cada prop describe **una sola cosa** y se llama igual en todos los componentes.
 | Prop | Para qué | Valores |
 |---|---|---|
 | `type` | Familia de botones: jerarquía visual | `primary`, `secondary`, `tertiary`, `quaternary`, `destructive` |
+| `htmlType` | Familia de botones: el `type` de HTML | `button`, `submit`, `reset` |
 | `type` | `Heading`: estilo del título | `h1`, `h2`, `h3` |
 | `type` | Resto de componentes: tipo de contenido o forma | `text`, `number`, `badge`, `initials`… |
 | `size` | Tamaño | `sm`, `md`, `lg` |
@@ -82,11 +83,16 @@ Si un estado combina dos cosas, se separa en dos props: `state=selected-hover` �
 
 Cada componente tiene su story en Storybook. Sigue el idioma de la documentación de `CLAUDE.md`. La documentación es para personas y para agentes: frases completas, sin depender de imágenes.
 
-El componente sale solo en la página Catalog si sus stories cumplen esto:
+El componente sale solo en la página Catalog, en el paquete y en el servidor MCP si cumple esto:
 
-- **Título** `Components/<Nombre>` en el `meta`; los de texto (`Text`, `TextMono`, `Heading`) van en su propio grupo, `Text/<Nombre>`.
+- **Export:** está en `src/components/index.ts`, con sus tipos.
+- **Título** de las stories `Components/<Nombre>` en el `meta`; los de texto (`Text`, `TextMono`, `Heading`) van en su carpeta, `Components/Text/<Nombre>`.
 - **Página Docs** (`tags: ["autodocs"]` o una página `.mdx` con `<Meta of={…}>`): la tarjeta enlaza a ella.
+- **Props:** cada una en `argTypes`, con `description` y, en `table`, su `type` y su `defaultValue`. Es la tabla que ven Storybook y los agentes de IA.
+- **Ejemplos:** una story por variante, solo con componentes exportados. Las que usan estado de React solo se ven en Storybook.
 - **Descripción** de una frase en `parameters.docs.description.component`: para qué sirve, no cómo se ve. Es el texto que se busca.
+- **Footer:** la página `.mdx` termina con `PageFooter` y se añade a `COMPONENT_PAGES` en `src/docs/pages.ts`.
+- **Accesibilidad:** sus reglas no van en su página, sino en `src/stories/foundations/Accessibility.mdx`, dentro del tema que toque.
 - **Vista previa:** la story `Catalog` si existe; si no, la primera. Debe caber en una tarjeta pequeña y verse sin interactuar.
 
 ## Paso 1 · Propuesta (por defecto)
@@ -106,7 +112,7 @@ Crea o cambia el componente, sus stories y sus tests. Si una regla de este archi
 
 Anota el cambio en `CHANGELOG.md`, bajo `## Sin publicar`. El número de versión lo pone `/release`.
 
-Ejecuta `npm test`, `npm run typecheck` y `npm run test:stories`. Revisa el componente en light y en dark. Si algo falla y no puedes arreglarlo, para y explica qué falla.
+Ejecuta `npm run build:components` (genera `lib/`, lo que instalan las apps), `npm test`, `npm run typecheck` y `npm run test:stories`. Revisa el componente en light y en dark. Si algo falla y no puedes arreglarlo, para y explica qué falla.
 
 Devuelve el diff resumido y el resultado de los tests.
 

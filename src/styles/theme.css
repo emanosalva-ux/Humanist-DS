@@ -1,355 +1,252 @@
-/* ==========================================================================
+/* GENERADO: no lo edites. Sale de los JSON de tokens/ con `npm run build:tokens`.
+
    HUMANIST DESIGN SYSTEM · theme.css
-   ==========================================================================
 
-   Fuente de verdad de los tokens de Humanist. Los cambios se hacen AQUÍ.
+     @import "tailwindcss";
+     @import "./theme.css";
 
-   CÓMO SE USA
-   En el CSS principal de la app o de Storybook:
+   Modo dark: data-theme="dark" en <html> o en cualquier contenedor; data-theme="light" fuerza el light dentro de él.
 
-       @import "tailwindcss";
-       @import "./theme.css";
-
-   Modo dark: agregar data-theme="dark" en <html> (o en cualquier
-   contenedor). data-theme="light" fuerza el modo light dentro de un
-   contenedor en dark. La variante `dark:` de Tailwind responde a ese atributo.
-
-   ESTRUCTURA
-       0. Modo dark ............. Configura la variante dark:.
-     Capa 1 · Primitivos
-       1. Primitivos ............ Paleta, escala (1 a 1440) y opacidad. NO
-                                  generan clases: no se usan directo.
-     Capa 2 · Semánticos (roles con un valor por modo)
-       2. Modo light
-       3. Modo dark
-     Capa 3 · Tema de Tailwind (conecta los roles con las clases)
-       4. Colores y sombras ..... bg-*, text-*, border-*, ring-*, shadow-*
-       5. Tipografía, forma,
-          movimiento y layout ... text-*, font-*, rounded-*, ease-*, w-*
-     Complementos
-       6. Utilidades propias .... Lo que Tailwind no genera solo.
-       7. Referencia ............ Bordes y duraciones, que ya cubre Tailwind.
-
-   CÓMO AGREGAR UN TOKEN
-     · Color nuevo: definirlo en la sección 2 (modo light) Y en la 3
-       (modo dark), apuntando a un primitivo, y mapearlo en la 4 a su clase.
-     · Si el color no existe en la paleta, agregarlo primero en la sección 1.
-     · Medida nueva (espaciado, radio, sombra, layout): usar un paso de la
-       escala (--scale-N); si no existe, agregarlo en la sección 1.
-     · Nunca usar un primitivo directo en un componente.
-
-   CONVENCIONES DE NOMBRE (variable → clase)
-     --background-surface        → bg-surface
-     --foreground-default        → text-default
-     --border-default            → border-default
-     --chart-green               → bg-chart-green, fill-chart-green…
-     --container-overlay-md      → w-overlay-md, max-w-overlay-md
-     Tallas: xs / sm / md / lg / xl (como Tailwind).
-   ========================================================================== */
-
-
-/* ===========================================================================
-   0. MODO DARK
-   ===========================================================================
-   Hace que `dark:` responda a data-theme="dark" en lugar de a la
-   preferencia del sistema operativo.
-   ======================================================================== */
+   1. Primitivos: no generan clases ni se usan directo.
+   2. Roles: un valor por tema, que apunta a un primitivo.
+   3. Tema de Tailwind: une los roles y las medidas con sus clases. */
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-
-/* ===========================================================================
-   1. PRIMITIVOS
-   ===========================================================================
-   Paleta base, escala y opacidad. Variables CSS normales (fuera de
-   @theme), así que NO generan clases como bg-primary-600. Solo se usan
-   para definir los tokens semánticos de las secciones 2 a 5.
-   ======================================================================== */
-
 :root {
+  /* Color */
+  --palette-primary-50: #fafbfc;
+  --palette-primary-100: #e8edf1;
+  --palette-primary-200: #d3dce5;
+  --palette-primary-300: #a5b8c9;
+  --palette-primary-400: #7995af;
+  --palette-primary-500: #4c7194;
+  --palette-primary-600: #1f4e79;
+  --palette-primary-700: #193e61;
+  --palette-primary-800: #132f49;
+  --palette-primary-900: #0c1f30;
+  --palette-neutral-10: #fcfcfc;
+  --palette-neutral-40: #f3f4f5;
+  --palette-neutral-50: #f0f1f2;
+  --palette-neutral-100: #e2e3e6;
+  --palette-neutral-200: #c4c7cd;
+  --palette-neutral-300: #a7abb4;
+  --palette-neutral-400: #898e9a;
+  --palette-neutral-500: #6b7281;
+  --palette-neutral-600: #565b67;
+  --palette-neutral-700: #41454e;
+  --palette-neutral-800: #2b2e34;
+  --palette-neutral-850: #202226;
+  --palette-neutral-900: #16171a;
+  --palette-neutral-950: #0b0c0d;
+  --palette-neutral-1000: #040405;
+  --palette-red-50: #fff0f1;
+  --palette-red-100: #ffdcdf;
+  --palette-red-200: #ffafb8;
+  --palette-red-300: #fe7c90;
+  --palette-red-400: #ee4a6e;
+  --palette-red-500: #d11b52;
+  --palette-red-600: #a50c3e;
+  --palette-red-700: #7a052b;
+  --palette-red-800: #52021a;
+  --palette-red-850: #440315;
+  --palette-red-900: #370410;
+  --palette-red-950: #1f0409;
+  --palette-orange-50: #fff1ea;
+  --palette-orange-100: #ffdfcc;
+  --palette-orange-200: #ffb588;
+  --palette-orange-300: #f88a3e;
+  --palette-orange-400: #db6b00;
+  --palette-orange-500: #b25600;
+  --palette-orange-600: #8c4200;
+  --palette-orange-700: #672e00;
+  --palette-orange-800: #441c00;
+  --palette-orange-850: #391700;
+  --palette-orange-900: #2e1100;
+  --palette-orange-950: #1c0800;
+  --palette-yellow-50: #faf4e4;
+  --palette-yellow-100: #f2e6c1;
+  --palette-yellow-200: #e2c671;
+  --palette-yellow-300: #cda700;
+  --palette-yellow-400: #ac8b00;
+  --palette-yellow-500: #8c7000;
+  --palette-yellow-600: #6d5700;
+  --palette-yellow-700: #4f3f00;
+  --palette-yellow-800: #332800;
+  --palette-yellow-850: #2a2000;
+  --palette-yellow-900: #221a00;
+  --palette-yellow-950: #140e00;
+  --palette-green-50: #ebf9ed;
+  --palette-green-100: #d0f0d5;
+  --palette-green-200: #93dda2;
+  --palette-green-300: #52c773;
+  --palette-green-400: #00ab4f;
+  --palette-green-500: #008b3e;
+  --palette-green-600: #006c2f;
+  --palette-green-700: #004f20;
+  --palette-green-800: #003313;
+  --palette-green-850: #002a0e;
+  --palette-green-900: #00220a;
+  --palette-green-950: #001304;
+  --palette-blue-50: #eff5ff;
+  --palette-blue-100: #d9e7ff;
+  --palette-blue-200: #a9caff;
+  --palette-blue-300: #78abff;
+  --palette-blue-400: #448aff;
+  --palette-blue-500: #176aeb;
+  --palette-blue-600: #0b51bb;
+  --palette-blue-700: #053a8b;
+  --palette-blue-800: #02245e;
+  --palette-blue-850: #021e4e;
+  --palette-blue-900: #02183f;
+  --palette-blue-950: #030d23;
+  --palette-purple-50: #faf0ff;
+  --palette-purple-100: #f3ddfe;
+  --palette-purple-200: #e3b3fa;
+  --palette-purple-300: #d189f0;
+  --palette-purple-400: #bb60e1;
+  --palette-purple-500: #a03ec5;
+  --palette-purple-600: #7e2c9c;
+  --palette-purple-700: #5c1e74;
+  --palette-purple-800: #3d114d;
+  --palette-purple-850: #320e40;
+  --palette-purple-900: #280b33;
+  --palette-purple-950: #16071d;
 
-  /* -------------------------------------------------------------------------
-     1.1 Primary
-     Color de marca.
-     ---------------------------------------------------------------------- */
-  --palette-primary-50:    #fafbfc;
-  --palette-primary-100:   #e8edf1;
-  --palette-primary-200:   #d3dce5;
-  --palette-primary-300:   #a5b8c9;
-  --palette-primary-400:   #7995af;
-  --palette-primary-500:   #4c7194;
-  --palette-primary-600:   #1f4e79;
-  --palette-primary-700:   #193e61;
-  --palette-primary-800:   #132f49;
-  --palette-primary-900:   #0c1f30;
-
-  /* -------------------------------------------------------------------------
-     1.2 Neutral
-     Grises: fondos, texto y bordes.
-     ---------------------------------------------------------------------- */
-  --palette-neutral-10:    #fcfcfc;
-  --palette-neutral-40:    #f3f4f5;
-  --palette-neutral-50:    #f0f1f2;
-  --palette-neutral-100:   #e2e3e6;
-  --palette-neutral-200:   #c4c7cd;
-  --palette-neutral-300:   #a7abb4;
-  --palette-neutral-400:   #898e9a;
-  --palette-neutral-500:   #6b7281;
-  --palette-neutral-600:   #565b67;
-  --palette-neutral-700:   #41454e;
-  --palette-neutral-800:   #2b2e34;
-  --palette-neutral-850:   #202226;
-  --palette-neutral-900:   #16171a;
-  --palette-neutral-950:   #0b0c0d;
-  --palette-neutral-1000:  #040405;
-
-  /* -------------------------------------------------------------------------
-     1.3 Orange
-     Categorías y estados.
-     ---------------------------------------------------------------------- */
-  --palette-orange-50:     #fff0e5;
-  --palette-orange-100:    #ffe2cd;
-  --palette-orange-200:    #ffc399;
-  --palette-orange-300:    #ffa667;
-  --palette-orange-400:    #ff8733;
-  --palette-orange-500:    #ff6900;
-  --palette-orange-600:    #cc5400;
-  --palette-orange-700:    #9a3f00;
-  --palette-orange-800:    #662a00;
-  --palette-orange-850:    #4c1f00;
-  --palette-orange-900:    #341500;
-  --palette-orange-950:    #1a0b00;
-
-  /* -------------------------------------------------------------------------
-     1.4 Yellow
-     Categorías y estados.
-     ---------------------------------------------------------------------- */
-  --palette-yellow-50:     #fdf7e5;
-  --palette-yellow-100:    #fcf0cd;
-  --palette-yellow-200:    #f9e099;
-  --palette-yellow-300:    #f5d067;
-  --palette-yellow-400:    #f2c133;
-  --palette-yellow-500:    #efb100;
-  --palette-yellow-600:    #bf8e00;
-  --palette-yellow-700:    #906b00;
-  --palette-yellow-800:    #604700;
-  --palette-yellow-850:    #473500;
-  --palette-yellow-900:    #312400;
-  --palette-yellow-950:    #181200;
-
-  /* -------------------------------------------------------------------------
-     1.5 Green
-     Categorías y estados.
-     ---------------------------------------------------------------------- */
-  --palette-green-50:      #e5f8f2;
-  --palette-green-100:     #cdf2e5;
-  --palette-green-200:     #99e4cb;
-  --palette-green-300:     #67d7b1;
-  --palette-green-400:     #33c997;
-  --palette-green-500:     #00bc7d;
-  --palette-green-600:     #009664;
-  --palette-green-700:     #00714b;
-  --palette-green-800:     #004b32;
-  --palette-green-850:     #003825;
-  --palette-green-900:     #002619;
-  --palette-green-950:     #00130d;
-
-  /* -------------------------------------------------------------------------
-     1.6 Blue
-     Categorías y estados.
-     ---------------------------------------------------------------------- */
-  --palette-blue-50:       #e5f6fe;
-  --palette-blue-100:      #cdeefd;
-  --palette-blue-200:      #99dbfb;
-  --palette-blue-300:      #67caf8;
-  --palette-blue-400:      #33b8f6;
-  --palette-blue-500:      #00a6f4;
-  --palette-blue-600:      #0085c3;
-  --palette-blue-700:      #006493;
-  --palette-blue-800:      #004262;
-  --palette-blue-850:      #003149;
-  --palette-blue-900:      #002232;
-  --palette-blue-950:      #001119;
-
-  /* -------------------------------------------------------------------------
-     1.7 Purple
-     Categorías y estados.
-     ---------------------------------------------------------------------- */
-  --palette-purple-50:     #efefff;
-  --palette-purple-100:    #e0e0ff;
-  --palette-purple-200:    #c0bfff;
-  --palette-purple-300:    #a1a0ff;
-  --palette-purple-400:    #817fff;
-  --palette-purple-500:    #615fff;
-  --palette-purple-600:    #4e4ccc;
-  --palette-purple-700:    #3b399a;
-  --palette-purple-800:    #272666;
-  --palette-purple-850:    #1d1c4c;
-  --palette-purple-900:    #141334;
-  --palette-purple-950:    #0a0a1a;
-
-  /* -------------------------------------------------------------------------
-     1.8 Red
-     Categorías y estados.
-     ---------------------------------------------------------------------- */
-  --palette-red-50:        #ffe8ec;
-  --palette-red-100:       #ffd3db;
-  --palette-red-200:       #ffa6b5;
-  --palette-red-300:       #ff7a90;
-  --palette-red-400:       #ff4d6a;
-  --palette-red-500:       #ff2045;
-  --palette-red-600:       #cc1a37;
-  --palette-red-700:       #9a132a;
-  --palette-red-800:       #660d1c;
-  --palette-red-850:       #4c0a15;
-  --palette-red-900:       #34060e;
-  --palette-red-950:       #1a0307;
-
-  /* -------------------------------------------------------------------------
-     1.9 Escala
-     Medidas base del sistema. El nombre es el valor en px; el valor está en
-     rem (1 y 2 en px: son líneas finas y no deben crecer con la fuente).
-     Hay un paso por cada medida que podría usarse (1 a 1440), aunque no
-     todos se usen: lo que se usa lo deciden los tokens semánticos (espaciado,
-     radios, sombras, bordes y layout), que referencian un paso.
-       · 1 a 48: 1, 2, 4, 6, 8, 12, 16, 20, 24, 32, 36, 40, 44, 48
-       · 56 a 1440: de 8 en 8
-     `scale-full` (9999px) es solo para radios (rounded-full).
-     No generan clases: no se usan directo en componentes.
-     ---------------------------------------------------------------------- */
-  --scale-0:    0px;
-  --scale-1:    1px;
-  --scale-2:    2px;
-  --scale-4:    0.25rem;
-  --scale-6:    0.375rem;
-  --scale-8:    0.5rem;
-  --scale-12:   0.75rem;
-  --scale-16:   1rem;
-  --scale-20:   1.25rem;
-  --scale-24:   1.5rem;
-  --scale-32:   2rem;
-  --scale-36:   2.25rem;
-  --scale-40:   2.5rem;
-  --scale-44:   2.75rem;
-  --scale-48:   3rem;
-  --scale-56:   3.5rem;
-  --scale-64:   4rem;
-  --scale-72:   4.5rem;
-  --scale-80:   5rem;
-  --scale-88:   5.5rem;
-  --scale-96:   6rem;
-  --scale-104:  6.5rem;
-  --scale-112:  7rem;
-  --scale-120:  7.5rem;
-  --scale-128:  8rem;
-  --scale-136:  8.5rem;
-  --scale-144:  9rem;
-  --scale-152:  9.5rem;
-  --scale-160:  10rem;
-  --scale-168:  10.5rem;
-  --scale-176:  11rem;
-  --scale-184:  11.5rem;
-  --scale-192:  12rem;
-  --scale-200:  12.5rem;
-  --scale-208:  13rem;
-  --scale-216:  13.5rem;
-  --scale-224:  14rem;
-  --scale-232:  14.5rem;
-  --scale-240:  15rem;
-  --scale-248:  15.5rem;
-  --scale-256:  16rem;
-  --scale-264:  16.5rem;
-  --scale-272:  17rem;
-  --scale-280:  17.5rem;
-  --scale-288:  18rem;
-  --scale-296:  18.5rem;
-  --scale-304:  19rem;
-  --scale-312:  19.5rem;
-  --scale-320:  20rem;
-  --scale-328:  20.5rem;
-  --scale-336:  21rem;
-  --scale-344:  21.5rem;
-  --scale-352:  22rem;
-  --scale-360:  22.5rem;
-  --scale-368:  23rem;
-  --scale-376:  23.5rem;
-  --scale-384:  24rem;
-  --scale-392:  24.5rem;
-  --scale-400:  25rem;
-  --scale-408:  25.5rem;
-  --scale-416:  26rem;
-  --scale-424:  26.5rem;
-  --scale-432:  27rem;
-  --scale-440:  27.5rem;
-  --scale-448:  28rem;
-  --scale-456:  28.5rem;
-  --scale-464:  29rem;
-  --scale-472:  29.5rem;
-  --scale-480:  30rem;
-  --scale-488:  30.5rem;
-  --scale-496:  31rem;
-  --scale-504:  31.5rem;
-  --scale-512:  32rem;
-  --scale-520:  32.5rem;
-  --scale-528:  33rem;
-  --scale-536:  33.5rem;
-  --scale-544:  34rem;
-  --scale-552:  34.5rem;
-  --scale-560:  35rem;
-  --scale-568:  35.5rem;
-  --scale-576:  36rem;
-  --scale-584:  36.5rem;
-  --scale-592:  37rem;
-  --scale-600:  37.5rem;
-  --scale-608:  38rem;
-  --scale-616:  38.5rem;
-  --scale-624:  39rem;
-  --scale-632:  39.5rem;
-  --scale-640:  40rem;
-  --scale-648:  40.5rem;
-  --scale-656:  41rem;
-  --scale-664:  41.5rem;
-  --scale-672:  42rem;
-  --scale-680:  42.5rem;
-  --scale-688:  43rem;
-  --scale-696:  43.5rem;
-  --scale-704:  44rem;
-  --scale-712:  44.5rem;
-  --scale-720:  45rem;
-  --scale-728:  45.5rem;
-  --scale-736:  46rem;
-  --scale-744:  46.5rem;
-  --scale-752:  47rem;
-  --scale-760:  47.5rem;
-  --scale-768:  48rem;
-  --scale-776:  48.5rem;
-  --scale-784:  49rem;
-  --scale-792:  49.5rem;
-  --scale-800:  50rem;
-  --scale-808:  50.5rem;
-  --scale-816:  51rem;
-  --scale-824:  51.5rem;
-  --scale-832:  52rem;
-  --scale-840:  52.5rem;
-  --scale-848:  53rem;
-  --scale-856:  53.5rem;
-  --scale-864:  54rem;
-  --scale-872:  54.5rem;
-  --scale-880:  55rem;
-  --scale-888:  55.5rem;
-  --scale-896:  56rem;
-  --scale-904:  56.5rem;
-  --scale-912:  57rem;
-  --scale-920:  57.5rem;
-  --scale-928:  58rem;
-  --scale-936:  58.5rem;
-  --scale-944:  59rem;
-  --scale-952:  59.5rem;
-  --scale-960:  60rem;
-  --scale-968:  60.5rem;
-  --scale-976:  61rem;
-  --scale-984:  61.5rem;
-  --scale-992:  62rem;
+  /* Escala */
+  --scale-0: 0px;
+  --scale-1: 1px;
+  --scale-2: 2px;
+  --scale-4: 0.25rem;
+  --scale-6: 0.375rem;
+  --scale-8: 0.5rem;
+  --scale-12: 0.75rem;
+  --scale-16: 1rem;
+  --scale-20: 1.25rem;
+  --scale-24: 1.5rem;
+  --scale-32: 2rem;
+  --scale-36: 2.25rem;
+  --scale-40: 2.5rem;
+  --scale-44: 2.75rem;
+  --scale-48: 3rem;
+  --scale-56: 3.5rem;
+  --scale-64: 4rem;
+  --scale-72: 4.5rem;
+  --scale-80: 5rem;
+  --scale-88: 5.5rem;
+  --scale-96: 6rem;
+  --scale-104: 6.5rem;
+  --scale-112: 7rem;
+  --scale-120: 7.5rem;
+  --scale-128: 8rem;
+  --scale-136: 8.5rem;
+  --scale-144: 9rem;
+  --scale-152: 9.5rem;
+  --scale-160: 10rem;
+  --scale-168: 10.5rem;
+  --scale-176: 11rem;
+  --scale-184: 11.5rem;
+  --scale-192: 12rem;
+  --scale-200: 12.5rem;
+  --scale-208: 13rem;
+  --scale-216: 13.5rem;
+  --scale-224: 14rem;
+  --scale-232: 14.5rem;
+  --scale-240: 15rem;
+  --scale-248: 15.5rem;
+  --scale-256: 16rem;
+  --scale-264: 16.5rem;
+  --scale-272: 17rem;
+  --scale-280: 17.5rem;
+  --scale-288: 18rem;
+  --scale-296: 18.5rem;
+  --scale-304: 19rem;
+  --scale-312: 19.5rem;
+  --scale-320: 20rem;
+  --scale-328: 20.5rem;
+  --scale-336: 21rem;
+  --scale-344: 21.5rem;
+  --scale-352: 22rem;
+  --scale-360: 22.5rem;
+  --scale-368: 23rem;
+  --scale-376: 23.5rem;
+  --scale-384: 24rem;
+  --scale-392: 24.5rem;
+  --scale-400: 25rem;
+  --scale-408: 25.5rem;
+  --scale-416: 26rem;
+  --scale-424: 26.5rem;
+  --scale-432: 27rem;
+  --scale-440: 27.5rem;
+  --scale-448: 28rem;
+  --scale-456: 28.5rem;
+  --scale-464: 29rem;
+  --scale-472: 29.5rem;
+  --scale-480: 30rem;
+  --scale-488: 30.5rem;
+  --scale-496: 31rem;
+  --scale-504: 31.5rem;
+  --scale-512: 32rem;
+  --scale-520: 32.5rem;
+  --scale-528: 33rem;
+  --scale-536: 33.5rem;
+  --scale-544: 34rem;
+  --scale-552: 34.5rem;
+  --scale-560: 35rem;
+  --scale-568: 35.5rem;
+  --scale-576: 36rem;
+  --scale-584: 36.5rem;
+  --scale-592: 37rem;
+  --scale-600: 37.5rem;
+  --scale-608: 38rem;
+  --scale-616: 38.5rem;
+  --scale-624: 39rem;
+  --scale-632: 39.5rem;
+  --scale-640: 40rem;
+  --scale-648: 40.5rem;
+  --scale-656: 41rem;
+  --scale-664: 41.5rem;
+  --scale-672: 42rem;
+  --scale-680: 42.5rem;
+  --scale-688: 43rem;
+  --scale-696: 43.5rem;
+  --scale-704: 44rem;
+  --scale-712: 44.5rem;
+  --scale-720: 45rem;
+  --scale-728: 45.5rem;
+  --scale-736: 46rem;
+  --scale-744: 46.5rem;
+  --scale-752: 47rem;
+  --scale-760: 47.5rem;
+  --scale-768: 48rem;
+  --scale-776: 48.5rem;
+  --scale-784: 49rem;
+  --scale-792: 49.5rem;
+  --scale-800: 50rem;
+  --scale-808: 50.5rem;
+  --scale-816: 51rem;
+  --scale-824: 51.5rem;
+  --scale-832: 52rem;
+  --scale-840: 52.5rem;
+  --scale-848: 53rem;
+  --scale-856: 53.5rem;
+  --scale-864: 54rem;
+  --scale-872: 54.5rem;
+  --scale-880: 55rem;
+  --scale-888: 55.5rem;
+  --scale-896: 56rem;
+  --scale-904: 56.5rem;
+  --scale-912: 57rem;
+  --scale-920: 57.5rem;
+  --scale-928: 58rem;
+  --scale-936: 58.5rem;
+  --scale-944: 59rem;
+  --scale-952: 59.5rem;
+  --scale-960: 60rem;
+  --scale-968: 60.5rem;
+  --scale-976: 61rem;
+  --scale-984: 61.5rem;
+  --scale-992: 62rem;
   --scale-1000: 62.5rem;
   --scale-1008: 63rem;
   --scale-1016: 63.5rem;
@@ -408,13 +305,9 @@
   --scale-1440: 90rem;
   --scale-full: 9999px;
 
-  /* -------------------------------------------------------------------------
-     1.10 Opacidad
-     De 0 a 100 en pasos de 5. Alimenta los alphas de color-mix() y
-     --opacity-disabled. No genera clases.
-     ---------------------------------------------------------------------- */
-  --alpha-0:  0%;
-  --alpha-5:  5%;
+  /* Opacidad */
+  --alpha-0: 0%;
+  --alpha-5: 5%;
   --alpha-10: 10%;
   --alpha-15: 15%;
   --alpha-20: 20%;
@@ -433,812 +326,1963 @@
   --alpha-85: 85%;
   --alpha-90: 90%;
   --alpha-95: 95%;
-  --alpha-100:100%;
+  --alpha-100: 100%;
 }
-
-
-/* ===========================================================================
-   2. SEMÁNTICOS · MODO LIGHT
-   ===========================================================================
-   Valor de cada rol en modo light. Es el modo por defecto (:root).
-   Para cambiar un color en un modo, se edita aquí y no en el componente.
-   ======================================================================== */
 
 :root,
 [data-theme="light"] {
+  /* Esquema del navegador */
   color-scheme: light;
 
-  /* -------------------------------------------------------------------------
-     2.1 Background
-     Fondos: página, superficies, marca, interacción, estados y colores.
-     Sin sufijo = color fuerte; -subtle = su versión suave.
-     ---------------------------------------------------------------------- */
+  /* background */
+  --background-primary: var(--palette-neutral-10);
+  --background-secondary: var(--palette-neutral-40);
+  --background-surface: var(--palette-neutral-50);
+  --background-raised: var(--palette-neutral-10);
+  --background-overlay: color-mix(in srgb, var(--palette-neutral-950) var(--alpha-30), transparent);
+  --background-loading: var(--palette-neutral-100);
+  --background-loading-highlight: var(--palette-neutral-50);
+  --background-brand: var(--palette-primary-600);
+  --background-brand-hover: var(--palette-primary-700);
+  --background-brand-pressed: var(--palette-primary-800);
+  --background-disabled: var(--palette-neutral-100);
+  --background-primary-hover: var(--palette-neutral-50);
+  --background-primary-pressed: var(--palette-neutral-100);
+  --background-primary-selected: var(--palette-primary-200);
+  --background-secondary-hover: var(--palette-neutral-100);
+  --background-secondary-pressed: var(--palette-neutral-200);
+  --background-destructive: var(--palette-red-50);
+  --background-destructive-hover: var(--palette-red-100);
+  --background-destructive-pressed: var(--palette-red-200);
+  --background-success: var(--palette-green-600);
+  --background-warning: var(--palette-yellow-400);
+  --background-error: var(--palette-red-500);
+  --background-info: var(--palette-blue-600);
+  --background-success-subtle: var(--palette-green-100);
+  --background-warning-subtle: var(--palette-yellow-50);
+  --background-error-subtle: var(--palette-red-100);
+  --background-info-subtle: var(--palette-blue-100);
+  --background-green: var(--palette-green-600);
+  --background-orange: var(--palette-orange-400);
+  --background-gray: var(--palette-neutral-600);
+  --background-red: var(--palette-red-600);
+  --background-purple: var(--palette-purple-700);
+  --background-blue: var(--palette-blue-600);
+  --background-yellow: var(--palette-yellow-700);
+  --background-green-subtle: var(--palette-green-100);
+  --background-orange-subtle: var(--palette-orange-100);
+  --background-gray-subtle: var(--palette-neutral-100);
+  --background-red-subtle: var(--palette-red-100);
+  --background-purple-subtle: var(--palette-purple-100);
+  --background-blue-subtle: var(--palette-blue-100);
+  --background-yellow-subtle: var(--palette-yellow-50);
 
-  /* · Página y superficies */
-  --background-primary:    var(--palette-neutral-10);
-  --background-secondary:  var(--palette-neutral-40);
-  --background-surface:    var(--palette-neutral-50);
-  --background-raised:     var(--palette-neutral-10);
-  --background-disabled:   var(--palette-neutral-100);
-  --background-overlay:    color-mix(in srgb, var(--palette-neutral-950) var(--alpha-30), transparent);
+  /* foreground */
+  --foreground-default: var(--palette-neutral-850);
+  --foreground-secondary: var(--palette-neutral-700);
+  --foreground-caption: var(--palette-neutral-600);
+  --foreground-placeholder: var(--palette-neutral-600);
+  --foreground-brand: var(--palette-primary-600);
+  --foreground-caption-selected: var(--palette-primary-600);
+  --foreground-link: var(--palette-blue-600);
+  --foreground-destructive: var(--palette-red-700);
+  --foreground-disabled: var(--palette-neutral-400);
+  --foreground-success: var(--palette-green-600);
+  --foreground-warning: var(--palette-yellow-700);
+  --foreground-error: var(--palette-red-600);
+  --foreground-info: var(--palette-blue-600);
+  --foreground-green: var(--palette-green-600);
+  --foreground-orange: var(--palette-orange-600);
+  --foreground-gray: var(--palette-neutral-600);
+  --foreground-red: var(--palette-red-600);
+  --foreground-purple: var(--palette-purple-700);
+  --foreground-blue: var(--palette-blue-600);
+  --foreground-yellow: var(--palette-yellow-700);
+  --foreground-on-brand: var(--palette-neutral-10);
+  --foreground-on-green: var(--palette-green-50);
+  --foreground-on-orange: var(--palette-orange-950);
+  --foreground-on-gray: var(--palette-neutral-50);
+  --foreground-on-red: var(--palette-red-50);
+  --foreground-on-purple: var(--palette-purple-50);
+  --foreground-on-blue: var(--palette-blue-50);
+  --foreground-on-yellow: var(--palette-yellow-50);
+  --foreground-on-success: var(--palette-green-50);
+  --foreground-on-warning: var(--palette-yellow-950);
+  --foreground-on-error: var(--palette-red-50);
+  --foreground-on-info: var(--palette-blue-50);
+  --foreground-on-disabled: var(--palette-neutral-500);
 
-  /* · Carga (contenido que aún no ha llegado). El brillo siempre más claro que la base. */
-  --background-loading:            var(--palette-neutral-100);
-  --background-loading-highlight:  var(--palette-neutral-50);
+  /* border */
+  --border-subtle: var(--palette-neutral-100);
+  --border-default: var(--palette-neutral-200);
+  --border-strong: var(--palette-neutral-300);
+  --border-brand: var(--palette-primary-600);
+  --border-default-hover: var(--palette-neutral-300);
+  --border-success: var(--palette-green-500);
+  --border-warning: var(--palette-yellow-700);
+  --border-error: var(--palette-red-600);
+  --border-info: var(--palette-blue-600);
+  --border-green: var(--palette-green-500);
+  --border-orange: var(--palette-orange-400);
+  --border-gray: var(--palette-neutral-600);
+  --border-red: var(--palette-red-600);
+  --border-purple: var(--palette-purple-700);
+  --border-blue: var(--palette-blue-600);
+  --border-yellow: var(--palette-yellow-700);
+  --border-on-color: var(--palette-neutral-10);
 
-  /* · Marca (botón principal) */
-  --background-brand:          var(--palette-primary-600);
-  --background-brand-hover:    var(--palette-primary-700);
-  --background-brand-pressed:  var(--palette-primary-800);
+  /* chart */
+  --chart-scale-1: var(--palette-blue-300);
+  --chart-scale-2: var(--palette-blue-400);
+  --chart-scale-3: var(--palette-blue-500);
+  --chart-scale-4: var(--palette-blue-600);
+  --chart-scale-5: var(--palette-blue-700);
+  --chart-scale-6: var(--palette-blue-800);
+  --chart-green: var(--palette-green-700);
+  --chart-purple: var(--palette-purple-600);
+  --chart-red: var(--palette-red-500);
+  --chart-orange: var(--palette-orange-400);
+  --chart-blue: var(--palette-blue-500);
+  --chart-gray: var(--palette-neutral-500);
 
-  /* · Interacción (controles, filas, ítems) */
-  --background-primary-hover:        var(--palette-neutral-50);
-  --background-primary-pressed:      var(--palette-neutral-100);
-  --background-primary-selected:     var(--palette-primary-200);
-  --background-secondary-hover:      var(--palette-neutral-100);
-  --background-secondary-pressed:    var(--palette-neutral-200);
-  --background-destructive:          var(--palette-red-50);
-  --background-destructive-hover:    var(--palette-red-100);
-  --background-destructive-pressed:  var(--palette-red-200);
-
-  /* · Estados (alertas, toasts, validación) */
-  --background-success:         var(--palette-green-700);
-  --background-warning:         var(--palette-yellow-600);
-  --background-error:           var(--palette-red-600);
-  --background-info:            var(--palette-blue-700);
-  --background-success-subtle:  var(--palette-green-100);
-  --background-warning-subtle:  var(--palette-yellow-100);
-  --background-error-subtle:    var(--palette-red-100);
-  --background-info-subtle:     var(--palette-blue-100);
-
-  /* · Colores de categoría (badges, tags, avatares…) */
-  --background-green:          var(--palette-green-700);
-  --background-orange:         var(--palette-orange-700);
-  --background-gray:           var(--palette-neutral-600);
-  --background-red:            var(--palette-red-700);
-  --background-purple:         var(--palette-purple-700);
-  --background-blue:           var(--palette-blue-700);
-  --background-yellow:         var(--palette-yellow-800);
-  --background-green-subtle:   var(--palette-green-100);
-  --background-orange-subtle:  var(--palette-orange-100);
-  --background-gray-subtle:    var(--palette-neutral-100);
-  --background-red-subtle:     var(--palette-red-100);
-  --background-purple-subtle:  var(--palette-purple-100);
-  --background-blue-subtle:    var(--palette-blue-100);
-  --background-yellow-subtle:  var(--palette-yellow-100);
-
-  /* -------------------------------------------------------------------------
-     2.2 Foreground
-     Texto e íconos.
-     ---------------------------------------------------------------------- */
-
-  /* · Texto general */
-  --foreground-default:      var(--palette-neutral-850);
-  --foreground-secondary:    var(--palette-neutral-700);
-  --foreground-caption:      var(--palette-neutral-600);
-  --foreground-placeholder:  var(--palette-neutral-600);
-  --foreground-brand:        var(--palette-primary-600);
-
-  /* · Interacción */
-  --foreground-caption-selected:  var(--palette-primary-600);
-  --foreground-link:              var(--palette-blue-700);
-  --foreground-destructive:       var(--palette-red-700);
-  --foreground-disabled:          var(--palette-neutral-400);
-
-  /* · Estados */
-  --foreground-success:  var(--palette-green-700);
-  --foreground-warning:  var(--palette-yellow-800);
-  --foreground-error:    var(--palette-red-700);
-  --foreground-info:     var(--palette-blue-700);
-
-  /* · Colores de categoría */
-  --foreground-green:   var(--palette-green-700);
-  --foreground-orange:  var(--palette-orange-700);
-  --foreground-gray:    var(--palette-neutral-600);
-  --foreground-red:     var(--palette-red-700);
-  --foreground-purple:  var(--palette-purple-700);
-  --foreground-blue:    var(--palette-blue-700);
-  --foreground-yellow:  var(--palette-yellow-800);
-
-  /* · Sobre un fondo de color (on-<fondo>) */
-  --foreground-on-brand:     var(--palette-primary-50);
-  --foreground-on-green:     var(--palette-green-50);
-  --foreground-on-orange:    var(--palette-orange-50);
-  --foreground-on-gray:      var(--palette-neutral-50);
-  --foreground-on-red:       var(--palette-red-50);
-  --foreground-on-purple:    var(--palette-purple-50);
-  --foreground-on-blue:      var(--palette-blue-50);
-  --foreground-on-yellow:    var(--palette-yellow-50);
-  --foreground-on-success:   var(--palette-green-50);
-  --foreground-on-warning:   var(--palette-yellow-950);
-  --foreground-on-error:     var(--palette-red-50);
-  --foreground-on-info:      var(--palette-blue-50);
-  --foreground-on-disabled:  var(--palette-neutral-500);
-
-  /* -------------------------------------------------------------------------
-     2.3 Border
-     Bordes y divisores.
-     ---------------------------------------------------------------------- */
-
-  /* · Generales */
-  --border-subtle:    var(--palette-neutral-100);
-  --border-default:   var(--palette-neutral-200);
-  --border-strong:    var(--palette-neutral-300);
-  --border-on-color:  var(--palette-neutral-10);
-
-  /* · Interacción */
-  --border-default-hover:  var(--palette-neutral-300);
-  --border-brand:          var(--palette-primary-600);
-
-  /* · Estados */
-  --border-success:  var(--palette-green-600);
-  --border-warning:  var(--palette-yellow-800);
-  --border-error:    var(--palette-red-700);
-  --border-info:     var(--palette-blue-700);
-
-  /* · Colores de categoría */
-  --border-green:   var(--palette-green-600);
-  --border-orange:  var(--palette-orange-700);
-  --border-gray:    var(--palette-neutral-600);
-  --border-red:     var(--palette-red-700);
-  --border-purple:  var(--palette-purple-700);
-  --border-blue:    var(--palette-blue-700);
-  --border-yellow:  var(--palette-yellow-800);
-
-  /* -------------------------------------------------------------------------
-     2.4 Chart
-     Series de gráficos. Iguales en ambos modos salvo la escala brand.
-     ---------------------------------------------------------------------- */
-  --chart-brand:           color-mix(in srgb, var(--palette-primary-300) var(--alpha-45), transparent);
-  --chart-brand-1:         var(--palette-primary-400);
-  --chart-brand-2:         var(--palette-primary-500);
-  --chart-brand-3:         var(--palette-primary-600);
-  --chart-brand-4:         var(--palette-primary-700);
-  --chart-brand-5:         var(--palette-primary-800);
-  --chart-brand-6:         var(--palette-primary-900);
-  --chart-brand-active:    var(--palette-primary-500);
-  --chart-green:           var(--palette-green-200);
-  --chart-green-active:    var(--palette-green-500);
-  --chart-green-alpha:     color-mix(in srgb, var(--palette-green-600) var(--alpha-20), transparent);
-  --chart-orange:          var(--palette-orange-200);
-  --chart-orange-active:   var(--palette-orange-400);
-  --chart-red:             var(--palette-red-200);
-  --chart-red-active:      var(--palette-red-400);
-  --chart-gray:            var(--palette-neutral-300);
-  --chart-gray-active:     var(--palette-neutral-500);
-  --chart-gray-alpha:      color-mix(in srgb, var(--palette-neutral-600) var(--alpha-20), transparent);
-  --chart-purple:          var(--palette-purple-200);
-  --chart-purple-active:   var(--palette-purple-500);
-  --chart-blue:            var(--palette-blue-200);
-  --chart-blue-active:     var(--palette-blue-500);
-
-  /* -------------------------------------------------------------------------
-     2.5 Effect
-     Colores de sombras y del anillo de foco.
-     ---------------------------------------------------------------------- */
-  --effect-shadow-subtle:   color-mix(in srgb, var(--palette-neutral-950) var(--alpha-10), transparent);
-  --effect-shadow-default:  color-mix(in srgb, var(--palette-neutral-950) var(--alpha-15), transparent);
-  --effect-shadow-strong:   color-mix(in srgb, var(--palette-neutral-950) var(--alpha-25), transparent);
-  --effect-focus:           var(--palette-primary-500);
+  /* effect */
+  --effect-focus: color-mix(in srgb, var(--palette-primary-500) var(--alpha-80), transparent);
+  --effect-shadow-subtle: color-mix(in srgb, var(--palette-neutral-950) var(--alpha-10), transparent);
+  --effect-shadow-default: color-mix(in srgb, var(--palette-neutral-950) var(--alpha-15), transparent);
+  --effect-shadow-strong: color-mix(in srgb, var(--palette-neutral-950) var(--alpha-25), transparent);
 }
-
-
-/* ===========================================================================
-   3. SEMÁNTICOS · MODO DARK
-   ===========================================================================
-   Mismos roles que la sección 2, con su valor en modo dark.
-   Cada token de la sección 2 debe tener su par aquí.
-   ======================================================================== */
 
 [data-theme="dark"] {
+  /* Esquema del navegador */
   color-scheme: dark;
 
-  /* -------------------------------------------------------------------------
-     3.1 Background
-     Fondos: página, superficies, marca, interacción, estados y colores.
-     Sin sufijo = color fuerte; -subtle = su versión suave.
-     ---------------------------------------------------------------------- */
+  /* background */
+  --background-primary: var(--palette-neutral-900);
+  --background-secondary: var(--palette-neutral-950);
+  --background-surface: var(--palette-neutral-850);
+  --background-raised: var(--palette-neutral-900);
+  --background-overlay: color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-60), transparent);
+  --background-loading: var(--palette-neutral-800);
+  --background-loading-highlight: var(--palette-neutral-700);
+  --background-brand: var(--palette-primary-600);
+  --background-brand-hover: var(--palette-primary-700);
+  --background-brand-pressed: var(--palette-primary-800);
+  --background-disabled: var(--palette-neutral-700);
+  --background-primary-hover: var(--palette-neutral-850);
+  --background-primary-pressed: var(--palette-neutral-700);
+  --background-primary-selected: var(--palette-primary-800);
+  --background-secondary-hover: var(--palette-neutral-700);
+  --background-secondary-pressed: var(--palette-neutral-600);
+  --background-destructive: var(--palette-red-950);
+  --background-destructive-hover: var(--palette-red-900);
+  --background-destructive-pressed: var(--palette-red-800);
+  --background-success: var(--palette-green-600);
+  --background-warning: var(--palette-yellow-400);
+  --background-error: var(--palette-red-500);
+  --background-info: var(--palette-blue-600);
+  --background-success-subtle: var(--palette-green-850);
+  --background-warning-subtle: var(--palette-yellow-800);
+  --background-error-subtle: var(--palette-red-900);
+  --background-info-subtle: var(--palette-blue-850);
+  --background-green: var(--palette-green-300);
+  --background-orange: var(--palette-orange-200);
+  --background-gray: var(--palette-neutral-400);
+  --background-red: var(--palette-red-300);
+  --background-purple: var(--palette-purple-300);
+  --background-blue: var(--palette-blue-200);
+  --background-yellow: var(--palette-yellow-100);
+  --background-green-subtle: var(--palette-green-850);
+  --background-orange-subtle: var(--palette-orange-850);
+  --background-gray-subtle: var(--palette-neutral-700);
+  --background-red-subtle: var(--palette-red-900);
+  --background-purple-subtle: var(--palette-purple-900);
+  --background-blue-subtle: var(--palette-blue-850);
+  --background-yellow-subtle: var(--palette-yellow-800);
 
-  /* · Página y superficies */
-  --background-primary:    var(--palette-neutral-900);
-  --background-secondary:  var(--palette-neutral-950);
-  --background-surface:    var(--palette-neutral-850);
-  --background-raised:     var(--palette-neutral-900);
-  --background-disabled:   var(--palette-neutral-700);
-  --background-overlay:    color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-60), transparent);
+  /* foreground */
+  --foreground-default: var(--palette-neutral-100);
+  --foreground-secondary: var(--palette-neutral-300);
+  --foreground-caption: var(--palette-neutral-400);
+  --foreground-placeholder: var(--palette-neutral-400);
+  --foreground-brand: var(--palette-primary-200);
+  --foreground-caption-selected: var(--palette-primary-200);
+  --foreground-link: var(--palette-blue-300);
+  --foreground-destructive: var(--palette-red-300);
+  --foreground-disabled: var(--palette-neutral-600);
+  --foreground-success: var(--palette-green-300);
+  --foreground-warning: var(--palette-yellow-200);
+  --foreground-error: var(--palette-red-300);
+  --foreground-info: var(--palette-blue-300);
+  --foreground-green: var(--palette-green-200);
+  --foreground-orange: var(--palette-orange-200);
+  --foreground-gray: var(--palette-neutral-200);
+  --foreground-red: var(--palette-red-200);
+  --foreground-purple: var(--palette-purple-300);
+  --foreground-blue: var(--palette-blue-200);
+  --foreground-yellow: var(--palette-yellow-100);
+  --foreground-on-brand: var(--palette-neutral-10);
+  --foreground-on-green: var(--palette-green-850);
+  --foreground-on-orange: var(--palette-orange-850);
+  --foreground-on-gray: var(--palette-neutral-950);
+  --foreground-on-red: var(--palette-red-900);
+  --foreground-on-purple: var(--palette-purple-900);
+  --foreground-on-blue: var(--palette-blue-850);
+  --foreground-on-yellow: var(--palette-yellow-800);
+  --foreground-on-success: var(--palette-green-50);
+  --foreground-on-warning: var(--palette-yellow-950);
+  --foreground-on-error: var(--palette-red-50);
+  --foreground-on-info: var(--palette-blue-50);
+  --foreground-on-disabled: var(--palette-neutral-500);
 
-  /* · Carga (contenido que aún no ha llegado). El brillo siempre más claro que la base. */
-  --background-loading:            var(--palette-neutral-800);
-  --background-loading-highlight:  var(--palette-neutral-700);
+  /* border */
+  --border-subtle: var(--palette-neutral-800);
+  --border-default: var(--palette-neutral-600);
+  --border-strong: var(--palette-neutral-500);
+  --border-brand: var(--palette-primary-400);
+  --border-default-hover: var(--palette-neutral-500);
+  --border-success: var(--palette-green-500);
+  --border-warning: var(--palette-yellow-200);
+  --border-error: var(--palette-red-400);
+  --border-info: var(--palette-blue-300);
+  --border-green: var(--palette-green-500);
+  --border-orange: var(--palette-orange-300);
+  --border-gray: var(--palette-neutral-400);
+  --border-red: var(--palette-red-400);
+  --border-purple: var(--palette-purple-400);
+  --border-blue: var(--palette-blue-300);
+  --border-yellow: var(--palette-yellow-200);
+  --border-on-color: var(--palette-neutral-950);
 
-  /* · Marca (botón principal) */
-  --background-brand:          var(--palette-primary-600);
-  --background-brand-hover:    var(--palette-primary-700);
-  --background-brand-pressed:  var(--palette-primary-800);
+  /* chart */
+  --chart-scale-1: var(--palette-blue-600);
+  --chart-scale-2: var(--palette-blue-500);
+  --chart-scale-3: var(--palette-blue-400);
+  --chart-scale-4: var(--palette-blue-300);
+  --chart-scale-5: var(--palette-blue-200);
+  --chart-scale-6: var(--palette-blue-100);
+  --chart-green: var(--palette-green-200);
+  --chart-purple: var(--palette-purple-200);
+  --chart-red: var(--palette-red-500);
+  --chart-orange: var(--palette-orange-300);
+  --chart-blue: var(--palette-blue-500);
+  --chart-gray: var(--palette-neutral-400);
 
-  /* · Interacción (controles, filas, ítems) */
-  --background-primary-hover:        var(--palette-neutral-850);
-  --background-primary-pressed:      var(--palette-neutral-700);
-  --background-primary-selected:     var(--palette-primary-800);
-  --background-secondary-hover:      var(--palette-neutral-700);
-  --background-secondary-pressed:    var(--palette-neutral-600);
-  --background-destructive:          var(--palette-red-950);
-  --background-destructive-hover:    var(--palette-red-900);
-  --background-destructive-pressed:  var(--palette-red-850);
-
-  /* · Estados (alertas, toasts, validación) */
-  --background-success:         var(--palette-green-700);
-  --background-warning:         var(--palette-yellow-600);
-  --background-error:           var(--palette-red-600);
-  --background-info:            var(--palette-blue-700);
-  --background-success-subtle:  var(--palette-green-900);
-  --background-warning-subtle:  var(--palette-yellow-900);
-  --background-error-subtle:    var(--palette-red-900);
-  --background-info-subtle:     var(--palette-blue-900);
-
-  /* · Colores de categoría (badges, tags, avatares…) */
-  --background-green:          var(--palette-green-400);
-  --background-orange:         var(--palette-orange-300);
-  --background-gray:           var(--palette-neutral-400);
-  --background-red:            var(--palette-red-300);
-  --background-purple:         var(--palette-purple-300);
-  --background-blue:           var(--palette-blue-300);
-  --background-yellow:         var(--palette-yellow-200);
-  --background-green-subtle:   var(--palette-green-900);
-  --background-orange-subtle:  var(--palette-orange-900);
-  --background-gray-subtle:    var(--palette-neutral-700);
-  --background-red-subtle:     var(--palette-red-900);
-  --background-purple-subtle:  var(--palette-purple-900);
-  --background-blue-subtle:    var(--palette-blue-900);
-  --background-yellow-subtle:  var(--palette-yellow-900);
-
-  /* -------------------------------------------------------------------------
-     3.2 Foreground
-     Texto e íconos.
-     ---------------------------------------------------------------------- */
-
-  /* · Texto general */
-  --foreground-default:      var(--palette-neutral-100);
-  --foreground-secondary:    var(--palette-neutral-300);
-  --foreground-caption:      var(--palette-neutral-400);
-  --foreground-placeholder:  var(--palette-neutral-400);
-  --foreground-brand:        var(--palette-primary-200);
-
-  /* · Interacción */
-  --foreground-caption-selected:  var(--palette-primary-200);
-  --foreground-link:              var(--palette-blue-400);
-  --foreground-destructive:       var(--palette-red-400);
-  --foreground-disabled:          var(--palette-neutral-600);
-
-  /* · Estados */
-  --foreground-success:  var(--palette-green-400);
-  --foreground-warning:  var(--palette-yellow-400);
-  --foreground-error:    var(--palette-red-400);
-  --foreground-info:     var(--palette-blue-400);
-
-  /* · Colores de categoría */
-  --foreground-green:   var(--palette-green-300);
-  --foreground-orange:  var(--palette-orange-300);
-  --foreground-gray:    var(--palette-neutral-200);
-  --foreground-red:     var(--palette-red-200);
-  --foreground-purple:  var(--palette-purple-300);
-  --foreground-blue:    var(--palette-blue-300);
-  --foreground-yellow:  var(--palette-yellow-200);
-
-  /* · Sobre un fondo de color (on-<fondo>) */
-  --foreground-on-brand:     var(--palette-primary-50);
-  --foreground-on-green:     var(--palette-green-900);
-  --foreground-on-orange:    var(--palette-orange-900);
-  --foreground-on-gray:      var(--palette-neutral-950);
-  --foreground-on-red:       var(--palette-red-900);
-  --foreground-on-purple:    var(--palette-purple-900);
-  --foreground-on-blue:      var(--palette-blue-900);
-  --foreground-on-yellow:    var(--palette-yellow-900);
-  --foreground-on-success:   var(--palette-green-50);
-  --foreground-on-warning:   var(--palette-yellow-950);
-  --foreground-on-error:     var(--palette-red-50);
-  --foreground-on-info:      var(--palette-blue-50);
-  --foreground-on-disabled:  var(--palette-neutral-500);
-
-  /* -------------------------------------------------------------------------
-     3.3 Border
-     Bordes y divisores.
-     ---------------------------------------------------------------------- */
-
-  /* · Generales */
-  --border-subtle:    var(--palette-neutral-800);
-  --border-default:   var(--palette-neutral-600);
-  --border-strong:    var(--palette-neutral-500);
-  --border-on-color:  var(--palette-neutral-950);
-
-  /* · Interacción */
-  --border-default-hover:  var(--palette-neutral-500);
-  --border-brand:          var(--palette-primary-400);
-
-  /* · Estados */
-  --border-success:  var(--palette-green-600);
-  --border-warning:  var(--palette-yellow-400);
-  --border-error:    var(--palette-red-400);
-  --border-info:     var(--palette-blue-400);
-
-  /* · Colores de categoría */
-  --border-green:   var(--palette-green-600);
-  --border-orange:  var(--palette-orange-400);
-  --border-gray:    var(--palette-neutral-400);
-  --border-red:     var(--palette-red-400);
-  --border-purple:  var(--palette-purple-400);
-  --border-blue:    var(--palette-blue-400);
-  --border-yellow:  var(--palette-yellow-400);
-
-  /* -------------------------------------------------------------------------
-     3.4 Chart
-     Series de gráficos. Iguales en ambos modos salvo la escala brand.
-     ---------------------------------------------------------------------- */
-  --chart-brand:           color-mix(in srgb, var(--palette-primary-300) var(--alpha-45), transparent);
-  --chart-brand-1:         var(--palette-primary-200);
-  --chart-brand-2:         var(--palette-primary-300);
-  --chart-brand-3:         var(--palette-primary-400);
-  --chart-brand-4:         var(--palette-primary-500);
-  --chart-brand-5:         var(--palette-primary-600);
-  --chart-brand-6:         var(--palette-primary-700);
-  --chart-brand-active:    var(--palette-primary-500);
-  --chart-green:           var(--palette-green-200);
-  --chart-green-active:    var(--palette-green-500);
-  --chart-green-alpha:     color-mix(in srgb, var(--palette-green-400) var(--alpha-20), transparent);
-  --chart-orange:          var(--palette-orange-200);
-  --chart-orange-active:   var(--palette-orange-400);
-  --chart-red:             var(--palette-red-200);
-  --chart-red-active:      var(--palette-red-400);
-  --chart-gray:            var(--palette-neutral-300);
-  --chart-gray-active:     var(--palette-neutral-500);
-  --chart-gray-alpha:      color-mix(in srgb, var(--palette-neutral-400) var(--alpha-20), transparent);
-  --chart-purple:          var(--palette-purple-200);
-  --chart-purple-active:   var(--palette-purple-500);
-  --chart-blue:            var(--palette-blue-200);
-  --chart-blue-active:     var(--palette-blue-500);
-
-  /* -------------------------------------------------------------------------
-     3.5 Effect
-     Colores de sombras y del anillo de foco.
-     ---------------------------------------------------------------------- */
-  --effect-shadow-subtle:   color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-40), transparent);
-  --effect-shadow-default:  color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-60), transparent);
-  --effect-shadow-strong:   color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-80), transparent);
-  --effect-focus:           var(--palette-primary-400);
+  /* effect */
+  --effect-focus: color-mix(in srgb, var(--palette-primary-400) var(--alpha-80), transparent);
+  --effect-shadow-subtle: color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-40), transparent);
+  --effect-shadow-default: color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-60), transparent);
+  --effect-shadow-strong: color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-80), transparent);
 }
-
-
-/* ===========================================================================
-   4. TEMA DE TAILWIND · COLORES Y SOMBRAS
-   ===========================================================================
-   @theme inline: la clase usa la variable semántica directamente, así
-   cambia sola entre modos. Cada grupo usa el namespace de UNA propiedad:
-   bg-surface existe, pero text-surface no. Esto evita combinaciones sin
-   sentido y reduce las opciones que ve un dev (o una IA) al autocompletar.
-
-   La opacidad funciona igual que en Tailwind: bg-surface/50.
-   ======================================================================== */
 
 @theme inline {
-
-  /* -------------------------------------------------------------------------
-     4.1 Reset
-     Quita la paleta por defecto de Tailwind (bg-red-500, text-gray-700…)
-     y sus sombras. Solo existen las clases de Humanist.
-     ---------------------------------------------------------------------- */
+  /* Lo que Tailwind trae y Humanist no usa */
   --color-*: initial;
   --shadow-*: initial;
-
-  /* -------------------------------------------------------------------------
-     4.2 Background → bg-*
-     Ej.: bg-primary, bg-surface, bg-brand, bg-green-subtle.
-     ---------------------------------------------------------------------- */
-
-  /* · Página y superficies */
-  --background-color-primary:    var(--background-primary);
-  --background-color-secondary:  var(--background-secondary);
-  --background-color-surface:    var(--background-surface);
-  --background-color-raised:     var(--background-raised);
-  --background-color-disabled:   var(--background-disabled);
-  --background-color-overlay:    var(--background-overlay);
-
-  /* · Carga */
-  --background-color-loading:            var(--background-loading);
-  --background-color-loading-highlight:  var(--background-loading-highlight);
-
-  /* · Marca (botón principal) */
-  --background-color-brand:          var(--background-brand);
-  --background-color-brand-hover:    var(--background-brand-hover);
-  --background-color-brand-pressed:  var(--background-brand-pressed);
-
-  /* · Interacción (controles, filas, ítems) */
-  --background-color-primary-hover:        var(--background-primary-hover);
-  --background-color-primary-pressed:      var(--background-primary-pressed);
-  --background-color-primary-selected:     var(--background-primary-selected);
-  --background-color-secondary-hover:      var(--background-secondary-hover);
-  --background-color-secondary-pressed:    var(--background-secondary-pressed);
-  --background-color-destructive:          var(--background-destructive);
-  --background-color-destructive-hover:    var(--background-destructive-hover);
-  --background-color-destructive-pressed:  var(--background-destructive-pressed);
-
-  /* · Estados (alertas, toasts, validación) */
-  --background-color-success:         var(--background-success);
-  --background-color-warning:         var(--background-warning);
-  --background-color-error:           var(--background-error);
-  --background-color-info:            var(--background-info);
-  --background-color-success-subtle:  var(--background-success-subtle);
-  --background-color-warning-subtle:  var(--background-warning-subtle);
-  --background-color-error-subtle:    var(--background-error-subtle);
-  --background-color-info-subtle:     var(--background-info-subtle);
-
-  /* · Colores de categoría (badges, tags, avatares…) */
-  --background-color-green:          var(--background-green);
-  --background-color-orange:         var(--background-orange);
-  --background-color-gray:           var(--background-gray);
-  --background-color-red:            var(--background-red);
-  --background-color-purple:         var(--background-purple);
-  --background-color-blue:           var(--background-blue);
-  --background-color-yellow:         var(--background-yellow);
-  --background-color-green-subtle:   var(--background-green-subtle);
-  --background-color-orange-subtle:  var(--background-orange-subtle);
-  --background-color-gray-subtle:    var(--background-gray-subtle);
-  --background-color-red-subtle:     var(--background-red-subtle);
-  --background-color-purple-subtle:  var(--background-purple-subtle);
-  --background-color-blue-subtle:    var(--background-blue-subtle);
-  --background-color-yellow-subtle:  var(--background-yellow-subtle);
-
-  /* -------------------------------------------------------------------------
-     4.3 Foreground → text-*
-     Ej.: text-default, text-link, text-on-brand.
-     Íconos: usan currentColor, así que se colorean con text-*.
-     Placeholder: placeholder:text-placeholder.
-     ---------------------------------------------------------------------- */
-
-  /* · Texto general */
-  --text-color-default:      var(--foreground-default);
-  --text-color-secondary:    var(--foreground-secondary);
-  --text-color-caption:      var(--foreground-caption);
-  --text-color-placeholder:  var(--foreground-placeholder);
-  --text-color-brand:        var(--foreground-brand);
-
-  /* · Interacción */
-  --text-color-caption-selected:  var(--foreground-caption-selected);
-  --text-color-link:              var(--foreground-link);
-  --text-color-destructive:       var(--foreground-destructive);
-  --text-color-disabled:          var(--foreground-disabled);
-
-  /* · Estados */
-  --text-color-success:  var(--foreground-success);
-  --text-color-warning:  var(--foreground-warning);
-  --text-color-error:    var(--foreground-error);
-  --text-color-info:     var(--foreground-info);
-
-  /* · Colores de categoría */
-  --text-color-green:   var(--foreground-green);
-  --text-color-orange:  var(--foreground-orange);
-  --text-color-gray:    var(--foreground-gray);
-  --text-color-red:     var(--foreground-red);
-  --text-color-purple:  var(--foreground-purple);
-  --text-color-blue:    var(--foreground-blue);
-  --text-color-yellow:  var(--foreground-yellow);
-
-  /* · Sobre un fondo de color (on-<fondo>) */
-  --text-color-on-brand:     var(--foreground-on-brand);
-  --text-color-on-green:     var(--foreground-on-green);
-  --text-color-on-orange:    var(--foreground-on-orange);
-  --text-color-on-gray:      var(--foreground-on-gray);
-  --text-color-on-red:       var(--foreground-on-red);
-  --text-color-on-purple:    var(--foreground-on-purple);
-  --text-color-on-blue:      var(--foreground-on-blue);
-  --text-color-on-yellow:    var(--foreground-on-yellow);
-  --text-color-on-success:   var(--foreground-on-success);
-  --text-color-on-warning:   var(--foreground-on-warning);
-  --text-color-on-error:     var(--foreground-on-error);
-  --text-color-on-info:      var(--foreground-on-info);
-  --text-color-on-disabled:  var(--foreground-on-disabled);
-
-  /* -------------------------------------------------------------------------
-     4.4 Border → border-* · divide-*
-     Ej.: border-default, divide-default, border-error.
-     ---------------------------------------------------------------------- */
-
-  /* · Generales */
-  --border-color-subtle:    var(--border-subtle);
-  --border-color-default:   var(--border-default);
-  --border-color-strong:    var(--border-strong);
-  --border-color-on-color:  var(--border-on-color);
-
-  /* · Interacción */
-  --border-color-default-hover:  var(--border-default-hover);
-  --border-color-brand:          var(--border-brand);
-
-  /* · Estados */
-  --border-color-success:  var(--border-success);
-  --border-color-warning:  var(--border-warning);
-  --border-color-error:    var(--border-error);
-  --border-color-info:     var(--border-info);
-
-  /* · Colores de categoría */
-  --border-color-green:   var(--border-green);
-  --border-color-orange:  var(--border-orange);
-  --border-color-gray:    var(--border-gray);
-  --border-color-red:     var(--border-red);
-  --border-color-purple:  var(--border-purple);
-  --border-color-blue:    var(--border-blue);
-  --border-color-yellow:  var(--border-yellow);
-
-  /* -------------------------------------------------------------------------
-     4.5 Foco → ring-* · outline-*
-     Anillo de foco: ring-2 ring-focus.
-     Contraste mínimo 3:1 contra página y surface en ambos modos.
-     ---------------------------------------------------------------------- */
-  --ring-color-focus:    var(--effect-focus);
-  --outline-color-focus: var(--effect-focus);
-
-  /* -------------------------------------------------------------------------
-     4.6 Chart → todas las propiedades de color
-     Único grupo con namespace general (--color-*), porque un gráfico
-     necesita el mismo color en fill, stroke, bg y text.
-     Ej.: fill-chart-green, stroke-chart-brand-3, bg-chart-red.
-     ---------------------------------------------------------------------- */
-  --color-chart-brand:           var(--chart-brand);
-  --color-chart-brand-1:         var(--chart-brand-1);
-  --color-chart-brand-2:         var(--chart-brand-2);
-  --color-chart-brand-3:         var(--chart-brand-3);
-  --color-chart-brand-4:         var(--chart-brand-4);
-  --color-chart-brand-5:         var(--chart-brand-5);
-  --color-chart-brand-6:         var(--chart-brand-6);
-  --color-chart-brand-active:    var(--chart-brand-active);
-  --color-chart-green:           var(--chart-green);
-  --color-chart-green-active:    var(--chart-green-active);
-  --color-chart-green-alpha:     var(--chart-green-alpha);
-  --color-chart-orange:          var(--chart-orange);
-  --color-chart-orange-active:   var(--chart-orange-active);
-  --color-chart-red:             var(--chart-red);
-  --color-chart-red-active:      var(--chart-red-active);
-  --color-chart-gray:            var(--chart-gray);
-  --color-chart-gray-active:     var(--chart-gray-active);
-  --color-chart-gray-alpha:      var(--chart-gray-alpha);
-  --color-chart-purple:          var(--chart-purple);
-  --color-chart-purple-active:   var(--chart-purple-active);
-  --color-chart-blue:            var(--chart-blue);
-  --color-chart-blue-active:     var(--chart-blue-active);
-
-  /* -------------------------------------------------------------------------
-     4.7 Sombras → shadow-xs · sm · md · md-left · lg
-     Cuatro niveles de elevación, de menor a mayor (xs … lg). md-left es md
-     proyectada hacia la izquierda, para paneles anclados a la derecha.
-     Desplazamiento, desenfoque y expansión usan la escala (--scale-N); el
-     color cambia por modo (--effect-shadow-*). Ej.: shadow-md.
-     ---------------------------------------------------------------------- */
-  --shadow-xs: 0 var(--scale-2) var(--scale-2) 0 var(--effect-shadow-subtle);
-  --shadow-sm: 0 var(--scale-2) var(--scale-2) 0 var(--effect-shadow-subtle),
-    0 var(--scale-8) var(--scale-16) calc(var(--scale-4) * -1) var(--effect-shadow-default);
-  --shadow-md: 0 var(--scale-4) var(--scale-8) calc(var(--scale-2) * -1) var(--effect-shadow-subtle),
-    0 var(--scale-12) var(--scale-16) calc(var(--scale-4) * -1) var(--effect-shadow-default);
-  --shadow-md-left: calc(var(--scale-4) * -1) 0 var(--scale-8) 0 var(--effect-shadow-subtle),
-    calc(var(--scale-16) * -1) 0 var(--scale-32) calc(var(--scale-8) * -1) var(--effect-shadow-default);
-  --shadow-lg: 0 var(--scale-8) var(--scale-16) calc(var(--scale-4) * -1) var(--effect-shadow-subtle),
-    0 var(--scale-24) var(--scale-48) calc(var(--scale-8) * -1) var(--effect-shadow-strong);
-}
-
-
-/* ===========================================================================
-   5. TEMA DE TAILWIND · TIPOGRAFÍA, FORMA, MOVIMIENTO Y LAYOUT
-   ===========================================================================
-   @theme normal: valores fijos que no cambian por modo. Además de las
-   clases, Tailwind expone cada valor como variable CSS (var(--radius-lg))
-   para usarlo en CSS propio de un componente.
-   ======================================================================== */
-
-@theme {
-
-  /* -------------------------------------------------------------------------
-     5.1 Familias tipográficas → font-sans · font-mono
-     Es la fuente por defecto del documento. La carga de Manrope va en la app
-     (en este repo: src/styles/fonts.css, fuente variable 200–800), no aquí.
-     ---------------------------------------------------------------------- */
-  --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
-
-  /* · Mono → font-mono. Identificadores y códigos donde un carácter mal
-     leído es un error: historia clínica, lote, factura, referencia.
-     Distingue 0/O y 1/l/I. Se combina con los tamaños de 5.2 (text-sm
-     font-mono). Peso: solo regular (400). Carga: src/styles/fonts.css,
-     fuente variable 100–800. */
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-  /* -------------------------------------------------------------------------
-     5.2 Tamaños de texto → text-xs … text-base
-     Cada tamaño incluye su line-height y su letter-spacing: 0.01em, y 0.02em en xs.
-     El peso va aparte con font-*:
-       text-base font-bold · text-xs font-medium
-       Subrayado: agregar la clase underline
-     El tamaño base (16px) se llama base, como en Tailwind.
-     Solo existen los tamaños en uso (xs, sm, base). Los tamaños mayores se añaden cuando exista su estilo.
-     Párrafos: el espacio entre párrafos (12/16/20/24px según tamaño) se aplica con mb-* o space-y-* en el contenedor.
-     Escala: minor third (×1.2) desde 14px, ajustada a mano a múltiplos de 4,
-     salvo el propio 14. Vale también para los títulos (5.3):
-       11.7 → 12 · 14 · 16.8 → 16 · 20.2 → 20 · 24.2 → 24 · 29 → 28 (libre)
-     El interlineado es múltiplo de 4. Los tamaños no cambian en móvil.
-     ---------------------------------------------------------------------- */
   --text-*: initial;
-
-  /* · xs · 12/16px */
-  --text-xs:                   0.75rem;
-  --text-xs--line-height:      1rem;
-  --text-xs--letter-spacing:   0.02em;
-
-  /* · sm · 14/20px */
-  --text-sm:                   0.875rem;
-  --text-sm--line-height:      1.25rem;
-  --text-sm--letter-spacing:   0.01em;
-
-  /* · base · 16/24px */
-  --text-base:                 1rem;
-  --text-base--line-height:    1.5rem;
-  --text-base--letter-spacing: 0.01em;
-
-  /* -------------------------------------------------------------------------
-     5.3 Estilos de título → text-h1 · text-h2 · text-h3
-     Un estilo completo en una sola clase: tamaño, interlineado, tracking y
-     peso.
-     ---------------------------------------------------------------------- */
-
-  /* · heading/H1 · 24/32px bold */
-  --text-h1:                   1.5rem;
-  --text-h1--line-height:      2rem;
-  --text-h1--letter-spacing:   0.01em;
-  --text-h1--font-weight:      var(--font-weight-bold);
-
-  /* · heading/H2 · 20/28px bold */
-  --text-h2:                   1.25rem;
-  --text-h2--line-height:      1.75rem;
-  --text-h2--letter-spacing:   0.01em;
-  --text-h2--font-weight:      var(--font-weight-bold);
-
-  /* · heading/H3 · 16/24px bold */
-  --text-h3:                   1rem;
-  --text-h3--line-height:      1.5rem;
-  --text-h3--letter-spacing:   0.01em;
-  --text-h3--font-weight:      var(--font-weight-bold);
-
-  /* -------------------------------------------------------------------------
-     5.4 Pesos → font-normal … font-extrabold
-     Mismos valores que Tailwind.
-     Se quitan thin, extralight y light (no están en el sistema) y black
-     (900), porque Manrope solo llega hasta 800.
-     ---------------------------------------------------------------------- */
   --font-weight-*: initial;
-  --font-weight-normal:        400;
-  --font-weight-medium:        500;
-  --font-weight-bold:          700;
-  --font-weight-extrabold:     800;
-
-  /* -------------------------------------------------------------------------
-     5.5 Radios → rounded-2xs … rounded-xl · rounded-full
-     Mismos nombres que Tailwind, con los valores de Humanist (rounded-lg =
-     16px). Cada radio referencia un paso de la escala. rounded-none sigue
-     funcionando igual.
-     ---------------------------------------------------------------------- */
   --radius-*: initial;
-  --radius-2xs:    var(--scale-4);     /* 4px */
-  --radius-xs:     var(--scale-6);     /* 6px */
-  --radius-sm:     var(--scale-8);     /* 8px */
-  --radius-md:     var(--scale-12);    /* 12px */
-  --radius-lg:     var(--scale-16);    /* 16px */
-  --radius-xl:     var(--scale-20);    /* 20px */
-  --radius-full:   var(--scale-full);  /* píldora o círculo */
-
-  /* -------------------------------------------------------------------------
-     5.6 Movimiento → ease-out · ease-in
-     Mismos nombres que Tailwind, con las curvas de Humanist. ease-out
-     desacelera: para lo que aparece. ease-in acelera: para lo que sale.
-     Las duraciones usan las clases de Tailwind (ver sección 7.3).
-     ---------------------------------------------------------------------- */
   --ease-*: initial;
-  --ease-out: cubic-bezier(0, 0, 0.35, 1);   /* elementos que aparecen */
-  --ease-in:  cubic-bezier(0.65, 0, 1, 1);   /* elementos que salen */
-
-  /* -------------------------------------------------------------------------
-     5.8 Layout → w-* · max-w-* · min-w-* · max-h-overlay
-     Anchos que decide quien arma la pantalla, en dos marcos. Cada valor
-     referencia un paso de la escala. Se nombran por rol (o por talla), no
-     por valor, y solo existen los que tienen un uso. Los anchos propios de
-     un componente NO van aquí.
-     Se conservan los contenedores por defecto de Tailwind (max-w-md…)
-     porque también alimentan los container queries (@md, @lg).
-     ---------------------------------------------------------------------- */
-
-  /* · Marco de página: contenido y columnas */
-  --container-content-sm:    var(--scale-720);
-  --container-content-md:    var(--scale-832);
-  --container-content-lg:    var(--scale-1024);
-  --container-content-full:  100%;               /* fluido */
-  --container-sidebar:       var(--scale-288);
-  --container-sidebar-wide:  var(--scale-320);
-
-  /* · Marco de overlays: tallas para popover, sheet, dialog, toast… */
-  --container-overlay-xs:    var(--scale-320);
-  --container-overlay-sm:    var(--scale-352);
-  --container-overlay-md:    var(--scale-448);
-  --container-overlay-lg:    var(--scale-512);
-
-  /* · Alto máximo de un overlay → max-h-overlay (ver sección 6) */
-  --overlay-max-height:      var(--scale-832);
-
-  /* -------------------------------------------------------------------------
-     5.10 Espaciado y tamaños fijos → p-* · m-* · gap-* · w-* · h-* · size-*
-     La numeración es la de Tailwind (clase = px ÷ 4, el decimal se escribe
-     con _ : 0_5 → p-0.5) y cada paso referencia la escala. Solo existen
-     estos pasos, de 2px a 96px: las clases fuera de la lista (p-7, w-100,
-     gap-1.5) no se generan. El 1px (scale-1) no es espaciado: es el borde.
-     Más allá de 96px se usan los tokens de layout (5.8).
-     Valores arbitrarios (p-[6px]) siguen funcionando, pero no son lo ideal:
-     rompen la cuadrícula del sistema.
-     ---------------------------------------------------------------------- */
+  --breakpoint-*: initial;
+  --container-*: initial;
   --spacing: initial;
   --spacing-*: initial;
-  --spacing-0:     var(--scale-0);
-  --spacing-0_5:  var(--scale-2);     /* 2px */
-  --spacing-1:    var(--scale-4);     /* 4px */
-  --spacing-2:    var(--scale-8);     /* 8px */
-  --spacing-3:    var(--scale-12);    /* 12px */
-  --spacing-4:    var(--scale-16);    /* 16px */
-  --spacing-5:    var(--scale-20);    /* 20px */
-  --spacing-6:    var(--scale-24);    /* 24px */
-  --spacing-8:    var(--scale-32);    /* 32px */
-  --spacing-9:    var(--scale-36);    /* 36px */
-  --spacing-10:   var(--scale-40);    /* 40px */
-  --spacing-11:   var(--scale-44);    /* 44px */
-  --spacing-12:   var(--scale-48);    /* 48px */
-  --spacing-14:   var(--scale-56);    /* 56px */
-  --spacing-16:   var(--scale-64);    /* 64px */
-  --spacing-18:   var(--scale-72);    /* 72px */
-  --spacing-20:   var(--scale-80);    /* 80px */
-  --spacing-24:   var(--scale-96);    /* 96px */
 
-  /* -------------------------------------------------------------------------
-     5.11 Opacidad → opacity-disabled
-     Opacidad de elementos deshabilitados. Referencia un paso de la
-     opacidad primitiva (--alpha-N).
-     ---------------------------------------------------------------------- */
+  /* background */
+  --background-color-primary: var(--background-primary);
+  --background-color-secondary: var(--background-secondary);
+  --background-color-surface: var(--background-surface);
+  --background-color-raised: var(--background-raised);
+  --background-color-overlay: var(--background-overlay);
+  --background-color-loading: var(--background-loading);
+  --background-color-loading-highlight: var(--background-loading-highlight);
+  --background-color-brand: var(--background-brand);
+  --background-color-brand-hover: var(--background-brand-hover);
+  --background-color-brand-pressed: var(--background-brand-pressed);
+  --background-color-disabled: var(--background-disabled);
+  --background-color-primary-hover: var(--background-primary-hover);
+  --background-color-primary-pressed: var(--background-primary-pressed);
+  --background-color-primary-selected: var(--background-primary-selected);
+  --background-color-secondary-hover: var(--background-secondary-hover);
+  --background-color-secondary-pressed: var(--background-secondary-pressed);
+  --background-color-destructive: var(--background-destructive);
+  --background-color-destructive-hover: var(--background-destructive-hover);
+  --background-color-destructive-pressed: var(--background-destructive-pressed);
+  --background-color-success: var(--background-success);
+  --background-color-warning: var(--background-warning);
+  --background-color-error: var(--background-error);
+  --background-color-info: var(--background-info);
+  --background-color-success-subtle: var(--background-success-subtle);
+  --background-color-warning-subtle: var(--background-warning-subtle);
+  --background-color-error-subtle: var(--background-error-subtle);
+  --background-color-info-subtle: var(--background-info-subtle);
+  --background-color-green: var(--background-green);
+  --background-color-orange: var(--background-orange);
+  --background-color-gray: var(--background-gray);
+  --background-color-red: var(--background-red);
+  --background-color-purple: var(--background-purple);
+  --background-color-blue: var(--background-blue);
+  --background-color-yellow: var(--background-yellow);
+  --background-color-green-subtle: var(--background-green-subtle);
+  --background-color-orange-subtle: var(--background-orange-subtle);
+  --background-color-gray-subtle: var(--background-gray-subtle);
+  --background-color-red-subtle: var(--background-red-subtle);
+  --background-color-purple-subtle: var(--background-purple-subtle);
+  --background-color-blue-subtle: var(--background-blue-subtle);
+  --background-color-yellow-subtle: var(--background-yellow-subtle);
+
+  /* foreground */
+  --text-color-default: var(--foreground-default);
+  --text-color-secondary: var(--foreground-secondary);
+  --text-color-caption: var(--foreground-caption);
+  --text-color-placeholder: var(--foreground-placeholder);
+  --text-color-brand: var(--foreground-brand);
+  --text-color-caption-selected: var(--foreground-caption-selected);
+  --text-color-link: var(--foreground-link);
+  --text-color-destructive: var(--foreground-destructive);
+  --text-color-disabled: var(--foreground-disabled);
+  --text-color-success: var(--foreground-success);
+  --text-color-warning: var(--foreground-warning);
+  --text-color-error: var(--foreground-error);
+  --text-color-info: var(--foreground-info);
+  --text-color-green: var(--foreground-green);
+  --text-color-orange: var(--foreground-orange);
+  --text-color-gray: var(--foreground-gray);
+  --text-color-red: var(--foreground-red);
+  --text-color-purple: var(--foreground-purple);
+  --text-color-blue: var(--foreground-blue);
+  --text-color-yellow: var(--foreground-yellow);
+  --text-color-on-brand: var(--foreground-on-brand);
+  --text-color-on-green: var(--foreground-on-green);
+  --text-color-on-orange: var(--foreground-on-orange);
+  --text-color-on-gray: var(--foreground-on-gray);
+  --text-color-on-red: var(--foreground-on-red);
+  --text-color-on-purple: var(--foreground-on-purple);
+  --text-color-on-blue: var(--foreground-on-blue);
+  --text-color-on-yellow: var(--foreground-on-yellow);
+  --text-color-on-success: var(--foreground-on-success);
+  --text-color-on-warning: var(--foreground-on-warning);
+  --text-color-on-error: var(--foreground-on-error);
+  --text-color-on-info: var(--foreground-on-info);
+  --text-color-on-disabled: var(--foreground-on-disabled);
+
+  /* border */
+  --border-color-subtle: var(--border-subtle);
+  --border-color-default: var(--border-default);
+  --border-color-strong: var(--border-strong);
+  --border-color-brand: var(--border-brand);
+  --border-color-default-hover: var(--border-default-hover);
+  --border-color-success: var(--border-success);
+  --border-color-warning: var(--border-warning);
+  --border-color-error: var(--border-error);
+  --border-color-info: var(--border-info);
+  --border-color-green: var(--border-green);
+  --border-color-orange: var(--border-orange);
+  --border-color-gray: var(--border-gray);
+  --border-color-red: var(--border-red);
+  --border-color-purple: var(--border-purple);
+  --border-color-blue: var(--border-blue);
+  --border-color-yellow: var(--border-yellow);
+  --border-color-on-color: var(--border-on-color);
+
+  /* chart */
+  --color-chart-scale-1: var(--chart-scale-1);
+  --color-chart-scale-2: var(--chart-scale-2);
+  --color-chart-scale-3: var(--chart-scale-3);
+  --color-chart-scale-4: var(--chart-scale-4);
+  --color-chart-scale-5: var(--chart-scale-5);
+  --color-chart-scale-6: var(--chart-scale-6);
+  --color-chart-green: var(--chart-green);
+  --color-chart-purple: var(--chart-purple);
+  --color-chart-red: var(--chart-red);
+  --color-chart-orange: var(--chart-orange);
+  --color-chart-blue: var(--chart-blue);
+  --color-chart-gray: var(--chart-gray);
+
+  /* effect */
+  --outline-color-focus: var(--effect-focus);
+
+  /* sizing · width */
+  --width-4: var(--scale-16);
+  --width-5: var(--scale-20);
+  --width-6: var(--scale-24);
+  --width-8: var(--scale-32);
+  --width-9: var(--scale-36);
+  --width-10: var(--scale-40);
+  --width-11: var(--scale-44);
+  --width-12: var(--scale-48);
+  --width-14: var(--scale-56);
+  --width-16: var(--scale-64);
+  --width-18: var(--scale-72);
+  --width-20: var(--scale-80);
+  --width-22: var(--scale-88);
+  --width-24: var(--scale-96);
+  --width-26: var(--scale-104);
+  --width-28: var(--scale-112);
+  --width-30: var(--scale-120);
+  --width-32: var(--scale-128);
+  --width-34: var(--scale-136);
+  --width-36: var(--scale-144);
+  --width-38: var(--scale-152);
+  --width-40: var(--scale-160);
+  --width-42: var(--scale-168);
+  --width-44: var(--scale-176);
+  --width-46: var(--scale-184);
+  --width-48: var(--scale-192);
+  --width-50: var(--scale-200);
+  --width-52: var(--scale-208);
+  --width-54: var(--scale-216);
+  --width-56: var(--scale-224);
+  --width-58: var(--scale-232);
+  --width-60: var(--scale-240);
+  --width-62: var(--scale-248);
+  --width-64: var(--scale-256);
+  --width-66: var(--scale-264);
+  --width-68: var(--scale-272);
+  --width-70: var(--scale-280);
+  --width-72: var(--scale-288);
+  --width-74: var(--scale-296);
+  --width-76: var(--scale-304);
+  --width-78: var(--scale-312);
+  --width-80: var(--scale-320);
+  --width-82: var(--scale-328);
+  --width-84: var(--scale-336);
+  --width-86: var(--scale-344);
+  --width-88: var(--scale-352);
+  --width-90: var(--scale-360);
+  --width-92: var(--scale-368);
+  --width-94: var(--scale-376);
+  --width-96: var(--scale-384);
+  --width-98: var(--scale-392);
+  --width-100: var(--scale-400);
+  --width-102: var(--scale-408);
+  --width-104: var(--scale-416);
+  --width-106: var(--scale-424);
+  --width-108: var(--scale-432);
+  --width-110: var(--scale-440);
+  --width-112: var(--scale-448);
+  --width-114: var(--scale-456);
+  --width-116: var(--scale-464);
+  --width-118: var(--scale-472);
+  --width-120: var(--scale-480);
+  --width-122: var(--scale-488);
+  --width-124: var(--scale-496);
+  --width-126: var(--scale-504);
+  --width-128: var(--scale-512);
+  --width-130: var(--scale-520);
+  --width-132: var(--scale-528);
+  --width-134: var(--scale-536);
+  --width-136: var(--scale-544);
+  --width-138: var(--scale-552);
+  --width-140: var(--scale-560);
+  --width-142: var(--scale-568);
+  --width-144: var(--scale-576);
+  --width-146: var(--scale-584);
+  --width-148: var(--scale-592);
+  --width-150: var(--scale-600);
+  --width-152: var(--scale-608);
+  --width-154: var(--scale-616);
+  --width-156: var(--scale-624);
+  --width-158: var(--scale-632);
+  --width-160: var(--scale-640);
+  --width-162: var(--scale-648);
+  --width-164: var(--scale-656);
+  --width-166: var(--scale-664);
+  --width-168: var(--scale-672);
+  --width-170: var(--scale-680);
+  --width-172: var(--scale-688);
+  --width-174: var(--scale-696);
+  --width-176: var(--scale-704);
+  --width-178: var(--scale-712);
+  --width-180: var(--scale-720);
+  --width-182: var(--scale-728);
+  --width-184: var(--scale-736);
+  --width-186: var(--scale-744);
+  --width-188: var(--scale-752);
+  --width-190: var(--scale-760);
+  --width-192: var(--scale-768);
+  --width-194: var(--scale-776);
+  --width-196: var(--scale-784);
+  --width-198: var(--scale-792);
+  --width-200: var(--scale-800);
+  --width-202: var(--scale-808);
+  --width-204: var(--scale-816);
+  --width-206: var(--scale-824);
+  --width-208: var(--scale-832);
+  --width-210: var(--scale-840);
+  --width-212: var(--scale-848);
+  --width-214: var(--scale-856);
+  --width-216: var(--scale-864);
+  --width-218: var(--scale-872);
+  --width-220: var(--scale-880);
+  --width-222: var(--scale-888);
+  --width-224: var(--scale-896);
+  --width-226: var(--scale-904);
+  --width-228: var(--scale-912);
+  --width-230: var(--scale-920);
+  --width-232: var(--scale-928);
+  --width-234: var(--scale-936);
+  --width-236: var(--scale-944);
+  --width-238: var(--scale-952);
+  --width-240: var(--scale-960);
+  --width-242: var(--scale-968);
+  --width-244: var(--scale-976);
+  --width-246: var(--scale-984);
+  --width-248: var(--scale-992);
+  --width-250: var(--scale-1000);
+  --width-252: var(--scale-1008);
+  --width-254: var(--scale-1016);
+  --width-256: var(--scale-1024);
+  --width-258: var(--scale-1032);
+  --width-260: var(--scale-1040);
+  --width-262: var(--scale-1048);
+  --width-264: var(--scale-1056);
+  --width-266: var(--scale-1064);
+  --width-268: var(--scale-1072);
+  --width-270: var(--scale-1080);
+  --width-272: var(--scale-1088);
+  --width-274: var(--scale-1096);
+  --width-276: var(--scale-1104);
+  --width-278: var(--scale-1112);
+  --width-280: var(--scale-1120);
+  --width-282: var(--scale-1128);
+  --width-284: var(--scale-1136);
+  --width-286: var(--scale-1144);
+  --width-288: var(--scale-1152);
+  --width-290: var(--scale-1160);
+  --width-292: var(--scale-1168);
+  --width-294: var(--scale-1176);
+  --width-296: var(--scale-1184);
+  --width-298: var(--scale-1192);
+  --width-300: var(--scale-1200);
+  --width-302: var(--scale-1208);
+  --width-304: var(--scale-1216);
+  --width-306: var(--scale-1224);
+  --width-308: var(--scale-1232);
+  --width-310: var(--scale-1240);
+  --width-312: var(--scale-1248);
+  --width-314: var(--scale-1256);
+  --width-316: var(--scale-1264);
+  --width-318: var(--scale-1272);
+  --width-320: var(--scale-1280);
+  --width-322: var(--scale-1288);
+  --width-324: var(--scale-1296);
+  --width-326: var(--scale-1304);
+  --width-328: var(--scale-1312);
+  --width-330: var(--scale-1320);
+  --width-332: var(--scale-1328);
+  --width-334: var(--scale-1336);
+  --width-336: var(--scale-1344);
+  --width-338: var(--scale-1352);
+  --width-340: var(--scale-1360);
+  --width-342: var(--scale-1368);
+  --width-344: var(--scale-1376);
+  --width-346: var(--scale-1384);
+  --width-348: var(--scale-1392);
+  --width-350: var(--scale-1400);
+  --width-352: var(--scale-1408);
+  --width-354: var(--scale-1416);
+  --width-356: var(--scale-1424);
+  --width-358: var(--scale-1432);
+  --width-360: var(--scale-1440);
+
+  /* sizing · height */
+  --height-4: var(--scale-16);
+  --height-5: var(--scale-20);
+  --height-6: var(--scale-24);
+  --height-8: var(--scale-32);
+  --height-9: var(--scale-36);
+  --height-10: var(--scale-40);
+  --height-11: var(--scale-44);
+  --height-12: var(--scale-48);
+  --height-14: var(--scale-56);
+  --height-16: var(--scale-64);
+  --height-18: var(--scale-72);
+  --height-20: var(--scale-80);
+  --height-22: var(--scale-88);
+  --height-24: var(--scale-96);
+  --height-26: var(--scale-104);
+  --height-28: var(--scale-112);
+  --height-30: var(--scale-120);
+  --height-32: var(--scale-128);
+  --height-34: var(--scale-136);
+  --height-36: var(--scale-144);
+  --height-38: var(--scale-152);
+  --height-40: var(--scale-160);
+  --height-42: var(--scale-168);
+  --height-44: var(--scale-176);
+  --height-46: var(--scale-184);
+  --height-48: var(--scale-192);
+  --height-50: var(--scale-200);
+  --height-52: var(--scale-208);
+  --height-54: var(--scale-216);
+  --height-56: var(--scale-224);
+  --height-58: var(--scale-232);
+  --height-60: var(--scale-240);
+  --height-62: var(--scale-248);
+  --height-64: var(--scale-256);
+  --height-66: var(--scale-264);
+  --height-68: var(--scale-272);
+  --height-70: var(--scale-280);
+  --height-72: var(--scale-288);
+  --height-74: var(--scale-296);
+  --height-76: var(--scale-304);
+  --height-78: var(--scale-312);
+  --height-80: var(--scale-320);
+  --height-82: var(--scale-328);
+  --height-84: var(--scale-336);
+  --height-86: var(--scale-344);
+  --height-88: var(--scale-352);
+  --height-90: var(--scale-360);
+  --height-92: var(--scale-368);
+  --height-94: var(--scale-376);
+  --height-96: var(--scale-384);
+  --height-98: var(--scale-392);
+  --height-100: var(--scale-400);
+  --height-102: var(--scale-408);
+  --height-104: var(--scale-416);
+  --height-106: var(--scale-424);
+  --height-108: var(--scale-432);
+  --height-110: var(--scale-440);
+  --height-112: var(--scale-448);
+  --height-114: var(--scale-456);
+  --height-116: var(--scale-464);
+  --height-118: var(--scale-472);
+  --height-120: var(--scale-480);
+  --height-122: var(--scale-488);
+  --height-124: var(--scale-496);
+  --height-126: var(--scale-504);
+  --height-128: var(--scale-512);
+  --height-130: var(--scale-520);
+  --height-132: var(--scale-528);
+  --height-134: var(--scale-536);
+  --height-136: var(--scale-544);
+  --height-138: var(--scale-552);
+  --height-140: var(--scale-560);
+  --height-142: var(--scale-568);
+  --height-144: var(--scale-576);
+  --height-146: var(--scale-584);
+  --height-148: var(--scale-592);
+  --height-150: var(--scale-600);
+  --height-152: var(--scale-608);
+  --height-154: var(--scale-616);
+  --height-156: var(--scale-624);
+  --height-158: var(--scale-632);
+  --height-160: var(--scale-640);
+  --height-162: var(--scale-648);
+  --height-164: var(--scale-656);
+  --height-166: var(--scale-664);
+  --height-168: var(--scale-672);
+  --height-170: var(--scale-680);
+  --height-172: var(--scale-688);
+  --height-174: var(--scale-696);
+  --height-176: var(--scale-704);
+  --height-178: var(--scale-712);
+  --height-180: var(--scale-720);
+  --height-182: var(--scale-728);
+  --height-184: var(--scale-736);
+  --height-186: var(--scale-744);
+  --height-188: var(--scale-752);
+  --height-190: var(--scale-760);
+  --height-192: var(--scale-768);
+  --height-194: var(--scale-776);
+  --height-196: var(--scale-784);
+  --height-198: var(--scale-792);
+  --height-200: var(--scale-800);
+  --height-202: var(--scale-808);
+  --height-204: var(--scale-816);
+  --height-206: var(--scale-824);
+  --height-208: var(--scale-832);
+  --height-210: var(--scale-840);
+  --height-212: var(--scale-848);
+  --height-214: var(--scale-856);
+  --height-216: var(--scale-864);
+  --height-218: var(--scale-872);
+  --height-220: var(--scale-880);
+  --height-222: var(--scale-888);
+  --height-224: var(--scale-896);
+  --height-226: var(--scale-904);
+  --height-228: var(--scale-912);
+  --height-230: var(--scale-920);
+  --height-232: var(--scale-928);
+  --height-234: var(--scale-936);
+  --height-236: var(--scale-944);
+  --height-238: var(--scale-952);
+  --height-240: var(--scale-960);
+  --height-242: var(--scale-968);
+  --height-244: var(--scale-976);
+  --height-246: var(--scale-984);
+  --height-248: var(--scale-992);
+  --height-250: var(--scale-1000);
+  --height-252: var(--scale-1008);
+  --height-254: var(--scale-1016);
+  --height-256: var(--scale-1024);
+  --height-258: var(--scale-1032);
+  --height-260: var(--scale-1040);
+  --height-262: var(--scale-1048);
+  --height-264: var(--scale-1056);
+  --height-266: var(--scale-1064);
+  --height-268: var(--scale-1072);
+  --height-270: var(--scale-1080);
+  --height-272: var(--scale-1088);
+  --height-274: var(--scale-1096);
+  --height-276: var(--scale-1104);
+  --height-278: var(--scale-1112);
+  --height-280: var(--scale-1120);
+  --height-282: var(--scale-1128);
+  --height-284: var(--scale-1136);
+  --height-286: var(--scale-1144);
+  --height-288: var(--scale-1152);
+  --height-290: var(--scale-1160);
+  --height-292: var(--scale-1168);
+  --height-294: var(--scale-1176);
+  --height-296: var(--scale-1184);
+  --height-298: var(--scale-1192);
+  --height-300: var(--scale-1200);
+  --height-302: var(--scale-1208);
+  --height-304: var(--scale-1216);
+  --height-306: var(--scale-1224);
+  --height-308: var(--scale-1232);
+  --height-310: var(--scale-1240);
+  --height-312: var(--scale-1248);
+  --height-314: var(--scale-1256);
+  --height-316: var(--scale-1264);
+  --height-318: var(--scale-1272);
+  --height-320: var(--scale-1280);
+  --height-322: var(--scale-1288);
+  --height-324: var(--scale-1296);
+  --height-326: var(--scale-1304);
+  --height-328: var(--scale-1312);
+  --height-330: var(--scale-1320);
+  --height-332: var(--scale-1328);
+  --height-334: var(--scale-1336);
+  --height-336: var(--scale-1344);
+  --height-338: var(--scale-1352);
+  --height-340: var(--scale-1360);
+  --height-342: var(--scale-1368);
+  --height-344: var(--scale-1376);
+  --height-346: var(--scale-1384);
+  --height-348: var(--scale-1392);
+  --height-350: var(--scale-1400);
+  --height-352: var(--scale-1408);
+  --height-354: var(--scale-1416);
+  --height-356: var(--scale-1424);
+  --height-358: var(--scale-1432);
+  --height-360: var(--scale-1440);
+
+  /* sizing · size */
+  --size-4: var(--scale-16);
+  --size-5: var(--scale-20);
+  --size-6: var(--scale-24);
+  --size-8: var(--scale-32);
+  --size-9: var(--scale-36);
+  --size-10: var(--scale-40);
+  --size-11: var(--scale-44);
+  --size-12: var(--scale-48);
+  --size-14: var(--scale-56);
+  --size-16: var(--scale-64);
+  --size-18: var(--scale-72);
+  --size-20: var(--scale-80);
+  --size-22: var(--scale-88);
+  --size-24: var(--scale-96);
+  --size-26: var(--scale-104);
+  --size-28: var(--scale-112);
+  --size-30: var(--scale-120);
+  --size-32: var(--scale-128);
+  --size-34: var(--scale-136);
+  --size-36: var(--scale-144);
+  --size-38: var(--scale-152);
+  --size-40: var(--scale-160);
+  --size-42: var(--scale-168);
+  --size-44: var(--scale-176);
+  --size-46: var(--scale-184);
+  --size-48: var(--scale-192);
+  --size-50: var(--scale-200);
+  --size-52: var(--scale-208);
+  --size-54: var(--scale-216);
+  --size-56: var(--scale-224);
+  --size-58: var(--scale-232);
+  --size-60: var(--scale-240);
+  --size-62: var(--scale-248);
+  --size-64: var(--scale-256);
+  --size-66: var(--scale-264);
+  --size-68: var(--scale-272);
+  --size-70: var(--scale-280);
+  --size-72: var(--scale-288);
+  --size-74: var(--scale-296);
+  --size-76: var(--scale-304);
+  --size-78: var(--scale-312);
+  --size-80: var(--scale-320);
+  --size-82: var(--scale-328);
+  --size-84: var(--scale-336);
+  --size-86: var(--scale-344);
+  --size-88: var(--scale-352);
+  --size-90: var(--scale-360);
+  --size-92: var(--scale-368);
+  --size-94: var(--scale-376);
+  --size-96: var(--scale-384);
+  --size-98: var(--scale-392);
+  --size-100: var(--scale-400);
+  --size-102: var(--scale-408);
+  --size-104: var(--scale-416);
+  --size-106: var(--scale-424);
+  --size-108: var(--scale-432);
+  --size-110: var(--scale-440);
+  --size-112: var(--scale-448);
+  --size-114: var(--scale-456);
+  --size-116: var(--scale-464);
+  --size-118: var(--scale-472);
+  --size-120: var(--scale-480);
+  --size-122: var(--scale-488);
+  --size-124: var(--scale-496);
+  --size-126: var(--scale-504);
+  --size-128: var(--scale-512);
+  --size-130: var(--scale-520);
+  --size-132: var(--scale-528);
+  --size-134: var(--scale-536);
+  --size-136: var(--scale-544);
+  --size-138: var(--scale-552);
+  --size-140: var(--scale-560);
+  --size-142: var(--scale-568);
+  --size-144: var(--scale-576);
+  --size-146: var(--scale-584);
+  --size-148: var(--scale-592);
+  --size-150: var(--scale-600);
+  --size-152: var(--scale-608);
+  --size-154: var(--scale-616);
+  --size-156: var(--scale-624);
+  --size-158: var(--scale-632);
+  --size-160: var(--scale-640);
+  --size-162: var(--scale-648);
+  --size-164: var(--scale-656);
+  --size-166: var(--scale-664);
+  --size-168: var(--scale-672);
+  --size-170: var(--scale-680);
+  --size-172: var(--scale-688);
+  --size-174: var(--scale-696);
+  --size-176: var(--scale-704);
+  --size-178: var(--scale-712);
+  --size-180: var(--scale-720);
+  --size-182: var(--scale-728);
+  --size-184: var(--scale-736);
+  --size-186: var(--scale-744);
+  --size-188: var(--scale-752);
+  --size-190: var(--scale-760);
+  --size-192: var(--scale-768);
+  --size-194: var(--scale-776);
+  --size-196: var(--scale-784);
+  --size-198: var(--scale-792);
+  --size-200: var(--scale-800);
+  --size-202: var(--scale-808);
+  --size-204: var(--scale-816);
+  --size-206: var(--scale-824);
+  --size-208: var(--scale-832);
+  --size-210: var(--scale-840);
+  --size-212: var(--scale-848);
+  --size-214: var(--scale-856);
+  --size-216: var(--scale-864);
+  --size-218: var(--scale-872);
+  --size-220: var(--scale-880);
+  --size-222: var(--scale-888);
+  --size-224: var(--scale-896);
+  --size-226: var(--scale-904);
+  --size-228: var(--scale-912);
+  --size-230: var(--scale-920);
+  --size-232: var(--scale-928);
+  --size-234: var(--scale-936);
+  --size-236: var(--scale-944);
+  --size-238: var(--scale-952);
+  --size-240: var(--scale-960);
+  --size-242: var(--scale-968);
+  --size-244: var(--scale-976);
+  --size-246: var(--scale-984);
+  --size-248: var(--scale-992);
+  --size-250: var(--scale-1000);
+  --size-252: var(--scale-1008);
+  --size-254: var(--scale-1016);
+  --size-256: var(--scale-1024);
+  --size-258: var(--scale-1032);
+  --size-260: var(--scale-1040);
+  --size-262: var(--scale-1048);
+  --size-264: var(--scale-1056);
+  --size-266: var(--scale-1064);
+  --size-268: var(--scale-1072);
+  --size-270: var(--scale-1080);
+  --size-272: var(--scale-1088);
+  --size-274: var(--scale-1096);
+  --size-276: var(--scale-1104);
+  --size-278: var(--scale-1112);
+  --size-280: var(--scale-1120);
+  --size-282: var(--scale-1128);
+  --size-284: var(--scale-1136);
+  --size-286: var(--scale-1144);
+  --size-288: var(--scale-1152);
+  --size-290: var(--scale-1160);
+  --size-292: var(--scale-1168);
+  --size-294: var(--scale-1176);
+  --size-296: var(--scale-1184);
+  --size-298: var(--scale-1192);
+  --size-300: var(--scale-1200);
+  --size-302: var(--scale-1208);
+  --size-304: var(--scale-1216);
+  --size-306: var(--scale-1224);
+  --size-308: var(--scale-1232);
+  --size-310: var(--scale-1240);
+  --size-312: var(--scale-1248);
+  --size-314: var(--scale-1256);
+  --size-316: var(--scale-1264);
+  --size-318: var(--scale-1272);
+  --size-320: var(--scale-1280);
+  --size-322: var(--scale-1288);
+  --size-324: var(--scale-1296);
+  --size-326: var(--scale-1304);
+  --size-328: var(--scale-1312);
+  --size-330: var(--scale-1320);
+  --size-332: var(--scale-1328);
+  --size-334: var(--scale-1336);
+  --size-336: var(--scale-1344);
+  --size-338: var(--scale-1352);
+  --size-340: var(--scale-1360);
+  --size-342: var(--scale-1368);
+  --size-344: var(--scale-1376);
+  --size-346: var(--scale-1384);
+  --size-348: var(--scale-1392);
+  --size-350: var(--scale-1400);
+  --size-352: var(--scale-1408);
+  --size-354: var(--scale-1416);
+  --size-356: var(--scale-1424);
+  --size-358: var(--scale-1432);
+  --size-360: var(--scale-1440);
+
+  /* sizing · min-width */
+  --min-width-4: var(--scale-16);
+  --min-width-5: var(--scale-20);
+  --min-width-6: var(--scale-24);
+  --min-width-8: var(--scale-32);
+  --min-width-9: var(--scale-36);
+  --min-width-10: var(--scale-40);
+  --min-width-11: var(--scale-44);
+  --min-width-12: var(--scale-48);
+  --min-width-14: var(--scale-56);
+  --min-width-16: var(--scale-64);
+  --min-width-18: var(--scale-72);
+  --min-width-20: var(--scale-80);
+  --min-width-22: var(--scale-88);
+  --min-width-24: var(--scale-96);
+  --min-width-26: var(--scale-104);
+  --min-width-28: var(--scale-112);
+  --min-width-30: var(--scale-120);
+  --min-width-32: var(--scale-128);
+  --min-width-34: var(--scale-136);
+  --min-width-36: var(--scale-144);
+  --min-width-38: var(--scale-152);
+  --min-width-40: var(--scale-160);
+  --min-width-42: var(--scale-168);
+  --min-width-44: var(--scale-176);
+  --min-width-46: var(--scale-184);
+  --min-width-48: var(--scale-192);
+  --min-width-50: var(--scale-200);
+  --min-width-52: var(--scale-208);
+  --min-width-54: var(--scale-216);
+  --min-width-56: var(--scale-224);
+  --min-width-58: var(--scale-232);
+  --min-width-60: var(--scale-240);
+  --min-width-62: var(--scale-248);
+  --min-width-64: var(--scale-256);
+  --min-width-66: var(--scale-264);
+  --min-width-68: var(--scale-272);
+  --min-width-70: var(--scale-280);
+  --min-width-72: var(--scale-288);
+  --min-width-74: var(--scale-296);
+  --min-width-76: var(--scale-304);
+  --min-width-78: var(--scale-312);
+  --min-width-80: var(--scale-320);
+  --min-width-82: var(--scale-328);
+  --min-width-84: var(--scale-336);
+  --min-width-86: var(--scale-344);
+  --min-width-88: var(--scale-352);
+  --min-width-90: var(--scale-360);
+  --min-width-92: var(--scale-368);
+  --min-width-94: var(--scale-376);
+  --min-width-96: var(--scale-384);
+  --min-width-98: var(--scale-392);
+  --min-width-100: var(--scale-400);
+  --min-width-102: var(--scale-408);
+  --min-width-104: var(--scale-416);
+  --min-width-106: var(--scale-424);
+  --min-width-108: var(--scale-432);
+  --min-width-110: var(--scale-440);
+  --min-width-112: var(--scale-448);
+  --min-width-114: var(--scale-456);
+  --min-width-116: var(--scale-464);
+  --min-width-118: var(--scale-472);
+  --min-width-120: var(--scale-480);
+  --min-width-122: var(--scale-488);
+  --min-width-124: var(--scale-496);
+  --min-width-126: var(--scale-504);
+  --min-width-128: var(--scale-512);
+  --min-width-130: var(--scale-520);
+  --min-width-132: var(--scale-528);
+  --min-width-134: var(--scale-536);
+  --min-width-136: var(--scale-544);
+  --min-width-138: var(--scale-552);
+  --min-width-140: var(--scale-560);
+  --min-width-142: var(--scale-568);
+  --min-width-144: var(--scale-576);
+  --min-width-146: var(--scale-584);
+  --min-width-148: var(--scale-592);
+  --min-width-150: var(--scale-600);
+  --min-width-152: var(--scale-608);
+  --min-width-154: var(--scale-616);
+  --min-width-156: var(--scale-624);
+  --min-width-158: var(--scale-632);
+  --min-width-160: var(--scale-640);
+  --min-width-162: var(--scale-648);
+  --min-width-164: var(--scale-656);
+  --min-width-166: var(--scale-664);
+  --min-width-168: var(--scale-672);
+  --min-width-170: var(--scale-680);
+  --min-width-172: var(--scale-688);
+  --min-width-174: var(--scale-696);
+  --min-width-176: var(--scale-704);
+  --min-width-178: var(--scale-712);
+  --min-width-180: var(--scale-720);
+  --min-width-182: var(--scale-728);
+  --min-width-184: var(--scale-736);
+  --min-width-186: var(--scale-744);
+  --min-width-188: var(--scale-752);
+  --min-width-190: var(--scale-760);
+  --min-width-192: var(--scale-768);
+  --min-width-194: var(--scale-776);
+  --min-width-196: var(--scale-784);
+  --min-width-198: var(--scale-792);
+  --min-width-200: var(--scale-800);
+  --min-width-202: var(--scale-808);
+  --min-width-204: var(--scale-816);
+  --min-width-206: var(--scale-824);
+  --min-width-208: var(--scale-832);
+  --min-width-210: var(--scale-840);
+  --min-width-212: var(--scale-848);
+  --min-width-214: var(--scale-856);
+  --min-width-216: var(--scale-864);
+  --min-width-218: var(--scale-872);
+  --min-width-220: var(--scale-880);
+  --min-width-222: var(--scale-888);
+  --min-width-224: var(--scale-896);
+  --min-width-226: var(--scale-904);
+  --min-width-228: var(--scale-912);
+  --min-width-230: var(--scale-920);
+  --min-width-232: var(--scale-928);
+  --min-width-234: var(--scale-936);
+  --min-width-236: var(--scale-944);
+  --min-width-238: var(--scale-952);
+  --min-width-240: var(--scale-960);
+  --min-width-242: var(--scale-968);
+  --min-width-244: var(--scale-976);
+  --min-width-246: var(--scale-984);
+  --min-width-248: var(--scale-992);
+  --min-width-250: var(--scale-1000);
+  --min-width-252: var(--scale-1008);
+  --min-width-254: var(--scale-1016);
+  --min-width-256: var(--scale-1024);
+  --min-width-258: var(--scale-1032);
+  --min-width-260: var(--scale-1040);
+  --min-width-262: var(--scale-1048);
+  --min-width-264: var(--scale-1056);
+  --min-width-266: var(--scale-1064);
+  --min-width-268: var(--scale-1072);
+  --min-width-270: var(--scale-1080);
+  --min-width-272: var(--scale-1088);
+  --min-width-274: var(--scale-1096);
+  --min-width-276: var(--scale-1104);
+  --min-width-278: var(--scale-1112);
+  --min-width-280: var(--scale-1120);
+  --min-width-282: var(--scale-1128);
+  --min-width-284: var(--scale-1136);
+  --min-width-286: var(--scale-1144);
+  --min-width-288: var(--scale-1152);
+  --min-width-290: var(--scale-1160);
+  --min-width-292: var(--scale-1168);
+  --min-width-294: var(--scale-1176);
+  --min-width-296: var(--scale-1184);
+  --min-width-298: var(--scale-1192);
+  --min-width-300: var(--scale-1200);
+  --min-width-302: var(--scale-1208);
+  --min-width-304: var(--scale-1216);
+  --min-width-306: var(--scale-1224);
+  --min-width-308: var(--scale-1232);
+  --min-width-310: var(--scale-1240);
+  --min-width-312: var(--scale-1248);
+  --min-width-314: var(--scale-1256);
+  --min-width-316: var(--scale-1264);
+  --min-width-318: var(--scale-1272);
+  --min-width-320: var(--scale-1280);
+  --min-width-322: var(--scale-1288);
+  --min-width-324: var(--scale-1296);
+  --min-width-326: var(--scale-1304);
+  --min-width-328: var(--scale-1312);
+  --min-width-330: var(--scale-1320);
+  --min-width-332: var(--scale-1328);
+  --min-width-334: var(--scale-1336);
+  --min-width-336: var(--scale-1344);
+  --min-width-338: var(--scale-1352);
+  --min-width-340: var(--scale-1360);
+  --min-width-342: var(--scale-1368);
+  --min-width-344: var(--scale-1376);
+  --min-width-346: var(--scale-1384);
+  --min-width-348: var(--scale-1392);
+  --min-width-350: var(--scale-1400);
+  --min-width-352: var(--scale-1408);
+  --min-width-354: var(--scale-1416);
+  --min-width-356: var(--scale-1424);
+  --min-width-358: var(--scale-1432);
+  --min-width-360: var(--scale-1440);
+
+  /* sizing · max-width */
+  --max-width-4: var(--scale-16);
+  --max-width-5: var(--scale-20);
+  --max-width-6: var(--scale-24);
+  --max-width-8: var(--scale-32);
+  --max-width-9: var(--scale-36);
+  --max-width-10: var(--scale-40);
+  --max-width-11: var(--scale-44);
+  --max-width-12: var(--scale-48);
+  --max-width-14: var(--scale-56);
+  --max-width-16: var(--scale-64);
+  --max-width-18: var(--scale-72);
+  --max-width-20: var(--scale-80);
+  --max-width-22: var(--scale-88);
+  --max-width-24: var(--scale-96);
+  --max-width-26: var(--scale-104);
+  --max-width-28: var(--scale-112);
+  --max-width-30: var(--scale-120);
+  --max-width-32: var(--scale-128);
+  --max-width-34: var(--scale-136);
+  --max-width-36: var(--scale-144);
+  --max-width-38: var(--scale-152);
+  --max-width-40: var(--scale-160);
+  --max-width-42: var(--scale-168);
+  --max-width-44: var(--scale-176);
+  --max-width-46: var(--scale-184);
+  --max-width-48: var(--scale-192);
+  --max-width-50: var(--scale-200);
+  --max-width-52: var(--scale-208);
+  --max-width-54: var(--scale-216);
+  --max-width-56: var(--scale-224);
+  --max-width-58: var(--scale-232);
+  --max-width-60: var(--scale-240);
+  --max-width-62: var(--scale-248);
+  --max-width-64: var(--scale-256);
+  --max-width-66: var(--scale-264);
+  --max-width-68: var(--scale-272);
+  --max-width-70: var(--scale-280);
+  --max-width-72: var(--scale-288);
+  --max-width-74: var(--scale-296);
+  --max-width-76: var(--scale-304);
+  --max-width-78: var(--scale-312);
+  --max-width-80: var(--scale-320);
+  --max-width-82: var(--scale-328);
+  --max-width-84: var(--scale-336);
+  --max-width-86: var(--scale-344);
+  --max-width-88: var(--scale-352);
+  --max-width-90: var(--scale-360);
+  --max-width-92: var(--scale-368);
+  --max-width-94: var(--scale-376);
+  --max-width-96: var(--scale-384);
+  --max-width-98: var(--scale-392);
+  --max-width-100: var(--scale-400);
+  --max-width-102: var(--scale-408);
+  --max-width-104: var(--scale-416);
+  --max-width-106: var(--scale-424);
+  --max-width-108: var(--scale-432);
+  --max-width-110: var(--scale-440);
+  --max-width-112: var(--scale-448);
+  --max-width-114: var(--scale-456);
+  --max-width-116: var(--scale-464);
+  --max-width-118: var(--scale-472);
+  --max-width-120: var(--scale-480);
+  --max-width-122: var(--scale-488);
+  --max-width-124: var(--scale-496);
+  --max-width-126: var(--scale-504);
+  --max-width-128: var(--scale-512);
+  --max-width-130: var(--scale-520);
+  --max-width-132: var(--scale-528);
+  --max-width-134: var(--scale-536);
+  --max-width-136: var(--scale-544);
+  --max-width-138: var(--scale-552);
+  --max-width-140: var(--scale-560);
+  --max-width-142: var(--scale-568);
+  --max-width-144: var(--scale-576);
+  --max-width-146: var(--scale-584);
+  --max-width-148: var(--scale-592);
+  --max-width-150: var(--scale-600);
+  --max-width-152: var(--scale-608);
+  --max-width-154: var(--scale-616);
+  --max-width-156: var(--scale-624);
+  --max-width-158: var(--scale-632);
+  --max-width-160: var(--scale-640);
+  --max-width-162: var(--scale-648);
+  --max-width-164: var(--scale-656);
+  --max-width-166: var(--scale-664);
+  --max-width-168: var(--scale-672);
+  --max-width-170: var(--scale-680);
+  --max-width-172: var(--scale-688);
+  --max-width-174: var(--scale-696);
+  --max-width-176: var(--scale-704);
+  --max-width-178: var(--scale-712);
+  --max-width-180: var(--scale-720);
+  --max-width-182: var(--scale-728);
+  --max-width-184: var(--scale-736);
+  --max-width-186: var(--scale-744);
+  --max-width-188: var(--scale-752);
+  --max-width-190: var(--scale-760);
+  --max-width-192: var(--scale-768);
+  --max-width-194: var(--scale-776);
+  --max-width-196: var(--scale-784);
+  --max-width-198: var(--scale-792);
+  --max-width-200: var(--scale-800);
+  --max-width-202: var(--scale-808);
+  --max-width-204: var(--scale-816);
+  --max-width-206: var(--scale-824);
+  --max-width-208: var(--scale-832);
+  --max-width-210: var(--scale-840);
+  --max-width-212: var(--scale-848);
+  --max-width-214: var(--scale-856);
+  --max-width-216: var(--scale-864);
+  --max-width-218: var(--scale-872);
+  --max-width-220: var(--scale-880);
+  --max-width-222: var(--scale-888);
+  --max-width-224: var(--scale-896);
+  --max-width-226: var(--scale-904);
+  --max-width-228: var(--scale-912);
+  --max-width-230: var(--scale-920);
+  --max-width-232: var(--scale-928);
+  --max-width-234: var(--scale-936);
+  --max-width-236: var(--scale-944);
+  --max-width-238: var(--scale-952);
+  --max-width-240: var(--scale-960);
+  --max-width-242: var(--scale-968);
+  --max-width-244: var(--scale-976);
+  --max-width-246: var(--scale-984);
+  --max-width-248: var(--scale-992);
+  --max-width-250: var(--scale-1000);
+  --max-width-252: var(--scale-1008);
+  --max-width-254: var(--scale-1016);
+  --max-width-256: var(--scale-1024);
+  --max-width-258: var(--scale-1032);
+  --max-width-260: var(--scale-1040);
+  --max-width-262: var(--scale-1048);
+  --max-width-264: var(--scale-1056);
+  --max-width-266: var(--scale-1064);
+  --max-width-268: var(--scale-1072);
+  --max-width-270: var(--scale-1080);
+  --max-width-272: var(--scale-1088);
+  --max-width-274: var(--scale-1096);
+  --max-width-276: var(--scale-1104);
+  --max-width-278: var(--scale-1112);
+  --max-width-280: var(--scale-1120);
+  --max-width-282: var(--scale-1128);
+  --max-width-284: var(--scale-1136);
+  --max-width-286: var(--scale-1144);
+  --max-width-288: var(--scale-1152);
+  --max-width-290: var(--scale-1160);
+  --max-width-292: var(--scale-1168);
+  --max-width-294: var(--scale-1176);
+  --max-width-296: var(--scale-1184);
+  --max-width-298: var(--scale-1192);
+  --max-width-300: var(--scale-1200);
+  --max-width-302: var(--scale-1208);
+  --max-width-304: var(--scale-1216);
+  --max-width-306: var(--scale-1224);
+  --max-width-308: var(--scale-1232);
+  --max-width-310: var(--scale-1240);
+  --max-width-312: var(--scale-1248);
+  --max-width-314: var(--scale-1256);
+  --max-width-316: var(--scale-1264);
+  --max-width-318: var(--scale-1272);
+  --max-width-320: var(--scale-1280);
+  --max-width-322: var(--scale-1288);
+  --max-width-324: var(--scale-1296);
+  --max-width-326: var(--scale-1304);
+  --max-width-328: var(--scale-1312);
+  --max-width-330: var(--scale-1320);
+  --max-width-332: var(--scale-1328);
+  --max-width-334: var(--scale-1336);
+  --max-width-336: var(--scale-1344);
+  --max-width-338: var(--scale-1352);
+  --max-width-340: var(--scale-1360);
+  --max-width-342: var(--scale-1368);
+  --max-width-344: var(--scale-1376);
+  --max-width-346: var(--scale-1384);
+  --max-width-348: var(--scale-1392);
+  --max-width-350: var(--scale-1400);
+  --max-width-352: var(--scale-1408);
+  --max-width-354: var(--scale-1416);
+  --max-width-356: var(--scale-1424);
+  --max-width-358: var(--scale-1432);
+  --max-width-360: var(--scale-1440);
+
+  /* sizing · min-height */
+  --min-height-4: var(--scale-16);
+  --min-height-5: var(--scale-20);
+  --min-height-6: var(--scale-24);
+  --min-height-8: var(--scale-32);
+  --min-height-9: var(--scale-36);
+  --min-height-10: var(--scale-40);
+  --min-height-11: var(--scale-44);
+  --min-height-12: var(--scale-48);
+  --min-height-14: var(--scale-56);
+  --min-height-16: var(--scale-64);
+  --min-height-18: var(--scale-72);
+  --min-height-20: var(--scale-80);
+  --min-height-22: var(--scale-88);
+  --min-height-24: var(--scale-96);
+  --min-height-26: var(--scale-104);
+  --min-height-28: var(--scale-112);
+  --min-height-30: var(--scale-120);
+  --min-height-32: var(--scale-128);
+  --min-height-34: var(--scale-136);
+  --min-height-36: var(--scale-144);
+  --min-height-38: var(--scale-152);
+  --min-height-40: var(--scale-160);
+  --min-height-42: var(--scale-168);
+  --min-height-44: var(--scale-176);
+  --min-height-46: var(--scale-184);
+  --min-height-48: var(--scale-192);
+  --min-height-50: var(--scale-200);
+  --min-height-52: var(--scale-208);
+  --min-height-54: var(--scale-216);
+  --min-height-56: var(--scale-224);
+  --min-height-58: var(--scale-232);
+  --min-height-60: var(--scale-240);
+  --min-height-62: var(--scale-248);
+  --min-height-64: var(--scale-256);
+  --min-height-66: var(--scale-264);
+  --min-height-68: var(--scale-272);
+  --min-height-70: var(--scale-280);
+  --min-height-72: var(--scale-288);
+  --min-height-74: var(--scale-296);
+  --min-height-76: var(--scale-304);
+  --min-height-78: var(--scale-312);
+  --min-height-80: var(--scale-320);
+  --min-height-82: var(--scale-328);
+  --min-height-84: var(--scale-336);
+  --min-height-86: var(--scale-344);
+  --min-height-88: var(--scale-352);
+  --min-height-90: var(--scale-360);
+  --min-height-92: var(--scale-368);
+  --min-height-94: var(--scale-376);
+  --min-height-96: var(--scale-384);
+  --min-height-98: var(--scale-392);
+  --min-height-100: var(--scale-400);
+  --min-height-102: var(--scale-408);
+  --min-height-104: var(--scale-416);
+  --min-height-106: var(--scale-424);
+  --min-height-108: var(--scale-432);
+  --min-height-110: var(--scale-440);
+  --min-height-112: var(--scale-448);
+  --min-height-114: var(--scale-456);
+  --min-height-116: var(--scale-464);
+  --min-height-118: var(--scale-472);
+  --min-height-120: var(--scale-480);
+  --min-height-122: var(--scale-488);
+  --min-height-124: var(--scale-496);
+  --min-height-126: var(--scale-504);
+  --min-height-128: var(--scale-512);
+  --min-height-130: var(--scale-520);
+  --min-height-132: var(--scale-528);
+  --min-height-134: var(--scale-536);
+  --min-height-136: var(--scale-544);
+  --min-height-138: var(--scale-552);
+  --min-height-140: var(--scale-560);
+  --min-height-142: var(--scale-568);
+  --min-height-144: var(--scale-576);
+  --min-height-146: var(--scale-584);
+  --min-height-148: var(--scale-592);
+  --min-height-150: var(--scale-600);
+  --min-height-152: var(--scale-608);
+  --min-height-154: var(--scale-616);
+  --min-height-156: var(--scale-624);
+  --min-height-158: var(--scale-632);
+  --min-height-160: var(--scale-640);
+  --min-height-162: var(--scale-648);
+  --min-height-164: var(--scale-656);
+  --min-height-166: var(--scale-664);
+  --min-height-168: var(--scale-672);
+  --min-height-170: var(--scale-680);
+  --min-height-172: var(--scale-688);
+  --min-height-174: var(--scale-696);
+  --min-height-176: var(--scale-704);
+  --min-height-178: var(--scale-712);
+  --min-height-180: var(--scale-720);
+  --min-height-182: var(--scale-728);
+  --min-height-184: var(--scale-736);
+  --min-height-186: var(--scale-744);
+  --min-height-188: var(--scale-752);
+  --min-height-190: var(--scale-760);
+  --min-height-192: var(--scale-768);
+  --min-height-194: var(--scale-776);
+  --min-height-196: var(--scale-784);
+  --min-height-198: var(--scale-792);
+  --min-height-200: var(--scale-800);
+  --min-height-202: var(--scale-808);
+  --min-height-204: var(--scale-816);
+  --min-height-206: var(--scale-824);
+  --min-height-208: var(--scale-832);
+  --min-height-210: var(--scale-840);
+  --min-height-212: var(--scale-848);
+  --min-height-214: var(--scale-856);
+  --min-height-216: var(--scale-864);
+  --min-height-218: var(--scale-872);
+  --min-height-220: var(--scale-880);
+  --min-height-222: var(--scale-888);
+  --min-height-224: var(--scale-896);
+  --min-height-226: var(--scale-904);
+  --min-height-228: var(--scale-912);
+  --min-height-230: var(--scale-920);
+  --min-height-232: var(--scale-928);
+  --min-height-234: var(--scale-936);
+  --min-height-236: var(--scale-944);
+  --min-height-238: var(--scale-952);
+  --min-height-240: var(--scale-960);
+  --min-height-242: var(--scale-968);
+  --min-height-244: var(--scale-976);
+  --min-height-246: var(--scale-984);
+  --min-height-248: var(--scale-992);
+  --min-height-250: var(--scale-1000);
+  --min-height-252: var(--scale-1008);
+  --min-height-254: var(--scale-1016);
+  --min-height-256: var(--scale-1024);
+  --min-height-258: var(--scale-1032);
+  --min-height-260: var(--scale-1040);
+  --min-height-262: var(--scale-1048);
+  --min-height-264: var(--scale-1056);
+  --min-height-266: var(--scale-1064);
+  --min-height-268: var(--scale-1072);
+  --min-height-270: var(--scale-1080);
+  --min-height-272: var(--scale-1088);
+  --min-height-274: var(--scale-1096);
+  --min-height-276: var(--scale-1104);
+  --min-height-278: var(--scale-1112);
+  --min-height-280: var(--scale-1120);
+  --min-height-282: var(--scale-1128);
+  --min-height-284: var(--scale-1136);
+  --min-height-286: var(--scale-1144);
+  --min-height-288: var(--scale-1152);
+  --min-height-290: var(--scale-1160);
+  --min-height-292: var(--scale-1168);
+  --min-height-294: var(--scale-1176);
+  --min-height-296: var(--scale-1184);
+  --min-height-298: var(--scale-1192);
+  --min-height-300: var(--scale-1200);
+  --min-height-302: var(--scale-1208);
+  --min-height-304: var(--scale-1216);
+  --min-height-306: var(--scale-1224);
+  --min-height-308: var(--scale-1232);
+  --min-height-310: var(--scale-1240);
+  --min-height-312: var(--scale-1248);
+  --min-height-314: var(--scale-1256);
+  --min-height-316: var(--scale-1264);
+  --min-height-318: var(--scale-1272);
+  --min-height-320: var(--scale-1280);
+  --min-height-322: var(--scale-1288);
+  --min-height-324: var(--scale-1296);
+  --min-height-326: var(--scale-1304);
+  --min-height-328: var(--scale-1312);
+  --min-height-330: var(--scale-1320);
+  --min-height-332: var(--scale-1328);
+  --min-height-334: var(--scale-1336);
+  --min-height-336: var(--scale-1344);
+  --min-height-338: var(--scale-1352);
+  --min-height-340: var(--scale-1360);
+  --min-height-342: var(--scale-1368);
+  --min-height-344: var(--scale-1376);
+  --min-height-346: var(--scale-1384);
+  --min-height-348: var(--scale-1392);
+  --min-height-350: var(--scale-1400);
+  --min-height-352: var(--scale-1408);
+  --min-height-354: var(--scale-1416);
+  --min-height-356: var(--scale-1424);
+  --min-height-358: var(--scale-1432);
+  --min-height-360: var(--scale-1440);
+
+  /* sizing · max-height */
+  --max-height-4: var(--scale-16);
+  --max-height-5: var(--scale-20);
+  --max-height-6: var(--scale-24);
+  --max-height-8: var(--scale-32);
+  --max-height-9: var(--scale-36);
+  --max-height-10: var(--scale-40);
+  --max-height-11: var(--scale-44);
+  --max-height-12: var(--scale-48);
+  --max-height-14: var(--scale-56);
+  --max-height-16: var(--scale-64);
+  --max-height-18: var(--scale-72);
+  --max-height-20: var(--scale-80);
+  --max-height-22: var(--scale-88);
+  --max-height-24: var(--scale-96);
+  --max-height-26: var(--scale-104);
+  --max-height-28: var(--scale-112);
+  --max-height-30: var(--scale-120);
+  --max-height-32: var(--scale-128);
+  --max-height-34: var(--scale-136);
+  --max-height-36: var(--scale-144);
+  --max-height-38: var(--scale-152);
+  --max-height-40: var(--scale-160);
+  --max-height-42: var(--scale-168);
+  --max-height-44: var(--scale-176);
+  --max-height-46: var(--scale-184);
+  --max-height-48: var(--scale-192);
+  --max-height-50: var(--scale-200);
+  --max-height-52: var(--scale-208);
+  --max-height-54: var(--scale-216);
+  --max-height-56: var(--scale-224);
+  --max-height-58: var(--scale-232);
+  --max-height-60: var(--scale-240);
+  --max-height-62: var(--scale-248);
+  --max-height-64: var(--scale-256);
+  --max-height-66: var(--scale-264);
+  --max-height-68: var(--scale-272);
+  --max-height-70: var(--scale-280);
+  --max-height-72: var(--scale-288);
+  --max-height-74: var(--scale-296);
+  --max-height-76: var(--scale-304);
+  --max-height-78: var(--scale-312);
+  --max-height-80: var(--scale-320);
+  --max-height-82: var(--scale-328);
+  --max-height-84: var(--scale-336);
+  --max-height-86: var(--scale-344);
+  --max-height-88: var(--scale-352);
+  --max-height-90: var(--scale-360);
+  --max-height-92: var(--scale-368);
+  --max-height-94: var(--scale-376);
+  --max-height-96: var(--scale-384);
+  --max-height-98: var(--scale-392);
+  --max-height-100: var(--scale-400);
+  --max-height-102: var(--scale-408);
+  --max-height-104: var(--scale-416);
+  --max-height-106: var(--scale-424);
+  --max-height-108: var(--scale-432);
+  --max-height-110: var(--scale-440);
+  --max-height-112: var(--scale-448);
+  --max-height-114: var(--scale-456);
+  --max-height-116: var(--scale-464);
+  --max-height-118: var(--scale-472);
+  --max-height-120: var(--scale-480);
+  --max-height-122: var(--scale-488);
+  --max-height-124: var(--scale-496);
+  --max-height-126: var(--scale-504);
+  --max-height-128: var(--scale-512);
+  --max-height-130: var(--scale-520);
+  --max-height-132: var(--scale-528);
+  --max-height-134: var(--scale-536);
+  --max-height-136: var(--scale-544);
+  --max-height-138: var(--scale-552);
+  --max-height-140: var(--scale-560);
+  --max-height-142: var(--scale-568);
+  --max-height-144: var(--scale-576);
+  --max-height-146: var(--scale-584);
+  --max-height-148: var(--scale-592);
+  --max-height-150: var(--scale-600);
+  --max-height-152: var(--scale-608);
+  --max-height-154: var(--scale-616);
+  --max-height-156: var(--scale-624);
+  --max-height-158: var(--scale-632);
+  --max-height-160: var(--scale-640);
+  --max-height-162: var(--scale-648);
+  --max-height-164: var(--scale-656);
+  --max-height-166: var(--scale-664);
+  --max-height-168: var(--scale-672);
+  --max-height-170: var(--scale-680);
+  --max-height-172: var(--scale-688);
+  --max-height-174: var(--scale-696);
+  --max-height-176: var(--scale-704);
+  --max-height-178: var(--scale-712);
+  --max-height-180: var(--scale-720);
+  --max-height-182: var(--scale-728);
+  --max-height-184: var(--scale-736);
+  --max-height-186: var(--scale-744);
+  --max-height-188: var(--scale-752);
+  --max-height-190: var(--scale-760);
+  --max-height-192: var(--scale-768);
+  --max-height-194: var(--scale-776);
+  --max-height-196: var(--scale-784);
+  --max-height-198: var(--scale-792);
+  --max-height-200: var(--scale-800);
+  --max-height-202: var(--scale-808);
+  --max-height-204: var(--scale-816);
+  --max-height-206: var(--scale-824);
+  --max-height-208: var(--scale-832);
+  --max-height-210: var(--scale-840);
+  --max-height-212: var(--scale-848);
+  --max-height-214: var(--scale-856);
+  --max-height-216: var(--scale-864);
+  --max-height-218: var(--scale-872);
+  --max-height-220: var(--scale-880);
+  --max-height-222: var(--scale-888);
+  --max-height-224: var(--scale-896);
+  --max-height-226: var(--scale-904);
+  --max-height-228: var(--scale-912);
+  --max-height-230: var(--scale-920);
+  --max-height-232: var(--scale-928);
+  --max-height-234: var(--scale-936);
+  --max-height-236: var(--scale-944);
+  --max-height-238: var(--scale-952);
+  --max-height-240: var(--scale-960);
+  --max-height-242: var(--scale-968);
+  --max-height-244: var(--scale-976);
+  --max-height-246: var(--scale-984);
+  --max-height-248: var(--scale-992);
+  --max-height-250: var(--scale-1000);
+  --max-height-252: var(--scale-1008);
+  --max-height-254: var(--scale-1016);
+  --max-height-256: var(--scale-1024);
+  --max-height-258: var(--scale-1032);
+  --max-height-260: var(--scale-1040);
+  --max-height-262: var(--scale-1048);
+  --max-height-264: var(--scale-1056);
+  --max-height-266: var(--scale-1064);
+  --max-height-268: var(--scale-1072);
+  --max-height-270: var(--scale-1080);
+  --max-height-272: var(--scale-1088);
+  --max-height-274: var(--scale-1096);
+  --max-height-276: var(--scale-1104);
+  --max-height-278: var(--scale-1112);
+  --max-height-280: var(--scale-1120);
+  --max-height-282: var(--scale-1128);
+  --max-height-284: var(--scale-1136);
+  --max-height-286: var(--scale-1144);
+  --max-height-288: var(--scale-1152);
+  --max-height-290: var(--scale-1160);
+  --max-height-292: var(--scale-1168);
+  --max-height-294: var(--scale-1176);
+  --max-height-296: var(--scale-1184);
+  --max-height-298: var(--scale-1192);
+  --max-height-300: var(--scale-1200);
+  --max-height-302: var(--scale-1208);
+  --max-height-304: var(--scale-1216);
+  --max-height-306: var(--scale-1224);
+  --max-height-308: var(--scale-1232);
+  --max-height-310: var(--scale-1240);
+  --max-height-312: var(--scale-1248);
+  --max-height-314: var(--scale-1256);
+  --max-height-316: var(--scale-1264);
+  --max-height-318: var(--scale-1272);
+  --max-height-320: var(--scale-1280);
+  --max-height-322: var(--scale-1288);
+  --max-height-324: var(--scale-1296);
+  --max-height-326: var(--scale-1304);
+  --max-height-328: var(--scale-1312);
+  --max-height-330: var(--scale-1320);
+  --max-height-332: var(--scale-1328);
+  --max-height-334: var(--scale-1336);
+  --max-height-336: var(--scale-1344);
+  --max-height-338: var(--scale-1352);
+  --max-height-340: var(--scale-1360);
+  --max-height-342: var(--scale-1368);
+  --max-height-344: var(--scale-1376);
+  --max-height-346: var(--scale-1384);
+  --max-height-348: var(--scale-1392);
+  --max-height-350: var(--scale-1400);
+  --max-height-352: var(--scale-1408);
+  --max-height-354: var(--scale-1416);
+  --max-height-356: var(--scale-1424);
+  --max-height-358: var(--scale-1432);
+  --max-height-360: var(--scale-1440);
+
+  /* sizing · flex-basis */
+  --flex-basis-4: var(--scale-16);
+  --flex-basis-5: var(--scale-20);
+  --flex-basis-6: var(--scale-24);
+  --flex-basis-8: var(--scale-32);
+  --flex-basis-9: var(--scale-36);
+  --flex-basis-10: var(--scale-40);
+  --flex-basis-11: var(--scale-44);
+  --flex-basis-12: var(--scale-48);
+  --flex-basis-14: var(--scale-56);
+  --flex-basis-16: var(--scale-64);
+  --flex-basis-18: var(--scale-72);
+  --flex-basis-20: var(--scale-80);
+  --flex-basis-22: var(--scale-88);
+  --flex-basis-24: var(--scale-96);
+  --flex-basis-26: var(--scale-104);
+  --flex-basis-28: var(--scale-112);
+  --flex-basis-30: var(--scale-120);
+  --flex-basis-32: var(--scale-128);
+  --flex-basis-34: var(--scale-136);
+  --flex-basis-36: var(--scale-144);
+  --flex-basis-38: var(--scale-152);
+  --flex-basis-40: var(--scale-160);
+  --flex-basis-42: var(--scale-168);
+  --flex-basis-44: var(--scale-176);
+  --flex-basis-46: var(--scale-184);
+  --flex-basis-48: var(--scale-192);
+  --flex-basis-50: var(--scale-200);
+  --flex-basis-52: var(--scale-208);
+  --flex-basis-54: var(--scale-216);
+  --flex-basis-56: var(--scale-224);
+  --flex-basis-58: var(--scale-232);
+  --flex-basis-60: var(--scale-240);
+  --flex-basis-62: var(--scale-248);
+  --flex-basis-64: var(--scale-256);
+  --flex-basis-66: var(--scale-264);
+  --flex-basis-68: var(--scale-272);
+  --flex-basis-70: var(--scale-280);
+  --flex-basis-72: var(--scale-288);
+  --flex-basis-74: var(--scale-296);
+  --flex-basis-76: var(--scale-304);
+  --flex-basis-78: var(--scale-312);
+  --flex-basis-80: var(--scale-320);
+  --flex-basis-82: var(--scale-328);
+  --flex-basis-84: var(--scale-336);
+  --flex-basis-86: var(--scale-344);
+  --flex-basis-88: var(--scale-352);
+  --flex-basis-90: var(--scale-360);
+  --flex-basis-92: var(--scale-368);
+  --flex-basis-94: var(--scale-376);
+  --flex-basis-96: var(--scale-384);
+  --flex-basis-98: var(--scale-392);
+  --flex-basis-100: var(--scale-400);
+  --flex-basis-102: var(--scale-408);
+  --flex-basis-104: var(--scale-416);
+  --flex-basis-106: var(--scale-424);
+  --flex-basis-108: var(--scale-432);
+  --flex-basis-110: var(--scale-440);
+  --flex-basis-112: var(--scale-448);
+  --flex-basis-114: var(--scale-456);
+  --flex-basis-116: var(--scale-464);
+  --flex-basis-118: var(--scale-472);
+  --flex-basis-120: var(--scale-480);
+  --flex-basis-122: var(--scale-488);
+  --flex-basis-124: var(--scale-496);
+  --flex-basis-126: var(--scale-504);
+  --flex-basis-128: var(--scale-512);
+  --flex-basis-130: var(--scale-520);
+  --flex-basis-132: var(--scale-528);
+  --flex-basis-134: var(--scale-536);
+  --flex-basis-136: var(--scale-544);
+  --flex-basis-138: var(--scale-552);
+  --flex-basis-140: var(--scale-560);
+  --flex-basis-142: var(--scale-568);
+  --flex-basis-144: var(--scale-576);
+  --flex-basis-146: var(--scale-584);
+  --flex-basis-148: var(--scale-592);
+  --flex-basis-150: var(--scale-600);
+  --flex-basis-152: var(--scale-608);
+  --flex-basis-154: var(--scale-616);
+  --flex-basis-156: var(--scale-624);
+  --flex-basis-158: var(--scale-632);
+  --flex-basis-160: var(--scale-640);
+  --flex-basis-162: var(--scale-648);
+  --flex-basis-164: var(--scale-656);
+  --flex-basis-166: var(--scale-664);
+  --flex-basis-168: var(--scale-672);
+  --flex-basis-170: var(--scale-680);
+  --flex-basis-172: var(--scale-688);
+  --flex-basis-174: var(--scale-696);
+  --flex-basis-176: var(--scale-704);
+  --flex-basis-178: var(--scale-712);
+  --flex-basis-180: var(--scale-720);
+  --flex-basis-182: var(--scale-728);
+  --flex-basis-184: var(--scale-736);
+  --flex-basis-186: var(--scale-744);
+  --flex-basis-188: var(--scale-752);
+  --flex-basis-190: var(--scale-760);
+  --flex-basis-192: var(--scale-768);
+  --flex-basis-194: var(--scale-776);
+  --flex-basis-196: var(--scale-784);
+  --flex-basis-198: var(--scale-792);
+  --flex-basis-200: var(--scale-800);
+  --flex-basis-202: var(--scale-808);
+  --flex-basis-204: var(--scale-816);
+  --flex-basis-206: var(--scale-824);
+  --flex-basis-208: var(--scale-832);
+  --flex-basis-210: var(--scale-840);
+  --flex-basis-212: var(--scale-848);
+  --flex-basis-214: var(--scale-856);
+  --flex-basis-216: var(--scale-864);
+  --flex-basis-218: var(--scale-872);
+  --flex-basis-220: var(--scale-880);
+  --flex-basis-222: var(--scale-888);
+  --flex-basis-224: var(--scale-896);
+  --flex-basis-226: var(--scale-904);
+  --flex-basis-228: var(--scale-912);
+  --flex-basis-230: var(--scale-920);
+  --flex-basis-232: var(--scale-928);
+  --flex-basis-234: var(--scale-936);
+  --flex-basis-236: var(--scale-944);
+  --flex-basis-238: var(--scale-952);
+  --flex-basis-240: var(--scale-960);
+  --flex-basis-242: var(--scale-968);
+  --flex-basis-244: var(--scale-976);
+  --flex-basis-246: var(--scale-984);
+  --flex-basis-248: var(--scale-992);
+  --flex-basis-250: var(--scale-1000);
+  --flex-basis-252: var(--scale-1008);
+  --flex-basis-254: var(--scale-1016);
+  --flex-basis-256: var(--scale-1024);
+  --flex-basis-258: var(--scale-1032);
+  --flex-basis-260: var(--scale-1040);
+  --flex-basis-262: var(--scale-1048);
+  --flex-basis-264: var(--scale-1056);
+  --flex-basis-266: var(--scale-1064);
+  --flex-basis-268: var(--scale-1072);
+  --flex-basis-270: var(--scale-1080);
+  --flex-basis-272: var(--scale-1088);
+  --flex-basis-274: var(--scale-1096);
+  --flex-basis-276: var(--scale-1104);
+  --flex-basis-278: var(--scale-1112);
+  --flex-basis-280: var(--scale-1120);
+  --flex-basis-282: var(--scale-1128);
+  --flex-basis-284: var(--scale-1136);
+  --flex-basis-286: var(--scale-1144);
+  --flex-basis-288: var(--scale-1152);
+  --flex-basis-290: var(--scale-1160);
+  --flex-basis-292: var(--scale-1168);
+  --flex-basis-294: var(--scale-1176);
+  --flex-basis-296: var(--scale-1184);
+  --flex-basis-298: var(--scale-1192);
+  --flex-basis-300: var(--scale-1200);
+  --flex-basis-302: var(--scale-1208);
+  --flex-basis-304: var(--scale-1216);
+  --flex-basis-306: var(--scale-1224);
+  --flex-basis-308: var(--scale-1232);
+  --flex-basis-310: var(--scale-1240);
+  --flex-basis-312: var(--scale-1248);
+  --flex-basis-314: var(--scale-1256);
+  --flex-basis-316: var(--scale-1264);
+  --flex-basis-318: var(--scale-1272);
+  --flex-basis-320: var(--scale-1280);
+  --flex-basis-322: var(--scale-1288);
+  --flex-basis-324: var(--scale-1296);
+  --flex-basis-326: var(--scale-1304);
+  --flex-basis-328: var(--scale-1312);
+  --flex-basis-330: var(--scale-1320);
+  --flex-basis-332: var(--scale-1328);
+  --flex-basis-334: var(--scale-1336);
+  --flex-basis-336: var(--scale-1344);
+  --flex-basis-338: var(--scale-1352);
+  --flex-basis-340: var(--scale-1360);
+  --flex-basis-342: var(--scale-1368);
+  --flex-basis-344: var(--scale-1376);
+  --flex-basis-346: var(--scale-1384);
+  --flex-basis-348: var(--scale-1392);
+  --flex-basis-350: var(--scale-1400);
+  --flex-basis-352: var(--scale-1408);
+  --flex-basis-354: var(--scale-1416);
+  --flex-basis-356: var(--scale-1424);
+  --flex-basis-358: var(--scale-1432);
+  --flex-basis-360: var(--scale-1440);
+
+  /* shadow */
+  --shadow-xs: 0 var(--scale-2) var(--scale-2) 0 var(--effect-shadow-subtle);
+  --shadow-sm: 0 var(--scale-2) var(--scale-2) 0 var(--effect-shadow-subtle), 0 var(--scale-8) var(--scale-16) calc(var(--scale-4) * -1) var(--effect-shadow-default);
+  --shadow-md: 0 var(--scale-4) var(--scale-8) calc(var(--scale-2) * -1) var(--effect-shadow-subtle), 0 var(--scale-12) var(--scale-16) calc(var(--scale-4) * -1) var(--effect-shadow-default);
+  --shadow-md-left: calc(var(--scale-4) * -1) 0 var(--scale-8) 0 var(--effect-shadow-subtle), calc(var(--scale-16) * -1) 0 var(--scale-32) calc(var(--scale-8) * -1) var(--effect-shadow-default);
+  --shadow-lg: 0 var(--scale-8) var(--scale-16) calc(var(--scale-4) * -1) var(--effect-shadow-subtle), 0 var(--scale-24) var(--scale-48) calc(var(--scale-8) * -1) var(--effect-shadow-strong);
+}
+
+@theme {
+  /* breakpoint */
+  --breakpoint-sm: 412px;
+  --breakpoint-md: 744px;
+  --breakpoint-lg: 1280px;
+  --breakpoint-xl: 1440px;
+  --breakpoint-2xl: 1920px;
+
+  /* container */
+  --container-sm: 45rem;
+  --container-md: 52rem;
+  --container-lg: 64rem;
+
+  /* spacing */
+  --spacing-0: var(--scale-0);
+  --spacing-1: var(--scale-4);
+  --spacing-2: var(--scale-8);
+  --spacing-3: var(--scale-12);
+  --spacing-4: var(--scale-16);
+  --spacing-5: var(--scale-20);
+  --spacing-6: var(--scale-24);
+  --spacing-8: var(--scale-32);
+  --spacing-9: var(--scale-36);
+  --spacing-10: var(--scale-40);
+  --spacing-11: var(--scale-44);
+  --spacing-12: var(--scale-48);
+  --spacing-14: var(--scale-56);
+  --spacing-16: var(--scale-64);
+  --spacing-18: var(--scale-72);
+  --spacing-20: var(--scale-80);
+  --spacing-24: var(--scale-96);
+
+  /* radius */
+  --radius-2xs: var(--scale-4);
+  --radius-sm: var(--scale-8);
+  --radius-md: var(--scale-12);
+  --radius-lg: var(--scale-16);
+  --radius-xl: var(--scale-20);
+  --radius-full: 100%;
+
+  /* border-width */
+  --border-width-1: var(--scale-1);
+  --border-width-2: var(--scale-2);
+  --border-width-4: var(--scale-4);
+  --border-width-8: var(--scale-8);
+
+  /* opacity */
   --opacity-disabled: var(--alpha-35);
+  --opacity-dimmed: var(--alpha-35);
+
+  /* duration */
+  --transition-duration-100: 100ms;
+  --transition-duration-150: 150ms;
+  --transition-duration-200: 200ms;
+  --transition-duration-300: 300ms;
+  --transition-duration-400: 400ms;
+  --transition-duration-1600: 1600ms;
+
+  /* ease */
+  --ease-out: cubic-bezier(0, 0, 0.35, 1);
+  --ease-in: cubic-bezier(0.65, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* font */
+  --font-sans: "Manrope Variable", Manrope, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* font-weight */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* text */
+  --text-h1: 1.5rem;
+  --text-h1--line-height: 2rem;
+  --text-h1--letter-spacing: 0.015rem;
+  --text-h1--font-weight: var(--font-weight-bold);
+  --text-h2: 1.25rem;
+  --text-h2--line-height: 1.75rem;
+  --text-h2--letter-spacing: 0.0125rem;
+  --text-h2--font-weight: var(--font-weight-bold);
+  --text-h3: 1rem;
+  --text-h3--line-height: 1.5rem;
+  --text-h3--letter-spacing: 0.01rem;
+  --text-h3--font-weight: var(--font-weight-bold);
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-base--letter-spacing: 0.01rem;
+  --text-base--font-weight: var(--font-weight-normal);
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-sm--letter-spacing: 0.00875rem;
+  --text-sm--font-weight: var(--font-weight-normal);
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-xs--letter-spacing: 0.015rem;
+  --text-xs--font-weight: var(--font-weight-medium);
+
+  /* Lo que usa transition si no se dice nada */
+  --default-transition-duration: var(--transition-duration-150);
+  --default-transition-timing-function: var(--ease-out);
 }
-
-
-/* ===========================================================================
-   6. UTILIDADES PROPIAS
-   ===========================================================================
-   Casos que Tailwind no genera a partir del tema.
-   ======================================================================== */
-
-/* Alto máximo de un overlay. Tailwind no crea alturas desde --container-*. */
-@utility max-h-overlay {
-  max-height: var(--overlay-max-height);
-}
-
-
-/* ===========================================================================
-   7. REFERENCIA · TOKENS CUBIERTOS POR TAILWIND
-   ===========================================================================
-   Estos tokens NO necesitan código propio: coinciden con las clases por
-   defecto de Tailwind. Los anchos de borde siguen la escala de diseño
-   (scale-1, 2, 4, 8) aunque Tailwind los fije como valores literales.
-
-   7.2 GROSOR DE BORDE
-         1px = scale-1 → border      4px = scale-4 → border-4
-         2px = scale-2 → border-2    8px = scale-8 → border-8
-
-   7.3 DURACIONES
-         duration-100 · 150 · 200 · 300 · 400
-
-   7.4 BREAKPOINTS
-         Los de Tailwind: sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536.
-         Los tamaños de frame para diseñar (1440 / 1920 / 1280 / 393) no son
-         breakpoints de código.
-
-   7.5 FUERA DE ESTE ARCHIVO
-         Patrones de gráficos (chart/pattern/*) y el gradiente de skeleton
-         son estilos de componente: se implementan en cada componente. El
-         skeleton usa background-loading*; ver Guides/Skeleton loading.
-   ======================================================================== */

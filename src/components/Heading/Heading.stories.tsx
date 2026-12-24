@@ -7,7 +7,7 @@ const LONG = "Seguimiento de pacientes con riesgo cardiovascular en la sede El R
 const FOREGROUNDS = Object.keys(FOREGROUND_CLASSES) as Foreground[];
 
 const meta = {
-  title: "Text/Heading",
+  title: "Components/Text/Heading",
   component: Heading,
   parameters: {
     docs: { description: { component: "Titula una pantalla, una sección o una subsección." } },
@@ -74,7 +74,7 @@ export const As: Story = { args: { type: "h3", as: "h2", children: "Datos person
 export const TestTitle: Story = {
   tags: ["!dev", "!autodocs"],
   render: () => (
-    <div className="w-sidebar">
+    <div className="w-72">
       {(["h1", "h2", "h3"] as const).map((type) => (
         <div key={type}>
           <Heading type={type} maxLines={1} data-testid={`${type}-cortado`}>{LONG}</Heading>

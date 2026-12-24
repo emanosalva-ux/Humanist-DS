@@ -1,5 +1,5 @@
 import { Meta } from "@storybook/addon-docs/blocks";
-import { EquivalenceTable, TailwindReference } from "../../docs/Equivalences";
+import { EquivalenceTable } from "../../docs/Equivalences";
 import { PageFooter, PageHeader } from "../../docs/PageFrame";
 
 <Meta title="Reference/Equivalences" />
@@ -7,19 +7,13 @@ import { PageFooter, PageHeader } from "../../docs/PageFrame";
 <PageHeader>
 
 Tabla para buscar un token por su variable CSS, su clase de Tailwind o su valor.
-Todo sale de `theme.css`.
+Todo sale de `theme.css`, que se genera desde los JSON de `tokens/`.
 
 </PageHeader>
 
 <EquivalenceTable />
 
-## Cubiertos por Tailwind
-
-Estos valores no tienen variable propia en `theme.css`: son los de Tailwind por defecto.
-
 El espaciado y los tamaños fijos tienen sus propias páginas: [Spacing](?path=/docs/foundations-spacing--docs) y
 [Sizing](?path=/docs/foundations-sizing--docs).
-
-<TailwindReference />
 
 <PageFooter related={["Reference/Glossary", "Foundations/Colors"]} />

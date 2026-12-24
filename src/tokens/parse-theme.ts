@@ -46,7 +46,7 @@ export interface ThemeModel {
   scale: Record<string, string>;
   /** Opacidad primitiva: `35` → `35%`. */
   alpha: Record<string, string>;
-  /** Espaciado semántico (`--spacing-N`): `0_5` → `var(--scale-2)`. */
+  /** Espaciado semántico (`--spacing-N`): `4` → `var(--scale-16)`. */
   spacing: Array<{ name: string; value: string }>;
   tokens: SemanticToken[];
   text: TextStyle[];
@@ -55,7 +55,14 @@ export interface ThemeModel {
   shadows: Array<{ name: string; value: string }>;
   ease: Array<{ name: string; value: string }>;
   opacity: Array<{ name: string; value: string }>;
+  /** Ancho y alto (`w-208`, `h-10`…), sin `full`, que ya es de Tailwind. */
+  sizing: Array<{ name: string; value: string }>;
+  borderWidths: Array<{ name: string; value: string }>;
+  /** Ancho máximo del contenido (`max-w-sm`) y variante de contenedor (`@sm:`). */
   containers: Array<{ name: string; value: string }>;
+  /** Ancho mínimo de pantalla de cada variante (`md:`). */
+  breakpoints: Array<{ name: string; value: string }>;
+  durations: Array<{ name: string; value: string }>;
   fonts: Array<{ name: string; value: string }>;
   /** Todas las variables de @theme, por si hacen falta. */
   raw: { theme: Record<string, string>; inline: Record<string, string> };
@@ -135,7 +142,7 @@ function categoryOf(name: string): Category | undefined {
 export function groupOf(name: string, category: Category): string {
   const parts = name.split("-");
   const second = parts[1] ?? "";
-  if (category === "chart") return second; // brand, green, orange…
+  if (category === "chart") return second; // scale, green, orange…
   if (category === "effect") return second === "focus" ? "focus" : "shadow";
   if (category === "foreground" && second === "on") return "on-color";
   if (second === "brand") return category === "background" ? "brand" : category === "border" ? "interaction" : "base";
@@ -154,7 +161,7 @@ export function groupOf(name: string, category: Category): string {
 export const COLOR_USES = ["surface", "text", "border", "interaction", "focus"] as const;
 export type ColorUse = (typeof COLOR_USES)[number];
 
-/** Sección en la que se muestra un token. No tienen: las sombras (no se aplican como color), los estados y las categorías. Los de `chart` están en Foundations/Charts. */
+/** Sección en la que se muestra un token. No tienen: las sombras (no se aplican como color), los estados y las categorías. Los de `chart` están en Foundations/Charts color. */
 export function colorUseOf({ name, category, group }: Pick<SemanticToken, "name" | "category" | "group">): ColorUse | undefined {
   if (category === "chart") return undefined;
   if (category === "effect") return group === "focus" ? "focus" : undefined;
@@ -169,7 +176,6 @@ const NAMESPACES: Record<string, (n: string) => string[]> = {
   "background-color": (n) => [`bg-${n}`],
   "text-color": (n) => [`text-${n}`],
   "border-color": (n) => [`border-${n}`, `divide-${n}`],
-  "ring-color": (n) => [`ring-${n}`],
   "outline-color": (n) => [`outline-${n}`],
   color: (n) => [`bg-${n}`, `text-${n}`, `fill-${n}`, `stroke-${n}`],
 };
@@ -204,7 +210,7 @@ export function parseTheme(source: string): ThemeModel {
   // Clases por token: @theme inline conecta `--background-color-x` con `--background-x`.
   const classesByTarget = new Map<string, string[]>();
   for (const [name, value] of Object.entries(inline)) {
-    const m = name.match(/^--(background-color|text-color|border-color|ring-color|outline-color|color)-(.+)$/);
+    const m = name.match(/^--(background-color|text-color|border-color|outline-color|color)-(.+)$/);
     const target = value.match(/^var\(--([a-z0-9-]+)\)$/)?.[1];
     if (!m || !target) continue;
     const classes = NAMESPACES[m[1]!]!(m[2]!);
@@ -249,9 +255,6 @@ export function parseTheme(source: string): ThemeModel {
     .filter(([n]) => n.startsWith("--shadow-") && !n.includes("*"))
     .map(([n, value]) => ({ name: n.slice("--shadow-".length), value }));
 
-  const containers = pick("--container-", theme);
-  if (theme["--overlay-max-height"]) containers.push({ name: "overlay-max-height", value: theme["--overlay-max-height"] });
-
   return {
     palette,
     scale,
@@ -264,7 +267,12 @@ export function parseTheme(source: string): ThemeModel {
     shadows,
     ease: pick("--ease-", theme),
     opacity: pick("--opacity-", theme),
-    containers,
+    // Las ocho propiedades de tamaño llevan los mismos pasos: basta leer una.
+    sizing: pick("--width-", inline),
+    borderWidths: pick("--border-width-", theme),
+    containers: pick("--container-", theme),
+    breakpoints: pick("--breakpoint-", theme),
+    durations: pick("--transition-duration-", theme),
     fonts: pick("--font-", theme).filter((f) => !f.name.startsWith("weight-")),
     raw: { theme, inline },
   };

@@ -1,7 +1,7 @@
 import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
 import { RelatedComponents } from "../../docs/Catalog";
 import { DoDont } from "../../docs/DoDont";
-import { PageHeader } from "../../docs/PageFrame";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
 import { Text } from "./Text";
 import * as TextStories from "./Text.stories";
 
@@ -10,7 +10,7 @@ import * as TextStories from "./Text.stories";
 <PageHeader title="Text">
 
 Muestra texto con los tamaños, pesos y colores del sistema, y lo corta si no cabe. Para títulos usa
-[Heading](?path=/docs/text-heading--docs) y para códigos, [TextMono](?path=/docs/text-textmono--docs).
+[Heading](?path=/docs/components-text-heading--docs) y para códigos, [TextMono](?path=/docs/components-text-textmono--docs).
 
 </PageHeader>
 
@@ -35,7 +35,7 @@ texto (márgenes, ancho), no para cambiar su tamaño, peso o color.
 - **Corta solo lo que se puede leer completo en otro sitio.** Ej.: el nombre de un convenio en una tabla, que se lee
   entero al abrir el registro.
 - **No cortes datos clínicos críticos,** como alergias o dosis: van completos, en las líneas que necesiten. Un dato
-  cortado no se entiende de un vistazo, y eso rompe el principio [Avistar](?path=/docs/guides-ux-writing--docs).
+  cortado no se entiende de un vistazo, y eso rompe el principio [Avistar](?path=/docs/foundations-accessibility--docs).
 - Para qué sirve cada tamaño está en [Typography](?path=/docs/foundations-typography--docs).
 
 ## Variants
@@ -113,13 +113,8 @@ Hay tres tamaños. `weight` solo acepta los pesos que existen para ese `size`: c
   }}
 />
 
-## Accessibility
-
-- **Elige `as` por el significado del texto:** `p` para un párrafo, `label` con `htmlFor` para la etiqueta de un campo,
-  `li` dentro de una lista. Por defecto es `span`, que no añade significado y es válido dentro de celdas y botones.
-- **Un texto cortado sigue completo en el HTML,** así que el lector de pantalla lo lee entero. Quien usa teclado o
-  pantalla táctil no puede ver la parte cortada.
-
 ## Related components
 
 <RelatedComponents names="Heading, TextMono" />
+
+<PageFooter related={["Foundations/Typography", "Foundations/Colors"]} />

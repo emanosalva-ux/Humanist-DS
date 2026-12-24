@@ -102,7 +102,7 @@
       "$extensions": { "group": "category" }
     },
     "on-brand": {
-      "$value": "{color.primary.50}",
+      "$value": "{color.neutral.10}",
       "$description": "Texto o icono sobre bg-brand",
       "$extensions": { "group": "on" }
     },

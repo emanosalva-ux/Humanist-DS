@@ -1,12 +1,13 @@
 {
   "duration": {
     "$type": "duration",
-    "$description": "Cuánto dura una transición.",
+    "$description": "Cuánto dura una transición o una animación.",
     "100": { "$value": { "value": 100, "unit": "ms" } },
-    "150": { "$value": { "value": 150, "unit": "ms" } },
+    "150": { "$value": { "value": 150, "unit": "ms" }, "$description": "La de por defecto: la que usa transition si no se indica otra" },
     "200": { "$value": { "value": 200, "unit": "ms" } },
     "300": { "$value": { "value": 300, "unit": "ms" }, "$description": "Entrada y salida desde un borde de la pantalla. Ej.: sidebar, sheet" },
-    "400": { "$value": { "value": 400, "unit": "ms" } }
+    "400": { "$value": { "value": 400, "unit": "ms" } },
+    "1600": { "$value": { "value": 1600, "unit": "ms" }, "$description": "Un recorrido del bucle de carga. Ej.: skeleton. Nunca para una transición" }
   },
   "ease": {
     "$type": "cubicBezier",

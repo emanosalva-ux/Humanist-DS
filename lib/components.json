@@ -1,0 +1,240 @@
+[
+  {
+    "name": "Button",
+    "title": "Components/Button",
+    "description": "Ejecuta una acción: guardar, crear, cancelar o eliminar.",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "default": "",
+        "description": "El texto del botón."
+      },
+      {
+        "name": "type",
+        "type": "primary | secondary | tertiary | quaternary | destructive",
+        "default": "primary",
+        "description": "Jerarquía visual."
+      },
+      {
+        "name": "size",
+        "type": "sm | md | lg",
+        "default": "md",
+        "description": "Tamaño: 28, 36 o 44 px de alto."
+      },
+      {
+        "name": "iconLeft",
+        "type": "ReactNode",
+        "default": "",
+        "description": "Icono antes del texto."
+      },
+      {
+        "name": "iconRight",
+        "type": "ReactNode",
+        "default": "",
+        "description": "Icono después del texto."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Deshabilitado: no se puede pulsar ni enfocar."
+      },
+      {
+        "name": "htmlType",
+        "type": "button | submit | reset",
+        "default": "button",
+        "description": "El `type` de HTML. `submit` envía el formulario."
+      }
+    ],
+    "examples": {
+      "Default": "<Button>Guardar</Button>",
+      "Types": "<Button type=\"primary\">Primary</Button>\n<Button type=\"secondary\">Secondary</Button>\n<Button type=\"tertiary\">Tertiary</Button>\n<Button type=\"quaternary\">Quaternary</Button>\n<Button type=\"destructive\">Destructive</Button>",
+      "Sizes": "<Button size=\"sm\">Guardar</Button>\n<Button size=\"md\">Guardar</Button>\n<Button size=\"lg\">Guardar</Button>",
+      "Icons": "<Button iconLeft={<Plus />}>Nuevo</Button>\n<Button iconRight={<Plus />}>Nuevo</Button>\n<Button iconLeft={<Plus />} iconRight={<Plus />}>Nuevo</Button>",
+      "Disabled": "<Button type=\"primary\" disabled>Guardar</Button>\n<Button type=\"secondary\" disabled>Guardar</Button>\n<Button type=\"tertiary\" disabled>Guardar</Button>\n<Button type=\"quaternary\" disabled>Guardar</Button>\n<Button type=\"destructive\" disabled>Guardar</Button>"
+    }
+  },
+  {
+    "name": "Heading",
+    "title": "Components/Text/Heading",
+    "description": "Titula una pantalla, una sección o una subsección.",
+    "props": [
+      {
+        "name": "children",
+        "type": "",
+        "default": "",
+        "description": "El texto del título."
+      },
+      {
+        "name": "type",
+        "type": "h1 | h2 | h3",
+        "default": "h2",
+        "description": "Estilo del título: cómo se ve. Ya incluye el peso."
+      },
+      {
+        "name": "as",
+        "type": "h1 | h2 | h3 | h4 | h5 | h6",
+        "default": "la misma que type",
+        "description": "Etiqueta HTML: el nivel del título en la página. No cambia el estilo."
+      },
+      {
+        "name": "foreground",
+        "type": "inherit | default | secondary | caption | brand | error | success | warning | info | green | orange | gray | red | purple | blue | yellow",
+        "default": "default",
+        "description": "Color del texto. `inherit` toma el del elemento que lo contiene."
+      },
+      {
+        "name": "maxLines",
+        "type": "number",
+        "default": "",
+        "description": "Líneas visibles antes de cortar con «…». Sin valor, el título no se corta."
+      }
+    ],
+    "examples": {
+      "Default": "<Heading>Historia clínica</Heading>",
+      "Types": "<Heading type=\"h1\">Título de pantalla</Heading>\n<Heading type=\"h2\">Título de sección</Heading>\n<Heading type=\"h3\">Título de subsección</Heading>",
+      "As": "<Heading type=\"h3\" as=\"h2\">Datos personales</Heading>"
+    }
+  },
+  {
+    "name": "IconButton",
+    "title": "Components/IconButton",
+    "description": "Ejecuta una acción con solo un icono, cuando no cabe un texto.",
+    "props": [
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "default": "",
+        "description": "El icono, de Lucide."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "default": "",
+        "description": "Qué hace el botón. Obligatorio: es lo único que dice el lector de pantalla."
+      },
+      {
+        "name": "type",
+        "type": "primary | secondary | tertiary | quaternary | destructive",
+        "default": "primary",
+        "description": "Jerarquía visual."
+      },
+      {
+        "name": "size",
+        "type": "sm | md | lg",
+        "default": "md",
+        "description": "Tamaño: 28, 36 o 44 px de lado."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Deshabilitado: no se puede pulsar ni enfocar."
+      },
+      {
+        "name": "htmlType",
+        "type": "button | submit | reset",
+        "default": "button",
+        "description": "El `type` de HTML. `submit` envía el formulario."
+      }
+    ],
+    "examples": {
+      "Default": "<IconButton icon={<Plus />} aria-label=\"Nuevo paciente\" />",
+      "Types": "<IconButton type=\"primary\" icon={<Plus />} aria-label=\"Nuevo, primary\" />\n<IconButton type=\"secondary\" icon={<Plus />} aria-label=\"Nuevo, secondary\" />\n<IconButton type=\"tertiary\" icon={<Plus />} aria-label=\"Nuevo, tertiary\" />\n<IconButton type=\"quaternary\" icon={<Plus />} aria-label=\"Nuevo, quaternary\" />\n<IconButton type=\"destructive\" icon={<Plus />} aria-label=\"Nuevo, destructive\" />",
+      "Sizes": "<IconButton size=\"sm\" icon={<Plus />} aria-label=\"Nuevo, sm\" />\n<IconButton size=\"md\" icon={<Plus />} aria-label=\"Nuevo, md\" />\n<IconButton size=\"lg\" icon={<Plus />} aria-label=\"Nuevo, lg\" />",
+      "Disabled": "<IconButton type=\"primary\" disabled icon={<Plus />} aria-label=\"Nuevo, primary\" />\n<IconButton type=\"secondary\" disabled icon={<Plus />} aria-label=\"Nuevo, secondary\" />\n<IconButton type=\"tertiary\" disabled icon={<Plus />} aria-label=\"Nuevo, tertiary\" />\n<IconButton type=\"quaternary\" disabled icon={<Plus />} aria-label=\"Nuevo, quaternary\" />\n<IconButton type=\"destructive\" disabled icon={<Plus />} aria-label=\"Nuevo, destructive\" />"
+    }
+  },
+  {
+    "name": "Text",
+    "title": "Components/Text/Text",
+    "description": "Muestra texto con los tamaños, pesos y colores del sistema, y lo corta si no cabe.",
+    "props": [
+      {
+        "name": "children",
+        "type": "",
+        "default": "",
+        "description": "El texto."
+      },
+      {
+        "name": "size",
+        "type": "base | sm | xs",
+        "default": "base",
+        "description": "Tamaño del texto."
+      },
+      {
+        "name": "weight",
+        "type": "normal | medium | semibold | bold",
+        "default": "normal; en xs, medium",
+        "description": "Peso. Solo los que existen para cada tamaño: TypeScript rechaza los demás."
+      },
+      {
+        "name": "foreground",
+        "type": "inherit | default | secondary | caption | brand | error | success | warning | info | green | orange | gray | red | purple | blue | yellow",
+        "default": "default",
+        "description": "Color del texto. `inherit` toma el del elemento que lo contiene."
+      },
+      {
+        "name": "maxLines",
+        "type": "number",
+        "default": "",
+        "description": "Líneas visibles antes de cortar con «…». Sin valor, el texto no se corta."
+      },
+      {
+        "name": "as",
+        "type": "span | p | div | label | small | strong | em | li | dt | dd",
+        "default": "span",
+        "description": "Etiqueta HTML. No cambia el tamaño, el peso ni el color."
+      }
+    ],
+    "examples": {
+      "Default": "<Text>Próxima cita: 06/11/2026, 8:30</Text>",
+      "SizesAndWeights": "<Text as=\"p\" size=\"base\" weight=\"normal\">base · normal</Text>\n<Text as=\"p\" size=\"base\" weight=\"bold\">base · bold</Text>\n<Text as=\"p\" size=\"sm\" weight=\"normal\">sm · normal</Text>\n<Text as=\"p\" size=\"sm\" weight=\"semibold\">sm · semibold</Text>\n<Text as=\"p\" size=\"sm\" weight=\"bold\">sm · bold</Text>\n<Text as=\"p\" size=\"xs\" weight=\"medium\">xs · medium</Text>\n<Text as=\"p\" size=\"xs\" weight=\"bold\">xs · bold</Text>",
+      "Foregrounds": "<Text as=\"p\" foreground=\"default\">default</Text>\n<Text as=\"p\" foreground=\"secondary\">secondary</Text>\n<Text as=\"p\" foreground=\"caption\">caption</Text>\n<Text as=\"p\" foreground=\"brand\">brand</Text>\n<Text as=\"p\" foreground=\"error\">error</Text>\n<Text as=\"p\" foreground=\"success\">success</Text>\n<Text as=\"p\" foreground=\"warning\">warning</Text>\n<Text as=\"p\" foreground=\"info\">info</Text>\n<Text as=\"p\" foreground=\"green\">green</Text>\n<Text as=\"p\" foreground=\"orange\">orange</Text>\n<Text as=\"p\" foreground=\"gray\">gray</Text>\n<Text as=\"p\" foreground=\"red\">red</Text>\n<Text as=\"p\" foreground=\"purple\">purple</Text>\n<Text as=\"p\" foreground=\"blue\">blue</Text>\n<Text as=\"p\" foreground=\"yellow\">yellow</Text>\n<div className=\"rounded-md bg-brand p-4 text-on-brand\">\n  <Text foreground=\"inherit\">inherit</Text>\n</div>",
+      "MaxLines": "<Text maxLines={1}>Atención de medicina general para pacientes con seguimiento por riesgo cardiovascular en la sede El Rosario</Text>\n<Text maxLines={2}>Atención de medicina general para pacientes con seguimiento por riesgo cardiovascular en la sede El Rosario</Text>\n<Text>Atención de medicina general para pacientes con seguimiento por riesgo cardiovascular en la sede El Rosario</Text>"
+    }
+  },
+  {
+    "name": "TextMono",
+    "title": "Components/Text/TextMono",
+    "description": "Muestra identificadores y códigos en la fuente mono, para copiarlos, dictarlos o compararlos sin errores.",
+    "props": [
+      {
+        "name": "children",
+        "type": "",
+        "default": "",
+        "description": "El identificador o código."
+      },
+      {
+        "name": "size",
+        "type": "base | sm",
+        "default": "base",
+        "description": "Tamaño del texto. El peso es siempre normal."
+      },
+      {
+        "name": "foreground",
+        "type": "inherit | default | secondary | caption | brand | error | success | warning | info | green | orange | gray | red | purple | blue | yellow",
+        "default": "default",
+        "description": "Color del texto. `inherit` toma el del elemento que lo contiene."
+      },
+      {
+        "name": "maxLines",
+        "type": "number",
+        "default": "",
+        "description": "Líneas visibles antes de cortar con «…». Sin valor, el texto no se corta."
+      },
+      {
+        "name": "as",
+        "type": "span | p | div | label | small | strong | em | li | dt | dd",
+        "default": "span",
+        "description": "Etiqueta HTML. No cambia el tamaño, el peso ni el color."
+      }
+    ],
+    "examples": {
+      "Default": "<TextMono>HC-004518</TextMono>",
+      "Sizes": "<TextMono as=\"p\" size=\"base\">base · HC-004518</TextMono>\n<TextMono as=\"p\" size=\"sm\">sm · HC-004518</TextMono>",
+      "InText": "<Text as=\"p\">Historia clínica <TextMono>HC-004518</TextMono></Text>\n<Text as=\"p\" size=\"sm\" foreground=\"caption\">Lote <TextMono size=\"sm\" foreground=\"inherit\">L1O0-8821</TextMono></Text>"
+    }
+  }
+]

@@ -1,15 +1,16 @@
 /**
  * Catálogo de tokens para el servidor MCP: cada token con su clase, su uso y,
  * si es una medida, su valor en px. Sale de theme.css (vía parseTheme) y de
- * los mapas de uso que ya usa la documentación, así que no puede desviarse.
+ * las descripciones de los JSON, que ya usa la documentación, así que no puede desviarse.
  *
  * Los colores no llevan valor: la clase se elige por su función, no por su tono.
  */
 import { COLOR_USAGE } from "../tokens/color-usage";
-import { LAYOUT_USAGE } from "../tokens/layout-usage";
 import { type Category, type ThemeModel, lengthToPx, resolveScale } from "../tokens/parse-theme";
-import { spacingSteps } from "../tokens/scales";
+import { CONTENT_SIZES } from "../tokens/sizing-usage";
 import { TYPE_USAGE, TYPE_VARIANT_USAGE } from "../tokens/type-usage";
+import breakpointTokens from "../../tokens/semantic/breakpoint.tokens.json";
+import { descriptions } from "../tokens/descriptions";
 import { TYPE_VARIANTS } from "../tokens/type-variants";
 
 export interface CatalogEntry {
@@ -32,9 +33,13 @@ export const GROUPS = [
   "text",
   "font",
   "spacing",
+  "sizing",
+  "container",
+  "breakpoint",
   "radius",
+  "border-width",
   "shadow",
-  "widths",
+  "duration",
   "ease",
   "opacity",
 ] as const;
@@ -45,14 +50,18 @@ export const GROUP_DOC: Record<Group, string> = {
   background: "foundations-colors",
   foreground: "foundations-colors",
   border: "foundations-colors",
-  chart: "foundations-charts",
+  chart: "foundations-charts-color",
   effect: "foundations-colors",
   text: "foundations-typography",
   font: "foundations-typography",
   spacing: "foundations-spacing",
+  sizing: "foundations-sizing",
+  container: "foundations-sizing",
+  breakpoint: "foundations-breakpoints",
   radius: "foundations-radius",
+  "border-width": "foundations-border",
   shadow: "foundations-shadows",
-  widths: "foundations-sizing",
+  duration: "foundations-motion",
   ease: "foundations-motion",
   opacity: "foundations-opacity",
 };
@@ -104,11 +113,50 @@ export function buildCatalog(model: ThemeModel): CatalogEntry[] {
     })),
   ];
 
-  const spacing: CatalogEntry[] = spacingSteps().map((s) => ({
-    name: `spacing-${s.cls}`,
+  const spacing: CatalogEntry[] = model.spacing.map((s) => ({
+    name: `spacing-${s.name}`,
     group: "spacing",
-    classes: ["p", "m", "gap", "w", "h", "size"].map((u) => `${u}-${s.cls}`),
-    value: `${s.px}px`,
+    classes: ["p", "m", "gap"].map((u) => `${u}-${s.name}`),
+    value: px(s.value),
+  }));
+
+  const sizing: CatalogEntry[] = [...model.sizing, { name: "full", value: "100%" }].map((s) => ({
+    name: `sizing-${s.name}`,
+    group: "sizing",
+    classes: ["w", "h", "size", "max-w"].map((u) => `${u}-${s.name}`),
+    usage: s.name === "full" ? CONTENT_SIZES.full : undefined,
+    value: px(s.value),
+  }));
+
+  const container: CatalogEntry[] = model.containers.map((c) => ({
+    name: `container-${c.name}`,
+    group: "container",
+    classes: [`max-w-${c.name}`, `@${c.name}:`],
+    usage: CONTENT_SIZES[c.name],
+    value: px(c.value),
+  }));
+
+  const breakpointUsage = descriptions(breakpointTokens.breakpoint);
+  const breakpoint: CatalogEntry[] = model.breakpoints.map((b) => ({
+    name: `breakpoint-${b.name}`,
+    group: "breakpoint",
+    classes: [`${b.name}:`],
+    usage: breakpointUsage[b.name],
+    value: b.value,
+  }));
+
+  const borderWidth: CatalogEntry[] = model.borderWidths.map((b) => ({
+    name: `border-width-${b.name}`,
+    group: "border-width",
+    classes: [b.name === "1" ? "border" : `border-${b.name}`],
+    value: px(b.value),
+  }));
+
+  const duration: CatalogEntry[] = model.durations.map((d) => ({
+    name: `duration-${d.name}`,
+    group: "duration",
+    classes: [`duration-${d.name}`],
+    value: d.value,
   }));
 
   const radius: CatalogEntry[] = model.radii.map((r) => ({
@@ -124,14 +172,6 @@ export function buildCatalog(model: ThemeModel): CatalogEntry[] {
     classes: [`shadow-${s.name}`],
   }));
 
-  const widths: CatalogEntry[] = model.containers.map((c) => {
-    if (c.name === "overlay-max-height") {
-      return { name: c.name, group: "widths", classes: ["max-h-overlay"], usage: LAYOUT_USAGE[c.name], value: px(c.value) };
-    }
-    const classes = c.name.startsWith("content-") ? [`max-w-${c.name}`] : [`w-${c.name}`, `max-w-${c.name}`];
-    return { name: `container-${c.name}`, group: "widths", classes, usage: LAYOUT_USAGE[c.name], value: px(c.value) };
-  });
-
   const ease: CatalogEntry[] = model.ease.map((e) => ({
     name: `ease-${e.name}`,
     group: "ease",
@@ -146,7 +186,7 @@ export function buildCatalog(model: ThemeModel): CatalogEntry[] {
     value: model.alpha[o.value.match(/--alpha-(\d+)/)?.[1] ?? ""] ?? o.value,
   }));
 
-  return [...colors, ...text, ...fonts, ...spacing, ...radius, ...shadow, ...widths, ...ease, ...opacity];
+  return [...colors, ...text, ...fonts, ...spacing, ...sizing, ...container, ...breakpoint, ...radius, ...borderWidth, ...shadow, ...duration, ...ease, ...opacity];
 }
 
 /** Filtra por grupo y por texto (en nombre, clases y uso, sin distinguir mayúsculas). */

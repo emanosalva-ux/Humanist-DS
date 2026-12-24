@@ -3,11 +3,11 @@
     "$type": "number",
     "disabled": {
       "$value": "{alpha.35}",
-      "$description": "Elementos deshabilitados. No se usa para atenuar contenido por estética ni para transiciones"
+      "$description": "Solo elementos deshabilitados. No se usa para atenuar contenido por estética ni para transiciones"
     },
     "dimmed": {
       "$value": "{alpha.35}",
-      "$description": "Lo que pasa a segundo plano mientras se destaca otro elemento. Ej.: las demás barras de un gráfico al señalar una"
+      "$description": "Lo que pasa a segundo plano mientras se destaca otro elemento, al señalarlo (mouse, teclado o toque) o al seleccionarlo. Ej.: las otras barras de un gráfico. No quiere decir que estén deshabilitadas"
     }
   }
 }

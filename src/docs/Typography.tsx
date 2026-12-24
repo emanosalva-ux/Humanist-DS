@@ -18,7 +18,7 @@ const FONTS = [
 /** Las dos familias: muestra, clase y variable. */
 export function FontFamilies() {
   return (
-    <div className="sb-unstyled my-6 grid gap-4 sm:grid-cols-2">
+    <div className="sb-unstyled my-6 grid gap-4 md:grid-cols-2">
       {FONTS.map((f) => (
         <div key={f.name} className="rounded-md border border-default p-6">
           <p className={`${f.name === "mono" ? "font-mono" : "font-sans"} text-h1 font-normal text-default`}>{f.label}</p>

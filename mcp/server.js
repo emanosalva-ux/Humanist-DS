@@ -1,18 +1,18 @@
 #!/usr/bin/env node
 // Generado por `npm run build:mcp` desde src/mcp. No lo edites a mano.
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 // src/tokens/parse-theme.ts
 /** Estados del sistema y colores de categoría: primera palabra del rol (`success-subtle`, `green`). */
-var STATUS$1 = [
+var STATUS = [
 	"success",
 	"warning",
 	"error",
 	"info"
 ];
-var COLORS$1 = [
+var COLORS = [
 	"green",
 	"orange",
 	"gray",
@@ -105,15 +105,14 @@ function groupOf(name, category) {
 	if (name === "background-disabled") return "base";
 	if (name === "border-default-hover" || name === "foreground-caption-selected") return "interaction";
 	if (INTERACTION.includes(second) || /^background-(primary|secondary)-/.test(name)) return "interaction";
-	if (STATUS$1.includes(second)) return "status";
-	if (COLORS$1.includes(second)) return "color";
+	if (STATUS.includes(second)) return "status";
+	if (COLORS.includes(second)) return "color";
 	return "base";
 }
 var NAMESPACES = {
 	"background-color": (n) => [`bg-${n}`],
 	"text-color": (n) => [`text-${n}`],
 	"border-color": (n) => [`border-${n}`, `divide-${n}`],
-	"ring-color": (n) => [`ring-${n}`],
 	"outline-color": (n) => [`outline-${n}`],
 	color: (n) => [
 		`bg-${n}`,
@@ -151,7 +150,7 @@ function parseTheme(source) {
 	}
 	const classesByTarget = /* @__PURE__ */ new Map();
 	for (const [name, value] of Object.entries(inline)) {
-		const m = name.match(/^--(background-color|text-color|border-color|ring-color|outline-color|color)-(.+)$/);
+		const m = name.match(/^--(background-color|text-color|border-color|outline-color|color)-(.+)$/);
 		const target = value.match(/^var\(--([a-z0-9-]+)\)$/)?.[1];
 		if (!m || !target) continue;
 		const classes = NAMESPACES[m[1]](m[2]);
@@ -190,11 +189,6 @@ function parseTheme(source) {
 		name: n.slice(9),
 		value
 	}));
-	const containers = pick("--container-", theme);
-	if (theme["--overlay-max-height"]) containers.push({
-		name: "overlay-max-height",
-		value: theme["--overlay-max-height"]
-	});
 	return {
 		palette,
 		scale,
@@ -207,7 +201,11 @@ function parseTheme(source) {
 		shadows,
 		ease: pick("--ease-", theme),
 		opacity: pick("--opacity-", theme),
-		containers,
+		sizing: pick("--width-", inline),
+		borderWidths: pick("--border-width-", theme),
+		containers: pick("--container-", theme),
+		breakpoints: pick("--breakpoint-", theme),
+		durations: pick("--transition-duration-", theme),
 		fonts: pick("--font-", theme).filter((f) => !f.name.startsWith("weight-")),
 		raw: {
 			theme,
@@ -234,189 +232,784 @@ function resolveScale(value, scale) {
 	};
 	return value.replace(/calc\(var\(--scale-([\w]+)\) \* -1\)/g, (_, n) => `-${px(n)}`).replace(/var\(--scale-([\w]+)\)/g, (_, n) => px(n));
 }
+var background_tokens_default = { background: {
+	"$type": "color",
+	"primary": {
+		"$value": "{color.neutral.10}",
+		"$description": "Fondo principal: el lienzo de la pantalla. No es el color de marca, que es bg-brand",
+		"$extensions": { "group": "base" }
+	},
+	"secondary": {
+		"$value": "{color.neutral.40}",
+		"$description": "Fondo secundario: el frame del UI Shell y los controles de 24 px o menos de alto o de ancho. Encima solo van text-default, text-brand y text-caption",
+		"$extensions": { "group": "base" }
+	},
+	"surface": {
+		"$value": "{color.neutral.50}",
+		"$description": "Capa de contenido sobre la página. Ej.: card, panel, tabla",
+		"$extensions": { "group": "base" }
+	},
+	"raised": {
+		"$value": "{color.neutral.10}",
+		"$description": "Elementos elevados sobre la página. Siempre con una sombra (shadow-sm a shadow-lg), porque tiene el mismo color que bg-primary. Ej.: menú, popover, modal, toast",
+		"$extensions": { "group": "base" }
+	},
+	"overlay": {
+		"$value": "{color.neutral.950}",
+		"$description": "Velo detrás de modales y drawers",
+		"$extensions": {
+			"group": "base",
+			"alpha": "{alpha.30}"
+		}
+	},
+	"loading": {
+		"$value": "{color.neutral.100}",
+		"$description": "Bloque que ocupa el lugar de un contenido que aún no llega. Sin texto encima. Ej.: skeleton, imagen en carga",
+		"$extensions": { "group": "base" }
+	},
+	"loading-highlight": {
+		"$value": "{color.neutral.50}",
+		"$description": "Franja que recorre bg-loading mientras carga. Siempre junto a ella y más clara que ella",
+		"$extensions": { "group": "base" }
+	},
+	"brand": {
+		"$value": "{color.primary.600}",
+		"$description": "Fondo de la acción principal (CTA) y de lo que lleva el color de marca. El texto encima es text-on-brand",
+		"$extensions": { "group": "brand" }
+	},
+	"brand-hover": {
+		"$value": "{color.primary.700}",
+		"$description": "Hover de bg-brand",
+		"$extensions": { "group": "brand" }
+	},
+	"brand-pressed": {
+		"$value": "{color.primary.800}",
+		"$description": "bg-brand mientras se presiona",
+		"$extensions": { "group": "brand" }
+	},
+	"disabled": {
+		"$value": "{color.neutral.100}",
+		"$description": "Fondo de un control deshabilitado. El texto encima es text-on-disabled",
+		"$extensions": { "group": "interaction" }
+	},
+	"primary-hover": {
+		"$value": "{color.neutral.50}",
+		"$description": "Hover de lo interactivo que va sobre bg-primary y no tiene fondo en reposo. Ej.: botón secondary, fila, ítem de menú",
+		"$extensions": { "group": "interaction" }
+	},
+	"primary-pressed": {
+		"$value": "{color.neutral.100}",
+		"$description": "Esos mismos elementos mientras se presionan. El texto encima es text-default o text-brand",
+		"$extensions": { "group": "interaction" }
+	},
+	"primary-selected": {
+		"$value": "{color.primary.200}",
+		"$description": "Fila, opción o ítem seleccionado. Siempre con otra señal, como un check o texto en bold. El texto encima es text-default, text-secondary o text-caption-selected",
+		"$extensions": { "group": "interaction" }
+	},
+	"secondary-hover": {
+		"$value": "{color.neutral.100}",
+		"$description": "Hover de lo que tiene bg-secondary o va sobre él. Ej.: control de 24 px o menos, ítem del UI Shell. El texto encima es text-default o text-brand",
+		"$extensions": { "group": "interaction" }
+	},
+	"secondary-pressed": {
+		"$value": "{color.neutral.200}",
+		"$description": "Esos mismos elementos mientras se presionan. El texto encima es text-default o text-brand",
+		"$extensions": { "group": "interaction" }
+	},
+	"destructive": {
+		"$value": "{color.red.50}",
+		"$description": "Fondo de una acción que borra o no se puede deshacer. El texto encima es text-destructive",
+		"$extensions": { "group": "interaction" }
+	},
+	"destructive-hover": {
+		"$value": "{color.red.100}",
+		"$description": "Hover de una acción destructiva",
+		"$extensions": { "group": "interaction" }
+	},
+	"destructive-pressed": {
+		"$value": "{color.red.200}",
+		"$description": "Acción destructiva mientras se presiona",
+		"$extensions": { "group": "interaction" }
+	},
+	"success": {
+		"$value": "{color.green.600}",
+		"$description": "Fondo fuerte de éxito. El texto encima es text-on-success",
+		"$extensions": { "group": "status" }
+	},
+	"warning": {
+		"$value": "{color.yellow.400}",
+		"$description": "Fondo fuerte de advertencia. El texto encima es text-on-warning",
+		"$extensions": { "group": "status" }
+	},
+	"error": {
+		"$value": "{color.red.500}",
+		"$description": "Fondo fuerte de error. El texto encima es text-on-error",
+		"$extensions": { "group": "status" }
+	},
+	"info": {
+		"$value": "{color.blue.600}",
+		"$description": "Fondo fuerte de información. El texto encima es text-on-info",
+		"$extensions": { "group": "status" }
+	},
+	"success-subtle": {
+		"$value": "{color.green.100}",
+		"$description": "Fondo suave de éxito. Ej.: alerta, toast, banner",
+		"$extensions": { "group": "status" }
+	},
+	"warning-subtle": {
+		"$value": "{color.yellow.50}",
+		"$description": "Fondo suave de advertencia. Ej.: alerta, toast, banner",
+		"$extensions": { "group": "status" }
+	},
+	"error-subtle": {
+		"$value": "{color.red.100}",
+		"$description": "Fondo suave de error. Ej.: alerta, toast, banner",
+		"$extensions": { "group": "status" }
+	},
+	"info-subtle": {
+		"$value": "{color.blue.100}",
+		"$description": "Fondo suave de información. Ej.: alerta, toast, banner",
+		"$extensions": { "group": "status" }
+	},
+	"green": {
+		"$value": "{color.green.600}",
+		"$description": "Fondo fuerte de la categoría green, sin significado de estado. El texto encima es text-on-green",
+		"$extensions": { "group": "category" }
+	},
+	"orange": {
+		"$value": "{color.orange.400}",
+		"$description": "Fondo fuerte de la categoría orange, sin significado de estado. El texto encima es text-on-orange",
+		"$extensions": { "group": "category" }
+	},
+	"gray": {
+		"$value": "{color.neutral.600}",
+		"$description": "Fondo fuerte de la categoría gray, sin significado de estado. El texto encima es text-on-gray",
+		"$extensions": { "group": "category" }
+	},
+	"red": {
+		"$value": "{color.red.600}",
+		"$description": "Fondo fuerte de la categoría red, sin significado de estado. El texto encima es text-on-red",
+		"$extensions": { "group": "category" }
+	},
+	"purple": {
+		"$value": "{color.purple.700}",
+		"$description": "Fondo fuerte de la categoría purple, sin significado de estado. El texto encima es text-on-purple",
+		"$extensions": { "group": "category" }
+	},
+	"blue": {
+		"$value": "{color.blue.600}",
+		"$description": "Fondo fuerte de la categoría blue, sin significado de estado. El texto encima es text-on-blue",
+		"$extensions": { "group": "category" }
+	},
+	"yellow": {
+		"$value": "{color.yellow.700}",
+		"$description": "Fondo fuerte de la categoría yellow, sin significado de estado. El texto encima es text-on-yellow",
+		"$extensions": { "group": "category" }
+	},
+	"green-subtle": {
+		"$value": "{color.green.100}",
+		"$description": "Fondo suave de la categoría green, sin significado de estado. Ej.: badge, tag, avatar",
+		"$extensions": { "group": "category" }
+	},
+	"orange-subtle": {
+		"$value": "{color.orange.100}",
+		"$description": "Fondo suave de la categoría orange, sin significado de estado. Ej.: badge, tag, avatar",
+		"$extensions": { "group": "category" }
+	},
+	"gray-subtle": {
+		"$value": "{color.neutral.100}",
+		"$description": "Fondo suave de la categoría gray, sin significado de estado. Ej.: badge, tag, avatar",
+		"$extensions": { "group": "category" }
+	},
+	"red-subtle": {
+		"$value": "{color.red.100}",
+		"$description": "Fondo suave de la categoría red, sin significado de estado. Ej.: badge, tag, avatar",
+		"$extensions": { "group": "category" }
+	},
+	"purple-subtle": {
+		"$value": "{color.purple.100}",
+		"$description": "Fondo suave de la categoría purple, sin significado de estado. Ej.: badge, tag, avatar",
+		"$extensions": { "group": "category" }
+	},
+	"blue-subtle": {
+		"$value": "{color.blue.100}",
+		"$description": "Fondo suave de la categoría blue, sin significado de estado. Ej.: badge, tag, avatar",
+		"$extensions": { "group": "category" }
+	},
+	"yellow-subtle": {
+		"$value": "{color.yellow.50}",
+		"$description": "Fondo suave de la categoría yellow, sin significado de estado. Ej.: badge, tag, avatar",
+		"$extensions": { "group": "category" }
+	}
+} };
+var border_tokens_default = { border: {
+	"$type": "color",
+	"subtle": {
+		"$value": "{color.neutral.100}",
+		"$description": "Contornos sutiles",
+		"$extensions": { "group": "base" }
+	},
+	"default": {
+		"$value": "{color.neutral.200}",
+		"$description": "Borde por defecto: divisores, contornos y controles en reposo. Ej.: card, campo, checkbox, botón secondary",
+		"$extensions": { "group": "base" }
+	},
+	"strong": {
+		"$value": "{color.neutral.300}",
+		"$description": "Contornos con más contraste que border-default",
+		"$extensions": { "group": "base" }
+	},
+	"brand": {
+		"$value": "{color.primary.600}",
+		"$description": "Contorno con el color de marca. También el hover de un control de marca",
+		"$extensions": { "group": "brand" }
+	},
+	"default-hover": {
+		"$value": "{color.neutral.300}",
+		"$description": "Hover de border-default en algo interactivo. Ej.: campo, botón secondary, card con enlace",
+		"$extensions": { "group": "interaction" }
+	},
+	"success": {
+		"$value": "{color.green.500}",
+		"$description": "Alerta de éxito con borde",
+		"$extensions": { "group": "status" }
+	},
+	"warning": {
+		"$value": "{color.yellow.700}",
+		"$description": "Alerta de advertencia con borde",
+		"$extensions": { "group": "status" }
+	},
+	"error": {
+		"$value": "{color.red.600}",
+		"$description": "Campo con error o alerta de error con borde",
+		"$extensions": { "group": "status" }
+	},
+	"info": {
+		"$value": "{color.blue.600}",
+		"$description": "Alerta de información con borde",
+		"$extensions": { "group": "status" }
+	},
+	"green": {
+		"$value": "{color.green.500}",
+		"$description": "Contorno de un elemento de la categoría green, sin significado de estado",
+		"$extensions": { "group": "category" }
+	},
+	"orange": {
+		"$value": "{color.orange.400}",
+		"$description": "Contorno de un elemento de la categoría orange, sin significado de estado",
+		"$extensions": { "group": "category" }
+	},
+	"gray": {
+		"$value": "{color.neutral.600}",
+		"$description": "Contorno de un elemento de la categoría gray, sin significado de estado",
+		"$extensions": { "group": "category" }
+	},
+	"red": {
+		"$value": "{color.red.600}",
+		"$description": "Contorno de un elemento de la categoría red, sin significado de estado",
+		"$extensions": { "group": "category" }
+	},
+	"purple": {
+		"$value": "{color.purple.700}",
+		"$description": "Contorno de un elemento de la categoría purple, sin significado de estado",
+		"$extensions": { "group": "category" }
+	},
+	"blue": {
+		"$value": "{color.blue.600}",
+		"$description": "Contorno de un elemento de la categoría blue, sin significado de estado",
+		"$extensions": { "group": "category" }
+	},
+	"yellow": {
+		"$value": "{color.yellow.700}",
+		"$description": "Contorno de un elemento de la categoría yellow, sin significado de estado",
+		"$extensions": { "group": "category" }
+	},
+	"on-color": {
+		"$value": "{color.neutral.10}",
+		"$description": "Bordes sobre un fondo de color sólido u oscuro",
+		"$extensions": { "group": "on" }
+	}
+} };
+var chart_tokens_default = { chart: {
+	"$type": "color",
+	"scale-1": {
+		"$value": "{color.blue.300}",
+		"$description": "Primer nivel de datos con orden: el que menos destaca sobre el fondo. Lleva su valor escrito al lado, porque no llega a 3:1 de contraste",
+		"$extensions": { "group": "scale" }
+	},
+	"scale-2": {
+		"$value": "{color.blue.400}",
+		"$description": "Segundo nivel",
+		"$extensions": { "group": "scale" }
+	},
+	"scale-3": {
+		"$value": "{color.blue.500}",
+		"$description": "Tercer nivel. También el color de un gráfico con una sola serie",
+		"$extensions": { "group": "scale" }
+	},
+	"scale-4": {
+		"$value": "{color.blue.600}",
+		"$description": "Cuarto nivel",
+		"$extensions": { "group": "scale" }
+	},
+	"scale-5": {
+		"$value": "{color.blue.700}",
+		"$description": "Quinto nivel",
+		"$extensions": { "group": "scale" }
+	},
+	"scale-6": {
+		"$value": "{color.blue.800}",
+		"$description": "Sexto nivel: el que más destaca sobre el fondo",
+		"$extensions": { "group": "scale" }
+	},
+	"green": {
+		"$value": "{color.green.700}",
+		"$description": "Serie green: una categoría sin orden. Barras, líneas y puntos",
+		"$extensions": { "group": "series" }
+	},
+	"purple": {
+		"$value": "{color.purple.600}",
+		"$description": "Serie purple: una categoría sin orden. Barras, líneas y puntos",
+		"$extensions": { "group": "series" }
+	},
+	"red": {
+		"$value": "{color.red.500}",
+		"$description": "Serie red: una categoría sin orden. Barras, líneas y puntos",
+		"$extensions": { "group": "series" }
+	},
+	"orange": {
+		"$value": "{color.orange.400}",
+		"$description": "Serie orange: una categoría sin orden. Barras, líneas y puntos",
+		"$extensions": { "group": "series" }
+	},
+	"blue": {
+		"$value": "{color.blue.500}",
+		"$description": "Serie blue: una categoría sin orden. Barras, líneas y puntos",
+		"$extensions": { "group": "series" }
+	},
+	"gray": {
+		"$value": "{color.neutral.500}",
+		"$description": "Lo que sirve de contexto. Ej.: la categoría «Otras», que agrupa las menores",
+		"$extensions": { "group": "series" }
+	}
+} };
+var effect_tokens_default = { effect: {
+	"$type": "color",
+	"focus": {
+		"$value": "{color.primary.500}",
+		"$description": "Anillo de foco de todo elemento interactivo: 2 px de grosor, por fuera y pegado a su borde",
+		"$extensions": {
+			"group": "focus",
+			"alpha": "{alpha.80}"
+		}
+	},
+	"shadow-subtle": {
+		"$value": "{color.neutral.950}",
+		"$description": "Color de sombra sutil. Solo como ingrediente de shadow-*, nunca directo",
+		"$extensions": {
+			"group": "shadow",
+			"alpha": "{alpha.10}"
+		}
+	},
+	"shadow-default": {
+		"$value": "{color.neutral.950}",
+		"$description": "Color de sombra normal. Solo como ingrediente de shadow-*, nunca directo",
+		"$extensions": {
+			"group": "shadow",
+			"alpha": "{alpha.15}"
+		}
+	},
+	"shadow-strong": {
+		"$value": "{color.neutral.950}",
+		"$description": "Color de sombra fuerte. Solo como ingrediente de shadow-*, nunca directo",
+		"$extensions": {
+			"group": "shadow",
+			"alpha": "{alpha.25}"
+		}
+	}
+} };
+var foreground_tokens_default = { foreground: {
+	"$type": "color",
+	"default": {
+		"$value": "{color.neutral.850}",
+		"$description": "Texto e iconos por defecto, también los títulos y los controles neutros",
+		"$extensions": { "group": "base" }
+	},
+	"secondary": {
+		"$value": "{color.neutral.700}",
+		"$description": "Texto de apoyo, un nivel por debajo de default",
+		"$extensions": { "group": "base" }
+	},
+	"caption": {
+		"$value": "{color.neutral.600}",
+		"$description": "Captions, helpers y metadatos, y el texto e icono de un control en reposo. Ej.: ítem de navegación, pestaña. El nivel más bajo de lectura",
+		"$extensions": { "group": "base" }
+	},
+	"placeholder": {
+		"$value": "{color.neutral.600}",
+		"$description": "Placeholder de un campo. Solo sobre bg-surface",
+		"$extensions": { "group": "base" }
+	},
+	"brand": {
+		"$value": "{color.primary.600}",
+		"$description": "Texto o icono con el color de marca. También el hover de un control",
+		"$extensions": { "group": "brand" }
+	},
+	"caption-selected": {
+		"$value": "{color.primary.600}",
+		"$description": "Texto e icono de lo seleccionado que en reposo usa text-caption. Ej.: pestaña o ítem de navegación activos",
+		"$extensions": { "group": "interaction" }
+	},
+	"link": {
+		"$value": "{color.blue.600}",
+		"$description": "Links",
+		"$extensions": { "group": "interaction" }
+	},
+	"destructive": {
+		"$value": "{color.red.700}",
+		"$description": "Texto e icono de una acción destructiva",
+		"$extensions": { "group": "interaction" }
+	},
+	"disabled": {
+		"$value": "{color.neutral.400}",
+		"$description": "Texto e icono de un control deshabilitado sin fondo",
+		"$extensions": { "group": "interaction" }
+	},
+	"success": {
+		"$value": "{color.green.600}",
+		"$description": "Texto o icono de éxito sobre un fondo neutro o sobre bg-success-subtle",
+		"$extensions": { "group": "status" }
+	},
+	"warning": {
+		"$value": "{color.yellow.700}",
+		"$description": "Texto o icono de advertencia sobre un fondo neutro o sobre bg-warning-subtle",
+		"$extensions": { "group": "status" }
+	},
+	"error": {
+		"$value": "{color.red.600}",
+		"$description": "Texto o icono de error sobre un fondo neutro o sobre bg-error-subtle",
+		"$extensions": { "group": "status" }
+	},
+	"info": {
+		"$value": "{color.blue.600}",
+		"$description": "Texto o icono de información sobre un fondo neutro o sobre bg-info-subtle",
+		"$extensions": { "group": "status" }
+	},
+	"green": {
+		"$value": "{color.green.600}",
+		"$description": "Texto o icono de la categoría green, sin significado de estado",
+		"$extensions": { "group": "category" }
+	},
+	"orange": {
+		"$value": "{color.orange.600}",
+		"$description": "Texto o icono de la categoría orange, sin significado de estado",
+		"$extensions": { "group": "category" }
+	},
+	"gray": {
+		"$value": "{color.neutral.600}",
+		"$description": "Texto o icono de la categoría gray, sin significado de estado",
+		"$extensions": { "group": "category" }
+	},
+	"red": {
+		"$value": "{color.red.600}",
+		"$description": "Texto o icono de la categoría red, sin significado de estado",
+		"$extensions": { "group": "category" }
+	},
+	"purple": {
+		"$value": "{color.purple.700}",
+		"$description": "Texto o icono de la categoría purple, sin significado de estado",
+		"$extensions": { "group": "category" }
+	},
+	"blue": {
+		"$value": "{color.blue.600}",
+		"$description": "Texto o icono de la categoría blue, sin significado de estado",
+		"$extensions": { "group": "category" }
+	},
+	"yellow": {
+		"$value": "{color.yellow.700}",
+		"$description": "Texto o icono de la categoría yellow, sin significado de estado",
+		"$extensions": { "group": "category" }
+	},
+	"on-brand": {
+		"$value": "{color.neutral.10}",
+		"$description": "Texto o icono sobre bg-brand",
+		"$extensions": { "group": "on" }
+	},
+	"on-green": {
+		"$value": "{color.green.50}",
+		"$description": "Texto o icono sobre bg-green",
+		"$extensions": { "group": "on" }
+	},
+	"on-orange": {
+		"$value": "{color.orange.950}",
+		"$description": "Texto o icono sobre bg-orange",
+		"$extensions": { "group": "on" }
+	},
+	"on-gray": {
+		"$value": "{color.neutral.50}",
+		"$description": "Texto o icono sobre bg-gray",
+		"$extensions": { "group": "on" }
+	},
+	"on-red": {
+		"$value": "{color.red.50}",
+		"$description": "Texto o icono sobre bg-red",
+		"$extensions": { "group": "on" }
+	},
+	"on-purple": {
+		"$value": "{color.purple.50}",
+		"$description": "Texto o icono sobre bg-purple",
+		"$extensions": { "group": "on" }
+	},
+	"on-blue": {
+		"$value": "{color.blue.50}",
+		"$description": "Texto o icono sobre bg-blue",
+		"$extensions": { "group": "on" }
+	},
+	"on-yellow": {
+		"$value": "{color.yellow.50}",
+		"$description": "Texto o icono sobre bg-yellow",
+		"$extensions": { "group": "on" }
+	},
+	"on-success": {
+		"$value": "{color.green.50}",
+		"$description": "Texto o icono sobre bg-success",
+		"$extensions": { "group": "on" }
+	},
+	"on-warning": {
+		"$value": "{color.yellow.950}",
+		"$description": "Texto o icono sobre bg-warning",
+		"$extensions": { "group": "on" }
+	},
+	"on-error": {
+		"$value": "{color.red.50}",
+		"$description": "Texto o icono sobre bg-error",
+		"$extensions": { "group": "on" }
+	},
+	"on-info": {
+		"$value": "{color.blue.50}",
+		"$description": "Texto o icono sobre bg-info",
+		"$extensions": { "group": "on" }
+	},
+	"on-disabled": {
+		"$value": "{color.neutral.500}",
+		"$description": "Texto e icono sobre bg-disabled",
+		"$extensions": { "group": "on" }
+	}
+} };
+// src/tokens/descriptions.ts
+/** `$description` de cada token de un grupo de los JSON, sin los campos del propio grupo. */
+var descriptions = (group) => Object.fromEntries(Object.entries(group).flatMap(([name, token]) => !name.startsWith("$") && token.$description ? [[name, token.$description]] : []));
 // src/tokens/color-usage.ts
 /**
-* Para qué sirve cada token de color. Foundations/Colors lo muestra junto a su
-* clase, y un test exige que todo token de color tenga su uso.
-*
-* El uso se escribe como regla (cuándo aplica); los componentes, solo como
-* ejemplo. Clave: nombre del token sin los guiones iniciales.
+* Para qué sirve cada token de color: la descripción que lleva en los JSON del tema base.
+* Foundations/Colors la muestra junto a su clase, y un test exige que todo token la tenga.
+* Clave: nombre del token sin los guiones iniciales.
 */
-var COLORS = [
-	"green",
-	"orange",
-	"gray",
-	"red",
-	"purple",
-	"blue",
-	"yellow"
-];
-var STATUS = {
-	success: "éxito",
-	warning: "advertencia",
-	error: "error",
-	info: "información"
+var COLOR_USAGE = Object.fromEntries(Object.entries({
+	...background_tokens_default,
+	...foreground_tokens_default,
+	...border_tokens_default,
+	...chart_tokens_default,
+	...effect_tokens_default
+}).flatMap(([group, tokens]) => Object.entries(descriptions(tokens)).map(([name, usage]) => [`${group}-${name}`, usage])));
+var container_tokens_default = { container: {
+	"$type": "dimension",
+	"$description": "El ancho máximo del contenido de la página, y el ancho desde el que un contenedor cambia su interior (@sm).",
+	"sm": {
+		"$value": "{scale.720}",
+		"$description": "Contenido enfocado: formularios"
+	},
+	"md": {
+		"$value": "{scale.832}",
+		"$description": "Contenido enfocado: menús y tablas de menos de 4 columnas. Pantallas tipo menú que, aunque algunas sean tablas, tienen muchos registros que pueden seguir creciendo"
+	},
+	"lg": {
+		"$value": "{scale.1024}",
+		"$description": "Contenido amplio: dashboards, consultas y vistas con datos más densos, sin tablas de 4 o más columnas"
+	}
+} };
+var sizing_tokens_default = { sizing: /* @__PURE__ */ JSON.parse("{\"$type\":\"dimension\",\"$description\":\"El ancho y el alto. El número es px ÷ 4. El grupo dice para qué es: el contenido de la página (content) o los componentes (component).\",\"full\":{\"$type\":\"string\",\"$value\":\"100%\",\"$description\":\"Contenido muy amplio: tablas de 4 o más columnas, calendarios. Sin ancho máximo: ocupa todo el ancho disponible\",\"$extensions\":{\"group\":[\"content\",\"component\"]}},\"4\":{\"$value\":\"{scale.16}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"5\":{\"$value\":\"{scale.20}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"6\":{\"$value\":\"{scale.24}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"8\":{\"$value\":\"{scale.32}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"9\":{\"$value\":\"{scale.36}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"10\":{\"$value\":\"{scale.40}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"11\":{\"$value\":\"{scale.44}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"12\":{\"$value\":\"{scale.48}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"14\":{\"$value\":\"{scale.56}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"16\":{\"$value\":\"{scale.64}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"18\":{\"$value\":\"{scale.72}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"20\":{\"$value\":\"{scale.80}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"22\":{\"$value\":\"{scale.88}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"24\":{\"$value\":\"{scale.96}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"26\":{\"$value\":\"{scale.104}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"28\":{\"$value\":\"{scale.112}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"30\":{\"$value\":\"{scale.120}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"32\":{\"$value\":\"{scale.128}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"34\":{\"$value\":\"{scale.136}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"36\":{\"$value\":\"{scale.144}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"38\":{\"$value\":\"{scale.152}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"40\":{\"$value\":\"{scale.160}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"42\":{\"$value\":\"{scale.168}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"44\":{\"$value\":\"{scale.176}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"46\":{\"$value\":\"{scale.184}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"48\":{\"$value\":\"{scale.192}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"50\":{\"$value\":\"{scale.200}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"52\":{\"$value\":\"{scale.208}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"54\":{\"$value\":\"{scale.216}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"56\":{\"$value\":\"{scale.224}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"58\":{\"$value\":\"{scale.232}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"60\":{\"$value\":\"{scale.240}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"62\":{\"$value\":\"{scale.248}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"64\":{\"$value\":\"{scale.256}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"66\":{\"$value\":\"{scale.264}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"68\":{\"$value\":\"{scale.272}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"70\":{\"$value\":\"{scale.280}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"72\":{\"$value\":\"{scale.288}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"74\":{\"$value\":\"{scale.296}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"76\":{\"$value\":\"{scale.304}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"78\":{\"$value\":\"{scale.312}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"80\":{\"$value\":\"{scale.320}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"82\":{\"$value\":\"{scale.328}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"84\":{\"$value\":\"{scale.336}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"86\":{\"$value\":\"{scale.344}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"88\":{\"$value\":\"{scale.352}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"90\":{\"$value\":\"{scale.360}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"92\":{\"$value\":\"{scale.368}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"94\":{\"$value\":\"{scale.376}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"96\":{\"$value\":\"{scale.384}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"98\":{\"$value\":\"{scale.392}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"100\":{\"$value\":\"{scale.400}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"102\":{\"$value\":\"{scale.408}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"104\":{\"$value\":\"{scale.416}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"106\":{\"$value\":\"{scale.424}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"108\":{\"$value\":\"{scale.432}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"110\":{\"$value\":\"{scale.440}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"112\":{\"$value\":\"{scale.448}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"114\":{\"$value\":\"{scale.456}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"116\":{\"$value\":\"{scale.464}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"118\":{\"$value\":\"{scale.472}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"120\":{\"$value\":\"{scale.480}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"122\":{\"$value\":\"{scale.488}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"124\":{\"$value\":\"{scale.496}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"126\":{\"$value\":\"{scale.504}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"128\":{\"$value\":\"{scale.512}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"130\":{\"$value\":\"{scale.520}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"132\":{\"$value\":\"{scale.528}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"134\":{\"$value\":\"{scale.536}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"136\":{\"$value\":\"{scale.544}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"138\":{\"$value\":\"{scale.552}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"140\":{\"$value\":\"{scale.560}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"142\":{\"$value\":\"{scale.568}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"144\":{\"$value\":\"{scale.576}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"146\":{\"$value\":\"{scale.584}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"148\":{\"$value\":\"{scale.592}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"150\":{\"$value\":\"{scale.600}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"152\":{\"$value\":\"{scale.608}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"154\":{\"$value\":\"{scale.616}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"156\":{\"$value\":\"{scale.624}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"158\":{\"$value\":\"{scale.632}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"160\":{\"$value\":\"{scale.640}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"162\":{\"$value\":\"{scale.648}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"164\":{\"$value\":\"{scale.656}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"166\":{\"$value\":\"{scale.664}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"168\":{\"$value\":\"{scale.672}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"170\":{\"$value\":\"{scale.680}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"172\":{\"$value\":\"{scale.688}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"174\":{\"$value\":\"{scale.696}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"176\":{\"$value\":\"{scale.704}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"178\":{\"$value\":\"{scale.712}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"180\":{\"$value\":\"{scale.720}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"182\":{\"$value\":\"{scale.728}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"184\":{\"$value\":\"{scale.736}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"186\":{\"$value\":\"{scale.744}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"188\":{\"$value\":\"{scale.752}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"190\":{\"$value\":\"{scale.760}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"192\":{\"$value\":\"{scale.768}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"194\":{\"$value\":\"{scale.776}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"196\":{\"$value\":\"{scale.784}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"198\":{\"$value\":\"{scale.792}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"200\":{\"$value\":\"{scale.800}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"202\":{\"$value\":\"{scale.808}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"204\":{\"$value\":\"{scale.816}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"206\":{\"$value\":\"{scale.824}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"208\":{\"$value\":\"{scale.832}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"210\":{\"$value\":\"{scale.840}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"212\":{\"$value\":\"{scale.848}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"214\":{\"$value\":\"{scale.856}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"216\":{\"$value\":\"{scale.864}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"218\":{\"$value\":\"{scale.872}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"220\":{\"$value\":\"{scale.880}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"222\":{\"$value\":\"{scale.888}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"224\":{\"$value\":\"{scale.896}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"226\":{\"$value\":\"{scale.904}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"228\":{\"$value\":\"{scale.912}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"230\":{\"$value\":\"{scale.920}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"232\":{\"$value\":\"{scale.928}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"234\":{\"$value\":\"{scale.936}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"236\":{\"$value\":\"{scale.944}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"238\":{\"$value\":\"{scale.952}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"240\":{\"$value\":\"{scale.960}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"242\":{\"$value\":\"{scale.968}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"244\":{\"$value\":\"{scale.976}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"246\":{\"$value\":\"{scale.984}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"248\":{\"$value\":\"{scale.992}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"250\":{\"$value\":\"{scale.1000}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"252\":{\"$value\":\"{scale.1008}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"254\":{\"$value\":\"{scale.1016}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"256\":{\"$value\":\"{scale.1024}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"258\":{\"$value\":\"{scale.1032}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"260\":{\"$value\":\"{scale.1040}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"262\":{\"$value\":\"{scale.1048}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"264\":{\"$value\":\"{scale.1056}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"266\":{\"$value\":\"{scale.1064}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"268\":{\"$value\":\"{scale.1072}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"270\":{\"$value\":\"{scale.1080}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"272\":{\"$value\":\"{scale.1088}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"274\":{\"$value\":\"{scale.1096}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"276\":{\"$value\":\"{scale.1104}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"278\":{\"$value\":\"{scale.1112}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"280\":{\"$value\":\"{scale.1120}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"282\":{\"$value\":\"{scale.1128}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"284\":{\"$value\":\"{scale.1136}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"286\":{\"$value\":\"{scale.1144}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"288\":{\"$value\":\"{scale.1152}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"290\":{\"$value\":\"{scale.1160}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"292\":{\"$value\":\"{scale.1168}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"294\":{\"$value\":\"{scale.1176}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"296\":{\"$value\":\"{scale.1184}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"298\":{\"$value\":\"{scale.1192}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"300\":{\"$value\":\"{scale.1200}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"302\":{\"$value\":\"{scale.1208}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"304\":{\"$value\":\"{scale.1216}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"306\":{\"$value\":\"{scale.1224}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"308\":{\"$value\":\"{scale.1232}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"310\":{\"$value\":\"{scale.1240}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"312\":{\"$value\":\"{scale.1248}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"314\":{\"$value\":\"{scale.1256}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"316\":{\"$value\":\"{scale.1264}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"318\":{\"$value\":\"{scale.1272}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"320\":{\"$value\":\"{scale.1280}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"322\":{\"$value\":\"{scale.1288}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"324\":{\"$value\":\"{scale.1296}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"326\":{\"$value\":\"{scale.1304}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"328\":{\"$value\":\"{scale.1312}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"330\":{\"$value\":\"{scale.1320}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"332\":{\"$value\":\"{scale.1328}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"334\":{\"$value\":\"{scale.1336}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"336\":{\"$value\":\"{scale.1344}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"338\":{\"$value\":\"{scale.1352}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"340\":{\"$value\":\"{scale.1360}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"342\":{\"$value\":\"{scale.1368}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"344\":{\"$value\":\"{scale.1376}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"346\":{\"$value\":\"{scale.1384}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"348\":{\"$value\":\"{scale.1392}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"350\":{\"$value\":\"{scale.1400}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"352\":{\"$value\":\"{scale.1408}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"354\":{\"$value\":\"{scale.1416}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"356\":{\"$value\":\"{scale.1424}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"358\":{\"$value\":\"{scale.1432}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}},\"360\":{\"$value\":\"{scale.1440}\",\"$description\":\"Para componentes\",\"$extensions\":{\"group\":\"component\"}}}") };
+// src/tokens/sizing-usage.ts
+/** Para qué sirve cada ancho del contenido de la página: `container` y `full`, con la descripción de los JSON. */
+var CONTENT_SIZES = {
+	...descriptions(container_tokens_default.container),
+	full: sizing_tokens_default.sizing.full.$description
 };
-var CHART_SERIES = [
-	"green",
-	"orange",
-	"red",
-	"gray",
-	"purple",
-	"blue"
-];
-var each = (keys, entry) => Object.fromEntries(keys.map(entry));
-var STATUS_KEYS = Object.keys(STATUS);
-var COLOR_USAGE = {
-	"background-primary": "Fondo principal: el lienzo de la pantalla. No es el color de marca, que es bg-brand",
-	"background-secondary": "Fondo secundario: el frame del UI Shell y los controles de 24 px o menos de alto o de ancho. Encima solo van text-default, text-brand y text-caption",
-	"background-surface": "Capa de contenido sobre la página. Ej.: card, panel, tabla",
-	"background-raised": "Elementos elevados sobre la página. Siempre con una sombra (shadow-sm a shadow-lg), porque tiene el mismo color que bg-primary. Ej.: menú, popover, modal, toast",
-	"background-disabled": "Fondo de un control deshabilitado. El texto encima es text-on-disabled",
-	"background-overlay": "Velo detrás de modales y drawers",
-	"background-loading": "Bloque que ocupa el lugar de un contenido que aún no llega. Sin texto encima. Ej.: skeleton, imagen en carga",
-	"background-loading-highlight": "Franja que recorre bg-loading mientras carga. Siempre junto a ella y más clara que ella",
-	"background-brand": "Fondo de la acción principal (CTA) y de lo que lleva el color de marca. El texto encima es text-on-brand",
-	"background-brand-hover": "Hover de bg-brand",
-	"background-brand-pressed": "bg-brand mientras se presiona",
-	"background-primary-hover": "Hover de lo interactivo que va sobre bg-primary y no tiene fondo en reposo. Ej.: botón secondary, fila, ítem de menú",
-	"background-primary-pressed": "Esos mismos elementos mientras se presionan. El texto encima es text-default o text-brand",
-	"background-primary-selected": "Fila, opción o ítem seleccionado. Siempre con otra señal, como un check o texto en bold. El texto encima es text-default, text-secondary o text-caption-selected",
-	"background-secondary-hover": "Hover de lo que tiene bg-secondary o va sobre él. Ej.: control de 24 px o menos, ítem del UI Shell. El texto encima es text-default o text-brand",
-	"background-secondary-pressed": "Esos mismos elementos mientras se presionan. El texto encima es text-default o text-brand",
-	"background-destructive": "Fondo de una acción que borra o no se puede deshacer. El texto encima es text-destructive",
-	"background-destructive-hover": "Hover de una acción destructiva",
-	"background-destructive-pressed": "Acción destructiva mientras se presiona",
-	...each(STATUS_KEYS, (s) => [`background-${s}`, `Fondo fuerte de ${STATUS[s]}. El texto encima es text-on-${s}`]),
-	...each(STATUS_KEYS, (s) => [`background-${s}-subtle`, `Fondo suave de ${STATUS[s]}. Ej.: alerta, toast, banner`]),
-	...each(COLORS, (c) => [`background-${c}`, `Fondo fuerte de la categoría ${c}, sin significado de estado. El texto encima es text-on-${c}`]),
-	...each(COLORS, (c) => [`background-${c}-subtle`, `Fondo suave de la categoría ${c}, sin significado de estado. Ej.: badge, tag, avatar`]),
-	"foreground-default": "Texto e iconos por defecto, también los títulos y los controles neutros",
-	"foreground-secondary": "Texto de apoyo, un nivel por debajo de default",
-	"foreground-caption": "Captions, helpers y metadatos, y el texto e icono de un control en reposo. Ej.: ítem de navegación, pestaña. El nivel más bajo de lectura",
-	"foreground-placeholder": "Placeholder de un campo. Solo sobre bg-surface",
-	"foreground-brand": "Texto o icono con el color de marca. También el hover de un control",
-	"foreground-caption-selected": "Texto e icono de lo seleccionado que en reposo usa text-caption. Ej.: pestaña o ítem de navegación activos",
-	"foreground-link": "Links",
-	"foreground-destructive": "Texto e icono de una acción destructiva",
-	"foreground-disabled": "Texto e icono de un control deshabilitado sin fondo",
-	...each(STATUS_KEYS, (s) => [`foreground-${s}`, `Texto o icono de ${STATUS[s]} sobre un fondo neutro o sobre bg-${s}-subtle`]),
-	...each(COLORS, (c) => [`foreground-${c}`, `Texto o icono de la categoría ${c}, sin significado de estado`]),
-	"foreground-on-brand": "Texto o icono sobre bg-brand",
-	...each(COLORS, (c) => [`foreground-on-${c}`, `Texto o icono sobre bg-${c}`]),
-	...each(STATUS_KEYS, (s) => [`foreground-on-${s}`, `Texto o icono sobre bg-${s}`]),
-	"foreground-on-disabled": "Texto e icono sobre bg-disabled",
-	"border-subtle": "Contornos sutiles",
-	"border-default": "Borde por defecto: divisores, contornos y controles en reposo. Ej.: card, campo, checkbox, botón secondary",
-	"border-strong": "Contornos con más contraste que border-default",
-	"border-on-color": "Bordes sobre un fondo de color sólido u oscuro",
-	"border-default-hover": "Hover de border-default en algo interactivo. Ej.: campo, botón secondary, card con enlace",
-	"border-brand": "Contorno con el color de marca. También el hover de un control de marca",
-	...each(STATUS_KEYS, (s) => [`border-${s}`, s === "error" ? "Campo con error o alerta de error con borde" : `Alerta de ${STATUS[s]} con borde`]),
-	...each(COLORS, (c) => [`border-${c}`, `Contorno de un elemento de la categoría ${c}, sin significado de estado`]),
-	"chart-brand": "Serie de marca en reposo",
-	...each([
-		"1",
-		"2",
-		"3",
-		"4",
-		"5",
-		"6"
-	], (n) => [`chart-brand-${n}`, `Paso ${n} de 6 de la escala secuencial de marca, de claro a oscuro. Para datos ordenados`]),
-	"chart-brand-active": "Serie de marca resaltada o seleccionada",
-	...each(CHART_SERIES, (c) => [`chart-${c}`, `Serie ${c} en reposo`]),
-	...each(CHART_SERIES, (c) => [`chart-${c}-active`, `Serie ${c} resaltada o seleccionada`]),
-	"chart-green-alpha": "Relleno translúcido de la serie green. Ej.: área bajo una línea",
-	"chart-gray-alpha": "Relleno translúcido de la serie gray. Ej.: área bajo una línea",
-	"effect-focus": "Anillo de foco de todo elemento interactivo (ring-focus)",
-	"effect-shadow-subtle": "Color de sombra sutil. Solo como ingrediente de shadow-*, nunca directo",
-	"effect-shadow-default": "Color de sombra normal. Solo como ingrediente de shadow-*, nunca directo",
-	"effect-shadow-strong": "Color de sombra fuerte. Solo como ingrediente de shadow-*, nunca directo"
-};
-// src/tokens/layout-usage.ts
-/**
-* Para qué sirve cada token de layout. La documentación lo muestra como una
-* columna de la tabla generada, y un test exige que todo token de layout
-* tenga su uso (un token sin uso no debería existir).
-*
-* El uso se escribe como regla (cuándo aplica), no como lista de componentes:
-* así sigue siendo válido cuando aparezcan componentes nuevos.
-*/
-var LAYOUT_USAGE = {
-	"content-sm": "Contenido enfocado: formularios",
-	"content-md": "Contenido enfocado: menús y tablas de menos de 4 columnas (pantallas tipo menú con muchos registros que pueden seguir creciendo)",
-	"content-lg": "Contenido amplio: dashboards, consultas y vistas con datos más densos, sin tablas de 4 o más columnas",
-	"content-full": "Contenido muy amplio: tablas de 4 o más columnas, calendarios",
-	sidebar: "Columna lateral del marco de la aplicación",
-	"sidebar-wide": "Columna lateral cuyo contenido no cabe en sidebar sin truncarse ni partirse en dos líneas (etiquetas largas, filtros, campos de formulario). Por defecto, sidebar",
-	"overlay-xs": "Overlay anclado al elemento que lo abre, con contenido breve: opciones, acciones o un dato. No bloquea la página. Ej.: popover, menú",
-	"overlay-sm": "Panel pegado a un borde de la pantalla para consultar o editar algo sin salir de la página. Ej.: sheet",
-	"overlay-md": "Aviso temporal que no bloquea la página ni exige respuesta, y se cierra solo o con una acción. Ej.: toast",
-	"overlay-lg": "Overlay centrado que bloquea la página hasta que se toma una decisión o se termina una tarea. Ej.: modal, diálogo",
-	"overlay-max-height": "Alto máximo de cualquier overlay; si el contenido lo supera, el desplazamiento ocurre dentro del overlay"
-};
-// src/tokens/scales.ts
-/** 4px → "1", 2px → "0.5". Clase de Tailwind = px ÷ 4. */
-var twSuffix = (px) => String(px / 4);
-/** Pasos del espaciado: de 2px a 96px (el 1px es solo para bordes). */
-var SPACING_PX = [
-	2,
-	4,
-	8,
-	12,
-	16,
-	20,
-	24,
-	32,
-	36,
-	40,
-	44,
-	48,
-	56,
-	64,
-	72,
-	80,
-	96
-];
-function spacingSteps() {
-	return SPACING_PX.map((px) => ({
-		cls: twSuffix(px),
-		px
-	}));
-}
 // src/tokens/type-usage.ts
 /**
-* Para qué sirve cada estilo de texto. La documentación lo muestra como una
-* columna de la tabla generada, y un test exige que todo estilo de texto
-* tenga su uso.
-*
-* El uso se escribe como regla (cuándo aplica); los componentes, solo como
-* ejemplo.
+* Para qué sirve cada estilo de texto: la descripción que lleva en los JSON. Un test exige que todo
+* estilo la tenga.
 */
-var TYPE_USAGE = {
-	xs: "Captions, helpers y metadatos. Nunca para texto principal",
-	sm: "Interfaz densa: texto de controles y datos en poco espacio. Ej.: tabla, label, campo",
-	base: "Cuerpo por defecto",
-	h1: "Título de pantalla",
-	h2: "Título de sección",
-	h3: "Título de subsección. Ej.: grupo de campos de un formulario largo"
-};
+var TYPE_USAGE = descriptions({
+	font: {
+		"$type": "fontFamily",
+		"sans": {
+			"$value": "{family.manrope}",
+			"$description": "Toda la interfaz. Es la fuente por defecto"
+		},
+		"mono": {
+			"$value": "{family.jetbrains-mono}",
+			"$description": "Identificadores y códigos donde un carácter mal leído es un error: historia clínica, lote, factura, referencia. Siempre en peso normal"
+		}
+	},
+	text: {
+		"$type": "typography",
+		"$description": "Los títulos (heading) tienen un solo peso. En los demás (text), es el peso por defecto y se cambia con font-*.",
+		"h1": {
+			"$value": {
+				"fontFamily": "{font.sans}",
+				"fontSize": "{font-size.24}",
+				"lineHeight": "{line-height.32}",
+				"letterSpacing": "{letter-spacing.24}",
+				"fontWeight": "{font-weight.bold}"
+			},
+			"$description": "Título de pantalla",
+			"$extensions": {
+				"group": "heading",
+				"textWrap": "balance"
+			}
+		},
+		"h2": {
+			"$value": {
+				"fontFamily": "{font.sans}",
+				"fontSize": "{font-size.20}",
+				"lineHeight": "{line-height.28}",
+				"letterSpacing": "{letter-spacing.20}",
+				"fontWeight": "{font-weight.bold}"
+			},
+			"$description": "Título de sección",
+			"$extensions": {
+				"group": "heading",
+				"textWrap": "balance"
+			}
+		},
+		"h3": {
+			"$value": {
+				"fontFamily": "{font.sans}",
+				"fontSize": "{font-size.16}",
+				"lineHeight": "{line-height.24}",
+				"letterSpacing": "{letter-spacing.16}",
+				"fontWeight": "{font-weight.bold}"
+			},
+			"$description": "Título de subsección. Ej.: grupo de campos de un formulario largo",
+			"$extensions": {
+				"group": "heading",
+				"textWrap": "balance"
+			}
+		},
+		"base": {
+			"$value": {
+				"fontFamily": "{font.sans}",
+				"fontSize": "{font-size.16}",
+				"lineHeight": "{line-height.24}",
+				"letterSpacing": "{letter-spacing.16}",
+				"fontWeight": "{font-weight.normal}"
+			},
+			"$description": "Cuerpo por defecto",
+			"$extensions": {
+				"group": "text",
+				"paragraphSpacing": "{scale.20}",
+				"listSpacing": "{scale.8}",
+				"textWrap": "pretty"
+			}
+		},
+		"sm": {
+			"$value": {
+				"fontFamily": "{font.sans}",
+				"fontSize": "{font-size.14}",
+				"lineHeight": "{line-height.20}",
+				"letterSpacing": "{letter-spacing.14}",
+				"fontWeight": "{font-weight.normal}"
+			},
+			"$description": "Interfaz densa: texto de controles y datos en poco espacio. Ej.: tabla, label, campo",
+			"$extensions": {
+				"group": "text",
+				"paragraphSpacing": "{scale.16}",
+				"listSpacing": "{scale.8}",
+				"textWrap": "pretty"
+			}
+		},
+		"xs": {
+			"$value": {
+				"fontFamily": "{font.sans}",
+				"fontSize": "{font-size.12}",
+				"lineHeight": "{line-height.16}",
+				"letterSpacing": "{letter-spacing.24}",
+				"fontWeight": "{font-weight.medium}"
+			},
+			"$description": "Captions, helpers y metadatos. Nunca para texto principal",
+			"$extensions": {
+				"group": "text",
+				"paragraphSpacing": "{scale.12}",
+				"listSpacing": "{scale.4}",
+				"textWrap": "pretty"
+			}
+		}
+	}
+}.text);
 /**
 * Uso propio de una variante de peso, cuando difiere del uso general de su
 * tamaño. Clave: `<tamaño>/<peso>`. Sin entrada, la variante hereda el uso del
 * tamaño (el peso solo cambia el énfasis).
 */
-var TYPE_VARIANT_USAGE = { "sm/bold": "Énfasis, acciones, estados y etiqueta que nombra un campo. Ej.: botón, badge" };
+var TYPE_VARIANT_USAGE = {
+	"sm/semibold": "Texto de los botones y columna destacada de una tabla",
+	"sm/bold": "Énfasis, estados y etiqueta que nombra un campo. Ej.: badge"
+};
+var breakpoint_tokens_default = { breakpoint: {
+	"$type": "dimension",
+	"$description": "El ancho de pantalla desde el que cambia el diseño. Lo que no lleva breakpoint vale para todas, también las de menos de 412 px.",
+	"sm": {
+		"$value": {
+			"value": 412,
+			"unit": "px"
+		},
+		"$description": "Teléfono"
+	},
+	"md": {
+		"$value": {
+			"value": 744,
+			"unit": "px"
+		},
+		"$description": "Tablet"
+	},
+	"lg": {
+		"$value": {
+			"value": 1280,
+			"unit": "px"
+		},
+		"$description": "Portátil"
+	},
+	"xl": {
+		"$value": {
+			"value": 1440,
+			"unit": "px"
+		},
+		"$description": "Escritorio. Es el tamaño de referencia: se diseña a este ancho"
+	},
+	"2xl": {
+		"$value": {
+			"value": 1920,
+			"unit": "px"
+		},
+		"$description": "Escritorio grande"
+	}
+} };
 var TYPE_VARIANTS = {
 	base: [{ weight: "normal" }, { weight: "bold" }],
-	sm: [{ weight: "normal" }, { weight: "bold" }],
+	sm: [
+		{ weight: "normal" },
+		{ weight: "semibold" },
+		{ weight: "bold" }
+	],
 	xs: [{ weight: "medium" }, { weight: "bold" }]
 };
 // src/mcp/catalog.ts
 /**
 * Catálogo de tokens para el servidor MCP: cada token con su clase, su uso y,
 * si es una medida, su valor en px. Sale de theme.css (vía parseTheme) y de
-* los mapas de uso que ya usa la documentación, así que no puede desviarse.
+* las descripciones de los JSON, que ya usa la documentación, así que no puede desviarse.
 *
 * Los colores no llevan valor: la clase se elige por su función, no por su tono.
 */
@@ -429,9 +1022,13 @@ var GROUPS = [
 	"text",
 	"font",
 	"spacing",
+	"sizing",
+	"container",
+	"breakpoint",
 	"radius",
+	"border-width",
 	"shadow",
-	"widths",
+	"duration",
 	"ease",
 	"opacity"
 ];
@@ -440,14 +1037,18 @@ var GROUP_DOC = {
 	background: "foundations-colors",
 	foreground: "foundations-colors",
 	border: "foundations-colors",
-	chart: "foundations-charts",
+	chart: "foundations-charts-color",
 	effect: "foundations-colors",
 	text: "foundations-typography",
 	font: "foundations-typography",
 	spacing: "foundations-spacing",
+	sizing: "foundations-sizing",
+	container: "foundations-sizing",
+	breakpoint: "foundations-breakpoints",
 	radius: "foundations-radius",
+	"border-width": "foundations-border",
 	shadow: "foundations-shadows",
-	widths: "foundations-sizing",
+	duration: "foundations-motion",
 	ease: "foundations-motion",
 	opacity: "foundations-opacity"
 };
@@ -491,18 +1092,57 @@ function buildCatalog(model) {
 		classes: [`font-${w.name}`],
 		value: w.value
 	}))];
-	const spacing = spacingSteps().map((s) => ({
-		name: `spacing-${s.cls}`,
+	const spacing = model.spacing.map((s) => ({
+		name: `spacing-${s.name}`,
 		group: "spacing",
 		classes: [
 			"p",
 			"m",
-			"gap",
+			"gap"
+		].map((u) => `${u}-${s.name}`),
+		value: px(s.value)
+	}));
+	const sizing = [...model.sizing, {
+		name: "full",
+		value: "100%"
+	}].map((s) => ({
+		name: `sizing-${s.name}`,
+		group: "sizing",
+		classes: [
 			"w",
 			"h",
-			"size"
-		].map((u) => `${u}-${s.cls}`),
-		value: `${s.px}px`
+			"size",
+			"max-w"
+		].map((u) => `${u}-${s.name}`),
+		usage: s.name === "full" ? CONTENT_SIZES.full : void 0,
+		value: px(s.value)
+	}));
+	const container = model.containers.map((c) => ({
+		name: `container-${c.name}`,
+		group: "container",
+		classes: [`max-w-${c.name}`, `@${c.name}:`],
+		usage: CONTENT_SIZES[c.name],
+		value: px(c.value)
+	}));
+	const breakpointUsage = descriptions(breakpoint_tokens_default.breakpoint);
+	const breakpoint = model.breakpoints.map((b) => ({
+		name: `breakpoint-${b.name}`,
+		group: "breakpoint",
+		classes: [`${b.name}:`],
+		usage: breakpointUsage[b.name],
+		value: b.value
+	}));
+	const borderWidth = model.borderWidths.map((b) => ({
+		name: `border-width-${b.name}`,
+		group: "border-width",
+		classes: [b.name === "1" ? "border" : `border-${b.name}`],
+		value: px(b.value)
+	}));
+	const duration = model.durations.map((d) => ({
+		name: `duration-${d.name}`,
+		group: "duration",
+		classes: [`duration-${d.name}`],
+		value: d.value
 	}));
 	const radius = model.radii.map((r) => ({
 		name: `radius-${r.name}`,
@@ -515,23 +1155,6 @@ function buildCatalog(model) {
 		group: "shadow",
 		classes: [`shadow-${s.name}`]
 	}));
-	const widths = model.containers.map((c) => {
-		if (c.name === "overlay-max-height") return {
-			name: c.name,
-			group: "widths",
-			classes: ["max-h-overlay"],
-			usage: LAYOUT_USAGE[c.name],
-			value: px(c.value)
-		};
-		const classes = c.name.startsWith("content-") ? [`max-w-${c.name}`] : [`w-${c.name}`, `max-w-${c.name}`];
-		return {
-			name: `container-${c.name}`,
-			group: "widths",
-			classes,
-			usage: LAYOUT_USAGE[c.name],
-			value: px(c.value)
-		};
-	});
 	const ease = model.ease.map((e) => ({
 		name: `ease-${e.name}`,
 		group: "ease",
@@ -549,9 +1172,13 @@ function buildCatalog(model) {
 		...text,
 		...fonts,
 		...spacing,
+		...sizing,
+		...container,
+		...breakpoint,
 		...radius,
+		...borderWidth,
 		...shadow,
-		...widths,
+		...duration,
 		...ease,
 		...opacity
 	];
@@ -569,6 +1196,55 @@ function filterCatalog(catalog, group, query) {
 function formatEntry(e) {
 	return `- ${e.classes.length ? e.classes.map((c) => `\`${c}\``).join(", ") : `\`${e.name}\` (sin clase)`}${e.value ? ` · ${e.value}` : ""}${e.usage ? ` · ${e.usage}` : ""}`;
 }
+// src/docs/storybook-id.ts
+/**
+* Id de una página de Storybook a partir de su título, igual que Storybook:
+* minúsculas y todo lo que no es letra o número, a guion.
+* `Foundations/Colors` → `foundations-colors`.
+*/
+var storyId = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+// src/mcp/components.ts
+/**
+* Componentes para el servidor MCP. Los datos están en `lib/components.json`, que
+* `npm run build:components` genera desde las stories: un componente nuevo sale solo.
+*/
+var componentFile = (name) => `src/components/${name}/${name}.mdx`;
+function listComponents(root) {
+	const file = join(root, "lib", "components.json");
+	return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : [];
+}
+/** Una línea por componente, con el id de su página. */
+var formatComponent = (c) => `- \`${c.name}\` · ${c.description} · página: \`${storyId(c.title)}\``;
+var cell = (s) => s.replace(/\|/g, "\\|").replace(/\s+/g, " ");
+var codeCell = (s) => s ? `\`${cell(s)}\`` : "";
+/** La tabla de props, la misma que muestra Storybook. */
+function propsTable(c) {
+	return [
+		"| Prop | Valores | Por defecto | Qué hace |",
+		"|---|---|---|---|",
+		...c.props.map((p) => `| \`${p.name}\` | ${codeCell(p.type)} | ${cell(p.default)} | ${cell(p.description)} |`)
+	].join("\n");
+}
+var fence = (code) => `\`\`\`tsx\n${code}\n\`\`\``;
+var dedent = (code) => {
+	const lines = code.replace(/^\n+|\s+$/g, "").split("\n");
+	const indent = Math.min(...lines.filter((l) => l.trim()).map((l) => l.match(/^ */)[0].length));
+	return lines.map((l) => l.slice(indent)).join("\n");
+};
+/** El JSX de un ejemplo, sin los paréntesis ni el fragmento que lo envuelven. */
+var exampleCode = (raw) => {
+	return dedent(raw.trim().replace(/^\(([\s\S]*)\)$/, "$1").replace(/^\s*<>([\s\S]*)<\/>\s*$/, "$1"));
+};
+/**
+* Cambia los bloques de Storybook de la página de un componente por texto: los ejemplos, por su
+* código; los controles, por la tabla de props, y los Do/Don't, por su texto y su código.
+*/
+function componentBlocks(source, component, all) {
+	return source.replace(/<Meta\s+of=\{\w+\}\s*\/>/, "").replace(/<\/PageHeader>/, `</PageHeader>\n\nSe importa así:\n\n${fence(`import { ${component.name} } from "humanist-ds/components";`)}`).replace(/<Canvas\s+of=\{\w+\.(\w+)\}\s*\/>/g, (_, story) => component.examples[story] ? fence(component.examples[story]) : "_[Ejemplo interactivo: solo se ve en Storybook.]_").replace(/<Controls\s+of=\{[\w.]+\}\s*\/>/g, () => propsTable(component)).replace(/<DoDont\b([\s\S]*?)\n\/>/g, (_, raw) => ["good", "bad"].flatMap((kind) => {
+		const m = raw.match(new RegExp(`${kind}=\\{\\{\\s*example:\\s*([\\s\\S]*?),\\s*text:\\s*"([^"]*)",?\\s*\\}\\}`));
+		return m ? [`**${kind === "good" ? "Do" : "Don't"}:** ${m[2]}\n\n${fence(exampleCode(m[1]))}`] : [];
+	}).join("\n\n")).replace(/<RelatedComponents\s+names="([^"]*)"\s*\/>/g, (_, names) => names.split(",").flatMap((n) => all.find((c) => c.name === n.trim()) ?? []).map((c) => `- [${c.name}](doc:${storyId(c.title)}): ${c.description}`).join("\n"));
+}
 // src/docs/repo-markdown.ts
 /**
 * Lo que se muestra de un archivo del repositorio: desde el primer `## ` (el título y la
@@ -580,17 +1256,10 @@ var publicSections = (source) => {
 	const start = text.search(/^## /m);
 	return start < 0 ? text : text.slice(start);
 };
-// src/docs/storybook-id.ts
-/**
-* Id de una página de Storybook a partir de su título, igual que Storybook:
-* minúsculas y todo lo que no es letra o número, a guion.
-* `Foundations/Colors` → `foundations-colors`.
-*/
-var storyId = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 // src/mcp/docs.ts
 /**
 * Las páginas de la documentación (src/stories/**\/*.mdx) como Markdown legible
-* por un agente: sin imports ni JSX. Las tablas que Storybook genera desde
+* por un agente: sin imports ni JSX. Incluye las de los componentes, que están junto a cada uno. Las tablas que Storybook genera desde
 * theme.css se cambian por una nota que dice qué herramienta da esos datos.
 */
 var docId = storyId;
@@ -609,31 +1278,43 @@ function listDocs(root) {
 			file
 		});
 	}
+	for (const component of listComponents(root)) {
+		const { name, title } = component;
+		pages.push({
+			id: docId(title),
+			title,
+			file: componentFile(name),
+			component
+		});
+	}
 	return pages.sort((a, b) => a.title.localeCompare(b.title));
 }
 function readDoc(root, page) {
 	const file = join(root, page.file);
-	return mdxToMarkdown(readFileSync(file, "utf8"), (spec) => readFileSync(resolve(dirname(file), spec), "utf8"));
+	const raw = readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+	return mdxToMarkdown(page.component ? componentBlocks(raw, page.component, listComponents(root)) : raw, (spec) => readFileSync(resolve(dirname(file), spec), "utf8"));
 }
 /** Qué herramienta da los datos de cada tabla generada. */
 var GENERATED = {
 	ColorList: (p) => colorsNote(p.use),
 	ChartScale: () => tokensNote("chart"),
 	ChartSeries: () => tokensNote("chart"),
-	ChartExamples: () => "_[Dos gráficos de ejemplo: uno de barras con la escala `chart-brand-1` a `chart-brand-4` y uno de líneas con `chart-green-active` y `chart-gray-active`.]_",
 	SpacingScale: () => tokensNote("spacing"),
-	SizingScale: () => "_[Tabla generada desde `theme.css`: consúltala con `list_tokens` y los grupos `spacing` (pasos) y `widths` (anchos con nombre).]_",
+	ContentSizes: () => tokensNote("container"),
+	Breakpoints: () => tokensNote("breakpoint"),
 	RadiiScale: () => tokensNote("radius"),
 	ShadowScale: () => tokensNote("shadow"),
 	EaseScale: () => tokensNote("ease"),
+	DurationScale: () => tokensNote("duration"),
+	BorderWidthScale: () => tokensNote("border-width"),
 	OpacityScale: () => tokensNote("opacity"),
 	HeadingStyles: () => tokensNote("text"),
 	TextStyles: () => tokensNote("text"),
 	MonoStyles: () => tokensNote("text"),
 	FontFamilies: () => tokensNote("font"),
-	RelatedComponents: (p) => `_[Enlaces a los componentes: ${p.names ?? ""}.]_`,
-	Catalog: () => "_[Buscador de componentes generado desde sus stories.]_",
-	ContrastSummary: () => "_[Resumen de contraste generado desde `theme.css`; los pares se comprueban en los tests.]_"
+	FocusExample: () => "- **Do:** el botón con foco lleva un anillo pegado a su borde.\n- **Don't:** el botón con foco se ve igual que los demás.",
+	ErrorExample: () => "- **Do:** el campo con error lleva el borde rojo y un texto que dice cómo corregirlo.\n- **Don't:** el campo con error solo lleva el borde rojo.",
+	Catalog: () => "_[Buscador de componentes: consúltalos con `list_components`.]_"
 };
 var tokensNote = (group) => `_[Tabla generada desde \`theme.css\`: consúltala con \`list_tokens\` y \`group: "${group}"\`.]_`;
 /** Las secciones de Colors reúnen fondo, texto y borde; `focus` es de un solo grupo. */
@@ -703,8 +1384,8 @@ function inlineHtml(s) {
 }
 // src/mcp/tools.ts
 /**
-* Herramientas del servidor MCP. Solo leen: tokens de theme.css y páginas de
-* la documentación, tal como están en la versión instalada del paquete.
+* Herramientas del servidor MCP. Solo leen: tokens de theme.css, componentes y
+* páginas de la documentación, tal como están en la versión instalada del paquete.
 */
 var TOOLS = [
 	{
@@ -727,6 +1408,15 @@ var TOOLS = [
 		}
 	},
 	{
+		name: "list_components",
+		description: "Lista los componentes de Humanist DS con su descripción y el id de su página. Úsala antes de escribir una pantalla, para saber qué existe y qué falta. Las props y los ejemplos de cada uno están en su página: léela con get_doc.",
+		inputSchema: {
+			type: "object",
+			properties: {},
+			additionalProperties: false
+		}
+	},
+	{
 		name: "list_docs",
 		description: "Lista las páginas de la documentación de Humanist DS con el id que se pasa a get_doc.",
 		inputSchema: {
@@ -737,7 +1427,7 @@ var TOOLS = [
 	},
 	{
 		name: "get_doc",
-		description: "Devuelve una página de la documentación en Markdown: reglas de uso, accesibilidad y guías de textos. Los enlaces `doc:<id>` apuntan a otras páginas que también se leen con get_doc.",
+		description: "Devuelve una página de la documentación en Markdown: reglas de uso, accesibilidad, guías de textos, y las props y ejemplos de cada componente. Los enlaces `doc:<id>` apuntan a otras páginas que también se leen con get_doc.",
 		inputSchema: {
 			type: "object",
 			properties: { id: {
@@ -759,6 +1449,7 @@ var text = (t, isError = false) => ({
 function callTool(root, name, args = {}) {
 	switch (name) {
 		case "list_tokens": return listTokens(root, str(args.group), str(args.query));
+		case "list_components": return text(`${listComponents(root).map(formatComponent).join("\n")}\n\nSe importan de \`humanist-ds/components\`. Si falta el que necesitas, no lo construyas: para y pregúntale a la persona (ver get_doc «contributing»).`);
 		case "list_docs": return text(listDocs(root).map((p) => `- \`${p.id}\` · ${p.title}`).join("\n"));
 		case "get_doc": {
 			const id = str(args.id);
@@ -785,14 +1476,14 @@ function listTokens(root, group, query) {
 /**
 * Lo mínimo del Model Context Protocol para un servidor de herramientas por
 * stdio: JSON-RPC 2.0 con initialize, ping, tools/list y tools/call. Sin
-* dependencias, para que el paquete siga siendo solo CSS y este archivo.
+* dependencias, para que el servidor sea un solo archivo.
 */
 var SUPPORTED = [
 	"2025-06-18",
 	"2025-03-26",
 	"2024-11-05"
 ];
-var INSTRUCTIONS = "Humanist DS es el sistema de diseño de la app: tokens para Tailwind v4. Antes de escribir clases de estilo, busca la clase por su función con list_tokens y lee sus reglas con get_doc. Si ningún token sirve, no inventes clases ni uses valores sueltos: para y pregúntale a la persona (get_doc «contributing»).";
+var INSTRUCTIONS = "Humanist DS es el sistema de diseño de la app: tokens para Tailwind v4 y componentes de React. Antes de escribir una pantalla, mira qué componentes hay con list_components y lee la página de cada uno que uses. Antes de escribir clases de estilo, busca la clase por su función con list_tokens y lee sus reglas con get_doc. Si falta un componente o ningún token sirve, no lo construyas, no inventes clases ni uses valores sueltos: para y pregúntale a la persona (get_doc «contributing»).";
 /** Responde a un mensaje. Devuelve null para las notificaciones (sin id). */
 function handleMessage(info, msg) {
 	const isRequest = msg.id !== void 0 && msg.id !== null;

@@ -7,7 +7,7 @@ import { TextMono } from "./TextMono";
 const FOREGROUNDS = Object.keys(FOREGROUND_CLASSES) as Foreground[];
 
 const meta = {
-  title: "Text/TextMono",
+  title: "Components/Text/TextMono",
   component: TextMono,
   parameters: {
     docs: { description: { component: "Muestra identificadores y códigos en la fuente mono, para copiarlos, dictarlos o compararlos sin errores." } },

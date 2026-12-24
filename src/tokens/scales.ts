@@ -1,8 +1,8 @@
 /**
  * Escala primitiva (`--scale-N`) y espaciado semántico (`--spacing-N`).
  *
- * theme.css es la fuente; este módulo describe la regla con la que se generó
- * y la usan los tests y la documentación para comprobar que nada se desvía.
+ * Los JSON son la fuente; este módulo describe la regla de sus pasos y la usan los
+ * tests para comprobar que nada se desvía.
  */
 
 export interface SpacingStep {
@@ -12,7 +12,7 @@ export interface SpacingStep {
   px: number;
 }
 
-/** 4px → "1", 2px → "0.5". Clase de Tailwind = px ÷ 4. */
+/** 4px → "1". Clase de Tailwind = px ÷ 4. */
 export const twSuffix = (px: number): string => String(px / 4);
 
 /**
@@ -27,17 +27,12 @@ export function scaleSteps(): number[] {
   return out;
 }
 
-/** Pasos del espaciado: de 2px a 96px (el 1px es solo para bordes). */
-export const SPACING_PX = [2, 4, 8, 12, 16, 20, 24, 32, 36, 40, 44, 48, 56, 64, 72, 80, 96] as const;
+/** Pasos del espaciado: de 4px a 96px. */
+export const SPACING_PX = [4, 8, 12, 16, 20, 24, 32, 36, 40, 44, 48, 56, 64, 72, 80, 96] as const;
 
 export function spacingSteps(): SpacingStep[] {
   return SPACING_PX.map((px) => ({ cls: twSuffix(px), px }));
 }
 
-/** Anchos de borde de Tailwind y el paso de la escala al que corresponden. */
-export const BORDER_WIDTHS = [
-  { cls: "border", px: 1 },
-  { cls: "border-2", px: 2 },
-  { cls: "border-4", px: 4 },
-  { cls: "border-8", px: 8 },
-] as const;
+/** Pasos de ancho y alto, en px: los que usa el espaciado desde 16 y, a partir de 56, uno cada 8 hasta 1440. */
+export const sizingSteps = (): number[] => scaleSteps().filter((px) => px >= 16);
