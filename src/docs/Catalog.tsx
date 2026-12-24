@@ -14,6 +14,9 @@ export function Catalog() {
 
   return (
     <div className="sb-unstyled my-6">
+      <label htmlFor={inputId} className="sr-only">
+        Buscar componentes por nombre
+      </label>
       <input
         id={inputId}
         type="search"
