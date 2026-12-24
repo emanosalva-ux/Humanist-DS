@@ -1,0 +1,47 @@
+{
+  "font": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": "{family.manrope}",
+      "$description": "Toda la interfaz. Es la fuente por defecto"
+    },
+    "mono": {
+      "$value": "{family.jetbrains-mono}",
+      "$description": "Identificadores y códigos donde un carácter mal leído es un error: historia clínica, lote, factura, referencia. Siempre en peso normal"
+    }
+  },
+  "text": {
+    "$type": "typography",
+    "$description": "Los títulos (heading) tienen un solo peso. En los demás (text), es el peso por defecto y se cambia con font-*.",
+    "h1": {
+      "$value": { "fontFamily": "{font.sans}", "fontSize": "{font-size.24}", "lineHeight": "{line-height.32}", "letterSpacing": "{letter-spacing.24}", "fontWeight": "{font-weight.bold}" },
+      "$description": "Título de pantalla",
+      "$extensions": { "group": "heading", "textWrap": "balance" }
+    },
+    "h2": {
+      "$value": { "fontFamily": "{font.sans}", "fontSize": "{font-size.20}", "lineHeight": "{line-height.28}", "letterSpacing": "{letter-spacing.20}", "fontWeight": "{font-weight.bold}" },
+      "$description": "Título de sección",
+      "$extensions": { "group": "heading", "textWrap": "balance" }
+    },
+    "h3": {
+      "$value": { "fontFamily": "{font.sans}", "fontSize": "{font-size.16}", "lineHeight": "{line-height.24}", "letterSpacing": "{letter-spacing.16}", "fontWeight": "{font-weight.bold}" },
+      "$description": "Título de subsección. Ej.: grupo de campos de un formulario largo",
+      "$extensions": { "group": "heading", "textWrap": "balance" }
+    },
+    "base": {
+      "$value": { "fontFamily": "{font.sans}", "fontSize": "{font-size.16}", "lineHeight": "{line-height.24}", "letterSpacing": "{letter-spacing.16}", "fontWeight": "{font-weight.normal}" },
+      "$description": "Cuerpo por defecto",
+      "$extensions": { "group": "text", "paragraphSpacing": "{scale.20}", "listSpacing": "{scale.8}", "textWrap": "pretty" }
+    },
+    "sm": {
+      "$value": { "fontFamily": "{font.sans}", "fontSize": "{font-size.14}", "lineHeight": "{line-height.20}", "letterSpacing": "{letter-spacing.14}", "fontWeight": "{font-weight.normal}" },
+      "$description": "Interfaz densa: texto de controles y datos en poco espacio. Ej.: tabla, label, campo",
+      "$extensions": { "group": "text", "paragraphSpacing": "{scale.16}", "listSpacing": "{scale.8}", "textWrap": "pretty" }
+    },
+    "xs": {
+      "$value": { "fontFamily": "{font.sans}", "fontSize": "{font-size.12}", "lineHeight": "{line-height.16}", "letterSpacing": "{letter-spacing.24}", "fontWeight": "{font-weight.medium}" },
+      "$description": "Captions, helpers y metadatos. Nunca para texto principal",
+      "$extensions": { "group": "text", "paragraphSpacing": "{scale.12}", "listSpacing": "{scale.4}", "textWrap": "pretty" }
+    }
+  }
+}

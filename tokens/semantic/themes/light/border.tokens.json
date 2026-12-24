@@ -1,0 +1,90 @@
+{
+  "border": {
+    "$type": "color",
+    "subtle": {
+      "$value": "{color.neutral.100}",
+      "$description": "Contornos sutiles",
+      "$extensions": { "group": "base" }
+    },
+    "default": {
+      "$value": "{color.neutral.200}",
+      "$description": "Borde por defecto: divisores, contornos y controles en reposo. Ej.: card, campo, checkbox, botón secondary",
+      "$extensions": { "group": "base" }
+    },
+    "strong": {
+      "$value": "{color.neutral.300}",
+      "$description": "Contornos con más contraste que border-default",
+      "$extensions": { "group": "base" }
+    },
+    "brand": {
+      "$value": "{color.primary.600}",
+      "$description": "Contorno con el color de marca. También el hover de un control de marca",
+      "$extensions": { "group": "brand" }
+    },
+    "default-hover": {
+      "$value": "{color.neutral.300}",
+      "$description": "Hover de border-default en algo interactivo. Ej.: campo, botón secondary, card con enlace",
+      "$extensions": { "group": "interaction" }
+    },
+    "success": {
+      "$value": "{color.green.500}",
+      "$description": "Alerta de éxito con borde",
+      "$extensions": { "group": "status" }
+    },
+    "warning": {
+      "$value": "{color.yellow.700}",
+      "$description": "Alerta de advertencia con borde",
+      "$extensions": { "group": "status" }
+    },
+    "error": {
+      "$value": "{color.red.600}",
+      "$description": "Campo con error o alerta de error con borde",
+      "$extensions": { "group": "status" }
+    },
+    "info": {
+      "$value": "{color.blue.600}",
+      "$description": "Alerta de información con borde",
+      "$extensions": { "group": "status" }
+    },
+    "green": {
+      "$value": "{color.green.500}",
+      "$description": "Contorno de un elemento de la categoría green, sin significado de estado",
+      "$extensions": { "group": "category" }
+    },
+    "orange": {
+      "$value": "{color.orange.400}",
+      "$description": "Contorno de un elemento de la categoría orange, sin significado de estado",
+      "$extensions": { "group": "category" }
+    },
+    "gray": {
+      "$value": "{color.neutral.600}",
+      "$description": "Contorno de un elemento de la categoría gray, sin significado de estado",
+      "$extensions": { "group": "category" }
+    },
+    "red": {
+      "$value": "{color.red.600}",
+      "$description": "Contorno de un elemento de la categoría red, sin significado de estado",
+      "$extensions": { "group": "category" }
+    },
+    "purple": {
+      "$value": "{color.purple.700}",
+      "$description": "Contorno de un elemento de la categoría purple, sin significado de estado",
+      "$extensions": { "group": "category" }
+    },
+    "blue": {
+      "$value": "{color.blue.600}",
+      "$description": "Contorno de un elemento de la categoría blue, sin significado de estado",
+      "$extensions": { "group": "category" }
+    },
+    "yellow": {
+      "$value": "{color.yellow.700}",
+      "$description": "Contorno de un elemento de la categoría yellow, sin significado de estado",
+      "$extensions": { "group": "category" }
+    },
+    "on-color": {
+      "$value": "{color.neutral.10}",
+      "$description": "Bordes sobre un fondo de color sólido u oscuro",
+      "$extensions": { "group": "on" }
+    }
+  }
+}

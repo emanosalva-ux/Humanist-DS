@@ -1,0 +1,38 @@
+{
+  "family": {
+    "$type": "fontFamily",
+    "manrope": { "$value": ["Manrope Variable", "Manrope", "ui-sans-serif", "system-ui", "sans-serif"] },
+    "jetbrains-mono": { "$value": ["JetBrains Mono Variable", "JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"] }
+  },
+  "font-weight": {
+    "$type": "fontWeight",
+    "normal": { "$value": 400 },
+    "medium": { "$value": 500 },
+    "bold": { "$value": 700 },
+    "extrabold": { "$value": 800 }
+  },
+  "font-size": {
+    "$type": "dimension",
+    "12": { "$value": { "value": 0.75, "unit": "rem" } },
+    "14": { "$value": { "value": 0.875, "unit": "rem" } },
+    "16": { "$value": { "value": 1, "unit": "rem" } },
+    "20": { "$value": { "value": 1.25, "unit": "rem" } },
+    "24": { "$value": { "value": 1.5, "unit": "rem" } }
+  },
+  "line-height": {
+    "$type": "dimension",
+    "16": { "$value": { "value": 1, "unit": "rem" } },
+    "20": { "$value": { "value": 1.25, "unit": "rem" } },
+    "24": { "$value": { "value": 1.5, "unit": "rem" } },
+    "28": { "$value": { "value": 1.75, "unit": "rem" } },
+    "32": { "$value": { "value": 2, "unit": "rem" } }
+  },
+  "letter-spacing": {
+    "$type": "dimension",
+    "$description": "El nombre son centésimas de px: 14 = 0,14 px.",
+    "14": { "$value": { "value": 0.00875, "unit": "rem" } },
+    "16": { "$value": { "value": 0.01, "unit": "rem" } },
+    "20": { "$value": { "value": 0.0125, "unit": "rem" } },
+    "24": { "$value": { "value": 0.015, "unit": "rem" } }
+  }
+}

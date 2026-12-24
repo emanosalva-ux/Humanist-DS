@@ -1,0 +1,210 @@
+{
+  "background": {
+    "$type": "color",
+    "primary": {
+      "$value": "{color.neutral.10}",
+      "$description": "Fondo principal: el lienzo de la pantalla. No es el color de marca, que es bg-brand",
+      "$extensions": { "group": "base" }
+    },
+    "secondary": {
+      "$value": "{color.neutral.40}",
+      "$description": "Fondo secundario: el frame del UI Shell y los controles de 24 px o menos de alto o de ancho. Encima solo van text-default, text-brand y text-caption",
+      "$extensions": { "group": "base" }
+    },
+    "surface": {
+      "$value": "{color.neutral.50}",
+      "$description": "Capa de contenido sobre la página. Ej.: card, panel, tabla",
+      "$extensions": { "group": "base" }
+    },
+    "raised": {
+      "$value": "{color.neutral.10}",
+      "$description": "Elementos elevados sobre la página. Siempre con una sombra (shadow-sm a shadow-lg), porque tiene el mismo color que bg-primary. Ej.: menú, popover, modal, toast",
+      "$extensions": { "group": "base" }
+    },
+    "overlay": {
+      "$value": "{color.neutral.950}",
+      "$description": "Velo detrás de modales y drawers",
+      "$extensions": { "group": "base", "alpha": "{alpha.30}" }
+    },
+    "loading": {
+      "$value": "{color.neutral.100}",
+      "$description": "Bloque que ocupa el lugar de un contenido que aún no llega. Sin texto encima. Ej.: skeleton, imagen en carga",
+      "$extensions": { "group": "base" }
+    },
+    "loading-highlight": {
+      "$value": "{color.neutral.50}",
+      "$description": "Franja que recorre bg-loading mientras carga. Siempre junto a ella y más clara que ella",
+      "$extensions": { "group": "base" }
+    },
+    "brand": {
+      "$value": "{color.primary.600}",
+      "$description": "Fondo de la acción principal (CTA) y de lo que lleva el color de marca. El texto encima es text-on-brand",
+      "$extensions": { "group": "brand" }
+    },
+    "brand-hover": {
+      "$value": "{color.primary.700}",
+      "$description": "Hover de bg-brand",
+      "$extensions": { "group": "brand" }
+    },
+    "brand-pressed": {
+      "$value": "{color.primary.800}",
+      "$description": "bg-brand mientras se presiona",
+      "$extensions": { "group": "brand" }
+    },
+    "disabled": {
+      "$value": "{color.neutral.100}",
+      "$description": "Fondo de un control deshabilitado. El texto encima es text-on-disabled",
+      "$extensions": { "group": "interaction" }
+    },
+    "primary-hover": {
+      "$value": "{color.neutral.50}",
+      "$description": "Hover de lo interactivo que va sobre bg-primary y no tiene fondo en reposo. Ej.: botón secondary, fila, ítem de menú",
+      "$extensions": { "group": "interaction" }
+    },
+    "primary-pressed": {
+      "$value": "{color.neutral.100}",
+      "$description": "Esos mismos elementos mientras se presionan. El texto encima es text-default o text-brand",
+      "$extensions": { "group": "interaction" }
+    },
+    "primary-selected": {
+      "$value": "{color.primary.200}",
+      "$description": "Fila, opción o ítem seleccionado. Siempre con otra señal, como un check o texto en bold. El texto encima es text-default, text-secondary o text-caption-selected",
+      "$extensions": { "group": "interaction" }
+    },
+    "secondary-hover": {
+      "$value": "{color.neutral.100}",
+      "$description": "Hover de lo que tiene bg-secondary o va sobre él. Ej.: control de 24 px o menos, ítem del UI Shell. El texto encima es text-default o text-brand",
+      "$extensions": { "group": "interaction" }
+    },
+    "secondary-pressed": {
+      "$value": "{color.neutral.200}",
+      "$description": "Esos mismos elementos mientras se presionan. El texto encima es text-default o text-brand",
+      "$extensions": { "group": "interaction" }
+    },
+    "destructive": {
+      "$value": "{color.red.50}",
+      "$description": "Fondo de una acción que borra o no se puede deshacer. El texto encima es text-destructive",
+      "$extensions": { "group": "interaction" }
+    },
+    "destructive-hover": {
+      "$value": "{color.red.100}",
+      "$description": "Hover de una acción destructiva",
+      "$extensions": { "group": "interaction" }
+    },
+    "destructive-pressed": {
+      "$value": "{color.red.200}",
+      "$description": "Acción destructiva mientras se presiona",
+      "$extensions": { "group": "interaction" }
+    },
+    "success": {
+      "$value": "{color.green.600}",
+      "$description": "Fondo fuerte de éxito. El texto encima es text-on-success",
+      "$extensions": { "group": "status" }
+    },
+    "warning": {
+      "$value": "{color.yellow.400}",
+      "$description": "Fondo fuerte de advertencia. El texto encima es text-on-warning",
+      "$extensions": { "group": "status" }
+    },
+    "error": {
+      "$value": "{color.red.500}",
+      "$description": "Fondo fuerte de error. El texto encima es text-on-error",
+      "$extensions": { "group": "status" }
+    },
+    "info": {
+      "$value": "{color.blue.600}",
+      "$description": "Fondo fuerte de información. El texto encima es text-on-info",
+      "$extensions": { "group": "status" }
+    },
+    "success-subtle": {
+      "$value": "{color.green.100}",
+      "$description": "Fondo suave de éxito. Ej.: alerta, toast, banner",
+      "$extensions": { "group": "status" }
+    },
+    "warning-subtle": {
+      "$value": "{color.yellow.50}",
+      "$description": "Fondo suave de advertencia. Ej.: alerta, toast, banner",
+      "$extensions": { "group": "status" }
+    },
+    "error-subtle": {
+      "$value": "{color.red.100}",
+      "$description": "Fondo suave de error. Ej.: alerta, toast, banner",
+      "$extensions": { "group": "status" }
+    },
+    "info-subtle": {
+      "$value": "{color.blue.100}",
+      "$description": "Fondo suave de información. Ej.: alerta, toast, banner",
+      "$extensions": { "group": "status" }
+    },
+    "green": {
+      "$value": "{color.green.600}",
+      "$description": "Fondo fuerte de la categoría green, sin significado de estado. El texto encima es text-on-green",
+      "$extensions": { "group": "category" }
+    },
+    "orange": {
+      "$value": "{color.orange.400}",
+      "$description": "Fondo fuerte de la categoría orange, sin significado de estado. El texto encima es text-on-orange",
+      "$extensions": { "group": "category" }
+    },
+    "gray": {
+      "$value": "{color.neutral.600}",
+      "$description": "Fondo fuerte de la categoría gray, sin significado de estado. El texto encima es text-on-gray",
+      "$extensions": { "group": "category" }
+    },
+    "red": {
+      "$value": "{color.red.600}",
+      "$description": "Fondo fuerte de la categoría red, sin significado de estado. El texto encima es text-on-red",
+      "$extensions": { "group": "category" }
+    },
+    "purple": {
+      "$value": "{color.purple.700}",
+      "$description": "Fondo fuerte de la categoría purple, sin significado de estado. El texto encima es text-on-purple",
+      "$extensions": { "group": "category" }
+    },
+    "blue": {
+      "$value": "{color.blue.600}",
+      "$description": "Fondo fuerte de la categoría blue, sin significado de estado. El texto encima es text-on-blue",
+      "$extensions": { "group": "category" }
+    },
+    "yellow": {
+      "$value": "{color.yellow.700}",
+      "$description": "Fondo fuerte de la categoría yellow, sin significado de estado. El texto encima es text-on-yellow",
+      "$extensions": { "group": "category" }
+    },
+    "green-subtle": {
+      "$value": "{color.green.100}",
+      "$description": "Fondo suave de la categoría green, sin significado de estado. Ej.: badge, tag, avatar",
+      "$extensions": { "group": "category" }
+    },
+    "orange-subtle": {
+      "$value": "{color.orange.100}",
+      "$description": "Fondo suave de la categoría orange, sin significado de estado. Ej.: badge, tag, avatar",
+      "$extensions": { "group": "category" }
+    },
+    "gray-subtle": {
+      "$value": "{color.neutral.100}",
+      "$description": "Fondo suave de la categoría gray, sin significado de estado. Ej.: badge, tag, avatar",
+      "$extensions": { "group": "category" }
+    },
+    "red-subtle": {
+      "$value": "{color.red.100}",
+      "$description": "Fondo suave de la categoría red, sin significado de estado. Ej.: badge, tag, avatar",
+      "$extensions": { "group": "category" }
+    },
+    "purple-subtle": {
+      "$value": "{color.purple.100}",
+      "$description": "Fondo suave de la categoría purple, sin significado de estado. Ej.: badge, tag, avatar",
+      "$extensions": { "group": "category" }
+    },
+    "blue-subtle": {
+      "$value": "{color.blue.100}",
+      "$description": "Fondo suave de la categoría blue, sin significado de estado. Ej.: badge, tag, avatar",
+      "$extensions": { "group": "category" }
+    },
+    "yellow-subtle": {
+      "$value": "{color.yellow.50}",
+      "$description": "Fondo suave de la categoría yellow, sin significado de estado. Ej.: badge, tag, avatar",
+      "$extensions": { "group": "category" }
+    }
+  }
+}

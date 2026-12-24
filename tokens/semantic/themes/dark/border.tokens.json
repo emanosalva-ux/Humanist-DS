@@ -1,0 +1,22 @@
+{
+  "border": {
+    "$type": "color",
+    "subtle": { "$value": "{color.neutral.800}" },
+    "default": { "$value": "{color.neutral.600}" },
+    "strong": { "$value": "{color.neutral.500}" },
+    "brand": { "$value": "{color.primary.400}" },
+    "default-hover": { "$value": "{color.neutral.500}" },
+    "success": { "$value": "{color.green.500}" },
+    "warning": { "$value": "{color.yellow.200}" },
+    "error": { "$value": "{color.red.400}" },
+    "info": { "$value": "{color.blue.300}" },
+    "green": { "$value": "{color.green.500}" },
+    "orange": { "$value": "{color.orange.300}" },
+    "gray": { "$value": "{color.neutral.400}" },
+    "red": { "$value": "{color.red.400}" },
+    "purple": { "$value": "{color.purple.400}" },
+    "blue": { "$value": "{color.blue.300}" },
+    "yellow": { "$value": "{color.yellow.200}" },
+    "on-color": { "$value": "{color.neutral.950}" }
+  }
+}

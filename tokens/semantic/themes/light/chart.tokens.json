@@ -1,0 +1,65 @@
+{
+  "chart": {
+    "$type": "color",
+    "scale-1": {
+      "$value": "{color.blue.300}",
+      "$description": "Primer nivel de datos con orden: el que menos destaca sobre el fondo. Lleva su valor escrito al lado, porque no llega a 3:1 de contraste",
+      "$extensions": { "group": "scale" }
+    },
+    "scale-2": {
+      "$value": "{color.blue.400}",
+      "$description": "Segundo nivel",
+      "$extensions": { "group": "scale" }
+    },
+    "scale-3": {
+      "$value": "{color.blue.500}",
+      "$description": "Tercer nivel. También el color de un gráfico con una sola serie",
+      "$extensions": { "group": "scale" }
+    },
+    "scale-4": {
+      "$value": "{color.blue.600}",
+      "$description": "Cuarto nivel",
+      "$extensions": { "group": "scale" }
+    },
+    "scale-5": {
+      "$value": "{color.blue.700}",
+      "$description": "Quinto nivel",
+      "$extensions": { "group": "scale" }
+    },
+    "scale-6": {
+      "$value": "{color.blue.800}",
+      "$description": "Sexto nivel: el que más destaca sobre el fondo",
+      "$extensions": { "group": "scale" }
+    },
+    "green": {
+      "$value": "{color.green.700}",
+      "$description": "Serie green: una categoría sin orden. Barras, líneas y puntos",
+      "$extensions": { "group": "series" }
+    },
+    "purple": {
+      "$value": "{color.purple.600}",
+      "$description": "Serie purple: una categoría sin orden. Barras, líneas y puntos",
+      "$extensions": { "group": "series" }
+    },
+    "red": {
+      "$value": "{color.red.500}",
+      "$description": "Serie red: una categoría sin orden. Barras, líneas y puntos",
+      "$extensions": { "group": "series" }
+    },
+    "orange": {
+      "$value": "{color.orange.400}",
+      "$description": "Serie orange: una categoría sin orden. Barras, líneas y puntos",
+      "$extensions": { "group": "series" }
+    },
+    "blue": {
+      "$value": "{color.blue.500}",
+      "$description": "Serie blue: una categoría sin orden. Barras, líneas y puntos",
+      "$extensions": { "group": "series" }
+    },
+    "gray": {
+      "$value": "{color.neutral.500}",
+      "$description": "Lo que sirve de contexto. Ej.: la categoría «Otras», que agrupa las menores",
+      "$extensions": { "group": "series" }
+    }
+  }
+}

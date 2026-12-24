@@ -1,0 +1,33 @@
+{
+  "shadow": {
+    "$type": "shadow",
+    "$description": "Niveles de elevación, de menor a mayor. md-left es md proyectada hacia la izquierda.",
+    "xs": {
+      "$value": { "color": "{effect.shadow-subtle}", "offsetX": "{scale.0}", "offsetY": "{scale.2}", "blur": "{scale.2}", "spread": "{scale.0}" }
+    },
+    "sm": {
+      "$value": [
+        { "color": "{effect.shadow-subtle}", "offsetX": "{scale.0}", "offsetY": "{scale.2}", "blur": "{scale.2}", "spread": "{scale.0}" },
+        { "color": "{effect.shadow-default}", "offsetX": "{scale.0}", "offsetY": "{scale.8}", "blur": "{scale.16}", "spread": { "value": -0.25, "unit": "rem" } }
+      ]
+    },
+    "md": {
+      "$value": [
+        { "color": "{effect.shadow-subtle}", "offsetX": "{scale.0}", "offsetY": "{scale.4}", "blur": "{scale.8}", "spread": { "value": -2, "unit": "px" } },
+        { "color": "{effect.shadow-default}", "offsetX": "{scale.0}", "offsetY": "{scale.12}", "blur": "{scale.16}", "spread": { "value": -0.25, "unit": "rem" } }
+      ]
+    },
+    "md-left": {
+      "$value": [
+        { "color": "{effect.shadow-subtle}", "offsetX": { "value": -0.25, "unit": "rem" }, "offsetY": "{scale.0}", "blur": "{scale.8}", "spread": "{scale.0}" },
+        { "color": "{effect.shadow-default}", "offsetX": { "value": -1, "unit": "rem" }, "offsetY": "{scale.0}", "blur": "{scale.32}", "spread": { "value": -0.5, "unit": "rem" } }
+      ]
+    },
+    "lg": {
+      "$value": [
+        { "color": "{effect.shadow-subtle}", "offsetX": "{scale.0}", "offsetY": "{scale.8}", "blur": "{scale.16}", "spread": { "value": -0.25, "unit": "rem" } },
+        { "color": "{effect.shadow-strong}", "offsetX": "{scale.0}", "offsetY": "{scale.24}", "blur": "{scale.48}", "spread": { "value": -0.5, "unit": "rem" } }
+      ]
+    }
+  }
+}

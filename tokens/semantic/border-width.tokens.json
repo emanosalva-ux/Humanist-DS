@@ -1,0 +1,10 @@
+{
+  "border-width": {
+    "$type": "dimension",
+    "$description": "El grosor de los bordes. El número son los px: 1, 2 y múltiplos de 4 hasta 8.",
+    "1": { "$value": "{scale.1}", "$description": "Grosor por defecto de contornos y divisores" },
+    "2": { "$value": "{scale.2}", "$description": "Casos puntuales, justificados por el componente" },
+    "4": { "$value": "{scale.4}", "$description": "Casos puntuales, justificados por el componente" },
+    "8": { "$value": "{scale.8}", "$description": "Casos puntuales, justificados por el componente. Es el grosor máximo" }
+  }
+}

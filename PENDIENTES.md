@@ -7,9 +7,79 @@ cambio en el mensaje del commit: el historial queda en git.
 
 ---
 
+## Tokens en JSON
+
+Los archivos de `tokens/` aún no generan nada: `theme.css` sigue mandando y un test
+(`src/tokens/json.test.ts`) avisa si dejan de coincidir.
+
+- [ ] **Descripciones de `radius`:** escribirlas al construir los componentes. Hay cinco
+      usos en Foundations/Radius; faltan los de `lg` y `xl`. Después, quitar la
+      excepción de `src/tokens/json.test.ts`.
+- [ ] **Bloquear los demás grosores de borde:** solo valen 1, 2, 4 y 8 px, pero Tailwind crea
+      `border-N` con cualquier entero. `@source not inline("border-{,t-,r-,b-,l-,x-,y-}{3,{5..7},{9..12}}")`
+      quita las clases sin variante; falta comprobar `hover:border-3`, `divide-*` y
+      similares.
+- [ ] **Quitar `0_5` de `spacing`:** ya no está en los JSON y sí en `theme.css`. Antes de
+      quitarlo, cambiar `py-0.5` en `src/docs/ui.tsx` y avisar a las apps.
+- [ ] **Quitar los anchos con nombre de `theme.css`:** en los JSON ya son medidas de
+      `sizing`. `content-sm` es `180`, `content-md` es `208`, `content-lg` es `256`,
+      `content-full` es `full`, `sidebar` es `72`, `sidebar-wide` y `overlay-xs` son
+      `80`, `overlay-sm` es `88`, `overlay-md` es `112`, `overlay-lg` es `128` y
+      `max-h-overlay` es `max-h-208`. Antes de quitarlos, cambiar la documentación y la
+      regla de nombres de layout del agente `tokens`, y avisar a las apps. Los usos de
+      la columna lateral y de los overlays solo están en `src/tokens/layout-usage.ts`:
+      llevarlos a la página de cada componente.
+- [ ] **`sizing` en Tailwind:** llega hasta 1440 px, pero sus pasos de más de 96 px aún no
+      son clases. Con `--width-*`, `--height-*` y `--size-*` existe `w-208` sin crear
+      `p-208`.
+- [ ] **Clase `focus-ring`:** al empezar los componentes, crearla con `@utility` para no
+      repetir tres clases en cada uno: color `effect-focus`, grosor de 2 px y separación
+      de 4 px. El foco se dibuja solo con `outline`, porque `ring` no se ve en el modo de
+      contraste alto de Windows. En los campos, el mismo `outline` sin separación. Cambiar
+      entonces Foundations/Accessibility, Foundations/Shadows, el Glossary, el buscador de
+      Catalog y la descripción de `effect.focus`, y dejar de recomendar `ring-focus`.
+- [ ] **Descripciones de `shadow`:** escribir los usos y los ejemplos al construir los
+      componentes. Los actuales están en Foundations/Shadows. Después, quitar la excepción
+      de `src/tokens/json.test.ts`.
+- [ ] **Paleta nueva:** en los JSON, `red`, `orange`, `yellow`, `green`, `blue` y `purple` son
+      distintos de los de `theme.css`, y el mismo paso tiene la misma claridad en todos.
+      `primary` y `neutral` no cambian. Al conectar Style Dictionary cambian los colores de
+      estado y de categoría: revisar las páginas de Colors y avisar a las apps.
+- [ ] **Chart:** los JSON ya tienen los colores nuevos. Al conectar Style Dictionary, cambiar
+      Foundations/Charts y sus ejemplos, quitar «Colores de `chart`» de esta lista y avisar
+      a las apps de lo que se sustituye:
+      - `chart-brand-1…6` por `chart-scale-1…6`.
+      - `chart-brand` y `chart-brand-active` por `chart-scale-3`.
+      - Los `-active` por el color de la serie; al señalar o seleccionar un elemento, los
+        demás llevan `opacity-dimmed`.
+      - Los `-alpha` por `/20`, el único valor permitido: `fill-chart-green/20`.
+- [ ] **Opacity:** `opacity-dimmed` ya está en los JSON, pero su clase no se genera hasta conectar
+      Style Dictionary. Entonces, añadirla a Foundations/Opacity. El componente de gráfico la
+      aplica a los demás elementos cuando uno se señala (mouse, teclado o toque) o se selecciona.
+- [ ] **Motion:** `ease-in-out` y `ease-bounce` ya están en los JSON, pero sus clases no se generan hasta conectar
+      Style Dictionary. Entonces, añadirlas a Foundations/Motion y poner por defecto 150 ms
+      y `ease-out` (`--default-transition-duration` y
+      `--default-transition-timing-function`). Escribir los usos de `duration` 100, 150,
+      200 y 400 al construir los componentes, y quitar la excepción de
+      `src/tokens/json.test.ts`.
+- [ ] **Estilos de texto:** al conectar Style Dictionary, `base` y `sm` tendrán peso normal
+      por defecto y `xs`, medium. Buscar antes en las apps los textos que hoy heredan el
+      peso de su contenedor. Al construir los componentes, aplicar lo que Tailwind no
+      admite en `text-*`: `textWrap` en `Heading` y `Text`, y `paragraphSpacing` y
+      `listSpacing` en quien agrupa párrafos y listas.
+- [ ] **Style Dictionary:** generar `theme.css` y los datos de la documentación desde
+      los JSON. Al hacerlo, cambiar la fuente de verdad en `CLAUDE.md` y en el agente
+      `tokens`, quitar `color-usage.ts` y adaptar el gestor de tokens, que hoy edita
+      `theme.css`. La paleta de los JSON está en OKLCH y la de `theme.css`, en hex:
+      decidir en cuál se genera y, si es OKLCH, adaptar lo que hoy lee hex
+      (contraste, tablas de color y gestor).
+      Style Dictionary no conoce `$extensions.alpha`: sin traducirlo con `color-mix()`, las
+      sombras y `background.overlay` saldrían opacos. Los pesos (`font-weight`) son
+      primitivos, pero deben generar clases (`font-bold`): incluirlos en la tabla.
+
 ## Componentes
 
-- [ ] **Chart:** implementar los patrones de las series `chart-brand-1…6`.
+- [ ] **Chart:** implementar los patrones de la escala `chart-scale-1…6`.
 - [ ] **Skeleton:** construir `Skeleton`, `SkeletonText`, `SkeletonGroup` y
       `useSkeleton` según Guides/Skeleton loading (especificación y tests).
 - [ ] **Tooltip, antes de tablas y cards:** construirlo y usarlo en `Text` y

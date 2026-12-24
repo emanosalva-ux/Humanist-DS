@@ -1,0 +1,25 @@
+{
+  "effect": {
+    "$type": "color",
+    "focus": {
+      "$value": "{color.primary.500}",
+      "$description": "Anillo de foco de todo elemento interactivo: 2 px de grosor, por fuera y separado 4 px. En los campos donde se escribe, 2 px sin separación",
+      "$extensions": { "group": "focus" }
+    },
+    "shadow-subtle": {
+      "$value": "{color.neutral.950}",
+      "$description": "Color de sombra sutil. Solo como ingrediente de shadow-*, nunca directo",
+      "$extensions": { "group": "shadow", "alpha": "{alpha.10}" }
+    },
+    "shadow-default": {
+      "$value": "{color.neutral.950}",
+      "$description": "Color de sombra normal. Solo como ingrediente de shadow-*, nunca directo",
+      "$extensions": { "group": "shadow", "alpha": "{alpha.15}" }
+    },
+    "shadow-strong": {
+      "$value": "{color.neutral.950}",
+      "$description": "Color de sombra fuerte. Solo como ingrediente de shadow-*, nunca directo",
+      "$extensions": { "group": "shadow", "alpha": "{alpha.25}" }
+    }
+  }
+}

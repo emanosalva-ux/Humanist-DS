@@ -1,0 +1,170 @@
+{
+  "foreground": {
+    "$type": "color",
+    "default": {
+      "$value": "{color.neutral.850}",
+      "$description": "Texto e iconos por defecto, también los títulos y los controles neutros",
+      "$extensions": { "group": "base" }
+    },
+    "secondary": {
+      "$value": "{color.neutral.700}",
+      "$description": "Texto de apoyo, un nivel por debajo de default",
+      "$extensions": { "group": "base" }
+    },
+    "caption": {
+      "$value": "{color.neutral.600}",
+      "$description": "Captions, helpers y metadatos, y el texto e icono de un control en reposo. Ej.: ítem de navegación, pestaña. El nivel más bajo de lectura",
+      "$extensions": { "group": "base" }
+    },
+    "placeholder": {
+      "$value": "{color.neutral.600}",
+      "$description": "Placeholder de un campo. Solo sobre bg-surface",
+      "$extensions": { "group": "base" }
+    },
+    "brand": {
+      "$value": "{color.primary.600}",
+      "$description": "Texto o icono con el color de marca. También el hover de un control",
+      "$extensions": { "group": "brand" }
+    },
+    "caption-selected": {
+      "$value": "{color.primary.600}",
+      "$description": "Texto e icono de lo seleccionado que en reposo usa text-caption. Ej.: pestaña o ítem de navegación activos",
+      "$extensions": { "group": "interaction" }
+    },
+    "link": {
+      "$value": "{color.blue.600}",
+      "$description": "Links",
+      "$extensions": { "group": "interaction" }
+    },
+    "destructive": {
+      "$value": "{color.red.700}",
+      "$description": "Texto e icono de una acción destructiva",
+      "$extensions": { "group": "interaction" }
+    },
+    "disabled": {
+      "$value": "{color.neutral.400}",
+      "$description": "Texto e icono de un control deshabilitado sin fondo",
+      "$extensions": { "group": "interaction" }
+    },
+    "success": {
+      "$value": "{color.green.600}",
+      "$description": "Texto o icono de éxito sobre un fondo neutro o sobre bg-success-subtle",
+      "$extensions": { "group": "status" }
+    },
+    "warning": {
+      "$value": "{color.yellow.700}",
+      "$description": "Texto o icono de advertencia sobre un fondo neutro o sobre bg-warning-subtle",
+      "$extensions": { "group": "status" }
+    },
+    "error": {
+      "$value": "{color.red.600}",
+      "$description": "Texto o icono de error sobre un fondo neutro o sobre bg-error-subtle",
+      "$extensions": { "group": "status" }
+    },
+    "info": {
+      "$value": "{color.blue.600}",
+      "$description": "Texto o icono de información sobre un fondo neutro o sobre bg-info-subtle",
+      "$extensions": { "group": "status" }
+    },
+    "green": {
+      "$value": "{color.green.600}",
+      "$description": "Texto o icono de la categoría green, sin significado de estado",
+      "$extensions": { "group": "category" }
+    },
+    "orange": {
+      "$value": "{color.orange.600}",
+      "$description": "Texto o icono de la categoría orange, sin significado de estado",
+      "$extensions": { "group": "category" }
+    },
+    "gray": {
+      "$value": "{color.neutral.600}",
+      "$description": "Texto o icono de la categoría gray, sin significado de estado",
+      "$extensions": { "group": "category" }
+    },
+    "red": {
+      "$value": "{color.red.600}",
+      "$description": "Texto o icono de la categoría red, sin significado de estado",
+      "$extensions": { "group": "category" }
+    },
+    "purple": {
+      "$value": "{color.purple.700}",
+      "$description": "Texto o icono de la categoría purple, sin significado de estado",
+      "$extensions": { "group": "category" }
+    },
+    "blue": {
+      "$value": "{color.blue.600}",
+      "$description": "Texto o icono de la categoría blue, sin significado de estado",
+      "$extensions": { "group": "category" }
+    },
+    "yellow": {
+      "$value": "{color.yellow.700}",
+      "$description": "Texto o icono de la categoría yellow, sin significado de estado",
+      "$extensions": { "group": "category" }
+    },
+    "on-brand": {
+      "$value": "{color.primary.50}",
+      "$description": "Texto o icono sobre bg-brand",
+      "$extensions": { "group": "on" }
+    },
+    "on-green": {
+      "$value": "{color.green.50}",
+      "$description": "Texto o icono sobre bg-green",
+      "$extensions": { "group": "on" }
+    },
+    "on-orange": {
+      "$value": "{color.orange.950}",
+      "$description": "Texto o icono sobre bg-orange",
+      "$extensions": { "group": "on" }
+    },
+    "on-gray": {
+      "$value": "{color.neutral.50}",
+      "$description": "Texto o icono sobre bg-gray",
+      "$extensions": { "group": "on" }
+    },
+    "on-red": {
+      "$value": "{color.red.50}",
+      "$description": "Texto o icono sobre bg-red",
+      "$extensions": { "group": "on" }
+    },
+    "on-purple": {
+      "$value": "{color.purple.50}",
+      "$description": "Texto o icono sobre bg-purple",
+      "$extensions": { "group": "on" }
+    },
+    "on-blue": {
+      "$value": "{color.blue.50}",
+      "$description": "Texto o icono sobre bg-blue",
+      "$extensions": { "group": "on" }
+    },
+    "on-yellow": {
+      "$value": "{color.yellow.50}",
+      "$description": "Texto o icono sobre bg-yellow",
+      "$extensions": { "group": "on" }
+    },
+    "on-success": {
+      "$value": "{color.green.50}",
+      "$description": "Texto o icono sobre bg-success",
+      "$extensions": { "group": "on" }
+    },
+    "on-warning": {
+      "$value": "{color.yellow.950}",
+      "$description": "Texto o icono sobre bg-warning",
+      "$extensions": { "group": "on" }
+    },
+    "on-error": {
+      "$value": "{color.red.50}",
+      "$description": "Texto o icono sobre bg-error",
+      "$extensions": { "group": "on" }
+    },
+    "on-info": {
+      "$value": "{color.blue.50}",
+      "$description": "Texto o icono sobre bg-info",
+      "$extensions": { "group": "on" }
+    },
+    "on-disabled": {
+      "$value": "{color.neutral.500}",
+      "$description": "Texto e icono sobre bg-disabled",
+      "$extensions": { "group": "on" }
+    }
+  }
+}

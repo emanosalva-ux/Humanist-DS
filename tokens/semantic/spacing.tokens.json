@@ -1,0 +1,91 @@
+{
+  "spacing": {
+    "$type": "dimension",
+    "$description": "El espacio entre y dentro de los elementos. Del 1 al 3, elementos relacionados; del 4 al 24, bloques diferentes.",
+    "0": {
+      "$value": "{scale.0}",
+      "$description": "Quita el espacio",
+      "$extensions": { "group": "none" }
+    },
+    "1": {
+      "$value": "{scale.4}",
+      "$description": "Entre elementos relacionados: el espacio más ajustado",
+      "$extensions": { "group": "related" }
+    },
+    "2": {
+      "$value": "{scale.8}",
+      "$description": "Entre elementos relacionados: el espacio intermedio",
+      "$extensions": { "group": "related" }
+    },
+    "3": {
+      "$value": "{scale.12}",
+      "$description": "Entre elementos relacionados: el espacio más amplio",
+      "$extensions": { "group": "related" }
+    },
+    "4": {
+      "$value": "{scale.16}",
+      "$description": "Entre bloques diferentes: el espacio más ajustado",
+      "$extensions": { "group": "block" }
+    },
+    "5": {
+      "$value": "{scale.20}",
+      "$description": "Entre bloques diferentes: un paso más que 4",
+      "$extensions": { "group": "block" }
+    },
+    "6": {
+      "$value": "{scale.24}",
+      "$description": "Entre bloques diferentes: un paso más que 5",
+      "$extensions": { "group": "block" }
+    },
+    "8": {
+      "$value": "{scale.32}",
+      "$description": "Entre bloques diferentes: el espacio más amplio en uso",
+      "$extensions": { "group": "block" }
+    },
+    "9": {
+      "$value": "{scale.36}",
+      "$description": "Entre bloques diferentes: aún no se usa, está por escalabilidad. Al usarlo, documenta aquí cuándo",
+      "$extensions": { "group": "block" }
+    },
+    "10": {
+      "$value": "{scale.40}",
+      "$description": "Entre bloques diferentes: aún no se usa, está por escalabilidad. Al usarlo, documenta aquí cuándo",
+      "$extensions": { "group": "block" }
+    },
+    "11": {
+      "$value": "{scale.44}",
+      "$description": "Entre bloques diferentes: aún no se usa, está por escalabilidad. Al usarlo, documenta aquí cuándo",
+      "$extensions": { "group": "block" }
+    },
+    "12": {
+      "$value": "{scale.48}",
+      "$description": "Entre bloques diferentes: aún no se usa, está por escalabilidad. Al usarlo, documenta aquí cuándo",
+      "$extensions": { "group": "block" }
+    },
+    "14": {
+      "$value": "{scale.56}",
+      "$description": "Entre bloques diferentes: aún no se usa, está por escalabilidad. Al usarlo, documenta aquí cuándo",
+      "$extensions": { "group": "block" }
+    },
+    "16": {
+      "$value": "{scale.64}",
+      "$description": "Entre bloques diferentes: aún no se usa, está por escalabilidad. Al usarlo, documenta aquí cuándo",
+      "$extensions": { "group": "block" }
+    },
+    "18": {
+      "$value": "{scale.72}",
+      "$description": "Entre bloques diferentes: aún no se usa, está por escalabilidad. Al usarlo, documenta aquí cuándo",
+      "$extensions": { "group": "block" }
+    },
+    "20": {
+      "$value": "{scale.80}",
+      "$description": "Entre bloques diferentes: aún no se usa, está por escalabilidad. Al usarlo, documenta aquí cuándo",
+      "$extensions": { "group": "block" }
+    },
+    "24": {
+      "$value": "{scale.96}",
+      "$description": "Entre bloques diferentes: aún no se usa, está por escalabilidad. Al usarlo, documenta aquí cuándo",
+      "$extensions": { "group": "block" }
+    }
+  }
+}
