@@ -2,7 +2,7 @@
  * Los JSON de `tokens/`, la fuente de verdad: que los temas no se contradigan, que cumplan el
  * estándar y que theme.css esté al día con ellos.
  */
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { differenceEuclidean, filterDeficiencyDeuter, filterDeficiencyProt, formatHex, parse, wcagContrast } from "culori";
@@ -13,6 +13,8 @@ import { themeSource } from "./load-theme.node";
 import { TYPE_VARIANTS } from "./type-variants";
 
 const TOKENS = fileURLToPath(new URL("../../tokens", import.meta.url));
+/** Los del estándar: https://www.designtokens.org/tr/2025.10/format/ */
+const TIPOS = ["color", "dimension", "fontFamily", "fontWeight", "duration", "cubicBezier", "number", "strokeStyle", "border", "transition", "shadow", "gradient", "typography"];
 
 interface Color {
   colorSpace: string;
@@ -97,16 +99,12 @@ describe("tokens en JSON", () => {
 });
 
 describe("tipos en JSON", () => {
-  // Los de https://www.designtokens.org/tr/2025.10/format/
-  const TIPOS = ["color", "dimension", "fontFamily", "fontWeight", "duration", "cubicBezier", "number", "strokeStyle", "border", "transition", "shadow", "gradient", "typography"];
-
   it("solo se usan los del estándar DTCG", () => {
     const archivos = readdirSync(TOKENS, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".json"));
     const malos = archivos.flatMap((file) => {
       const out: string[] = [];
       const walk = (node: Record<string, unknown>, path: string) => {
-        // Únicas excepciones: sizing.full y radius.full, que son un porcentaje.
-        if (typeof node.$type === "string" && !TIPOS.includes(node.$type) && !["sizing.full", "radius.full"].includes(path)) out.push(`${file}: ${path} (${node.$type})`);
+        if (typeof node.$type === "string" && !TIPOS.includes(node.$type)) out.push(`${file}: ${path} (${node.$type})`);
         for (const [k, v] of Object.entries(node)) if (!k.startsWith("$") && isObj(v)) walk(v, path ? `${path}.${k}` : k);
       };
       walk(JSON.parse(readFileSync(join(TOKENS, file), "utf8")), "");
@@ -114,6 +112,25 @@ describe("tipos en JSON", () => {
     });
     expect(archivos.length).toBeGreaterThan(0);
     expect(malos).toEqual([]);
+  });
+});
+
+describe("docs/tokens.md", () => {
+  const doc = readFileSync(join(TOKENS, "../docs/tokens.md"), "utf8").replaceAll("\r\n", "\n");
+
+  it("describe los tipos del estándar y dice bien cuáles se usan", () => {
+    const section = doc.slice(doc.indexOf("## Tipos"), doc.indexOf("### Proporciones"));
+    const rows = [...section.matchAll(/^\| `(\w+)` \|.*\| ([^|]+) \|$/gm)].map((m) => [m[1]!, !m[2]!.startsWith("No se usa")] as const);
+    const json = readdirSync(TOKENS, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".json")).map((f) => readFileSync(join(TOKENS, f), "utf8")).join("\n");
+    const usados = new Set([...json.matchAll(/"\$type": "(\w+)"/g)].map((m) => m[1]!));
+    expect(Object.fromEntries(rows)).toEqual(Object.fromEntries(TIPOS.map((t) => [t, usados.has(t)])));
+  });
+
+  it("los enlaces de docs/ llevan a archivos que existen", () => {
+    const dir = join(TOKENS, "../docs");
+    for (const file of readdirSync(dir)) {
+      for (const [, href] of readFileSync(join(dir, file), "utf8").matchAll(/\]\((?!https?:|#)([^)#]+)/g)) expect(existsSync(join(dir, href!)), `${file} → ${href}`).toBe(true);
+    }
   });
 });
 
@@ -126,9 +143,9 @@ describe("unidades en JSON", () => {
 
 describe("medidas en JSON", () => {
   it("solo usan primitivos que existen", () => {
-    // Excepciones: sizing.full y radius.full son un 100%; las sombras y los estilos de texto se comprueban contra theme.css;
+    // Excepciones: sizing.full y radius.full son una proporción, 1 (el 100 %); las sombras y los estilos de texto se comprueban contra theme.css;
     // motion y breakpoint no tienen primitivos.
-    const malos = Object.entries(semantic).filter(([n, { $value }]) => !/^(shadow|duration|ease|breakpoint|text)\./.test(n) && $value !== "100%" && !refs($value).some((r) => r in primitive));
+    const malos = Object.entries(semantic).filter(([n, { $value }]) => !/^(shadow|duration|ease|breakpoint|text)\./.test(n) && $value !== 1 && !refs($value).some((r) => r in primitive));
     expect(malos.map(([n]) => n)).toEqual([]);
   });
 

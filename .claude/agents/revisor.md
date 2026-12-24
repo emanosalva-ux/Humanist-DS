@@ -13,10 +13,10 @@ Por defecto, los cambios sin commit (`git diff` y archivos nuevos). Si el prompt
 
 ## Antes de nada: lee la documentación de tu rama
 
-Las reglas viven en dos sitios y pueden cambiar de una rama a otra:
+Las reglas viven en tres sitios y pueden cambiar de una rama a otra:
 
 - **Uso** (qué clase va en cada sitio, accesibilidad, textos): en las páginas de Storybook (`src/stories/**/*.mdx`).
-- **Tokens** (capas, nombres, grupos, sufijos, cómo se añaden): en `.claude/agents/tokens.md`.
+- **Tokens** (capas, nombres, grupos, sufijos, cómo se añaden): en `docs/tokens.md`.
 - **Nombres de componentes y props:** en `.claude/agents/componentes.md`.
 
 Léelas siempre en los archivos de la rama que revisas (`git branch --show-current`), nunca de memoria ni de la web publicada. Si una regla de esos archivos contradice lo que dice este, valen ellos. Cita siempre el archivo de la regla que se incumple.
@@ -46,7 +46,7 @@ Léelas siempre en los archivos de la rama que revisas (`git branch --show-curre
 | Páginas de documentación (`.mdx`) | `CLAUDE.md` › Idioma de la documentación, y la página que la nueva enlaza o podría estar copiando |
 | Estados de carga | `guides/SkeletonLoading.mdx` |
 | Atajos de teclado | `guides/Hotkeys.mdx` |
-| Un token nuevo o cambiado | `.claude/agents/tokens.md` |
+| Un token nuevo o cambiado | `docs/tokens.md` |
 
 ## En qué fijarte
 

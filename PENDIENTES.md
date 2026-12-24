@@ -85,9 +85,14 @@ cambio en el mensaje del commit: el historial queda en git.
       - [x] Opacity
       - [x] Iconography
       - [ ] Accessibility
+- [ ] **Introducciones:** describir mejor de qué trata cada página, en su cabecera. Van todas las de introducción (Welcome,
+      Getting started, Catalog, AI agents, Contributing y Changelog) y todas las de Foundations. Welcome, Catalog y Radius
+      no tienen ninguna.
 
 ## Arquitectura de la documentación
 
+- [ ] **Documentación interna (`docs/`):** faltan las páginas de componentes (nombres, props y cómo se crean) y de publicar
+      (qué archivos se generan y cómo sale una versión). Hoy están en `.claude/agents/componentes.md` y en el skill `release`.
 - [ ] **Parche de Storybook al actualizarlo:** `patches/storybook+11.0.7.patch`
       cambia el alto de las filas del sidebar de 28 a 32 px. Al subir de versión
       Storybook, rehacer el parche (`npx patch-package storybook`) o quitarlo si

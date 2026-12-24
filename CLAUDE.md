@@ -9,8 +9,9 @@ Sistema de diseño: tokens para Tailwind v4, componentes de React (`src/componen
 - **`lib/` se genera** con `npm run build:components`: es lo que reciben las apps y el servidor MCP. No lo edites; ejecútalo al cambiar un componente o sus stories.
 - **Cada regla vive en un solo sitio.** Léela en la rama en la que trabajas antes de actuar. Enlázala; no la copies.
   - **Uso** (qué clase va en cada sitio, accesibilidad, textos): en las páginas `src/stories/**/*.mdx`.
-  - **Tokens** (capas, nombres, grupos, sufijos, cómo se añaden): en `.claude/agents/tokens.md`.
+  - **Tokens** (capas, nombres, grupos, sufijos, cómo se añaden): en `docs/tokens.md`.
   - **Nombres de componentes y props:** en `.claude/agents/componentes.md`.
+- **`docs/` es la documentación interna,** para quien mantiene el sistema. Storybook es para quien lo usa: lo de una no va en la otra.
 - No listes tokens en ningún texto: apunta a `theme.css`.
 - Sin referencias a Figma en la documentación.
 

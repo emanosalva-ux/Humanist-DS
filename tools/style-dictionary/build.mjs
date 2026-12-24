@@ -70,6 +70,8 @@ function valueOf(token) {
   if (isRef(original.$value)) return varOf(original.$value);
   if ($type === "cubicBezier") return `cubic-bezier(${$value.join(", ")})`;
   if (typeof $value === "object") return length($value);
+  // Una proporción, como radius.full: 1 es el 100 %.
+  if ($type === "number") return percent($value);
   return String($value);
 }
 

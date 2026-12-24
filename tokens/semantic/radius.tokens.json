@@ -1,11 +1,12 @@
 {
   "radius": {
     "$type": "dimension",
+    "$description": "El redondeo de las esquinas. full es una proporción del elemento: 1 es el 100 %.",
     "2xs": { "$value": "{scale.4}" },
     "sm": { "$value": "{scale.8}" },
     "md": { "$value": "{scale.12}" },
     "lg": { "$value": "{scale.16}" },
     "xl": { "$value": "{scale.20}" },
-    "full": { "$type": "string", "$value": "100%" }
+    "full": { "$type": "number", "$value": 1 }
   }
 }

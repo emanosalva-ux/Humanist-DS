@@ -27,6 +27,7 @@ npm run build-storybook  # storybook-static/
 - `src/stories/` — la wiki: `Welcome`, `GettingStarted`, `Catalog`, `AIAgents`, `Contributing` y `Changelog` en la raíz, y las secciones `foundations/`, `guides/` y `reference/`.
 - `src/mcp/` — servidor MCP para agentes de IA. Se compila con `npm run build:mcp` a `mcp/server.js`, que se sube al repo (un test avisa si quedó desactualizado).
 - `skills/humanist-ds/` — la skill que siguen los agentes de IA al diseñar en una app. Se instala con el paquete.
+- `docs/` — documentación interna, para quien mantiene el sistema. No sale en Storybook ni en el paquete.
 - `CHANGELOG.md` — los cambios por versión. La página Changelog muestra las versiones publicadas; lo que está en `Sin publicar` solo se ve en el repositorio.
 - `CONTRIBUTING.md` — enlaza a la guía Contributing.
 - `PENDIENTES.md` — registro de pendientes.

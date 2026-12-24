@@ -2,6 +2,11 @@
 
 Los cambios relevantes de Humanist DS, de lo más reciente a lo más antiguo. Cada versión enlaza a sus notas en GitHub Releases; el detalle completo está en el historial de git.
 
+## Sin publicar
+
+- **Documentación interna:** nueva carpeta `docs/` en el repositorio, para quien mantiene el sistema, con la página de tokens. No cambia nada en las apps.
+- **Tokens en JSON:** `radius.full` y `sizing.full` pasan a ser de tipo `number` con valor `1`, para usar solo tipos del estándar. Las clases y su valor no cambian.
+
 ## [0.4.0](https://github.com/emanosalva-ux/Humanist-DS/releases/tag/v0.4.0) · 24 de diciembre de 2026
 
 Primera entrega de las secciones de introducción y de Foundations. Están parcialmente listas: ya se pueden usar, pero aún pueden cambiar.

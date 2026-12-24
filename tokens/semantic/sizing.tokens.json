@@ -1,10 +1,10 @@
 {
   "sizing": {
     "$type": "dimension",
-    "$description": "El ancho y el alto. El número es px ÷ 4. El grupo dice para qué es: el contenido de la página (content) o los componentes (component).",
+    "$description": "El ancho y el alto. El número es px ÷ 4. El grupo dice para qué es: el contenido de la página (content) o los componentes (component). full es una proporción del espacio disponible: 1 es el 100 %.",
     "full": {
-      "$type": "string",
-      "$value": "100%",
+      "$type": "number",
+      "$value": 1,
       "$description": "Contenido muy amplio: tablas de 4 o más columnas, calendarios. Sin ancho máximo: ocupa todo el ancho disponible",
       "$extensions": { "group": ["content", "component"] }
     },
