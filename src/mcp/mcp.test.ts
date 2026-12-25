@@ -111,6 +111,8 @@ describe("herramientas", () => {
     ["fondo de una card", "`bg-surface`"],
     ["padding de 16 px", "`p-4`"],
     ["capa de un menú", "`z-popover`"],
+    ["var(--background-surface)", "`bg-surface`"],
+    ["--spacing-4", "`p-4`"],
     // Ningún token lo nombra: dice en qué grupos mirar.
     ["ancho de un modal", "`sizing`"],
     ["borde de una tabla", "`border`"],
@@ -177,7 +179,9 @@ describe("skill", () => {
   });
 
   it("en Paper, el código de los componentes está donde dice", () => {
-    const lib = skill.match(/node_modules\/humanist\/(lib\/[\w.]+)/)![1]!;
+    const paper = readFileSync(join(ROOT, "skills/humanist/paper.md"), "utf8");
+    expect(skill).toContain("`paper.md`");
+    const lib = paper.match(/node_modules\/humanist\/(lib\/[\w.]+)/)![1]!;
     expect(readFileSync(join(ROOT, lib), "utf8")).toContain("function Button(");
   });
 

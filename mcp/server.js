@@ -1550,12 +1550,12 @@ var GROUP_WORDS = {
 	opacity: "opacidad",
 	"z-index": "capa"
 };
-var STOP_WORDS = new Set("a al con de del el en entre la las lo los para por que se sobre su un una unos unas y".split(" "));
+var STOP_WORDS = new Set("a al con de del el en entre la las lo los para por que se sobre su un una unos unas var y".split(" "));
 /** Sin mayúsculas ni tildes, y con la medida pegada a su unidad: «16 px» → «16px». */
 var normalize = (s) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/(\d)\s+px\b/g, "$1px");
-/** Las palabras que cuentan de una búsqueda, en singular. */
+/** Las palabras que cuentan de una búsqueda, en singular. `var(--spacing-4)` cuenta como `spacing-4`. */
 function searchWords(query = "") {
-	const all = normalize(query).split(/[^\p{L}\p{N}./-]+/u).filter(Boolean);
+	const all = normalize(query).split(/[^\p{L}\p{N}./-]+/u).map((w) => w.replace(/^-+/, "")).filter(Boolean);
 	const kept = all.filter((w) => !STOP_WORDS.has(w));
 	return (kept.length ? kept : all).map((w) => w.length > 4 ? w.replace(/(?<=[^aeiou])es$|s$/, "") : w);
 }
@@ -1576,7 +1576,7 @@ function filterCatalog(catalog, group, query) {
 			e.usage ?? "",
 			GROUP_WORDS[e.group] ?? ""
 		].join(" "));
-		return words.every((w) => /^\d/.test(w) ? new RegExp(`(?<![\\d.])${w.replace(/[^\w]/g, "\\$&")}(?!\\d)`).test(text) : text.includes(w));
+		return words.every((w) => new RegExp(`${/^\d/.test(w) ? "(?<![\\d.])" : ""}${w.replaceAll(".", "\\.")}${/\d$/.test(w) ? "(?!\\d)" : ""}`, "u").test(text));
 	});
 }
 /** Grupos cuyos tokens valen una sola cosa: se pueden crear con su nombre en una herramienta de diseño. */

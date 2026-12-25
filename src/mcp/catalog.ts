@@ -253,14 +253,14 @@ const GROUP_WORDS: Partial<Record<Group, string>> = {
   "z-index": "capa",
 };
 
-const STOP_WORDS = new Set("a al con de del el en entre la las lo los para por que se sobre su un una unos unas y".split(" "));
+const STOP_WORDS = new Set("a al con de del el en entre la las lo los para por que se sobre su un una unos unas var y".split(" "));
 
 /** Sin mayúsculas ni tildes, y con la medida pegada a su unidad: «16 px» → «16px». */
 const normalize = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/(\d)\s+px\b/g, "$1px");
 
-/** Las palabras que cuentan de una búsqueda, en singular. */
+/** Las palabras que cuentan de una búsqueda, en singular. `var(--spacing-4)` cuenta como `spacing-4`. */
 function searchWords(query = ""): string[] {
-  const all = normalize(query).split(/[^\p{L}\p{N}./-]+/u).filter(Boolean);
+  const all = normalize(query).split(/[^\p{L}\p{N}./-]+/u).map((w) => w.replace(/^-+/, "")).filter(Boolean);
   const kept = all.filter((w) => !STOP_WORDS.has(w));
   return (kept.length ? kept : all).map((w) => (w.length > 4 ? w.replace(/(?<=[^aeiou])es$|s$/, "") : w));
 }
@@ -277,8 +277,8 @@ export function filterCatalog(catalog: CatalogEntry[], group?: string, query?: s
   return catalog.filter((e) => {
     if (group && e.group !== group) return false;
     const text = normalize([e.name, ...e.classes, e.value ?? "", e.usage ?? "", GROUP_WORDS[e.group] ?? ""].join(" "));
-    // Un número va entero: «16px» no es «116px».
-    return words.every((w) => (/^\d/.test(w) ? new RegExp(`(?<![\\d.])${w.replace(/[^\w]/g, "\\$&")}(?!\\d)`).test(text) : text.includes(w)));
+    // Un número va entero: «16px» no es «116px», ni `spacing-4` es `spacing-40`.
+    return words.every((w) => new RegExp(`${/^\d/.test(w) ? "(?<![\\d.])" : ""}${w.replaceAll(".", "\\.")}${/\d$/.test(w) ? "(?!\\d)" : ""}`, "u").test(text));
   });
 }
 

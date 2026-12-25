@@ -8,8 +8,10 @@ description: Proceso obligatorio para diseñar interfaces con Humanist usando so
 Diseñas solo con lo que ya existe en Humanist: sus clases y sus componentes. Si falta algo, no lo construyes: lo
 dices y propones reportarlo.
 
-Sigue los pasos en orden. No escribas código de interfaz ni dibujes nada antes del paso 5. Si diseñas en Paper, los pasos son los
-mismos y el 5 y el 6 se hacen como dice «En Paper», al final.
+Sigue los pasos en orden. No escribas código de interfaz ni dibujes nada antes del paso 5.
+
+**Solo si usas Paper,** para diseñar en él o para pasar a código un diseño suyo, lee antes `paper.md`, en esta misma carpeta. Si no, no lo
+necesitas.
 
 ## 1. Comprueba el servidor MCP
 
@@ -80,22 +82,3 @@ Repasa el código que has escrito y corrige lo que no cumpla:
 - [ ] Los textos coinciden con UX writing, Terminology y Recurring copy.
 
 Al terminar, di qué has usado, qué falta por reportar y qué no has podido comprobar.
-
-## En Paper
-
-Paper no entiende las clases ni tiene los componentes de Humanist: se dibujan con sus valores. Lee antes la guía de Paper que da su
-propio servidor MCP. Los pasos 1 a 4 no cambian: si falta una pieza en Humanist, tampoco se dibuja aquí sin preguntar.
-
-- **Valores:** pide `list_tokens` con `values: true` en todos los grupos que uses. Devuelve el nombre de cada token, y los colores y las sombras en light y dark. Usa los de light, salvo que te
-  pidan dark. No escribas ningún valor que no venga de ahí.
-- **Tokens del archivo:** mira si Paper ya tiene los que necesitas. Si faltan, créalos con el nombre que da
-  `list_tokens` (`--background-surface`, `--spacing-4`), no con el de la clase (`bg-surface`): solo los que uses, y aplícalos con `var()`,
-  también en `gap`, `padding` y el radio. Lo que Paper no admite como token, como las
-  sombras, va con su valor.
-- **Componentes:** dibuja cada uno igual que en el código. Sus clases están en `node_modules/humanist/lib/index.js`; busca el valor de cada
-  una. Pon a la capa el nombre del componente (`Button`), para que se reconozca al pasarlo a código.
-- **Letra:** Manrope, y JetBrains Mono para los códigos. Comprueba que Paper las tiene. En código la clase pone sola el tamaño, el alto de
-  línea, el peso y el interletrado; aquí escribe los cuatro en cada texto, también `letterSpacing`.
-- **Iconos:** el SVG de Lucide, sin redibujarlo, con un trazo de 1,5 px.
-
-Antes de entregar, haz una captura y repasa: cada valor sale de `list_tokens`, ningún texto va sin su `letterSpacing`, cada pieza existe en Humanist y los textos siguen las guías.
