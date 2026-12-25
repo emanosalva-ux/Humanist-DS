@@ -48,6 +48,15 @@ const onlyApply = (text: string) => {
 /** `md:p-7` → `md\:p-7`, como lo escribe Tailwind en su selector. */
 const escapeClass = (name: string) => name.replace(/[^\w-]/g, (c) => `\\${c}`).replace(/^-?\d/, (d) => (d.startsWith("-") ? `-\\3${d[1]} ` : `\\3${d} `));
 
+/** El tema por defecto del Tailwind que tiene instalado la app. */
+function tailwindTheme(): string {
+  try {
+    return createRequire(import.meta.url).resolve("tailwindcss/theme.css");
+  } catch {
+    throw new Error("Falta tailwindcss en la app: instálalo y vuelve a intentarlo.");
+  }
+}
+
 /** Clases de la lista que generan algún estilo con ese tema. */
 async function existing(css: string, names: string[]): Promise<Set<string>> {
   const { compile } = await import("tailwindcss");
@@ -124,7 +133,7 @@ export async function checkClasses(root: string, sources: Source[]): Promise<Fin
 
   const names = [...new Set(seen.map((s) => s.className))];
   if (names.length) {
-    const defaults = readFileSync(createRequire(import.meta.url).resolve("tailwindcss/theme.css"), "utf8");
+    const defaults = readFileSync(tailwindTheme(), "utf8");
     const [tailwind, humanist] = await Promise.all([existing(`${defaults}\n@tailwind utilities;`, names), existing(`${defaults}\n${theme}\n@tailwind utilities;`, names)]);
     for (const s of seen) if (tailwind.has(s.className) && !humanist.has(s.className)) findings.push({ ...s, use: suggest(s.className, model) });
   }

@@ -331,6 +331,14 @@ var onlyApply = (text) => {
 };
 /** `md:p-7` → `md\:p-7`, como lo escribe Tailwind en su selector. */
 var escapeClass = (name) => name.replace(/[^\w-]/g, (c) => `\\${c}`).replace(/^-?\d/, (d) => d.startsWith("-") ? `-\\3${d[1]} ` : `\\3${d} `);
+/** El tema por defecto del Tailwind que tiene instalado la app. */
+function tailwindTheme() {
+	try {
+		return createRequire(import.meta.url).resolve("tailwindcss/theme.css");
+	} catch {
+		throw new Error("Falta tailwindcss en la app: instálalo y vuelve a intentarlo.");
+	}
+}
 /** Clases de la lista que generan algún estilo con ese tema. */
 async function existing(css, names) {
 	const { compile } = await import("tailwindcss");
@@ -410,7 +418,7 @@ async function checkClasses(root, sources) {
 	}
 	const names = [...new Set(seen.map((s) => s.className))];
 	if (names.length) {
-		const defaults = readFileSync(createRequire(import.meta.url).resolve("tailwindcss/theme.css"), "utf8");
+		const defaults = readFileSync(tailwindTheme(), "utf8");
 		const [tailwind, humanist] = await Promise.all([existing(`${defaults}\n@tailwind utilities;`, names), existing(`${defaults}\n${theme}\n@tailwind utilities;`, names)]);
 		for (const s of seen) if (tailwind.has(s.className) && !humanist.has(s.className)) findings.push({
 			...s,
@@ -1522,18 +1530,71 @@ function withValues(catalog, model) {
 		return e;
 	});
 }
-/** Filtra por grupo y por texto (en nombre, clases y uso, sin distinguir mayúsculas). */
-function filterCatalog(catalog, group, query) {
-	const q = query?.trim().toLowerCase();
-	return catalog.filter((e) => (!group || e.group === group) && (!q || [
-		e.name,
-		e.usage ?? "",
-		...e.classes
-	].some((s) => s.toLowerCase().includes(q))));
+/** Cómo se nombra cada grupo al pedir un estilo en español: «fondo de una card», «padding de 16 px». */
+var GROUP_WORDS = {
+	background: "fondo color",
+	foreground: "texto icono color",
+	border: "borde color",
+	chart: "grafico color",
+	effect: "foco color",
+	text: "texto letra tamaño",
+	font: "texto letra peso fuente",
+	spacing: "padding margin margen gap separacion espacio",
+	sizing: "ancho alto tamaño",
+	container: "ancho maximo contenedor",
+	radius: "radio esquina",
+	"border-width": "borde grosor",
+	shadow: "sombra",
+	duration: "duracion animacion transicion",
+	ease: "curva animacion transicion",
+	opacity: "opacidad",
+	"z-index": "capa"
+};
+var STOP_WORDS = new Set("a al con de del el en entre la las lo los para por que se sobre su un una unos unas y".split(" "));
+/** Sin mayúsculas ni tildes, y con la medida pegada a su unidad: «16 px» → «16px». */
+var normalize = (s) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/(\d)\s+px\b/g, "$1px");
+/** Las palabras que cuentan de una búsqueda, en singular. */
+function searchWords(query = "") {
+	const all = normalize(query).split(/[^\p{L}\p{N}./-]+/u).filter(Boolean);
+	const kept = all.filter((w) => !STOP_WORDS.has(w));
+	return (kept.length ? kept : all).map((w) => w.length > 4 ? w.replace(/(?<=[^aeiou])es$|s$/, "") : w);
 }
-/** Una línea por token: clases, valor y uso. */
-function formatEntry(e) {
-	return `- ${e.classes.length ? e.classes.map((c) => `\`${c}\``).join(", ") : `\`${e.name}\` (sin clase)`}${e.value ? ` · ${e.value}` : ""}${e.usage ? ` · ${e.usage}` : ""}`;
+/** Los grupos que nombra una búsqueda: «ancho de un modal» → sizing y container. */
+function groupsFor(query) {
+	const words = searchWords(query);
+	return GROUPS.filter((g) => normalize(GROUP_WORDS[g] ?? "").split(" ").some((name) => words.includes(name)));
+}
+/** Filtra por grupo y por texto: deja los tokens que tienen todas las palabras en su nombre, clases, valor, uso o grupo. */
+function filterCatalog(catalog, group, query) {
+	const words = searchWords(query);
+	return catalog.filter((e) => {
+		if (group && e.group !== group) return false;
+		const text = normalize([
+			e.name,
+			...e.classes,
+			e.value ?? "",
+			e.usage ?? "",
+			GROUP_WORDS[e.group] ?? ""
+		].join(" "));
+		return words.every((w) => /^\d/.test(w) ? new RegExp(`(?<![\\d.])${w.replace(/[^\w]/g, "\\$&")}(?!\\d)`).test(text) : text.includes(w));
+	});
+}
+/** Grupos cuyos tokens valen una sola cosa: se pueden crear con su nombre en una herramienta de diseño. */
+var NAMED_GROUPS = [
+	"background",
+	"foreground",
+	"border",
+	"chart",
+	"effect",
+	"spacing",
+	"radius"
+];
+/** Una línea por token: clases, valor y uso. Con `names`, también el nombre del token. */
+function formatEntry(e, names = false) {
+	const classes = e.classes.length ? e.classes.map((c) => `\`${c}\``).join(", ") : `\`${e.name}\` (sin clase)`;
+	const value = e.value ? ` · ${e.value}` : "";
+	const usage = e.usage ? ` · ${e.usage}` : "";
+	return `- ${classes}${names && NAMED_GROUPS.includes(e.group) ? ` · token \`--${e.name}\`` : ""}${value}${usage}`;
 }
 // src/docs/storybook-id.ts
 /**
@@ -1730,7 +1791,7 @@ function inlineHtml(s) {
 var TOOLS = [
 	{
 		name: "list_tokens",
-		description: "Busca tokens de Humanist y devuelve su clase de Tailwind, su uso y, si es una medida, su valor en px. Úsala para elegir la clase de un estilo por su función (fondo de una card, padding de 16 px, ancho de un modal). Sin argumentos, lista los grupos.",
+		description: "Busca tokens de Humanist y devuelve su clase de Tailwind, su uso y, si es una medida, su valor en px. Úsala para elegir la clase de un estilo por su función (fondo de una card, padding de 16 px, capa de un menú). Sin argumentos, lista los grupos.",
 		inputSchema: {
 			type: "object",
 			properties: {
@@ -1741,11 +1802,11 @@ var TOOLS = [
 				},
 				query: {
 					type: "string",
-					description: "Texto a buscar en el nombre, la clase o el uso. Ej.: «card», «modal», «error»."
+					description: "Qué buscas, en una o varias palabras. Ej.: «card», «fondo de una card», «padding de 16 px»."
 				},
 				values: {
 					type: "boolean",
-					description: "Añade el valor de los colores y las sombras en light y dark. Solo para herramientas de diseño que no admiten clases, como Paper; en código usa la clase."
+					description: "Añade el nombre de cada token y el valor de los colores y las sombras en light y dark. Solo para herramientas de diseño que no admiten clases, como Paper; en código usa la clase."
 				}
 			},
 			additionalProperties: false
@@ -1832,9 +1893,13 @@ function listTokens(root, group, query, values = false) {
 	const catalog = values ? withValues(buildCatalog(model), model) : buildCatalog(model);
 	if (!group && !query) return text(`Grupos de tokens (pasa uno en \`group\`):\n\n${GROUPS.map((g) => `- \`${g}\` · ${catalog.filter((e) => e.group === g).length} tokens · reglas: \`${GROUP_DOC[g]}\``).join("\n")}`);
 	const found = filterCatalog(catalog, group, query);
-	if (!found.length) return text(`Ningún token coincide${group ? ` en \`${group}\`` : ""}${query ? ` con «${query}»` : ""}. Si ninguno sirve, no inventes una clase ni uses un valor suelto: para y pregúntale a la persona (ver get_doc «contributing»).`);
+	if (!found.length) {
+		const groups = group ? [] : groupsFor(query);
+		if (groups.length) return text(`Ningún token nombra «${query}», pero puede haber uno que sirva. Mira estos grupos y sus reglas antes de decir que falta:\n\n` + groups.map((g) => `- \`${g}\` · reglas: \`${GROUP_DOC[g]}\``).join("\n"));
+		return text(`Ningún token coincide${group ? ` en \`${group}\`` : ""}${query ? ` con «${query}»` : ""}. Si ninguno sirve, no inventes una clase ni uses un valor suelto: para y pregúntale a la persona (ver get_doc «contributing»).`);
+	}
 	return text(GROUPS.filter((g) => found.some((e) => e.group === g)).map((g) => {
-		const lines = found.filter((e) => e.group === g).map(formatEntry);
+		const lines = found.filter((e) => e.group === g).map((e) => formatEntry(e, values));
 		return `## ${g}\n\nReglas: get_doc \`${GROUP_DOC[g]}\`\n\n${lines.join("\n")}`;
 	}).join("\n\n"));
 }

@@ -1,6 +1,6 @@
 ---
 name: token-master
-description: Crea o cambia tokens de Humanist en los JSON de tokens/. Úsalo cuando haga falta un color, una medida, una sombra, una talla de layout o un estilo de texto nuevos, o cambiar el valor de uno existente. Trabaja en dos pasos: primero propone y no escribe nada; solo aplica cuando el prompt dice que la propuesta está aprobada.
+description: "Crea o cambia tokens de Humanist en los JSON de tokens/. Úsalo cuando haga falta un color, una medida, una sombra, una talla de layout o un estilo de texto nuevos, o cambiar el valor de uno existente. Trabaja en dos pasos: primero propone y no escribe nada; solo aplica cuando el prompt dice que la propuesta está aprobada."
 tools: Read, Grep, Glob, Edit, Bash
 model: opus
 ---

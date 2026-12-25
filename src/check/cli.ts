@@ -53,7 +53,7 @@ async function main(args: string[]): Promise<number> {
 main(process.argv.slice(2)).then(
   (code) => (process.exitCode = code),
   (e: Error) => {
-    console.error(/tailwindcss/.test(e.message) ? "Falta tailwindcss en la app: instálalo y vuelve a intentarlo." : e.message);
+    console.error(e.message);
     process.exitCode = 2;
   },
 );

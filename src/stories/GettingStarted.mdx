@@ -25,6 +25,17 @@ El `#v0.5.0` es la versión. Sin él se instala lo último de `main`, que puede 
   Hace falta la versión 1. Cómo se usan está en [Iconography](?path=/docs/foundations-iconography--docs).
 - **Fuente:** Manrope llega con Humanist; no hace falta instalarla aparte.
 
+Con Vite, añade el plugin de Tailwind en `vite.config.ts`, junto a los que ya tenga la app. Sin él, las clases no generan ningún estilo:
+
+```ts
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [tailwindcss()],
+});
+```
+
 ### 2. Importar
 
 En el CSS de entrada de la app:

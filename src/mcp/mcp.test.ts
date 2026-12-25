@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -107,6 +107,36 @@ describe("herramientas", () => {
     expect(out).toContain("`bg-raised`");
   });
 
+  it.each([
+    ["fondo de una card", "`bg-surface`"],
+    ["padding de 16 px", "`p-4`"],
+    ["capa de un menú", "`z-popover`"],
+    // Ningún token lo nombra: dice en qué grupos mirar.
+    ["ancho de un modal", "`sizing`"],
+    ["borde de una tabla", "`border`"],
+  ])("list_tokens entiende varias palabras: %s", (query, expected) => {
+    expect(textOf(call("list_tokens", { query }))).toContain(expected);
+  });
+
+  it("list_tokens no confunde 16px con 160px, y con values nombra tokens que existen", () => {
+    expect(textOf(call("list_tokens", { query: "16 px" }))).not.toMatch(/ 160px/);
+    const css = readFileSync(join(ROOT, "src/styles/theme.css"), "utf8");
+    const names = GROUPS.flatMap((group) => [...textOf(call("list_tokens", { group, values: true })).matchAll(/token `(--[^`]+)`/g)].map((m) => m[1]!));
+    expect(names.length).toBeGreaterThan(100);
+    expect(names.filter((n) => !css.includes(`${n}:`))).toEqual([]);
+  });
+
+  it("las cabeceras de los agentes y las skills se pueden leer: con «: » dentro, el texto va entre comillas", () => {
+    const files = [".claude/agents", ".claude/skills", "skills"].flatMap((dir) =>
+      readdirSync(join(ROOT, dir), { recursive: true, encoding: "utf8" }).filter((p) => p.endsWith(".md")).map((p) => join(ROOT, dir, p)),
+    );
+    expect(files.length).toBeGreaterThan(2);
+    for (const file of files) {
+      const header = readFileSync(file, "utf8").split(/^---\r?$/m)[1] ?? "";
+      expect(header.split(/\r?\n/).filter((l) => /^\w[\w-]*: [^"'].*: /.test(l)), file).toEqual([]);
+    }
+  });
+
   it("list_tokens rechaza un grupo que no existe", () => {
     expect(call("list_tokens", { group: "colores" }).isError).toBe(true);
   });
@@ -122,7 +152,7 @@ describe("herramientas", () => {
   it("list_tokens da los valores solo si se piden", () => {
     expect(textOf(call("list_tokens", { query: "surface" }))).not.toMatch(/light: #/);
     const colors = textOf(call("list_tokens", { group: "background", values: true }));
-    expect(colors).toMatch(/`bg-surface` · light: #[\da-f]{6} · dark: #[\da-f]{6}/);
+    expect(colors).toMatch(/`bg-surface` · token `--background-surface` · light: #[\da-f]{6} · dark: #[\da-f]{6}/);
     const all = GROUPS.map((group) => textOf(call("list_tokens", { group, values: true }))).join("\n");
     expect(all).not.toMatch(/var\(|color-mix/);
     expect(textOf(call("list_tokens", { group: "shadow", values: true }))).toMatch(/`shadow-md` · light: 0 4px 8px -2px rgb\(/);

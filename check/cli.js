@@ -317,6 +317,14 @@ var onlyApply = (text) => {
 };
 /** `md:p-7` → `md\:p-7`, como lo escribe Tailwind en su selector. */
 var escapeClass = (name) => name.replace(/[^\w-]/g, (c) => `\\${c}`).replace(/^-?\d/, (d) => d.startsWith("-") ? `-\\3${d[1]} ` : `\\3${d} `);
+/** El tema por defecto del Tailwind que tiene instalado la app. */
+function tailwindTheme() {
+	try {
+		return createRequire(import.meta.url).resolve("tailwindcss/theme.css");
+	} catch {
+		throw new Error("Falta tailwindcss en la app: instálalo y vuelve a intentarlo.");
+	}
+}
 /** Clases de la lista que generan algún estilo con ese tema. */
 async function existing(css, names) {
 	const { compile } = await import("tailwindcss");
@@ -396,7 +404,7 @@ async function checkClasses(root, sources) {
 	}
 	const names = [...new Set(seen.map((s) => s.className))];
 	if (names.length) {
-		const defaults = readFileSync(createRequire(import.meta.url).resolve("tailwindcss/theme.css"), "utf8");
+		const defaults = readFileSync(tailwindTheme(), "utf8");
 		const [tailwind, humanist] = await Promise.all([existing(`${defaults}\n@tailwind utilities;`, names), existing(`${defaults}\n${theme}\n@tailwind utilities;`, names)]);
 		for (const s of seen) if (tailwind.has(s.className) && !humanist.has(s.className)) findings.push({
 			...s,
@@ -451,7 +459,7 @@ async function main(args) {
 	return 1;
 }
 main(process.argv.slice(2)).then((code) => process.exitCode = code, (e) => {
-	console.error(/tailwindcss/.test(e.message) ? "Falta tailwindcss en la app: instálalo y vuelve a intentarlo." : e.message);
+	console.error(e.message);
 	process.exitCode = 2;
 });
 export {};

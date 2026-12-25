@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseTheme } from "../tokens/parse-theme";
 import { checkClasses } from "../check/check";
-import { GROUPS, GROUP_DOC, buildCatalog, filterCatalog, formatEntry, withValues } from "./catalog";
+import { GROUPS, GROUP_DOC, buildCatalog, filterCatalog, groupsFor, formatEntry, withValues } from "./catalog";
 import { formatComponent, listComponents } from "./components";
 import { listDocs, readDoc } from "./docs";
 
@@ -26,16 +26,16 @@ export const TOOLS: ToolDef[] = [
     name: "list_tokens",
     description:
       "Busca tokens de Humanist y devuelve su clase de Tailwind, su uso y, si es una medida, su valor en px. " +
-      "Úsala para elegir la clase de un estilo por su función (fondo de una card, padding de 16 px, ancho de un modal). " +
+      "Úsala para elegir la clase de un estilo por su función (fondo de una card, padding de 16 px, capa de un menú). " +
       "Sin argumentos, lista los grupos.",
     inputSchema: {
       type: "object",
       properties: {
         group: { type: "string", enum: [...GROUPS], description: "Grupo de tokens." },
-        query: { type: "string", description: "Texto a buscar en el nombre, la clase o el uso. Ej.: «card», «modal», «error»." },
+        query: { type: "string", description: "Qué buscas, en una o varias palabras. Ej.: «card», «fondo de una card», «padding de 16 px»." },
         values: {
           type: "boolean",
-          description: "Añade el valor de los colores y las sombras en light y dark. Solo para herramientas de diseño que no admiten clases, como Paper; en código usa la clase.",
+          description: "Añade el nombre de cada token y el valor de los colores y las sombras en light y dark. Solo para herramientas de diseño que no admiten clases, como Paper; en código usa la clase.",
         },
       },
       additionalProperties: false,
@@ -131,13 +131,20 @@ function listTokens(root: string, group?: string, query?: string, values = false
 
   const found = filterCatalog(catalog, group, query);
   if (!found.length) {
+    const groups = group ? [] : groupsFor(query);
+    if (groups.length) {
+      return text(
+        `Ningún token nombra «${query}», pero puede haber uno que sirva. Mira estos grupos y sus reglas antes de decir que falta:\n\n` +
+          groups.map((g) => `- \`${g}\` · reglas: \`${GROUP_DOC[g]}\``).join("\n"),
+      );
+    }
     return text(
       `Ningún token coincide${group ? ` en \`${group}\`` : ""}${query ? ` con «${query}»` : ""}. ` +
         "Si ninguno sirve, no inventes una clase ni uses un valor suelto: para y pregúntale a la persona (ver get_doc «contributing»).",
     );
   }
   const sections = GROUPS.filter((g) => found.some((e) => e.group === g)).map((g) => {
-    const lines = found.filter((e) => e.group === g).map(formatEntry);
+    const lines = found.filter((e) => e.group === g).map((e) => formatEntry(e, values));
     return `## ${g}\n\nReglas: get_doc \`${GROUP_DOC[g]}\`\n\n${lines.join("\n")}`;
   });
   return text(sections.join("\n\n"));

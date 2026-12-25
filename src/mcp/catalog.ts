@@ -232,20 +232,64 @@ export function withValues(catalog: CatalogEntry[], model: ThemeModel): CatalogE
   });
 }
 
-/** Filtra por grupo y por texto (en nombre, clases y uso, sin distinguir mayúsculas). */
-export function filterCatalog(catalog: CatalogEntry[], group?: string, query?: string): CatalogEntry[] {
-  const q = query?.trim().toLowerCase();
-  return catalog.filter(
-    (e) =>
-      (!group || e.group === group) &&
-      (!q || [e.name, e.usage ?? "", ...e.classes].some((s) => s.toLowerCase().includes(q))),
-  );
+/** Cómo se nombra cada grupo al pedir un estilo en español: «fondo de una card», «padding de 16 px». */
+const GROUP_WORDS: Partial<Record<Group, string>> = {
+  background: "fondo color",
+  foreground: "texto icono color",
+  border: "borde color",
+  chart: "grafico color",
+  effect: "foco color",
+  text: "texto letra tamaño",
+  font: "texto letra peso fuente",
+  spacing: "padding margin margen gap separacion espacio",
+  sizing: "ancho alto tamaño",
+  container: "ancho maximo contenedor",
+  radius: "radio esquina",
+  "border-width": "borde grosor",
+  shadow: "sombra",
+  duration: "duracion animacion transicion",
+  ease: "curva animacion transicion",
+  opacity: "opacidad",
+  "z-index": "capa",
+};
+
+const STOP_WORDS = new Set("a al con de del el en entre la las lo los para por que se sobre su un una unos unas y".split(" "));
+
+/** Sin mayúsculas ni tildes, y con la medida pegada a su unidad: «16 px» → «16px». */
+const normalize = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/(\d)\s+px\b/g, "$1px");
+
+/** Las palabras que cuentan de una búsqueda, en singular. */
+function searchWords(query = ""): string[] {
+  const all = normalize(query).split(/[^\p{L}\p{N}./-]+/u).filter(Boolean);
+  const kept = all.filter((w) => !STOP_WORDS.has(w));
+  return (kept.length ? kept : all).map((w) => (w.length > 4 ? w.replace(/(?<=[^aeiou])es$|s$/, "") : w));
 }
 
-/** Una línea por token: clases, valor y uso. */
-export function formatEntry(e: CatalogEntry): string {
+/** Los grupos que nombra una búsqueda: «ancho de un modal» → sizing y container. */
+export function groupsFor(query?: string): Group[] {
+  const words = searchWords(query);
+  return GROUPS.filter((g) => normalize(GROUP_WORDS[g] ?? "").split(" ").some((name) => words.includes(name)));
+}
+
+/** Filtra por grupo y por texto: deja los tokens que tienen todas las palabras en su nombre, clases, valor, uso o grupo. */
+export function filterCatalog(catalog: CatalogEntry[], group?: string, query?: string): CatalogEntry[] {
+  const words = searchWords(query);
+  return catalog.filter((e) => {
+    if (group && e.group !== group) return false;
+    const text = normalize([e.name, ...e.classes, e.value ?? "", e.usage ?? "", GROUP_WORDS[e.group] ?? ""].join(" "));
+    // Un número va entero: «16px» no es «116px».
+    return words.every((w) => (/^\d/.test(w) ? new RegExp(`(?<![\\d.])${w.replace(/[^\w]/g, "\\$&")}(?!\\d)`).test(text) : text.includes(w)));
+  });
+}
+
+/** Grupos cuyos tokens valen una sola cosa: se pueden crear con su nombre en una herramienta de diseño. */
+const NAMED_GROUPS: readonly Group[] = ["background", "foreground", "border", "chart", "effect", "spacing", "radius"];
+
+/** Una línea por token: clases, valor y uso. Con `names`, también el nombre del token. */
+export function formatEntry(e: CatalogEntry, names = false): string {
   const classes = e.classes.length ? e.classes.map((c) => `\`${c}\``).join(", ") : `\`${e.name}\` (sin clase)`;
   const value = e.value ? ` · ${e.value}` : "";
   const usage = e.usage ? ` · ${e.usage}` : "";
-  return `- ${classes}${value}${usage}`;
+  const name = names && NAMED_GROUPS.includes(e.group) ? ` · token \`--${e.name}\`` : "";
+  return `- ${classes}${name}${value}${usage}`;
 }
