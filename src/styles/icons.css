@@ -1,0 +1,11 @@
+/* Iconos de Lucide: el trazo mide 1,5 px con cualquier tamaño de icono. */
+@layer base {
+  .lucide {
+    stroke-width: 1.5px;
+  }
+
+  /* Sin esto, el trazo se escala con el icono. No se hereda: va en cada trazado. */
+  .lucide * {
+    vector-effect: non-scaling-stroke;
+  }
+}

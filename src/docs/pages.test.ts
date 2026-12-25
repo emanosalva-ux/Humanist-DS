@@ -37,18 +37,17 @@ describe("pages", () => {
   });
 
   it("arma el orden de la barra lateral con los grupos y sus hijas", () => {
-    const order = sidebarOrder({ Reference: ["Utilities check"] });
+    const order = sidebarOrder();
     expect(order.slice(0, 6)).toEqual(["Welcome", "Getting started", "Catalog", "AI agents", "Contributing", "Changelog"]);
-    expect(order[order.indexOf("Reference") + 1]).toEqual(["Glossary", "Equivalences", "Utilities check"]);
-    expect(order[order.indexOf("Components") + 1]).toEqual(["Button", "IconButton", "Text", ["Heading", "Text", "TextMono"]]);
-    expect(order.filter((o) => typeof o === "string").slice(6)).toEqual(["Foundations", "Guides", "Components", "Reference"]);
+    expect(order[order.indexOf("Components") + 1]).toEqual(["Button", "Heading", "IconButton", "Link", "Text", "TextMono"]);
+    expect(order.filter((o) => typeof o === "string").slice(6)).toEqual(["Foundations", "Guides", "Components", "Patterns"]);
   });
 
   it("da la página siguiente y la página de un id", () => {
-    expect(nextPage("Changelog")?.title).toBe("Foundations/Colors");
-    expect(nextPage("Guides/Skeleton loading")?.title).toBe("Components/Button");
-    expect(nextPage("Components/Text/TextMono")?.title).toBe("Reference/Glossary");
-    expect(nextPage(PAGES.at(-1)!.title)).toBeUndefined();
-    expect(pageById("guides-skeleton-loading--docs")?.title).toBe("Guides/Skeleton loading");
+    expect(nextPage("Changelog")?.title).toBe("Foundations/Accessibility");
+    expect(nextPage("Guides/Hotkeys")?.title).toBe("Components/Button");
+    expect(nextPage(COMPONENT_PAGES.at(-1)!.title)?.title).toBe("Patterns/Skeleton loading");
+    expect(nextPage("Patterns/Skeleton loading")).toBeUndefined();
+    expect(pageById("patterns-skeleton-loading--docs")?.title).toBe("Patterns/Skeleton loading");
   });
 });

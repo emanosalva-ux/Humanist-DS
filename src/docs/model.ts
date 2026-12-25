@@ -14,6 +14,3 @@ export const px = (value?: string) => {
   const n = lengthToPx(resolved);
   return n === undefined ? resolved : `${Number(n.toFixed(2))}px`;
 };
-
-/** Reemplaza `var(--scale-N)` por px dentro de un valor compuesto (sombras). */
-export const resolve = (value: string) => resolveScale(value, model.scale);

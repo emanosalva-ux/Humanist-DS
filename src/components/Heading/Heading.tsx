@@ -35,7 +35,7 @@ export function Heading({
   title,
   ...rest
 }: HeadingProps) {
-  const classes = `${TYPE_CLASSES[type]} ${FOREGROUND_CLASSES[foreground]}`;
+  const classes = `${TYPE_CLASSES[type]} text-balance ${FOREGROUND_CLASSES[foreground]}`;
   const shared = useMaxLines({ tag: Tag, classes, maxLines, ref: ref as Ref<HTMLElement>, className, style, title });
 
   return <Tag {...rest} {...shared} />;

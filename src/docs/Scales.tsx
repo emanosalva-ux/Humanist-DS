@@ -1,5 +1,6 @@
 import motion from "../../tokens/semantic/motion.tokens.json";
 import opacity from "../../tokens/semantic/opacity.tokens.json";
+import zIndex from "../../tokens/semantic/z-index.tokens.json";
 import { descriptions } from "../tokens/descriptions";
 import { model, px } from "./model";
 import { Code, Table, Td } from "./ui";
@@ -29,13 +30,13 @@ export function ShadowScale() {
   return (
     <div className="sb-unstyled my-4 grid gap-4 md:grid-cols-2">
       {(["light", "dark"] as const).map((mode) => (
-        <div key={mode} data-theme={mode} className="rounded-md bg-primary p-6">
+        <div key={mode} data-docs-mode={mode} className="rounded-md bg-primary p-6">
           <p className="mb-4 text-xs font-bold text-secondary">{mode === "light" ? "Light" : "Dark"}</p>
           <div className="flex flex-wrap gap-6">
             {model.shadows.map((s) => (
               <figure key={s.name} className="m-0 w-28">
                 <div className="h-20 w-28 rounded-md bg-raised" style={{ boxShadow: s.value }} />
-                <figcaption className="mt-3 text-xs leading-4">
+                <figcaption className="mt-3 text-xs">
                   <div className="font-bold text-default">shadow-{s.name}</div>
                 </figcaption>
               </figure>
@@ -75,7 +76,7 @@ export function EaseScale() {
       {model.ease.map((e) => (
         <figure key={e.name} className="m-0">
           <Curve value={e.value} />
-          <figcaption className="mt-2 text-xs leading-4">
+          <figcaption className="mt-2 text-xs">
             <div className="font-bold text-default">ease-{e.name}</div>
             <div className="font-mono text-caption">{e.value}</div>
           </figcaption>
@@ -138,6 +139,29 @@ export function OpacityScale() {
           </Td>
           <Td>{model.alpha[alphaStep(o.value) ?? ""] ?? o.value}</Td>
           <Td>{opacityUse[o.name]}</Td>
+        </tr>
+      ))}
+    </Table>
+  );
+}
+
+/* ── Capas ───────────────────────────────────────────────────────────────── */
+
+const zIndexUse = descriptions(zIndex["z-index"]);
+
+/** De arriba abajo, como se ven: la primera fila es la que queda encima. */
+export function LayerScale() {
+  return (
+    <Table head={["Clase", "Valor", "Para qué"]}>
+      {[...model.zIndex].reverse().map((z) => (
+        <tr key={z.name}>
+          <Td>
+            <span className="whitespace-nowrap">
+              <Code>z-{z.name}</Code>
+            </span>
+          </Td>
+          <Td>{z.value}</Td>
+          <Td>{zIndexUse[z.name]}</Td>
         </tr>
       ))}
     </Table>

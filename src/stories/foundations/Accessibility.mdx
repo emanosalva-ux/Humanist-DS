@@ -1,32 +1,41 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { ErrorExample, FocusExample } from "../../docs/Accessibility";
 import { PageFooter, PageHeader } from "../../docs/PageFrame";
-import { SectionCard, SectionCards } from "../../docs/ui";
 
 <Meta title="Foundations/Accessibility" />
 
 <PageHeader>
 
-Cómo hacer que cualquier persona pueda usar la interfaz: con teclado, con lector de pantalla, con zoom o sin distinguir
-los colores.
+En salud, una pantalla que alguien no puede usar retrasa la atención de un paciente. Aquí está cómo hacer que cualquier persona pueda
+usarla: con teclado, con lector de pantalla, con zoom o sin distinguir los colores.
 
 </PageHeader>
 
-Humanist sigue las pautas **WCAG 2.2, nivel AA**. Aquí están las reglas generales y las de cada elemento. Para consultar un
-criterio, usa la [guía rápida de WCAG](https://www.w3.org/WAI/WCAG22/quickref/) (en inglés).
+Humanist sigue las pautas **WCAG 2.2, nivel AA**. Es el mínimo, no la meta. Para consultar un criterio, usa la
+[guía rápida de WCAG](https://www.w3.org/WAI/WCAG22/quickref/) (en inglés).
 
-## Principles
+## Para quién
 
-Los dos principios del producto también guían la accesibilidad.
+Una limitación puede ser permanente, temporal o de un momento. Lo que ayuda a una persona suele ayudar a las demás.
 
-<SectionCards columns={2}>
-  <SectionCard title="Acompañar">
-    Estar al lado de cada profesional con acciones ágiles que no interrumpen la atención del paciente.
-  </SectionCard>
-  <SectionCard title="Avistar">
-    Hacer que la información clínica y administrativa se escanee rápido, se lea con facilidad y se entienda de un vistazo.
-  </SectionCard>
-</SectionCards>
+| Situación | Permanente | De un momento | Qué necesita |
+|---|---|---|---|
+| **Ver** | Ceguera, baja visión, daltonismo | Una pantalla con reflejos, vista cansada al final del turno | Contraste, zoom, textos que lee el lector de pantalla y señales que no dependan del color |
+| **Mover** | Temblor, uso de una sola mano | Guantes, una mano ocupada, un mouse que falla | Todo con teclado, y controles grandes y separados |
+| **Entender** | Dislexia, dificultad para concentrarse | Prisa, interrupciones, cansancio | Textos claros, pasos predecibles y poder corregir |
+| **Oír** | Sordera | Una sala con ruido, el equipo en silencio | Avisos que se ven, no solo sonidos |
+
+## Quién hace qué
+
+Usar Humanist no hace accesible una pantalla por sí solo.
+
+| Lo resuelve Humanist | Le toca a la app |
+|---|---|
+| Colores de texto con contraste suficiente en light y en dark | Usar cada color sobre el fondo para el que existe |
+| Anillo de foco y uso con teclado dentro de cada componente | El orden entre componentes y a dónde va el foco cuando algo cambia |
+| Tamaño mínimo de los controles | La separación entre ellos y que la pantalla se adapte |
+| Pedir un nombre donde no hay texto, como en `IconButton` | Escribir un nombre que diga qué hace |
+| Quitar las animaciones de los componentes si la persona lo pide | Hacer lo mismo con las animaciones propias |
 
 ## Keyboard navigation
 
@@ -36,13 +45,21 @@ Todo se puede usar sin mouse, y el orden de Tab sigue el orden visual.
 |---|---|
 | `Tab` y `Shift+Tab` | Van al elemento interactivo siguiente o al anterior. Entran y salen de un grupo |
 | Flechas | Se mueven dentro de un grupo: radios, segmentos, menús y listas de resultados |
+| `Enter` | Activa un botón o un enlace |
+| `Espacio` | Activa un botón y marca un checkbox |
 | `Esc` | Cierra cualquier `overlay` |
+
+- **Usa el elemento de HTML que corresponde:** `button` para una acción y `a` para ir a otro sitio. Un `div` con `onClick` no recibe el
+  foco ni responde al teclado.
+- **No cambies el orden con `tabindex`** mayor que 0. Si el orden no es lógico, cambia el del HTML.
+- **Lo que aparece al pasar el mouse también aparece con el foco,** se puede cerrar con `Esc` y no desaparece al llevar el mouse encima
+  (WCAG 1.4.13).
+- **Lo que se arrastra tiene otra forma de hacerse,** con botones o un menú (WCAG 2.5.7). Ej.: mover una cita con «Reagendar».
 
 ### Atajos de teclado
 
 - Un atajo representa una acción que ya existe con el mouse; nunca es la única vía (WCAG 2.1.1).
-- Los atajos que son solo una letra, con o sin Shift, se desactivan mientras el foco está en un campo de texto (`InputField`, `TextArea`, `Search`); si no, escribir esa letra los dispararía.
-- Los atajos de una sola tecla de carácter deben poder desactivarse o cambiarse, o valer solo con el foco en el componente que los usa (WCAG 2.1.4). Pendiente decidir cuál de las dos vías se aplica.
+- Los atajos de una sola letra, con o sin Shift, valen solo con el foco en el componente que los usa o con su menú abierto (WCAG 2.1.4).
 - Cada atajo se anuncia a los lectores de pantalla con `aria-keyshortcuts` en el elemento.
 
 El formato y la lista de atajos están en [Hotkeys](?path=/docs/guides-hotkeys--docs).
@@ -53,43 +70,71 @@ El foco indica qué elemento recibe lo que se pulsa en el teclado.
 
 <FocusExample />
 
-- **Siempre se ve.** Todo elemento interactivo muestra un anillo al recibir foco con teclado, y nada lo tapa: ni barras fijas ni menús.
-- **Vuelve a su sitio.** Al cerrar un `overlay`, el foco regresa al elemento que lo abrió.
-- **Los componentes no dibujan su propio estado de foco.** El anillo se aplica por fuera del elemento, pegado a su borde y con su mismo radio.
-- **En código es un `outline`,** con `:focus-visible`: `focus-visible:outline-2` y `focus-visible:outline-focus`. No se dibuja con `ring` ni con sombras: no se ven en el modo de contraste alto de Windows.
-- **Los controles donde se escribe** lo muestran también al pulsarlos con el mouse: usan `focus:` en lugar de `focus-visible:`. Ej.: campo de texto, `Search`.
+## Color and contrast
 
-## Color
+### Contrast
+
+El contraste es la diferencia de luminosidad entre un elemento y su fondo.
+
+| Qué | Mínimo |
+|---|---|
+| Texto, también el placeholder y el que está sobre un color | 4,5:1 |
+| Anillo de foco, iconos que informan y partes de un gráfico | 3:1 |
+| Borde que delimita un campo o un checkbox | 3:1. Los bordes actuales no llegan: se decide al construir los campos |
+| Lo deshabilitado y lo decorativo | Sin mínimo |
+
+### Color is not enough
 
 El color nunca es la única señal.
 
 <ErrorExample />
 
-- Los errores siempre llevan texto (helper), además del color.
-- Lo obligatorio lleva el "\*" visual y además se indica en código (`aria-required`).
-- Los estados llevan etiqueta o patrón, no solo color.
-
-### Gráficos
-
-- Pon el nombre o el valor junto a cada serie; si no cabe, usa una leyenda y un patrón o una línea discontinua.
-- Da los datos también en texto: un `aria-label` con el resumen o una tabla.
-- Destacar un elemento funciona igual con mouse, teclado y toque.
-
 ## Size and zoom
 
 - Cada elemento interactivo mide al menos **24 × 24 px**. El área incluye la etiqueta: en un radio o checkbox cuenta también el texto, no solo el control.
-- Si un elemento es más pequeño, debe tener al menos 24 px de separación respecto a otros elementos interactivos.
+- Si un elemento es más pequeño, debe tener al menos 24 px de separación respecto a otros elementos interactivos. Un enlace dentro de una frase no lo necesita.
 - La interfaz funciona con zoom al 200 % sin perder contenido ni funciones.
+- **Al 400 %, o en una pantalla de 320 px de ancho,** el contenido se reordena en una columna y solo se desplaza en vertical (WCAG 1.4.10).
+  Las tablas y los gráficos pueden desplazarse en horizontal, dentro de su propia zona.
+- **No fijes el alto de lo que lleva texto.** Si alguien aumenta el espacio entre líneas o letras, el texto no se corta (WCAG 1.4.12).
 - `text-xs` (12 px) solo para metadatos, helpers y contadores; nunca para texto principal.
+
+## Page structure
+
+Quien usa lector de pantalla salta de título en título para encontrar lo que busca.
+
+- **Un solo `h1` por pantalla,** que dice dónde estás. Los demás bajan sin saltarse niveles: después de un `h2` va un `h3`, no un `h4`.
+- **El nivel lo decide la estructura, no el tamaño.** En `Heading`, `as` cambia el nivel y `type`, el aspecto.
+- **El orden del HTML es el orden de lectura.** No lo cambies con CSS (`order`, `flex-row-reverse`).
+- **Listas y tablas de verdad:** `ul` y `table` con sus cabeceras (`th`), no cajas que lo parecen.
+- **Cada pantalla tiene su título** en la pestaña del navegador (`<title>`), con lo más concreto primero: «Agenda · HIS+ Manager».
+- **Lo primero de la página es un enlace para saltar al contenido,** que aparece al recibir el foco (WCAG 2.4.1).
+
+## Errors and time
+
+En una historia clínica, un error cuesta más que un paso de más.
+
+- **Una acción que cambia datos importantes** se puede deshacer, o se revisa y se confirma antes (WCAG 3.3.4).
+- **Si la sesión va a caducar, avisa antes** y deja seguir con una acción sencilla (WCAG 2.2.1). Lo escrito no se pierde.
+- **Un aviso que desaparece solo no lleva nada imprescindible.** Un error se queda hasta que se corrige o se cierra.
 
 ## Accessible labels
 
 El lector de pantalla dice el nombre de cada elemento. Si no lo tiene, solo dice «botón».
 
 - Todo control tiene un nombre accesible (texto visible o `aria-label`).
-- Los iconos decorativos van ocultos (`aria-hidden="true"`).
+- **El nombre incluye el texto que se ve.** Si el botón dice «Guardar», quien lo usa con la voz dice «Guardar» (WCAG 2.5.3).
+- **El texto de un enlace se entiende solo:** los lectores de pantalla pueden listar los enlaces de la página sin su frase.
+- **Un enlace que abre otra pestaña lo avisa.** `Link` lo hace con `external`: un icono, y un texto que solo leen los lectores de pantalla.
 - **Elige `as` por el significado del texto:** en el componente `Text`, `p` para un párrafo, `label` con `htmlFor` para la etiqueta de un campo, `li` dentro de una lista. Por defecto es `span`, que no añade significado y es válido dentro de celdas y botones.
 - **Un texto cortado sigue completo en el HTML,** así que el lector de pantalla lo lee entero. Quien usa teclado o pantalla táctil no puede ver la parte cortada.
+
+## Images and icons
+
+- **Si informa, lleva un texto alternativo** con lo mismo que dice la imagen, corto y sin «imagen de». Ej.: `alt="Radiografía de tórax, vista frontal"`.
+- **Si es decorativa, se oculta:** `alt=""` en una imagen y `aria-hidden="true"` en un icono.
+- **Un icono junto a su texto es decorativo.** Si va solo, el nombre lo lleva el botón que lo contiene.
+- **No pongas texto dentro de una imagen.** No se puede ampliar bien ni lo lee el lector.
 
 ## Screen readers
 
@@ -113,9 +158,18 @@ animación (variante `motion-reduce:` de Tailwind). Ver [Motion](?path=/docs/fou
 
 Un skeleton se queda sin franja: es un bloque estático con el color base (WCAG 2.3.3).
 
-## Testing
+## Antes de entregar una pantalla
 
-- Antes de publicar un componente: revisión de accesibilidad (WCAG 2.2 AA).
-- El addon de accesibilidad de Storybook revisa cada story; es bloqueante: `npm run test:stories` falla si encuentra un error.
+Una revisión rápida, que no sustituye a probarla con personas:
 
-<PageFooter related={["Foundations/Colors", "Guides/Hotkeys"]} />
+1. **Deja el mouse.** Recorre la pantalla con `Tab`: ¿llegas a todo, en orden, y siempre ves dónde estás?
+2. **Abre y cierra cada menú y cada modal** con el teclado. ¿El foco vuelve a su sitio?
+3. **Sube el zoom al 200 % y al 400 %.** ¿Se corta o se tapa algo?
+4. **Mírala en light, en dark y en escala de grises.** ¿Se entiende sin el color?
+5. **Provoca un error en cada formulario.** ¿Dice qué pasa y cómo corregirlo?
+6. **Escúchala con un lector de pantalla.** ¿Cada control dice qué es y qué hace?
+7. **Pasa una revisión automática,** como [axe DevTools](https://www.deque.com/axe/devtools/), en el navegador.
+
+Si el problema está en un componente de Humanist, repórtalo como explica [Contributing](?path=/docs/contributing--docs).
+
+<PageFooter related={["Foundations/Colors", "Guides/UX writing", "Guides/Hotkeys"]} />

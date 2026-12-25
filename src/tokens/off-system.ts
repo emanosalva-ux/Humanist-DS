@@ -14,6 +14,7 @@ export function findOffSystem(text: string, model: ThemeModel): OffSystem[] {
   const widths = steps(model.borderWidths);
   const durations = steps(model.durations);
   const opacities = model.opacity.map((o) => `opacity-${o.name}`);
+  const layers = model.zIndex.map((z) => `z-${z.name}`).join(", ");
   const eases = model.ease.map((e) => `ease-${e.name}`);
 
   // El 0 siempre vale: quita el borde o la transición.
@@ -39,8 +40,10 @@ export function findOffSystem(text: string, model: ThemeModel): OffSystem[] {
     [/^shadow$/, () => model.shadows.map((s) => `shadow-${s.name}`).join(", ")],
     [/^(?:duration|delay)$/, () => durations.map((d) => `duration-${d}`).join(", ")],
     [/^ease$/, () => eases.join(", ")],
+    [/^z$/, () => layers],
     [/^font$/, () => [...model.fonts, ...model.weights].map((f) => `font-${f.name}`).join(", ")],
-    [/^(?:leading|tracking)$/, () => "un estilo de texto, que ya lo incluye (text-base, text-h2…)"],
+    [/^leading$/, () => "un estilo de texto, que ya lo incluye (text-base, text-h2…)"],
+    [/^tracking$/, () => `un estilo de texto, que ya lo incluye, o ${model.tracking.map((t) => `tracking-${t.name}`).join(", ")}`],
     // Una imagen de fondo no tiene token.
     [/^bg$/, (_, v) => (/^\[(?:url|image|(?:repeating-)?(?:linear|radial|conic)-gradient)\b/.test(v) ? undefined : "un color de bg-*")],
     [/^(?:text|fill|stroke|ring|from|via|to|accent|caret|decoration|placeholder)$/, (p) => (p === "text" ? "un estilo o un color de text-*" : `un color de ${p}-*`)],
@@ -51,6 +54,12 @@ export function findOffSystem(text: string, model: ThemeModel): OffSystem[] {
     // Solo valen las semánticas: ni números ni valores a mano (`opacity-[0.4]`, `opacity-(--x)`). Para ocultar y mostrar hay otras clases.
     [/^opacity-(\d+(?:\.\d+)?|\[.+\]|\(.+\))$/, (m) => (opacities.includes(m[0]) ? undefined : m[1] === "0" ? "invisible o hidden" : m[1] === "100" ? "visible" : opacities.join(" o "))],
     [/^ease-linear$/, () => eases.join(", ")],
+    [/^delay-(\d+)$/, (m) => near(Number(m[1]), durations, (n) => `delay-${n}`)],
+    [/^leading-\d+$/, () => "un estilo de texto, que ya lo incluye (text-base, text-h2…)"],
+    // El foco es outline-2 (docs/componentes.md); los demás contornos son bordes.
+    [/^(?:inset-)?ring(?:-offset)?-(\d+)$/, () => "outline-2 con outline-focus para el foco, o border-*"],
+    [/^z-(\d+)$/, (m) => (m[1] === "0" ? undefined : layers)],
+    [/^outline-(\d+)$/, (m) => (["0", "2"].includes(m[1]!) ? undefined : "outline-2")],
   ];
 
   const found = new Map<string, OffSystem>();

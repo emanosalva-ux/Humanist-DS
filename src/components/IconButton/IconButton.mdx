@@ -1,6 +1,9 @@
 import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
 import { RelatedComponents } from "../../docs/Catalog";
+import { DoDont } from "../../docs/DoDont";
 import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { Pencil, Shapes } from "lucide-react";
+import { IconButton } from "./IconButton";
 import * as IconButtonStories from "./IconButton.stories";
 
 <Meta of={IconButtonStories} />
@@ -23,6 +26,9 @@ Acepta también los atributos HTML de un botón, `ref` y `className`. Usa `class
 
 ## Usage
 
+- **Solo con iconos que se entiendan sin texto,** como editar, borrar o cerrar. Si hay duda, usa
+  [Button](?path=/docs/components-button--docs) con texto.
+- Va bien para acciones que se repiten en filas, cabeceras y barras de herramientas.
 - `aria-label` es obligatorio y dice qué hace el botón, no qué icono es: «Nuevo paciente», no «Más».
 - El icono es de Lucide (ver [Iconography](?path=/docs/foundations-iconography--docs)).
 
@@ -30,7 +36,7 @@ Acepta también los atributos HTML de un botón, `ref` y `className`. Usa `class
 
 ### Types
 
-Los mismos que en [Button](?path=/docs/components-button--docs).
+Los mismos que en [Button](?path=/docs/components-button--docs), con las mismas reglas: al lado de un `primary` va siempre un `tertiary`.
 
 <Canvas of={IconButtonStories.Types} />
 
@@ -40,9 +46,24 @@ Los mismos que en [Button](?path=/docs/components-button--docs).
 
 <Canvas of={IconButtonStories.Sizes} />
 
-### Disabled
+## States
+
+Los mismos que en [Button](?path=/docs/components-button--docs): hover, pressed, focus y disabled. No hay estado de carga.
 
 <Canvas of={IconButtonStories.Disabled} />
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: <IconButton type="tertiary" icon={<Pencil />} aria-label="Editar paciente" />,
+    text: "Usa un icono que se reconozca sin texto.",
+  }}
+  bad={{
+    example: <IconButton type="tertiary" icon={<Shapes />} aria-label="Reagendar cita" />,
+    text: "No uses un icono que haya que adivinar: pon un Button con texto.",
+  }}
+/>
 
 ## Related components
 

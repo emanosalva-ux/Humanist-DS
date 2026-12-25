@@ -83,7 +83,7 @@
     },
     "on-color": {
       "$value": "{color.neutral.10}",
-      "$description": "Bordes sobre un fondo de color sólido u oscuro",
+      "$description": "Bordes sobre un fondo de color sólido u oscuro. Es claro en los dos temas",
       "$extensions": { "group": "on" }
     }
   }

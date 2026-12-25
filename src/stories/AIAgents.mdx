@@ -5,62 +5,94 @@ import { PageFooter, PageHeader } from "../docs/PageFrame";
 
 <PageHeader>
 
-Humanist DS incluye un servidor **MCP** (Model Context Protocol, el estándar con el que un agente de IA consulta
+Humanist incluye un servidor **MCP** (Model Context Protocol, el estándar con el que un agente de IA consulta
 fuentes externas). Con él, un agente como Claude Code, Cursor o Copilot puede consultar los tokens, los componentes y las reglas de
 esta documentación en texto, sin abrir Storybook.
 
 </PageHeader>
 
-El servidor viene dentro del paquete `humanist-ds`. Por eso el agente consulta exactamente la versión instalada en
+El servidor viene dentro del paquete `humanist`. Por eso el agente consulta exactamente la versión instalada en
 tu app: si actualizas el paquete, el agente ve los tokens y los componentes nuevos.
 
 ## Qué puede consultar
 
 | Herramienta | Para qué sirve |
 |---|---|
-| `list_tokens` | Busca la clase de un estilo por su función y devuelve su uso y, si es una medida, su valor en px. Ej.: el fondo de una card o el padding de 16 px. |
+| `list_tokens` | Busca la clase de un estilo por su función y devuelve su uso y, si es una medida, su valor en px. Para herramientas de diseño, también da los colores y las sombras en light y dark. Ej.: el fondo de una card o el padding de 16 px. |
 | `list_components` | Lista los componentes que existen y para qué sirve cada uno. |
 | `list_docs` | Lista las páginas de esta documentación. |
 | `get_doc` | Devuelve una página en Markdown: reglas de uso, accesibilidad y guías de textos. La de un componente incluye sus props y sus ejemplos. |
+| `check_classes` | Revisa el código que el agente ha escrito y dice qué clases no son de Humanist y cuál usar en su lugar. |
 
 Solo leen: el servidor no cambia nada en tu proyecto.
 
 ## Instalación
 
-Requiere tener Humanist DS instalado en la app (ver [Getting started](?path=/docs/getting-started--docs)). La
-configuración va en un archivo del repositorio de la app, así que todo el equipo la comparte.
+La configuración va en archivos del repositorio de la app, así que todo el equipo la comparte.
+
+### Desde el chat
+
+Abre tu app en el agente, copia este mensaje y pégalo en el chat. El agente instala lo que falte y conecta el servidor y la skill:
+
+```text
+Configura el sistema de diseño Humanist en este proyecto. Enséñame qué vas a cambiar y espera mi visto bueno antes de hacerlo.
+
+1. Si `humanist` no está en package.json, instálalo siguiendo «1. Instalar» y «2. Importar» de
+   https://raw.githubusercontent.com/emanosalva-ux/Humanist-DS/main/src/stories/GettingStarted.mdx
+2. Lee node_modules/humanist/src/stories/AIAgents.mdx.
+3. Conecta el servidor MCP como dice «A mano», en el archivo que corresponde a la herramienta en la que estás.
+   Si el archivo ya existe, añade el servidor sin quitar lo que tiene.
+4. Copia la skill en la carpeta de esta herramienta, como dice «Skill».
+5. Añade al archivo de instrucciones del proyecto la línea de «En las reglas de tu proyecto».
+6. Dime si tengo que reiniciar la sesión o aprobar el servidor, y cómo comprobar que funciona.
+```
+
+Sirve en los agentes que trabajan dentro de tu proyecto y pueden ejecutar comandos: Claude Code, Codex, Cursor o Copilot en VS Code. Un
+chat sin acceso a tus archivos, como la web de ChatGPT o de Claude, no puede instalarlo.
+
+### A mano
+
+Requiere tener Humanist instalado en la app (ver [Getting started](?path=/docs/getting-started--docs)).
 
 **Claude Code:** en `.mcp.json`, en la raíz de la app.
 
 ```json
 {
   "mcpServers": {
-    "humanist-ds": {
+    "humanist": {
       "command": "node",
-      "args": ["node_modules/humanist-ds/mcp/server.js"]
+      "args": ["node_modules/humanist/mcp/server.js"]
     }
   }
 }
 ```
 
 **Cursor:** el mismo bloque en `.cursor/mcp.json`, con la ruta completa:
-`"args": ["${workspaceFolder}/node_modules/humanist-ds/mcp/server.js"]`.
+`"args": ["${workspaceFolder}/node_modules/humanist/mcp/server.js"]`.
 
 **VS Code (Copilot):** en `.vscode/mcp.json`.
 
 ```json
 {
   "servers": {
-    "humanist-ds": {
+    "humanist": {
       "type": "stdio",
       "command": "node",
-      "args": ["${workspaceFolder}/node_modules/humanist-ds/mcp/server.js"]
+      "args": ["${workspaceFolder}/node_modules/humanist/mcp/server.js"]
     }
   }
 }
 ```
 
-Para comprobar que funciona, pídele al agente: «¿Qué grupos de tokens tiene Humanist DS?». Debe responder con la
+**Codex:** en `.codex/config.toml`.
+
+```toml
+[mcp_servers.humanist]
+command = "node"
+args = ["node_modules/humanist/mcp/server.js"]
+```
+
+Después, reinicia la sesión y aprueba el servidor si la herramienta lo pide. Para comprobar que funciona, pídele al agente: «¿Qué grupos de tokens tiene Humanist?». Debe responder con la
 lista de grupos.
 
 ## Skill
@@ -68,20 +100,16 @@ lista de grupos.
 El paquete incluye también una **skill**: el proceso que sigue el agente al diseñar una pantalla con Humanist. Comprueba que
 el servidor está conectado, mira qué existe, y si falta algo para y lo dice antes de escribir código.
 
-En **Claude Code**, copia la carpeta `node_modules/humanist-ds/skills/humanist-ds` dentro de `.claude/skills/` de tu app y
-súbela al repositorio. Al actualizar Humanist, cópiala de nuevo.
+Copia la carpeta `node_modules/humanist/skills/humanist` en la de tu herramienta y súbela al repositorio. Al actualizar Humanist, cópiala
+de nuevo.
 
-El agente la usa solo cuando le pides algo de interfaz. También puedes llamarla con `/humanist-ds`.
+- **Claude Code:** `.claude/skills/`
+- **Codex:** `.agents/skills/`
+- **Otras:** si no admite skills, basta con el servidor y con la línea de [En las reglas de tu proyecto](#en-las-reglas-de-tu-proyecto).
 
-## Ejemplos
+También sirve para diseñar en **Paper**, con su servidor MCP conectado: el agente dibuja con los valores y las piezas de Humanist.
 
-| Le pides al agente | Qué consulta | Qué responde |
-|---|---|---|
-| «Pon un botón para cancelar» | `list_components` y la página de Button | `<Button type="secondary">Cancelar</Button>` |
-| «¿Qué fondo lleva una card?» | `list_tokens` con «card» | `bg-surface`, la capa de contenido sobre la página |
-| «Necesito 16 px de padding» | `list_tokens` del grupo `spacing` | `p-4` |
-| «¿Qué ancho lleva un formulario?» | `list_tokens` con «formularios» | `max-w-sm`, centrado en la página |
-| «Escribe el mensaje de error de este campo» | `get_doc` de UX writing y de Recurring copy | Un texto que sigue la guía de textos |
+El agente la usa solo cuando le pides algo de interfaz. En Claude Code también puedes llamarla con `/humanist`.
 
 ## Cuando falta un token o un componente
 
@@ -94,7 +122,7 @@ Si tu app tiene un archivo de instrucciones para agentes (`CLAUDE.md`, `AGENTS.m
 línea que remita al servidor, sin copiar las reglas:
 
 ```md
-Para la interfaz usa el MCP `humanist-ds`: mira qué componentes hay con `list_components`, elige cada clase con `list_tokens` y lee sus reglas con `get_doc` antes de escribir.
+Para la interfaz usa el MCP `humanist`: mira qué componentes hay con `list_components`, elige cada clase con `list_tokens` y lee sus reglas con `get_doc` antes de escribir.
 ```
 
 Así las reglas siguen viviendo solo en esta documentación, y el agente siempre lee las de la versión instalada.

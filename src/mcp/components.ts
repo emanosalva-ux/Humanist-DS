@@ -8,7 +8,7 @@ import { storyId } from "../docs/storybook-id";
 
 export interface ComponentInfo {
   name: string;
-  /** Título de Storybook: `Components/Text/Heading`. */
+  /** Título de Storybook: `Components/Heading`. */
   title: string;
   description: string;
   props: { name: string; type: string; default: string; description: string }[];
@@ -56,7 +56,7 @@ const exampleCode = (raw: string) => {
 export function componentBlocks(source: string, component: ComponentInfo, all: ComponentInfo[]): string {
   return source
     .replace(/<Meta\s+of=\{\w+\}\s*\/>/, "")
-    .replace(/<\/PageHeader>/, `</PageHeader>\n\nSe importa así:\n\n${fence(`import { ${component.name} } from "humanist-ds/components";`)}`)
+    .replace(/<\/PageHeader>/, `</PageHeader>\n\nSe importa así:\n\n${fence(`import { ${component.name} } from "humanist/components";`)}`)
     .replace(/<Canvas\s+of=\{\w+\.(\w+)\}\s*\/>/g, (_, story: string) =>
       component.examples[story] ? fence(component.examples[story]) : "_[Ejemplo interactivo: solo se ve en Storybook.]_",
     )

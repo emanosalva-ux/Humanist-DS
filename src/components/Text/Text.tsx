@@ -14,7 +14,7 @@ const SIZE_CLASSES: Record<TextSize, string> = {
 const WEIGHT_CLASSES: Record<TextWeight, string> = {
   normal: "font-normal",
   medium: "font-medium",
-  semibold: "font-semibold",
+  semibold: "font-semibold tracking-wide",
   bold: "font-bold",
 };
 
@@ -56,7 +56,7 @@ export function Text<E extends TextElement = "span">(props: TextProps<E>) {
   } = props as TextProps;
 
   const Tag: ElementType = as;
-  const classes = `${SIZE_CLASSES[size]} ${WEIGHT_CLASSES[weight]} ${FOREGROUND_CLASSES[foreground]}`;
+  const classes = `${SIZE_CLASSES[size]} ${WEIGHT_CLASSES[weight]} text-pretty ${FOREGROUND_CLASSES[foreground]}`;
   const shared = useMaxLines({ tag: as, classes, maxLines, ref: ref as Ref<HTMLElement>, className, style, title });
 
   return <Tag {...rest} {...shared} />;

@@ -17,6 +17,6 @@
     "purple": { "$value": "{color.purple.400}" },
     "blue": { "$value": "{color.blue.300}" },
     "yellow": { "$value": "{color.yellow.200}" },
-    "on-color": { "$value": "{color.neutral.950}" }
+    "on-color": { "$value": "{color.neutral.10}" }
   }
 }

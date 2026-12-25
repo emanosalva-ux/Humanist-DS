@@ -144,8 +144,8 @@ describe("unidades en JSON", () => {
 describe("medidas en JSON", () => {
   it("solo usan primitivos que existen", () => {
     // Excepciones: sizing.full y radius.full son una proporción, 1 (el 100 %); las sombras y los estilos de texto se comprueban contra theme.css;
-    // motion y breakpoint no tienen primitivos.
-    const malos = Object.entries(semantic).filter(([n, { $value }]) => !/^(shadow|duration|ease|breakpoint|text)\./.test(n) && $value !== 1 && !refs($value).some((r) => r in primitive));
+    // motion, breakpoint y z-index no tienen primitivos.
+    const malos = Object.entries(semantic).filter(([n, { $value }]) => !/^(shadow|duration|ease|breakpoint|text|z-index)\./.test(n) && $value !== 1 && !refs($value).some((r) => r in primitive));
     expect(malos.map(([n]) => n)).toEqual([]);
   });
 
@@ -181,6 +181,14 @@ describe("grosor de borde en JSON", () => {
     const widths = Object.entries(semantic).filter(([n]) => n.startsWith("border-width."));
     expect(widths.length).toBeGreaterThan(0);
     for (const [n, t] of widths) expect(t.$value, n).toBe(`{scale.${n.split(".")[1]}}`);
+  });
+});
+
+describe("capas en JSON", () => {
+  it("van en este orden, de abajo arriba", () => {
+    const z = Object.entries(semantic).filter(([n]) => n.startsWith("z-index.")).sort((a, b) => Number(a[1].$value) - Number(b[1].$value));
+    expect(z.map(([n]) => n.split(".")[1])).toEqual(["sticky", "overlay", "popover", "toast", "tooltip"]);
+    expect(new Set(z.map(([, t]) => t.$value)).size).toBe(z.length);
   });
 });
 

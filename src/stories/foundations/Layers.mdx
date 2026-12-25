@@ -1,0 +1,28 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { LayerScale } from "../../docs/Scales";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+
+<Meta title="Foundations/Layers" />
+
+<PageHeader>
+
+Las capas dicen qué queda encima cuando dos elementos flotantes se superponen. Con un orden común, un menú abierto dentro de un
+modal siempre se ve.
+
+</PageHeader>
+
+De arriba abajo: la primera fila es la que queda encima de todas.
+
+<LayerScale />
+
+## Reglas de uso
+
+- **En la misma capa, gana el último que se abre.** Ej.: una confirmación que se abre desde un sheet queda encima de él.
+- **Lo que flota se monta al final de `<body>`,** con un portal de React. Dentro de otro contenedor puede quedar cortado, o por debajo
+  de una capa menor: la clase solo ordena elementos que comparten contenedor.
+- **Dentro de un componente no hacen falta capas.** Lo que va después en el HTML queda encima. Si algo debe quedar contenido, pon
+  `isolate` en el componente.
+
+La sombra de cada elemento que flota está en [Shadows](?path=/docs/foundations-shadows--docs).
+
+<PageFooter related={["Foundations/Shadows", "Foundations/Accessibility"]} />

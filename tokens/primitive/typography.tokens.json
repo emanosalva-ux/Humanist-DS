@@ -30,10 +30,12 @@
   },
   "letter-spacing": {
     "$type": "dimension",
-    "$description": "El nombre son centésimas de px: 14 = 0,14 px.",
+    "$description": "El nombre son centésimas de px: 24 = 0,24 px.",
     "14": { "$value": { "value": 0.00875, "unit": "rem" } },
     "16": { "$value": { "value": 0.01, "unit": "rem" } },
-    "20": { "$value": { "value": 0.0125, "unit": "rem" } },
-    "24": { "$value": { "value": 0.015, "unit": "rem" } }
+    "24": { "$value": { "value": 0.015, "unit": "rem" } },
+    "30": { "$value": { "value": 0.01875, "unit": "rem" } },
+    "36": { "$value": { "value": 0.0225, "unit": "rem" } },
+    "42": { "$value": { "value": 0.02625, "unit": "rem" } }
   }
 }

@@ -1,10 +1,10 @@
 ---
 name: release
-description: Publica una nueva versión de Humanist DS. Revisa los cambios desde el último tag, decide el número según SemVer, actualiza la versión, Getting started y el Changelog, y crea el commit, el tag y el GitHub Release.
+description: Publica una nueva versión de Humanist. Revisa los cambios desde el último tag, decide el número según SemVer, actualiza la versión, Getting started y el Changelog, y crea el commit, el tag y el GitHub Release.
 disable-model-invocation: true
 ---
 
-Publica una versión nueva de Humanist DS. Habla con el usuario de forma corta y sencilla.
+Publica una versión nueva de Humanist. Habla con el usuario de forma corta y sencilla.
 
 ## Cómo se elige el número
 

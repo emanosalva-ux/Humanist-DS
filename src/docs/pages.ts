@@ -23,8 +23,8 @@ export const PAGES: Page[] = [
   page("AI agents", "AIAgents.mdx"),
   page("Contributing", "Contributing.mdx"),
   page("Changelog", "Changelog.mdx"),
+  page("Foundations/Accessibility", "foundations/Accessibility.mdx"),
   page("Foundations/Colors", "foundations/Colors.mdx"),
-  page("Foundations/Charts color", "foundations/ChartsColor.mdx"),
   page("Foundations/Typography", "foundations/Typography.mdx"),
   page("Foundations/Spacing", "foundations/Spacing.mdx"),
   page("Foundations/Sizing", "foundations/Sizing.mdx"),
@@ -32,71 +32,48 @@ export const PAGES: Page[] = [
   page("Foundations/Border", "foundations/Border.mdx"),
   page("Foundations/Radius", "foundations/Radius.mdx"),
   page("Foundations/Shadows", "foundations/Shadows.mdx"),
+  page("Foundations/Layers", "foundations/Layers.mdx"),
   page("Foundations/Motion", "foundations/Motion.mdx"),
   page("Foundations/Opacity", "foundations/Opacity.mdx"),
   page("Foundations/Iconography", "foundations/Iconography.mdx"),
-  page("Foundations/Accessibility", "foundations/Accessibility.mdx"),
   page("Guides/UX writing", "guides/UXWriting.mdx"),
   page("Guides/Terminology", "guides/Terminology.mdx"),
   page("Guides/Recurring copy", "guides/RecurringCopy.mdx"),
   page("Guides/Hotkeys", "guides/Hotkeys.mdx"),
-  page("Guides/Skeleton loading", "guides/SkeletonLoading.mdx"),
-  page("Reference/Glossary", "reference/Glossary.mdx"),
-  page("Reference/Equivalences", "reference/Equivalences.mdx"),
+  page("Patterns/Skeleton loading", "patterns/SkeletonLoading.mdx"),
 ];
 
-const component = (title: string): Page => {
-  const name = title.split("/").at(-1)!;
-  return { title: `Components/${title}`, file: `src/components/${name}/${name}.mdx` };
-};
+const component = (name: string): Page => ({ title: `Components/${name}`, file: `src/components/${name}/${name}.mdx` });
 
-/** Las páginas de los componentes, que viven junto a cada uno. Text es una carpeta. */
+/** Las páginas de los componentes, que viven junto a cada uno, en orden alfabético. */
 export const COMPONENT_PAGES: Page[] = [
   component("Button"),
+  component("Heading"),
   component("IconButton"),
-  component("Text/Heading"),
-  component("Text/Text"),
-  component("Text/TextMono"),
+  component("Link"),
+  component("Text"),
+  component("TextMono"),
 ];
 
-/** Todas, en el orden de la barra lateral: los componentes van antes de Reference. */
-const ALL = PAGES.flatMap((p) => (p.title === "Reference/Glossary" ? [...COMPONENT_PAGES, p] : [p]));
+const isPattern = (p: Page) => p.title.startsWith("Patterns/");
+
+/** Todas, en el orden de la barra lateral: los componentes van antes de Patterns. */
+const ALL = [...PAGES.filter((p) => !isPattern(p)), ...COMPONENT_PAGES, ...PAGES.filter(isPattern)];
 
 /** Una lista detrás de un nombre es el orden de lo que hay dentro. */
 type SidebarOrder = (string | SidebarOrder)[];
 
-/** Los componentes en el orden de la barra lateral: cada carpeta, seguida de los suyos. */
-function componentOrder(): SidebarOrder {
+/** Orden para `storySorts` de Storybook: las páginas sueltas y cada grupo seguido de sus hijas. */
+export function sidebarOrder(): SidebarOrder {
   const order: SidebarOrder = [];
-  for (const { title } of COMPONENT_PAGES) {
-    const [, name, child] = title.split("/");
-    if (!order.includes(name!)) order.push(name!, ...(child ? [[]] : []));
-    if (child) (order.at(-1) as string[]).push(child);
-  }
-  return order;
-}
-
-/**
- * Orden para `storySorts` de Storybook: las páginas sueltas y cada grupo seguido de
- * sus hijas, con los componentes antes de Reference. `extra` añade al final de un grupo lo que no es una página (stories).
- */
-export function sidebarOrder(extra: Record<string, string[]> = {}): SidebarOrder {
-  const order: SidebarOrder = [];
-  for (const { title } of PAGES) {
+  for (const { title } of ALL) {
     const [group, name] = title.includes("/") ? title.split("/") : [undefined, title];
     if (!group) {
       order.push(name!);
       continue;
     }
-    if (order.at(-2) !== group) {
-      if (group === "Reference") order.push("Components", componentOrder());
-      order.push(group, []);
-    }
+    if (order.at(-2) !== group) order.push(group, []);
     (order.at(-1) as string[]).push(name!);
-  }
-  for (const [group, names] of Object.entries(extra)) {
-    const i = order.indexOf(group);
-    if (i >= 0) (order[i + 1] as string[]).push(...names);
   }
   return order;
 }

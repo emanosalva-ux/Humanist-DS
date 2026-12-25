@@ -1,20 +1,39 @@
 import { type ComponentProps, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor } from "storybook/test";
-import { TYPE_VARIANTS } from "../../tokens/type-variants";
+import { TYPE_VARIANTS, isButtonVariant } from "../../tokens/type-variants";
 import { FOREGROUND_CLASSES, type Foreground } from "../internal/foreground";
+import { Button } from "../Button/Button";
 import { Text } from "./Text";
 
 const LONG = "Atención de medicina general para pacientes con seguimiento por riesgo cardiovascular en la sede El Rosario";
 const FOREGROUNDS = Object.keys(FOREGROUND_CLASSES) as Foreground[];
 
-/** Las combinaciones de tamaño y peso salen de type-variants.ts: aquí el tipo no las conoce una a una. */
-const variants = Object.entries(TYPE_VARIANTS).flatMap(([size, list]) =>
-  list.map(({ weight }) => ({ size, weight }) as Pick<ComponentProps<typeof Text>, "size" | "weight">),
+/** Los tamaños y pesos de párrafo salen de type-variants.ts: aquí el tipo no los conoce uno a uno. */
+const paragraphs = Object.entries(TYPE_VARIANTS).flatMap(([size, list]) =>
+  list.filter((v) => !isButtonVariant(v)).map(({ weight }) => ({ size, weight }) as Pick<ComponentProps<typeof Text>, "size" | "weight">),
+);
+
+/**
+ * Storybook no deja que las opciones de un control dependan de otro. Por eso hay un control por tamaño, todos con el nombre
+ * `weight`, y solo se ve el del tamaño elegido: así no se puede elegir un peso que no existe.
+ */
+const weightControls = Object.fromEntries(
+  Object.entries(TYPE_VARIANTS).map(([size, list]) => [
+    `weight-${size}`,
+    {
+      name: "weight",
+      if: { arg: "size", eq: size },
+      control: "select" as const,
+      options: list.map((v) => v.weight),
+      description: list.some(isButtonVariant) ? "Peso. `semibold` es solo para el texto de los botones." : "Peso.",
+      table: { type: { summary: list.map((v) => v.weight).join(" | ") }, defaultValue: { summary: list[0]!.weight } },
+    },
+  ]),
 );
 
 const meta = {
-  title: "Components/Text/Text",
+  title: "Components/Text",
   component: Text,
   parameters: {
     docs: { description: { component: "Muestra texto con los tamaños, pesos y colores del sistema, y lo corta si no cabe." } },
@@ -28,12 +47,12 @@ const meta = {
       description: "Tamaño del texto.",
       table: { type: { summary: "base | sm | xs" }, defaultValue: { summary: "base" } },
     },
+    // Oculto en Storybook, donde se ven los de weightControls. De aquí lo lee el servidor MCP.
     weight: {
-      control: "select",
-      options: ["normal", "medium", "semibold", "bold"],
-      description: "Peso. Solo los que existen para cada tamaño: TypeScript rechaza los demás.",
-      table: { type: { summary: "normal | medium | semibold | bold" }, defaultValue: { summary: "normal; en xs, medium" } },
+      description: `Peso. Solo existen estos: ${Object.entries(TYPE_VARIANTS).map(([size, list]) => `en ${size}, ${list.map((v) => v.weight).join(", ")}`).join("; ")}. semibold es solo para el texto de los botones.`,
+      table: { disable: true, type: { summary: "normal | medium | semibold | bold" }, defaultValue: { summary: "normal; en xs, medium" } },
     },
+    ...weightControls,
     foreground: {
       control: "select",
       options: FOREGROUNDS,
@@ -64,7 +83,13 @@ const meta = {
 export default meta;
 type Story = StoryObj;
 
-export const Default: Story = {};
+export const Default: Story = {
+  args: { size: "base" },
+  render: (args: Record<string, unknown>) => {
+    const props = Object.fromEntries(Object.entries(args).filter(([name]) => !(name in weightControls)));
+    return <Text {...props} {...({ weight: args[`weight-${args.size}`] } as object)} />;
+  },
+};
 
 export const Catalog: Story = {
   render: () => (
@@ -76,16 +101,25 @@ export const Catalog: Story = {
   ),
 };
 
-/** Cada tamaño con los pesos que existen para él. */
-export const SizesAndWeights: Story = {
+/** Los tamaños de párrafo, cada uno con sus pesos. */
+export const Paragraph: Story = {
   render: () => (
-    <div className="flex flex-col gap-3">
-      {variants.map((v) => (
+    <div className="flex max-w-sm flex-col gap-4">
+      {paragraphs.map((v) => (
         <Text key={`${v.size}-${v.weight}`} as="p" {...(v as object)}>
-          {v.size} · {v.weight}
+          {v.size} · {v.weight}: el paciente asiste a control de medicina general y no presenta síntomas nuevos.
         </Text>
       ))}
     </div>
+  ),
+};
+
+/** El texto de un botón: pequeño, semibold y con las letras más separadas. */
+export const ButtonText: Story = {
+  render: () => (
+    <Text size="sm" weight="semibold">
+      Guardar cambios
+    </Text>
   ),
 };
 
@@ -173,6 +207,24 @@ export const TestTitle: Story = {
     expect(canvas.getByTestId("anidado")).toHaveAttribute("title", `Historia ${"0".repeat(80)}`);
     const cut = canvas.getByTestId("cortado");
     expect(cut.clientHeight).toBe(lineHeight(cut));
+  },
+};
+
+/** El texto de botón separa más las letras que el párrafo, y mide lo mismo que en `Button`. */
+export const TestLetterSpacing: Story = {
+  tags: testOnly,
+  render: () => (
+    <div>
+      <Text as="p" size="sm" data-testid="parrafo">Guardar cambios</Text>
+      <Text size="sm" weight="semibold" data-testid="boton">Guardar cambios</Text>
+      <Button>Guardar cambios</Button>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const spacing = (el: Element) => parseFloat(getComputedStyle(el).letterSpacing);
+    const text = canvas.getByTestId("boton");
+    expect(spacing(text)).toBeGreaterThan(spacing(canvas.getByTestId("parrafo")));
+    expect(spacing(text)).toBe(spacing(canvas.getByRole("button")));
   },
 };
 

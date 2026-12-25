@@ -33,7 +33,7 @@ async function buildJs(outDir) {
       minify: false,
       lib: { entry, formats: ["es"], fileName: () => "index.js" },
       rollupOptions: {
-        external: [/^react($|\/)/],
+        external: [/^(react|lucide-react)($|\/)/],
         output: { banner: "// Generado por `npm run build:components` desde src/components. No lo edites a mano." },
       },
     },

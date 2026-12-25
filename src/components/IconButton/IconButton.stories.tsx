@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
-import { PlusIcon } from "../../docs/icons";
+import { Plus } from "lucide-react";
 import { IconButton } from "./IconButton";
 
 const TYPES = ["primary", "secondary", "tertiary", "quaternary", "destructive"] as const;
 const SIZES = ["sm", "md", "lg"] as const;
-const ICONS = { ninguno: undefined, plus: <PlusIcon /> };
+const ICONS = { ninguno: undefined, plus: <Plus /> };
 
 const meta = {
   title: "Components/IconButton",
@@ -13,7 +13,7 @@ const meta = {
   parameters: {
     docs: { description: { component: "Ejecuta una acción con solo un icono, cuando no cabe un texto." } },
   },
-  args: { icon: <PlusIcon />, "aria-label": "Nuevo paciente" },
+  args: { icon: <Plus />, "aria-label": "Nuevo paciente" },
   argTypes: {
     icon: { options: ["plus"], mapping: ICONS, control: false, description: "El icono, de Lucide.", table: { type: { summary: "ReactNode" } } },
     "aria-label": { control: "text", description: "Qué hace el botón. Obligatorio: es lo único que dice el lector de pantalla.", table: { type: { summary: "string" } } },
@@ -56,7 +56,7 @@ export const Types: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-4">
       {TYPES.map((type) => (
-        <IconButton key={type} type={type} icon={<PlusIcon />} aria-label={`Nuevo, ${type}`} />
+        <IconButton key={type} type={type} icon={<Plus />} aria-label={`Nuevo, ${type}`} />
       ))}
     </div>
   ),
@@ -67,7 +67,7 @@ export const Sizes: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-4">
       {SIZES.map((size) => (
-        <IconButton key={size} size={size} icon={<PlusIcon />} aria-label={`Nuevo, ${size}`} />
+        <IconButton key={size} size={size} icon={<Plus />} aria-label={`Nuevo, ${size}`} />
       ))}
     </div>
   ),
@@ -78,7 +78,7 @@ export const Disabled: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-4">
       {TYPES.map((type) => (
-        <IconButton key={type} type={type} disabled icon={<PlusIcon />} aria-label={`Nuevo, ${type}`} />
+        <IconButton key={type} type={type} disabled icon={<Plus />} aria-label={`Nuevo, ${type}`} />
       ))}
     </div>
   ),
@@ -88,8 +88,8 @@ export const Disabled: Story = {
 export const Catalog: Story = {
   render: () => (
     <div className="flex gap-3">
-      <IconButton icon={<PlusIcon />} aria-label="Nuevo" />
-      <IconButton type="secondary" icon={<PlusIcon />} aria-label="Agregar" />
+      <IconButton icon={<Plus />} aria-label="Nuevo" />
+      <IconButton type="tertiary" icon={<Plus />} aria-label="Agregar" />
     </div>
   ),
 };

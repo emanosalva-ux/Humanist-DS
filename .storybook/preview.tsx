@@ -2,6 +2,7 @@ import type { ComponentProps } from "react";
 import type { Preview } from "@storybook/react-vite";
 import { withThemeByDataAttribute } from "@storybook/addon-themes";
 import { addons } from "storybook/preview-api";
+import { model } from "../src/docs/model";
 import "../src/styles/index.css";
 import "./docs.css";
 
@@ -10,11 +11,25 @@ import "./docs.css";
  * documentación de Foundations) no pasan por decoradores, así que se escucha
  * el global `theme` en el canal y se escribe data-theme en <html> también ahí.
  */
+const SYSTEM = matchMedia("(prefers-color-scheme: dark)").matches ? "Dark" : "Light";
 const MODES: Record<string, "light" | "dark"> = { Light: "light", Dark: "dark" };
 const syncTheme = (payload?: { globals?: { theme?: string } }) => {
   const mode = MODES[payload?.globals?.theme ?? ""];
   if (mode) document.documentElement.dataset.theme = mode;
 };
+// Hasta que se elige un modo en la barra, el del sistema.
+document.documentElement.dataset.theme = MODES[SYSTEM];
+
+/**
+ * Las apps cambian de modo solo la página entera. La documentación necesita además enseñar una parte
+ * en un modo fijo (los bloques de código y las muestras de sombras): `data-docs-mode`, que solo existe aquí.
+ */
+const docsModes = document.createElement("style");
+docsModes.textContent = (["light", "dark"] as const)
+  .map((mode) => `[data-docs-mode="${mode}"] { color-scheme: ${mode}; ${model.tokens.map((t) => `${t.cssVar}: ${t[mode]};`).join(" ")} }`)
+  .join("\n");
+document.head.append(docsModes);
+
 const channel = addons.getChannel();
 channel.on("setGlobals", syncTheme);
 channel.on("globalsUpdated", syncTheme);
@@ -24,7 +39,7 @@ const preview: Preview = {
     // Selector light/dark en la barra: escribe data-theme en <html>.
     withThemeByDataAttribute({
       themes: { Light: "light", Dark: "dark" },
-      defaultTheme: "Light",
+      defaultTheme: SYSTEM,
       attributeName: "data-theme",
     }),
   ],
@@ -37,10 +52,10 @@ const preview: Preview = {
       },
     },
     controls: { expanded: true },
-    // Los bloques de código del MDX se ven siempre en dark: data-theme hace que
+    // Los bloques de código del MDX se ven siempre en dark: data-docs-mode hace que
     // sus tokens tomen el valor de dark, sin tokens nuevos.
     docs: {
-      components: { pre: (props: ComponentProps<"pre">) => <pre {...props} data-theme="dark" /> },
+      components: { pre: (props: ComponentProps<"pre">) => <pre {...props} data-docs-mode="dark" /> },
       // Índice de cada página, con sus secciones (h2) y subsecciones (h3). Su aspecto está en docs.css.
       toc: {
         title: "En esta página",

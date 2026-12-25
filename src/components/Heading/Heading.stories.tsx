@@ -7,7 +7,7 @@ const LONG = "Seguimiento de pacientes con riesgo cardiovascular en la sede El R
 const FOREGROUNDS = Object.keys(FOREGROUND_CLASSES) as Foreground[];
 
 const meta = {
-  title: "Components/Text/Heading",
+  title: "Components/Heading",
   component: Heading,
   parameters: {
     docs: { description: { component: "Titula una pantalla, una sección o una subsección." } },
@@ -70,6 +70,16 @@ export const Catalog: Story = { ...Types };
 /** Se ve como un `h3`, pero en la página es un título de segundo nivel. */
 export const As: Story = { args: { type: "h3", as: "h2", children: "Datos personales" } };
 
+/** El mismo título, sin cortar y cortado en una línea. */
+export const MaxLines: Story = {
+  render: () => (
+    <div className="flex w-72 flex-col gap-4">
+      <Heading>{LONG}</Heading>
+      <Heading maxLines={1}>{LONG}</Heading>
+    </div>
+  ),
+};
+
 /** `title` solo cuando se corta, en los tres estilos. No sale en la barra lateral ni en la página. */
 export const TestTitle: Story = {
   tags: ["!dev", "!autodocs"],
@@ -88,7 +98,7 @@ export const TestTitle: Story = {
       const cut = canvas.getByTestId(`${type}-cortado`);
       await waitFor(() => expect(cut).toHaveAttribute("title", LONG));
       expect(cut.clientHeight).toBe(parseFloat(getComputedStyle(cut).lineHeight));
-      expect(getComputedStyle(cut).fontWeight).toBe("700");
+      expect(getComputedStyle(cut).fontWeight).toBe(type === "h1" ? "800" : "700");
       expect(canvas.getByTestId(`${type}-cabe`)).not.toHaveAttribute("title");
     }
   },

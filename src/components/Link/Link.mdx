@@ -1,0 +1,111 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { RelatedComponents } from "../../docs/Catalog";
+import { DoDont } from "../../docs/DoDont";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { Button } from "../Button/Button";
+import { Text } from "../Text/Text";
+import { Link } from "./Link";
+import * as LinkStories from "./Link.stories";
+
+<Meta of={LinkStories} />
+
+<PageHeader title="Link">
+
+Lleva a otra página, a otra parte de la misma o a un sitio externo. Para ejecutar una acción usa
+[Button](?path=/docs/components-button--docs).
+
+</PageHeader>
+
+<Canvas of={LinkStories.Default} />
+
+## Props
+
+Acepta también los atributos HTML de un enlace, `ref` y `className`. Usa `className` solo para colocarlo (márgenes), no para
+cambiar su color o su subrayado.
+
+<Controls of={LinkStories.Default} />
+
+## Usage
+
+- **`Link` lleva a un sitio; `Button` hace algo.** Guardar, eliminar o abrir un modal son acciones.
+- **El texto dice a dónde lleva,** también leído fuera de la frase: "Ver historia clínica", no "Haz clic aquí".
+- **No tiene tamaño ni peso propios:** toma los del texto que lo rodea. Si va suelto, ponlo dentro de un
+  [Text](?path=/docs/components-text--docs).
+- **No se puede deshabilitar.** Si no se puede ir, muestra solo el texto.
+
+### Con el router de la app
+
+Un enlace normal recarga la app entera. Para cambiar de página sin recargarla, pasa en `as` el componente de enlace del
+router. `Link` acepta entonces las props de ese componente:
+
+```tsx
+import { Link as RouterLink } from "react-router";
+import { Link } from "humanist/components";
+
+<Link as={RouterLink} to="/citas">Ver todas las citas</Link>
+```
+
+## Variants
+
+### In text
+
+<Canvas of={LinkStories.InText} />
+
+### Standalone
+
+<Canvas of={LinkStories.Standalone} />
+
+### External
+
+Usa `external` si el enlace sale de la aplicación. Abre otra pestaña, para no perder lo que se estaba haciendo.
+
+<Canvas of={LinkStories.External} />
+
+### On color
+
+Sobre un fondo de color, `foreground="inherit"` usa el color del texto de alrededor.
+
+<Canvas of={LinkStories.OnColor} />
+
+## States
+
+| Estado | Qué pasa |
+|---|---|
+| Hover | No cambia |
+| Focus | Muestra el anillo de foco, solo al llegar con el teclado |
+| Visitado | No cambia: se ve igual que los demás |
+
+## Content
+
+Un texto largo salta de línea con la frase, y el subrayado y el anillo de foco lo siguen. Para que se lea bien, enlaza pocas palabras y no
+la frase entera.
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: <Text>Consulta la <Link href="#guia">guía de vacunación</Link></Text>,
+    text: "Enlaza las palabras que dicen a dónde lleva.",
+  }}
+  bad={{
+    example: <Text>Para ver la guía de vacunación, haz clic <Link href="#guia">aquí</Link></Text>,
+    text: "No enlaces «aquí»: fuera de la frase no dice nada.",
+  }}
+/>
+
+<DoDont
+  good={{
+    example: <Button type="tertiary">Descartar cambios</Button>,
+    text: "Usa Button para una acción.",
+  }}
+  bad={{
+    example: <Text><Link href="#descartar">Descartar cambios</Link></Text>,
+    text: "No uses Link para una acción: parece que lleva a otra página.",
+  }}
+/>
+
+## Related components
+
+<RelatedComponents names="Button, Text" />
+
+<PageFooter related={["Foundations/Accessibility", "Guides/UX writing"]} />

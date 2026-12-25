@@ -37,6 +37,7 @@ export interface TextStyle {
   name: string;
   size: string;
   lineHeight?: string;
+  letterSpacing?: string;
   weight?: string;
 }
 
@@ -51,10 +52,14 @@ export interface ThemeModel {
   tokens: SemanticToken[];
   text: TextStyle[];
   weights: Array<{ name: string; value: string }>;
+  /** Interletrado que se pone aparte del estilo de texto (`tracking-wide`). */
+  tracking: Array<{ name: string; value: string }>;
   radii: Array<{ name: string; value: string }>;
   shadows: Array<{ name: string; value: string }>;
   ease: Array<{ name: string; value: string }>;
   opacity: Array<{ name: string; value: string }>;
+  /** Orden de las capas (`z-overlay`), de abajo arriba. */
+  zIndex: Array<{ name: string; value: string }>;
   /** Ancho y alto (`w-208`, `h-10`…), sin `full`, que ya es de Tailwind. */
   sizing: Array<{ name: string; value: string }>;
   borderWidths: Array<{ name: string; value: string }>;
@@ -161,7 +166,7 @@ export function groupOf(name: string, category: Category): string {
 export const COLOR_USES = ["surface", "text", "border", "interaction", "focus"] as const;
 export type ColorUse = (typeof COLOR_USES)[number];
 
-/** Sección en la que se muestra un token. No tienen: las sombras (no se aplican como color), los estados y las categorías. Los de `chart` están en Foundations/Charts color. */
+/** Sección en la que se muestra un token. No tienen: las sombras (no se aplican como color), los estados y las categorías. Los de `chart` van en su propia sección, Charts. */
 export function colorUseOf({ name, category, group }: Pick<SemanticToken, "name" | "category" | "group">): ColorUse | undefined {
   if (category === "chart") return undefined;
   if (category === "effect") return group === "focus" ? "focus" : undefined;
@@ -188,7 +193,7 @@ export function parseTheme(source: string): ThemeModel {
   const palette: Record<string, string> = {};
   const scale: Record<string, string> = {};
   const alpha: Record<string, string> = {};
-  let light: Record<string, string> = {};
+  const light: Record<string, string> = {};
   let dark: Record<string, string> = {};
   let theme: Record<string, string> = {};
   let inline: Record<string, string> = {};
@@ -200,9 +205,9 @@ export function parseTheme(source: string): ThemeModel {
         if (d.name.startsWith("--palette-")) palette[d.name.slice("--palette-".length)] = d.value;
         else if (d.name.startsWith("--scale-")) scale[d.name.slice("--scale-".length)] = d.value;
         else if (d.name.startsWith("--alpha-")) alpha[d.name.slice("--alpha-".length)] = d.value;
+        else light[d.name] = d.value;
       }
-    } else if (p === ':root,[data-theme="light"]') light = toRecord(parseDecls(rule.body));
-    else if (p === '[data-theme="dark"]') dark = toRecord(parseDecls(rule.body));
+    } else if (p === ':root[data-theme="dark"]') dark = toRecord(parseDecls(rule.body));
     else if (p === "@theme") theme = { ...theme, ...toRecord(parseDecls(rule.body)) };
     else if (p === "@themeinline") inline = { ...inline, ...toRecord(parseDecls(rule.body)) };
   }
@@ -243,6 +248,7 @@ export function parseTheme(source: string): ThemeModel {
     name,
     size: value,
     lineHeight: theme[`--text-${name}--line-height`],
+    letterSpacing: theme[`--text-${name}--letter-spacing`],
     weight: theme[`--text-${name}--font-weight`],
   }));
 
@@ -263,10 +269,12 @@ export function parseTheme(source: string): ThemeModel {
     tokens,
     text,
     weights,
+    tracking: pick("--tracking-", theme),
     radii: pick("--radius-", theme),
     shadows,
     ease: pick("--ease-", theme),
     opacity: pick("--opacity-", theme),
+    zIndex: pick("--z-index-", theme),
     // Las ocho propiedades de tamaño llevan los mismos pasos: basta leer una.
     sizing: pick("--width-", inline),
     borderWidths: pick("--border-width-", theme),

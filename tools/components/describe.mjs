@@ -2,12 +2,10 @@
  * Convierte las stories de un componente en datos que un agente de IA puede leer: sus props
  * (de `argTypes`, lo mismo que muestra Storybook) y el JSX de cada ejemplo.
  */
+import { icons } from "lucide-react";
 import { Fragment, createElement, isValidElement } from "react";
 
-/** Los iconos de la documentación, con el nombre que tienen en `lucide-react`. */
-const ICON_NAMES = { PlusIcon: "Plus" };
-
-/** `known`: los nombres que exporta el paquete. Un ejemplo que usa otra cosa no se puede copiar y se omite. */
+/** `known`: los nombres que exporta el paquete. Un ejemplo que usa algo que no es de ahí ni de Lucide no se puede copiar y se omite. */
 export function describeStories(name, module, known) {
   const { default: meta, ...stories } = module;
   const examples = {};
@@ -21,14 +19,14 @@ export function describeStories(name, module, known) {
     } catch {
       continue; // Usa estado de React: solo se puede ver en Storybook.
     }
-    const allowed = [...known, ...Object.values(ICON_NAMES)];
-    if ([...code.matchAll(/<([A-Z]\w*)/g)].every(([, tag]) => allowed.includes(tag))) examples[key] = code;
+    if ([...code.matchAll(/<([A-Z]\w*)/g)].every(([, tag]) => known.includes(tag) || tag in icons)) examples[key] = code;
   }
   return {
     name,
     title: meta.title,
     description: meta.parameters?.docs?.description?.component?.trim() ?? "",
-    props: Object.entries(meta.argTypes ?? {}).map(([prop, arg]) => ({
+    // Los que llevan `if` son controles de Storybook que dependen de otro, no props.
+    props: Object.entries(meta.argTypes ?? {}).filter(([, arg]) => !arg.if).map(([prop, arg]) => ({
       name: prop,
       type: arg.table?.type?.summary ?? "",
       default: arg.table?.defaultValue?.summary ?? "",
@@ -43,10 +41,7 @@ function unwrap(element) {
   return isValidElement(element) && element.type === "div" ? { ...element, type: Fragment } : element;
 }
 
-const typeName = (type) => {
-  const name = typeof type === "string" ? type : (type.displayName ?? type.name);
-  return ICON_NAMES[name] ?? name;
-};
+const typeName = (type) => (typeof type === "string" ? type : (type.displayName ?? type.name));
 
 const attribute = ([key, value]) => {
   if (value === true) return ` ${key}`;

@@ -1,6 +1,6 @@
 # Tokens
 
-Cómo están hechos los tokens de Humanist DS y cómo se cambian. Es para quien mantiene el sistema: qué clase usar en cada
+Cómo están hechos los tokens de Humanist y cómo se cambian. Es para quien mantiene el sistema: qué clase usar en cada
 sitio está en las páginas de Foundations de [Storybook](https://emanosalva-ux.github.io/Humanist-DS/).
 
 Los tokens viven en los JSON de `tokens/`, y los valores reales son los de esos archivos: si un nombre difiere aquí, vale el
@@ -48,7 +48,8 @@ En `$extensions` usamos:
 |---|---|
 | `group` | En qué grupo sale el token en la documentación |
 | `alpha` | La transparencia de un color: un paso de `alpha` |
-| `textWrap`, `paragraphSpacing`, `listSpacing` | Ajuste de línea y separación de un estilo de texto. Todavía no generan clases |
+| `textWrap` | Cómo se reparten las líneas de un estilo de texto. Lo aplican `Heading` (`text-balance`) y `Text` (`text-pretty`) |
+| `paragraphSpacing`, `listSpacing` | Separación de párrafos y listas de un estilo de texto. Todavía no se aplican |
 
 ## Tipos
 
@@ -65,7 +66,7 @@ Un test falla si un token usa otro.
 | `fontWeight` | El grosor de la letra, de 1 a 1000 | `700` | `font-weight` |
 | `duration` | Cuánto dura una animación, en `ms` o `s` | `{ "value": 150, "unit": "ms" }` | `duration` |
 | `cubicBezier` | Cómo acelera una animación: los dos puntos de su curva | `[0, 0, 0.35, 1]` | `ease` |
-| `number` | Un número sin unidad, también para proporciones | `0.35` | `alpha`, `opacity`, `radius.full` y `sizing.full` |
+| `number` | Un número sin unidad, también para proporciones | `0.35` | `alpha`, `opacity`, `z-index`, `radius.full` y `sizing.full` |
 
 ### Compuestos
 
@@ -106,7 +107,7 @@ En los JSON, la paleta se llama `color` (`{color.neutral.50}`); en el CSS, `--pa
 
 - **Paleta:** cada tono es `tono-paso` (`neutral-850`). Número más bajo = más claro. `neutral` añade 850 y 1000, sobre todo para superficies del modo dark.
 - **Escala:** medidas nombradas por su valor en px (`scale-16` = 16 px). Valor en rem, salvo 1 y 2 px, que son líneas finas y no crecen con la fuente. Pasos: 1, 2, 4, 6, 8, 12, 16, 20, 24, 32, 36, 40, 44 y 48; de 56 a 1440 de 8 en 8; `scale-0` y `scale-full` (9999 px, hoy sin uso: `rounded-full` es `100%`). Hay un paso por cada medida que podría hacer falta, aunque no todos se usen.
-- **Opacidad:** `alpha-0` a `alpha-100`, en pasos de 5. Alimenta `opacity-disabled` y `opacity-dimmed`, el velo de los overlays y las sombras.
+- **Opacidad:** el primitivo dice cuánto se transparenta y se nombra con su porcentaje (`alpha-0` a `alpha-100`, en pasos de 5); el semántico dice para qué y se nombra con su función (`opacity-disabled`, `opacity-dimmed`). Los pasos alimentan también el velo (`bg-overlay`), el foco y las sombras. Solo los semánticos son para las apps: por eso los pasos no se llaman `opacity`, como las clases de Tailwind que no se usan (`opacity-50`).
 
 ## Grupos de color
 
@@ -139,7 +140,7 @@ El nombre del grupo no va en el token: es `background-success`, no `background-e
 ## Cómo se nombran
 
 - Formato: `propiedad-rol-variante`, como variable (`--background-brand-hover`) y como clase (`bg-brand-hover`). La clase usa el namespace de una sola propiedad (`bg-*`, `text-*`, `border-*`).
-- Donde Tailwind tiene un nombre equivalente, se usa el de Tailwind. Tipografía, radios y sombras: `xs · sm · base · lg`. Easing: `ease-out`, `ease-in`, `ease-in-out` y `ease-bounce`.
+- Donde Tailwind tiene un nombre equivalente, se usa el de Tailwind. Tipografía, radios y sombras: `xs · sm · base · lg`. Interletrado: `tracking-wide`. Easing: `ease-out`, `ease-in`, `ease-in-out` y `ease-bounce`.
 - **Espaciado, ancho y alto:** numeración de Tailwind (px ÷ 4: `p-4`, `gap-6`, `w-112`) con listas cerradas de pasos: de 4 a 96 px el espaciado y de 16 a 1440 px el ancho y el alto. Sin nombres por rol (`sidebar`, `overlay`). Añadir un paso es una decisión de diseño.
 - **Sin component tokens:** lo propio de un componente (el ancho de Card, de Tooltip) se resuelve dentro de él con la escala y los semantic tokens.
 
@@ -155,7 +156,7 @@ Las rutas son dentro de `tokens/`, salvo las de `src/`.
 
 | Tipo | Página de uso | Dónde se escribe |
 |---|---|---|
-| Color (`background`, `foreground`, `border`, `chart`, `effect`) | [Colors](../src/stories/foundations/Colors.mdx), [Charts color](../src/stories/foundations/ChartsColor.mdx) (gráficos), [Accessibility](../src/stories/foundations/Accessibility.mdx) | `semantic/themes/light/` **y** `semantic/themes/dark/` · tono en `primitive/color` si falta · `src/tokens/contrast-pairs.ts` si es `foreground` o `effect.focus` |
+| Color (`background`, `foreground`, `border`, `chart`, `effect`) | [Colors](../src/stories/foundations/Colors.mdx), [Accessibility](../src/stories/foundations/Accessibility.mdx) | `semantic/themes/light/` **y** `semantic/themes/dark/` · tono en `primitive/color` si falta · `src/tokens/contrast-pairs.ts` si es `foreground` o `effect.focus` |
 | Sombra | [Shadows](../src/stories/foundations/Shadows.mdx) | `semantic/shadow` · su color en `effect`, en los dos temas |
 | Espaciado | [Spacing](../src/stories/foundations/Spacing.mdx) | `semantic/spacing` |
 | Ancho y alto | [Sizing](../src/stories/foundations/Sizing.mdx) | `semantic/sizing` |
@@ -164,6 +165,7 @@ Las rutas son dentro de `tokens/`, salvo las de `src/`.
 | Radio, grosor de borde | [Radius](../src/stories/foundations/Radius.mdx), [Border](../src/stories/foundations/Border.mdx) | `semantic/radius`, `semantic/border-width` |
 | Texto | [Typography](../src/stories/foundations/Typography.mdx) | `semantic/typography` · familia y peso en `primitive/typography` |
 | Opacidad | [Opacity](../src/stories/foundations/Opacity.mdx) | `semantic/opacity` |
+| Capa | [Layers](../src/stories/foundations/Layers.mdx) | `semantic/z-index`, con su número: no usa la escala |
 | Movimiento | [Motion](../src/stories/foundations/Motion.mdx) | `semantic/motion` |
 
 ## Cómo se añade un token
@@ -180,6 +182,8 @@ Antes de proponer, busca en los JSON uno que ya sirva, por valor o por clase, y 
 
 **Sombra:** reutiliza un nivel si el componente se parece a otro. Un nivel nuevo solo entra si queda claramente entre dos existentes o por encima de `lg`. Sus medidas son pasos de la escala y no lleva nombre de componente. Su color es un `effect.shadow-*`, que cambia por tema y lleva la transparencia dentro; por eso no tiene clase propia.
 
-**Texto:** escribe su uso en la `$description` del estilo. Un test falla si falta.
+**Capa:** un nivel nuevo solo entra si algo tiene que quedar entre dos que ya existen. Lleva un número intermedio y no se renumeran los demás.
+
+**Texto:** escribe su uso en la `$description` del estilo. Un test falla si falta. El interletrado va dentro del estilo; el grupo `tracking` es solo para un peso que necesita otro. Su primitivo, `letter-spacing`, no tiene variable: se escribe el valor.
 
 Después de cualquier cambio: `npm run build:tokens`, `npm run build:mcp` y `npm test`.

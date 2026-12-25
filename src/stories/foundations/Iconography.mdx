@@ -6,8 +6,8 @@ import { PageFooter, PageHeader } from "../../docs/PageFrame";
 <PageHeader>
 
 Los iconos son de **[Lucide](https://lucide.dev)**
-([repositorio](https://github.com/lucide-icons/lucide)). En código se usa su paquete para el
-framework del proyecto (por ejemplo `lucide-react`) y se busca el icono por su nombre en Lucide.
+([repositorio](https://github.com/lucide-icons/lucide)). En código se importan de `lucide-react`, el
+mismo paquete que usan los componentes de Humanist, y se busca el icono por su nombre en Lucide.
 
 </PageHeader>
 
@@ -18,7 +18,26 @@ framework del proyecto (por ejemplo `lucide-react`) y se busca el icono por su n
 
 ## Reglas de uso
 
-- **Trazo:** se usa el grosor por defecto de Lucide (2 px); no se cambia ni se define un token para él.
+- **Trazo:** mide siempre 1,5 px, con cualquier tamaño de icono. Humanist lo aplica automáticamente a los iconos de Lucide: no uses `strokeWidth` ni `absoluteStrokeWidth`.
 - **Color:** iconos y textos comparten tokens (`text-*`, que usan `currentColor`). Un icono junto a un texto usa el mismo token que el texto, salvo que el componente indique otro.
+
+## Cómo usarlos
+
+En un componente, el icono se pasa en su prop. El componente le da el tamaño y el color:
+
+```tsx
+import { Plus } from "lucide-react";
+import { Button } from "humanist/components";
+
+<Button iconLeft={<Plus />}>Nuevo paciente</Button>
+```
+
+Fuera de un componente, el tamaño y el color se ponen con clases:
+
+```tsx
+import { Info } from "lucide-react";
+
+<Info className="size-5 text-caption" />
+```
 
 <PageFooter related={["Foundations/Colors", "Foundations/Accessibility"]} />

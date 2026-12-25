@@ -1,4 +1,4 @@
-# Humanist DS
+# Humanist
 
 Sistema de diseño: tokens para Tailwind v4, componentes de React (`src/components/`) y documentación en Storybook.
 
@@ -10,7 +10,8 @@ Sistema de diseño: tokens para Tailwind v4, componentes de React (`src/componen
 - **Cada regla vive en un solo sitio.** Léela en la rama en la que trabajas antes de actuar. Enlázala; no la copies.
   - **Uso** (qué clase va en cada sitio, accesibilidad, textos): en las páginas `src/stories/**/*.mdx`.
   - **Tokens** (capas, nombres, grupos, sufijos, cómo se añaden): en `docs/tokens.md`.
-  - **Nombres de componentes y props:** en `.claude/agents/componentes.md`.
+  - **Vocabulario del sistema** (qué significa cada término): en `docs/glosario.md`.
+  - **Nombres de componentes y props:** en `docs/componentes.md`.
 - **`docs/` es la documentación interna,** para quien mantiene el sistema. Storybook es para quien lo usa: lo de una no va en la otra.
 - No listes tokens en ningún texto: apunta a `theme.css`.
 - Sin referencias a Figma en la documentación.
@@ -35,7 +36,7 @@ Términos clave en inglés y explicaciones en español, para que los nombres de 
 
 - **Nombres de código:** en formato de código y tal como están en `theme.css`. Si difieren en otro sitio, gana el del código.
 - **Títulos de página:** en inglés, con mayúscula solo en la primera palabra (`Getting started`, `Skeleton loading`).
-- **Primera aparición de un término:** en negrita o en código, con su explicación en español al lado. Si es nuevo, añádelo a `reference/Glossary.mdx`.
+- **Primera aparición de un término:** en negrita o en código, con su explicación en español al lado. Si es nuevo, añádelo a `docs/glosario.md`.
 - **No traducir un término clave a medias:** «un `token` semántico», no «un símbolo semántico».
 - Ejemplo: «Los tokens `foreground` se usan sobre un `background` con contraste suficiente», no «Los tokens de texto se usan sobre un fondo con contraste suficiente».
 
@@ -54,11 +55,16 @@ Sigue la lista «Antes del pull request» de `src/stories/Contributing.mdx`.
   `git -c user.name=emanosalva-ux -c user.email=370388934+emanosalva-ux@users.noreply.github.com commit …`
 - Cada cambio se anota en `CHANGELOG.md` bajo `## Sin publicar`. El número de versión lo pone `/release`; no lo cambies a mano.
 
+## Componentes
+
+Antes de crear o cambiar un componente, sin esperar a que se pida:
+
+1. Carga la skill `design:design-handoff`. Si no está instalada, dilo y explica cómo instalarla (`docs/componentes.md`).
+2. Lee `docs/componentes.md` y sigue sus pasos: primero se propone, y solo se aplica con aprobación.
+
 ## Agentes
 
-- `tokens`: crea o cambia tokens. Primero propone; aplica solo con aprobación.
-- `componentes`: crea o cambia componentes y sus stories. Primero propone; aplica solo con aprobación.
-- `revisor`: revisa cambios sin modificar nada.
+- `token-master`: crea o cambia tokens. Primero propone; aplica solo con aprobación.
 
 ## Cómo hablar con el usuario
 

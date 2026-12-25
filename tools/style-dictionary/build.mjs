@@ -16,6 +16,8 @@ export const OUTPUT = "src/styles/theme.css";
 
 /** Tema de :root. Los demás son una carpeta más en tokens/semantic/themes. */
 const BASE = "light";
+/** La página cuando sigue al sistema y este está en dark. */
+const SYSTEM_DARK = `:root:not([data-theme="light"])`;
 
 /** Grupos cuyo valor cambia por tema → nombre de Tailwind que crea sus clases. */
 const THEMED = {
@@ -35,17 +37,19 @@ const FIXED = {
   radius: "--radius", // rounded-*
   "border-width": "--border-width", // border-2 · border-4 · border-8
   opacity: "--opacity", // opacity-*
+  "z-index": "--z-index", // z-*
   duration: "--transition-duration", // duration-*
   ease: "--ease", // ease-*
   font: "--font", // font-sans · font-mono
   "font-weight": "--font-weight", // font-bold… Son primitivos, los únicos con clase.
+  tracking: "--tracking", // tracking-wide
 };
 
 /** Clases de ancho y alto. Van aparte de spacing para que exista w-208 sin crear p-208. */
 const SIZING = ["width", "height", "size", "min-width", "max-width", "min-height", "max-height", "flex-basis"];
 
 /** Se quita lo que Tailwind trae, para que solo existan las clases de Humanist. */
-const RESETS = ["--color-*", "--shadow-*", "--text-*", "--font-weight-*", "--radius-*", "--ease-*", "--breakpoint-*", "--container-*", "--spacing", "--spacing-*"];
+const RESETS = ["--color-*", "--shadow-*", "--text-*", "--font-weight-*", "--tracking-*", "--radius-*", "--ease-*", "--breakpoint-*", "--container-*", "--spacing", "--spacing-*", "--leading-*", "--blur-*", "--drop-shadow-*", "--inset-shadow-*", "--text-shadow-*", "--perspective-*", "--animate-*", "--font-serif"];
 
 /** Primitivos sin variable propia: su valor se escribe donde se usa. */
 const INLINED = ["family", "font-size", "line-height", "letter-spacing"];
@@ -67,9 +71,13 @@ function valueOf(token) {
   // Con el valor ya resuelto: las variantes @sm: no admiten var().
   if (groupOf(token) === "container") return length($value);
   if ($type === "fontFamily") return family($value);
+  // Su primitivo no tiene variable (INLINED).
+  if (groupOf(token) === "tracking") return length($value);
   if (isRef(original.$value)) return varOf(original.$value);
   if ($type === "cubicBezier") return `cubic-bezier(${$value.join(", ")})`;
   if (typeof $value === "object") return length($value);
+  // El orden de una capa, sin unidad.
+  if (groupOf(token) === "z-index") return String($value);
   // Una proporción, como radius.full: 1 es el 100 %.
   if ($type === "number") return percent($value);
   return String($value);
@@ -147,12 +155,18 @@ export async function buildTheme(root = ROOT) {
   const fixed = [
     ...Object.entries(FIXED).map(([g, prefix]) => [g, of(base, g).map((t) => `${prefix}-${nameOf(t)}: ${valueOf(t)};`)]),
     ["text", text],
+    ["La única animación de Tailwind que se mantiene: la carga", ["--animate-spin: spin 1s linear infinite;"]],
     ["Lo que usa transition si no se dice nada", ["--default-transition-duration: var(--transition-duration-150);", "--default-transition-timing-function: var(--ease-out);"]],
   ];
 
   const others = readdirSync(join(root, "tokens/semantic/themes")).filter((t) => t !== BASE);
   const themes = [];
-  for (const theme of others) themes.push(block(`[data-theme="${theme}"]`, [["Esquema del navegador", [`color-scheme: ${theme.startsWith("dark") ? "dark" : "light"};`]], ...roles(await loadTheme(dir, theme))]));
+  for (const theme of others) {
+    const sections = [["Esquema del navegador", [`color-scheme: ${theme.startsWith("dark") ? "dark" : "light"};`]], ...roles(await loadTheme(dir, theme))];
+    // El dark va dos veces: el que sigue al sistema y el que fija data-theme.
+    if (theme === "dark") themes.push(`@media (prefers-color-scheme: dark) {\n${block(`${SYSTEM_DARK}`, sections).trimEnd().replace(/^(?=.)/gm, "  ")}\n}\n`);
+    themes.push(block(`:root[data-theme="${theme}"]`, sections));
+  }
 
   return [
     `/* GENERADO: no lo edites. Sale de los JSON de tokens/ con \`npm run build:tokens\`.
@@ -162,15 +176,20 @@ export async function buildTheme(root = ROOT) {
      @import "tailwindcss";
      @import "./theme.css";
 
-   Modo dark: data-theme="dark" en <html> o en cualquier contenedor; data-theme="light" fuerza el light dentro de él.
+   Modo: sigue la preferencia del sistema. data-theme="light" o data-theme="dark" en <html> lo fija para toda la página.
 
    1. Primitivos: no generan clases ni se usan directo.
    2. Roles: un valor por tema, que apunta a un primitivo.
    3. Tema de Tailwind: une los roles y las medidas con sus clases. */
 `,
-    `@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));\n`,
+    [
+      "@custom-variant dark {",
+      `  &:where(:root[data-theme="dark"], :root[data-theme="dark"] *) { @slot; }`,
+      `  @media (prefers-color-scheme: dark) { &:where(${SYSTEM_DARK}, ${SYSTEM_DARK} *) { @slot; } }`,
+      "}\n",
+    ].join("\n"),
     block(":root", primitives),
-    block(`:root,\n[data-theme="${BASE}"]`, [["Esquema del navegador", ["color-scheme: light;"]], ...roles(base)]),
+    block(":root", [["Esquema del navegador", ["color-scheme: light;"]], ...roles(base)]),
     ...themes,
     block("@theme inline", inline),
     block("@theme", fixed),

@@ -19,17 +19,26 @@
 .sbdocs :is(p, dd, blockquote):not(.sb-unstyled *) {
   font-size: var(--text-base);
   line-height: var(--text-base--line-height);
+  letter-spacing: var(--text-base--letter-spacing);
 }
 /* Las listas, un paso más pequeñas: text-sm (14 px). */
 .sbdocs li:not(.sb-unstyled *),
 .sbdocs li p:not(.sb-unstyled *) {
   font-size: var(--text-sm);
   line-height: var(--text-sm--line-height);
+  letter-spacing: var(--text-sm--letter-spacing);
 }
+/* Tailwind quita los números de las listas numeradas. El índice de la página también es una, y no los lleva. */
+.sbdocs ol:not(.sb-unstyled *, .toc-list) { list-style: decimal; }
 /* Espacio entre los elementos de una lista: el `listSpacing` de text-sm, 8 px. */
 .sbdocs.sbdocs-content li:not(.sb-unstyled *) + li,
 .sbdocs.sbdocs-content li:not(.sb-unstyled *) > :is(ul, ol) { margin-top: var(--spacing-2); }
-.sbdocs a { color: var(--foreground-link); }
+/* En las vistas previas manda la clase del componente: Link puede heredar su color. */
+.sbdocs a:not(.docs-story *) { color: var(--foreground-link); }
+/* El foco de los enlaces de la documentación es el de Humanist. No, el del ancla de cada título, que es de Storybook. */
+.sbdocs a:focus-visible:not(.docs-story *, [aria-label^="Copy heading"]) { outline: 2px solid var(--effect-focus); outline-offset: 0; }
+/* Las tarjetas ya tienen su radio. */
+.sbdocs a:focus-visible:not(.docs-story *, .sb-unstyled *) { border-radius: var(--radius-2xs); }
 /* Código en línea: el mismo badge en el MDX y en los bloques propios (.sb-unstyled),
    que Storybook deja sin estilo. Igual que Code en src/docs/ui.tsx. */
 .sbdocs :not(pre) > code {
@@ -41,6 +50,7 @@
   font-size: var(--text-xs);
   /* Su propio interlineado: si no, hereda el del párrafo y el badge crece. */
   line-height: var(--text-xs--line-height);
+  letter-spacing: var(--text-xs--letter-spacing);
 }
 /* Sobre un bg-surface (avisos y cabeceras de tabla) lleva un gris más marcado: con el de arriba
    se confundiría con el fondo. */
@@ -50,7 +60,7 @@
 }
 .sbdocs hr { border-color: var(--border-default); }
 .sbdocs pre { background-color: var(--background-surface); }
-/* Bloques de código: siempre en dark (el pre lleva data-theme="dark", ver preview.tsx),
+/* Bloques de código: siempre en dark (el pre lleva data-docs-mode="dark", ver preview.tsx),
    con el fondo y el borde del código en línea. Storybook los pinta en blanco. */
 .sbdocs .docblock-source,
 .sbdocs .docblock-source > div,
@@ -99,6 +109,7 @@
   font-weight: 400;
 }
 .sbdocs :is(h1, h2, h3, h4):not(.sb-unstyled *) { font-weight: var(--font-weight-bold); }
+.sbdocs h1:not(.sb-unstyled *) { font-weight: var(--text-h1--font-weight); }
 
 /* Tablas: un solo diseño para las de markdown, las propias (Table en src/docs/ui.tsx, con
    .docs-table) y la de Props de Storybook. Marco recto, cabecera bg-surface y una línea
@@ -111,6 +122,7 @@
   border-radius: 0;
   font-size: var(--text-sm);
   line-height: var(--text-sm--line-height);
+  letter-spacing: var(--text-sm--letter-spacing);
   text-align: left;
 }
 .sbdocs.sbdocs-content table:not(.sb-unstyled table) { margin: var(--spacing-4) 0; }
@@ -127,6 +139,7 @@
   color: var(--foreground-secondary);
   font-size: var(--text-xs);
   line-height: var(--text-xs--line-height);
+  letter-spacing: var(--text-xs--letter-spacing);
   font-weight: var(--font-weight-bold);
   text-align: left;
   border-bottom: 1px solid var(--border-default);
@@ -134,6 +147,30 @@
 .sbdocs.sbdocs-content :is(table:not(.sb-unstyled table), table.docs-table) > tbody > tr:not(:last-child) > td { border-bottom: 1px solid var(--border-subtle); }
 /* El color de la celda, solo aquí: en las tablas propias lo ponen las clases de cada una. */
 .sbdocs.sbdocs-content table:not(.sb-unstyled table) > tbody > tr > td { color: var(--foreground-default); background: transparent; }
+
+/* Controles de la tabla de Props, y el botón que muestra el código de una vista previa. Storybook los pinta siempre para
+   fondo claro. Los mismos colores que el panel Controls (manager-theme.ts).
+   El foco de las piezas de Storybook es el suyo: no se cambia, y por eso el borde no se toca en :focus. */
+.sbdocs .docblock-argstable :is(textarea, select, button, input:not([type="checkbox"], [type="radio"], [type="range"])) {
+  background-color: var(--background-raised);
+  color: var(--foreground-default);
+}
+.sbdocs .docblock-argstable :is(textarea, select, button, input:not([type="checkbox"], [type="radio"], [type="range"])):not(:focus) { box-shadow: inset 0 0 0 1px var(--border-default); }
+.sbdocs .docblock-argstable :is(textarea, select, button, input:not([type="checkbox"], [type="radio"], [type="range"])):hover:not(:focus) { box-shadow: inset 0 0 0 1px var(--border-default-hover); }
+.sbdocs .docblock-argstable :is(textarea, input)::placeholder { color: var(--foreground-placeholder); }
+/* El icono de restablecer va en la cabecera, sin caja. */
+.sbdocs .docblock-argstable thead button:nth-child(n):not(:focus-visible) { box-shadow: none; }
+.sbdocs .docblock-argstable thead button { background: transparent; color: var(--foreground-secondary); }
+/* Sí o no: el lado elegido es el que lleva fondo. */
+.sbdocs .docblock-argstable label:has(> input[role="switch"]) { background: var(--background-surface); box-shadow: inset 0 0 0 1px var(--border-default); }
+.sbdocs .docblock-argstable input[role="switch"] ~ span { color: var(--foreground-secondary); }
+.sbdocs .docblock-argstable input[role="switch"]:not(:checked) ~ span:first-of-type,
+.sbdocs .docblock-argstable input[role="switch"]:checked ~ span:last-of-type {
+  background: var(--background-raised);
+  color: var(--foreground-default);
+  box-shadow: inset 0 0 0 1px var(--border-default);
+}
+.sbdocs .docblock-code-toggle { color: var(--foreground-secondary); }
 
 /* Índice de la página («En esta página»), a la derecha del contenido. Se ve desde 1024 px de ancho y
    solo si la página tiene dos secciones o más. --docs-toc-width es el sitio que ocupa, y corrige los márgenes de la
@@ -164,6 +201,7 @@
   margin: 0 0 var(--spacing-3);
   font-size: var(--text-xs);
   line-height: var(--text-xs--line-height);
+  letter-spacing: var(--text-xs--letter-spacing);
   font-weight: var(--font-weight-bold);
   text-transform: none;
   color: var(--foreground-caption);
@@ -180,12 +218,13 @@
   padding: var(--spacing-2) 0 var(--spacing-2) var(--spacing-4);
   font-size: var(--text-sm);
   line-height: var(--text-sm--line-height);
+  letter-spacing: var(--text-sm--letter-spacing);
   font-weight: var(--font-weight-normal);
   color: var(--foreground-secondary);
 }
 .sbdocs.sbdocs-toc--custom > nav .toc-list .toc-list a { padding-left: calc(var(--spacing-4) + var(--spacing-3)); }
+.sbdocs.sbdocs-toc--custom > nav .toc-list-item > a:focus-visible { outline-offset: -2px; }
 .sbdocs.sbdocs-toc--custom > nav .toc-list-item > a:hover { color: var(--foreground-default); }
-.sbdocs.sbdocs-toc--custom > nav .toc-list-item > a:focus-visible { outline: 2px solid var(--effect-focus); outline-offset: -2px; }
 /* La sección que se está leyendo: en bold y con una marca sobre la línea. */
 .sbdocs.sbdocs-toc--custom > nav .toc-list-item > a.is-active-link { font-weight: var(--font-weight-bold); color: var(--foreground-default); }
 .sbdocs.sbdocs-toc--custom > nav .toc-list-item > a.is-active-link::before {
@@ -209,6 +248,7 @@
 .sbdocs.sbdocs-content .page-header > * { margin-block: 0; }
 .sbdocs.sbdocs-content .page-header > h1 { line-height: 1.25; }
 .sbdocs.sbdocs-content .page-header > h1 + * { margin-top: var(--spacing-3); }
+.sbdocs.sbdocs-content .page-header > p + p { margin-top: var(--spacing-4); }
 
 /* Footer de cada página (PageFooter): una banda bg-surface de borde a borde de la
    ventana, pegada abajo, con el contenido alineado a la columna de la página.
@@ -221,17 +261,6 @@
   margin-inline: calc(50% - 50vw + var(--docs-toc-width) / 2) calc(50% - 50vw - var(--docs-toc-width) / 2);
   padding-inline: calc(50vw - 50% - var(--docs-toc-width) / 2) calc(50vw - 50% + var(--docs-toc-width) / 2);
   margin-bottom: calc(-1 * var(--spacing-16));
-}
-
-/* Banner de una página (Welcome): el ancho de la columna de la página y 280 px de alto;
-   la imagen llena la banda (object-fit: cover) y se recorta según el ancho. */
-.sbdocs .page-banner {
-  display: block;
-  width: 100%;
-  height: 280px;
-  object-fit: cover;
-  border-radius: var(--radius-lg);
-  margin-bottom: var(--spacing-8);
 }
 
 /* Páginas de componentes: el marco de las vistas previas y los valores de la tabla de Props.

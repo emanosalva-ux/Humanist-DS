@@ -5,7 +5,7 @@ import { PageFooter, PageHeader } from "../docs/PageFrame";
 
 <PageHeader>
 
-Humanist DS mejora cuando quien lo usa avisa de lo que falta. Si un `token`, una regla o una página no resuelve lo que
+Humanist mejora cuando quien lo usa avisa de lo que falta. Si un `token`, una regla o una página no resuelve lo que
 necesitas, dilo; no lo esquives en silencio.
 
 </PageHeader>
@@ -59,7 +59,7 @@ ejemplo «Token: no hay fondo para una advertencia suave» o «Docs: Spacing no 
 - **Contexto:** qué estabas construyendo y para quién.
 - **Qué esperabas y qué pasó.**
 - **Dónde:** el `token`, la clase, el componente o la página, y la versión instalada en la app (el tag de
-  `humanist-ds` en su `package.json`).
+  `humanist` en su `package.json`).
 - **Qué probaste,** y el atajo que usaste, si lo hubo.
 - **Una propuesta,** si la tienes. Describe primero el problema, para que la solución se pueda discutir aparte.
 
@@ -75,7 +75,7 @@ ejemplo «Token: no hay fondo para una advertencia suave» o «Docs: Spacing no 
 
 ### Trabajar en local
 
-Prepara el repositorio con [Getting started › Ejecutar la documentación](?path=/docs/getting-started--docs). Cada
+Prepara el repositorio con [Ejecutar la documentación](https://github.com/emanosalva-ux/Humanist-DS/blob/main/docs/README.md#ejecutar-la-documentación). Cada
 página de esta documentación sale de un archivo `.mdx` de `src/stories/`, y los `token` viven en los JSON de `tokens/`. Cómo están hechos por dentro está en la
 [documentación interna](https://github.com/emanosalva-ux/Humanist-DS/tree/main/docs) del repositorio.
 
@@ -87,7 +87,7 @@ los JSON en CSS, genera `src/styles/theme.css`. Ese archivo no se edita a mano, 
 1. `npm test` y `npm run typecheck` pasan.
 2. Si cambian stories o páginas con componentes, también `npm run test:stories`.
 3. Revisa el cambio en light y en dark.
-4. Si cambias `src/mcp/` o los textos de uso de los `token`, compila el servidor con `npm run build:mcp`.
+4. Si cambias `src/mcp/`, `src/check/` o los textos de uso de los `token`, compila el servidor y el comando con `npm run build:mcp`.
 5. Si cambias un componente o sus stories, compila `lib/` con `npm run build:components`. Es lo que instalan las apps.
 6. Anota el cambio en `CHANGELOG.md`, bajo `## Sin publicar`: una línea con el área en negrita y qué cambia para
    quien usa el sistema. El número de versión se pone al publicar.
@@ -96,13 +96,12 @@ Los mensajes de commit van en español, en infinitivo, y dicen qué cambia: «A�
 
 ### Con Claude Code en este repositorio
 
-El repositorio trae agentes para el trabajo de mantenimiento. Todos proponen primero y solo aplican con aprobación.
+El repositorio trae ayudas para el trabajo de mantenimiento. Primero proponen y solo aplican con aprobación.
 
-| Agente | Para qué |
+| Ayuda | Para qué |
 |---|---|
-| `tokens` | Crear o cambiar `token` en los JSON de `tokens/`. |
-| `componentes` | Crear o cambiar componentes y sus stories. |
-| `revisor` | Revisar un cambio antes del commit, sin modificar nada. |
+| Agente `token-master` | Crear o cambiar `token` en los JSON de `tokens/`. |
+| Skill `design-handoff` | Especificar y documentar un componente. Se carga sola al pedir uno; es del plugin [`design`](https://github.com/anthropics/knowledge-work-plugins/tree/main/design) de Anthropic. |
 | `/release` | Publicar una versión: número, Changelog, tag y GitHub Release. |
 
 ## Si eres un agente de IA

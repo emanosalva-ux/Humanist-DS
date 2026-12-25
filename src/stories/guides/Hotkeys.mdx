@@ -14,31 +14,34 @@ recoge cada atajo, qué hace y dónde vale.
 Se completa a medida que las pantallas los incorporan.
 
 <Callout title="Borrador">
-  <p>Los atajos de abajo están **por validar** con producto y desarrollo.</p>
+  <p>El formato y las reglas están decididos. Los atajos de la tabla están **por validar** con producto y desarrollo.</p>
 </Callout>
 
 ## Reglas de uso
 
 - El mismo atajo no puede significar dos acciones en la misma pantalla. En cada fila de la tabla se indica dónde vale.
 - Si el atajo se muestra en la interfaz (por ejemplo, en un `ContextualMenuItem`), debe funcionar de verdad. No se muestran atajos de relleno.
+- Todo atajo que funciona se muestra junto a su acción. Si no se ve, nadie lo descubre.
+- Un atajo sobre una fila vale solo con el foco en la fila o con su menú abierto, no en toda la pantalla. Así no se dispara al escribir
+  o al dictar por voz en otra parte, ni hay duda de a qué fila afecta.
+- `Ctrl+Enter` queda para enviar un formulario. No se usa para otra acción.
 - No se usan atajos que el navegador o el sistema ya reservan (Ctrl+T, Ctrl+W, Ctrl+R, F5, F12, etc.).
 
 Las reglas de accesibilidad de los atajos están en [Accessibility](?path=/docs/foundations-accessibility--docs).
 
 ## Formato
 
-**Propuesta, pendiente de decisión:** texto con `+` y nombres de tecla en inglés tal como aparecen en el teclado (`Shift+A`, `Ctrl+Enter`).
+Texto con `+` y nombres de tecla en inglés tal como aparecen en el teclado (`Shift+A`, `Ctrl+Enter`).
 
 - `Shift`, `Ctrl`, `Alt`, `Enter`, `Esc`; letras en mayúscula.
-- Sin símbolos de Mac (⇧⌘): `Shift+A`, no `⇧A`.
-- En Mac se muestra el equivalente (`Ctrl` ↔ `⌘`); definir cuando se confirme si hay usuarios en Mac.
+- En Mac se muestra `⌘` en lugar de `Ctrl`: `⌘+Enter`. Las demás teclas se escriben igual: `Shift+A`, no `⇧A`.
 
 ## Registro
 
 | Acción | Atajo | Dónde vale | Se muestra | Estado |
 |---|---|---|---|---|
 | Activar / Desactivar | `Shift+A` | Opciones de una fila de tabla | Sí, en el `ContextualMenu` | Por validar |
-| Exportar | `Ctrl+Enter` | Opciones de una fila de tabla | Sí, en el `ContextualMenu` | Por validar |
-| Ir al registro de seguridad | `Shift+R` | Opciones de una fila de tabla | No | Por validar |
+| Exportar | `Shift+E` | Opciones de una fila de tabla | Sí, en el `ContextualMenu` | Por validar |
+| Ir al registro de seguridad | `Shift+R` | Opciones de una fila de tabla | Sí, en el `ContextualMenu` | Por validar |
 
 <PageFooter related={["Foundations/Accessibility", "Guides/UX writing"]} />

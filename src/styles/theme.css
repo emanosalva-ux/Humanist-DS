@@ -5,13 +5,16 @@
      @import "tailwindcss";
      @import "./theme.css";
 
-   Modo dark: data-theme="dark" en <html> o en cualquier contenedor; data-theme="light" fuerza el light dentro de él.
+   Modo: sigue la preferencia del sistema. data-theme="light" o data-theme="dark" en <html> lo fija para toda la página.
 
    1. Primitivos: no generan clases ni se usan directo.
    2. Roles: un valor por tema, que apunta a un primitivo.
    3. Tema de Tailwind: une los roles y las medidas con sus clases. */
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant dark {
+  &:where(:root[data-theme="dark"], :root[data-theme="dark"] *) { @slot; }
+  @media (prefers-color-scheme: dark) { &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) { @slot; } }
+}
 
 :root {
   /* Color */
@@ -329,8 +332,7 @@
   --alpha-100: 100%;
 }
 
-:root,
-[data-theme="light"] {
+:root {
   /* Esquema del navegador */
   color-scheme: light;
 
@@ -452,7 +454,131 @@
   --effect-shadow-strong: color-mix(in srgb, var(--palette-neutral-950) var(--alpha-25), transparent);
 }
 
-[data-theme="dark"] {
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    /* Esquema del navegador */
+    color-scheme: dark;
+
+    /* background */
+    --background-primary: var(--palette-neutral-900);
+    --background-secondary: var(--palette-neutral-950);
+    --background-surface: var(--palette-neutral-850);
+    --background-raised: var(--palette-neutral-900);
+    --background-overlay: color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-60), transparent);
+    --background-loading: var(--palette-neutral-800);
+    --background-loading-highlight: var(--palette-neutral-700);
+    --background-brand: var(--palette-primary-600);
+    --background-brand-hover: var(--palette-primary-700);
+    --background-brand-pressed: var(--palette-primary-800);
+    --background-disabled: var(--palette-neutral-700);
+    --background-primary-hover: var(--palette-neutral-850);
+    --background-primary-pressed: var(--palette-neutral-700);
+    --background-primary-selected: var(--palette-primary-800);
+    --background-secondary-hover: var(--palette-neutral-700);
+    --background-secondary-pressed: var(--palette-neutral-600);
+    --background-destructive: var(--palette-red-950);
+    --background-destructive-hover: var(--palette-red-900);
+    --background-destructive-pressed: var(--palette-red-800);
+    --background-success: var(--palette-green-600);
+    --background-warning: var(--palette-yellow-400);
+    --background-error: var(--palette-red-500);
+    --background-info: var(--palette-blue-600);
+    --background-success-subtle: var(--palette-green-850);
+    --background-warning-subtle: var(--palette-yellow-800);
+    --background-error-subtle: var(--palette-red-900);
+    --background-info-subtle: var(--palette-blue-850);
+    --background-green: var(--palette-green-300);
+    --background-orange: var(--palette-orange-200);
+    --background-gray: var(--palette-neutral-400);
+    --background-red: var(--palette-red-300);
+    --background-purple: var(--palette-purple-300);
+    --background-blue: var(--palette-blue-200);
+    --background-yellow: var(--palette-yellow-100);
+    --background-green-subtle: var(--palette-green-850);
+    --background-orange-subtle: var(--palette-orange-850);
+    --background-gray-subtle: var(--palette-neutral-700);
+    --background-red-subtle: var(--palette-red-900);
+    --background-purple-subtle: var(--palette-purple-900);
+    --background-blue-subtle: var(--palette-blue-850);
+    --background-yellow-subtle: var(--palette-yellow-800);
+
+    /* foreground */
+    --foreground-default: var(--palette-neutral-100);
+    --foreground-secondary: var(--palette-neutral-300);
+    --foreground-caption: var(--palette-neutral-400);
+    --foreground-placeholder: var(--palette-neutral-400);
+    --foreground-brand: var(--palette-primary-200);
+    --foreground-caption-selected: var(--palette-primary-200);
+    --foreground-link: var(--palette-blue-300);
+    --foreground-destructive: var(--palette-red-300);
+    --foreground-disabled: var(--palette-neutral-600);
+    --foreground-success: var(--palette-green-300);
+    --foreground-warning: var(--palette-yellow-200);
+    --foreground-error: var(--palette-red-300);
+    --foreground-info: var(--palette-blue-300);
+    --foreground-green: var(--palette-green-200);
+    --foreground-orange: var(--palette-orange-200);
+    --foreground-gray: var(--palette-neutral-200);
+    --foreground-red: var(--palette-red-200);
+    --foreground-purple: var(--palette-purple-300);
+    --foreground-blue: var(--palette-blue-200);
+    --foreground-yellow: var(--palette-yellow-100);
+    --foreground-on-brand: var(--palette-neutral-10);
+    --foreground-on-green: var(--palette-green-850);
+    --foreground-on-orange: var(--palette-orange-850);
+    --foreground-on-gray: var(--palette-neutral-950);
+    --foreground-on-red: var(--palette-red-900);
+    --foreground-on-purple: var(--palette-purple-900);
+    --foreground-on-blue: var(--palette-blue-850);
+    --foreground-on-yellow: var(--palette-yellow-800);
+    --foreground-on-success: var(--palette-green-50);
+    --foreground-on-warning: var(--palette-yellow-950);
+    --foreground-on-error: var(--palette-red-50);
+    --foreground-on-info: var(--palette-blue-50);
+    --foreground-on-disabled: var(--palette-neutral-500);
+
+    /* border */
+    --border-subtle: var(--palette-neutral-800);
+    --border-default: var(--palette-neutral-600);
+    --border-strong: var(--palette-neutral-500);
+    --border-brand: var(--palette-primary-400);
+    --border-default-hover: var(--palette-neutral-500);
+    --border-success: var(--palette-green-500);
+    --border-warning: var(--palette-yellow-200);
+    --border-error: var(--palette-red-400);
+    --border-info: var(--palette-blue-300);
+    --border-green: var(--palette-green-500);
+    --border-orange: var(--palette-orange-300);
+    --border-gray: var(--palette-neutral-400);
+    --border-red: var(--palette-red-400);
+    --border-purple: var(--palette-purple-400);
+    --border-blue: var(--palette-blue-300);
+    --border-yellow: var(--palette-yellow-200);
+    --border-on-color: var(--palette-neutral-10);
+
+    /* chart */
+    --chart-scale-1: var(--palette-blue-600);
+    --chart-scale-2: var(--palette-blue-500);
+    --chart-scale-3: var(--palette-blue-400);
+    --chart-scale-4: var(--palette-blue-300);
+    --chart-scale-5: var(--palette-blue-200);
+    --chart-scale-6: var(--palette-blue-100);
+    --chart-green: var(--palette-green-200);
+    --chart-purple: var(--palette-purple-200);
+    --chart-red: var(--palette-red-500);
+    --chart-orange: var(--palette-orange-300);
+    --chart-blue: var(--palette-blue-500);
+    --chart-gray: var(--palette-neutral-400);
+
+    /* effect */
+    --effect-focus: color-mix(in srgb, var(--palette-primary-400) var(--alpha-80), transparent);
+    --effect-shadow-subtle: color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-40), transparent);
+    --effect-shadow-default: color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-60), transparent);
+    --effect-shadow-strong: color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-80), transparent);
+  }
+}
+
+:root[data-theme="dark"] {
   /* Esquema del navegador */
   color-scheme: dark;
 
@@ -551,7 +677,7 @@
   --border-purple: var(--palette-purple-400);
   --border-blue: var(--palette-blue-300);
   --border-yellow: var(--palette-yellow-200);
-  --border-on-color: var(--palette-neutral-950);
+  --border-on-color: var(--palette-neutral-10);
 
   /* chart */
   --chart-scale-1: var(--palette-blue-600);
@@ -580,12 +706,21 @@
   --shadow-*: initial;
   --text-*: initial;
   --font-weight-*: initial;
+  --tracking-*: initial;
   --radius-*: initial;
   --ease-*: initial;
   --breakpoint-*: initial;
   --container-*: initial;
   --spacing: initial;
   --spacing-*: initial;
+  --leading-*: initial;
+  --blur-*: initial;
+  --drop-shadow-*: initial;
+  --inset-shadow-*: initial;
+  --text-shadow-*: initial;
+  --perspective-*: initial;
+  --animate-*: initial;
+  --font-serif: initial;
 
   /* background */
   --background-color-primary: var(--background-primary);
@@ -2231,6 +2366,13 @@
   --opacity-disabled: var(--alpha-35);
   --opacity-dimmed: var(--alpha-35);
 
+  /* z-index */
+  --z-index-sticky: 10;
+  --z-index-overlay: 20;
+  --z-index-popover: 30;
+  --z-index-toast: 40;
+  --z-index-tooltip: 50;
+
   /* duration */
   --transition-duration-100: 100ms;
   --transition-duration-150: 150ms;
@@ -2256,18 +2398,21 @@
   --font-weight-bold: 700;
   --font-weight-extrabold: 800;
 
+  /* tracking */
+  --tracking-wide: 0.02625rem;
+
   /* text */
   --text-h1: 1.5rem;
   --text-h1--line-height: 2rem;
-  --text-h1--letter-spacing: 0.015rem;
-  --text-h1--font-weight: var(--font-weight-bold);
+  --text-h1--letter-spacing: 0.0225rem;
+  --text-h1--font-weight: var(--font-weight-extrabold);
   --text-h2: 1.25rem;
   --text-h2--line-height: 1.75rem;
-  --text-h2--letter-spacing: 0.0125rem;
+  --text-h2--letter-spacing: 0.01875rem;
   --text-h2--font-weight: var(--font-weight-bold);
   --text-h3: 1rem;
   --text-h3--line-height: 1.5rem;
-  --text-h3--letter-spacing: 0.01rem;
+  --text-h3--letter-spacing: 0.015rem;
   --text-h3--font-weight: var(--font-weight-bold);
   --text-base: 1rem;
   --text-base--line-height: 1.5rem;
@@ -2279,8 +2424,11 @@
   --text-sm--font-weight: var(--font-weight-normal);
   --text-xs: 0.75rem;
   --text-xs--line-height: 1rem;
-  --text-xs--letter-spacing: 0.015rem;
+  --text-xs--letter-spacing: 0.01875rem;
   --text-xs--font-weight: var(--font-weight-medium);
+
+  /* La única animación de Tailwind que se mantiene: la carga */
+  --animate-spin: spin 1s linear infinite;
 
   /* Lo que usa transition si no se dice nada */
   --default-transition-duration: var(--transition-duration-150);

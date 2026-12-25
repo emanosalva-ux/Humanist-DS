@@ -9,12 +9,13 @@ import { storyId } from "../docs/storybook-id";
 import { listComponents } from "./components";
 import { listDocs, mdxToMarkdown, readDoc } from "./docs";
 import { handleLine } from "./protocol";
-import { TOOLS, callTool } from "./tools";
+import { TOOLS, type ToolResult, callTool } from "./tools";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const SERVER = fileURLToPath(new URL("../../mcp/server.js", import.meta.url));
 const info = { root: ROOT, version: "test" };
-const call = (name: string, args: Record<string, unknown> = {}) => callTool(ROOT, name, args);
+const call = (name: string, args: Record<string, unknown> = {}) => callTool(ROOT, name, args) as ToolResult;
+/** Las herramientas que responden al momento: todas menos check_classes. */
 const textOf = (r: { content: Array<{ text: string }> }) => r.content.map((c) => c.text).join("\n");
 
 describe("catálogo de tokens", () => {
@@ -69,7 +70,7 @@ describe("páginas de la documentación", () => {
     for (const { component, ...page } of pages.filter((p) => p.component)) {
       const md = readDoc(ROOT, { ...page, component });
       expect(md).toMatch(new RegExp(`^# ${component!.name}\\n`));
-      expect(md).toContain(`import { ${component!.name} } from "humanist-ds/components";`);
+      expect(md).toContain(`import { ${component!.name} } from "humanist/components";`);
       for (const p of component!.props) expect(md, page.id).toContain(`| \`${p.name}\` |`);
       expect(md, page.id).toContain(`\`\`\`tsx\n${component!.examples.Default}\n`);
       // Cada Do/Don't de la página sale entero: su texto y su código.
@@ -118,6 +119,15 @@ describe("herramientas", () => {
     for (const c of listComponents(ROOT)) expect(c.description, c.name).not.toBe("");
   });
 
+  it("list_tokens da los valores solo si se piden", () => {
+    expect(textOf(call("list_tokens", { query: "surface" }))).not.toMatch(/light: #/);
+    const colors = textOf(call("list_tokens", { group: "background", values: true }));
+    expect(colors).toMatch(/`bg-surface` · light: #[\da-f]{6} · dark: #[\da-f]{6}/);
+    const all = GROUPS.map((group) => textOf(call("list_tokens", { group, values: true }))).join("\n");
+    expect(all).not.toMatch(/var\(|color-mix/);
+    expect(textOf(call("list_tokens", { group: "shadow", values: true }))).toMatch(/`shadow-md` · light: 0 4px 8px -2px rgb\(/);
+  });
+
   it("get_doc devuelve la página y avisa si no existe", () => {
     expect(textOf(call("get_doc", { id: "foundations-colors" }))).toMatch(/^# Colors/);
     expect(call("get_doc", { id: "no-existe" }).isError).toBe(true);
@@ -125,10 +135,10 @@ describe("herramientas", () => {
 });
 
 describe("skill", () => {
-  const skill = readFileSync(join(ROOT, "skills/humanist-ds/SKILL.md"), "utf8");
+  const skill = readFileSync(join(ROOT, "skills/humanist/SKILL.md"), "utf8");
 
   it("solo nombra herramientas y páginas que existen", () => {
-    const tools = [...skill.matchAll(/`((?:list|get)_\w+)`/g)].map((m) => m[1]);
+    const tools = [...skill.matchAll(/`((?:list|get|check)_\w+)`/g)].map((m) => m[1]);
     expect(new Set(tools)).toEqual(new Set(TOOLS.map((t) => t.name)));
     const ids = new Set(listDocs(ROOT).map((p) => p.id));
     const named = [...skill.matchAll(/`((?:foundations|guides|components|reference)-[a-z-]+)`|id: "([a-z-]+)"/g)].map((m) => m[1] ?? m[2]!);
@@ -136,8 +146,17 @@ describe("skill", () => {
     for (const id of named) expect(ids.has(id), id).toBe(true);
   });
 
+  it("en Paper, el código de los componentes está donde dice", () => {
+    const lib = skill.match(/node_modules\/humanist\/(lib\/[\w.]+)/)![1]!;
+    expect(readFileSync(join(ROOT, lib), "utf8")).toContain("function Button(");
+  });
+
   it("la sección que manda leer existe", () => {
-    expect(readFileSync(join(ROOT, "src/stories/AIAgents.mdx"), "utf8")).toMatch(/^## Instalación$/m);
+    const page = readFileSync(join(ROOT, "src/stories/AIAgents.mdx"), "utf8");
+    // También las nombra el mensaje de «Desde el chat».
+    for (const title of ["## Instalación", "### A mano", "## Skill", "## En las reglas de tu proyecto"]) expect(page.split(/\r?\n/), title).toContain(title);
+    const start = readFileSync(join(ROOT, "src/stories/GettingStarted.mdx"), "utf8").split(/\r?\n/);
+    for (const title of ["### 1. Instalar", "### 2. Importar"]) expect(start, title).toContain(title);
   });
 });
 
@@ -179,6 +198,16 @@ describe("mcp/server.js (lo que se instala)", () => {
     // La versión la lee de package.json; lo demás debe coincidir.
     const strip = (r: object) => JSON.parse(JSON.stringify(r).replace(/"version":"[^"]*"/, '"version":"x"'));
     expect(responses.map(strip)).toEqual(expected.map(strip));
-    expect(TOOLS.length).toBe(4);
+    expect(TOOLS.length).toBe(5);
+  });
+
+  it("check_classes responde aunque se cierre la entrada", () => {
+    const ask = (id: number, code: string) => JSON.stringify({ jsonrpc: "2.0", id, method: "tools/call", params: { name: "check_classes", arguments: { code } } });
+    const run = spawnSync(process.execPath, [SERVER], { input: `${ask(1, "p-7 p-4 opacity-50")}\n${ask(2, '<div className="bg-surface p-4">')}\n`, encoding: "utf8" });
+    const [bad, good] = run.stdout.trim().split("\n").map((l) => textOf((JSON.parse(l) as { result: ToolResult }).result));
+    expect(bad).toContain("`p-7` · Usa p-6 o p-8");
+    expect(bad).toContain("`opacity-50`");
+    expect(bad).not.toContain("`p-4`");
+    expect(good).toContain("Todas las clases son de Humanist");
   });
 });

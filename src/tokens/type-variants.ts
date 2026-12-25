@@ -14,14 +14,18 @@ const VARIANTS = {
   xs: [{ weight: "medium" }, { weight: "bold" }],
 } as const satisfies Record<string, readonly TypeVariant[]>;
 
+/** `semibold` es solo para el texto de los botones; el resto son de párrafo. */
+export const isButtonVariant = (v: TypeVariant) => v.weight === "semibold";
+
 export const TYPE_VARIANTS: Record<string, readonly TypeVariant[]> = VARIANTS;
 
 /** Tamaños de texto y, para cada uno, sus pesos: los tipos que usa el componente `Text`. */
 export type TextSize = keyof typeof VARIANTS;
 export type TextWeight<S extends TextSize = TextSize> = (typeof VARIANTS)[S][number]["weight"];
 
+/** `semibold` lleva además su interletrado. */
 export const variantClasses = (size: string, v: TypeVariant) =>
-  `text-${size} font-${v.weight}`;
+  `text-${size} font-${v.weight}${isButtonVariant(v) ? " tracking-wide" : ""}`;
 
 /** Tamaños de la fuente mono, que usa `TextMono`. Siempre en peso normal. */
 export const MONO_SIZES = ["base", "sm"] as const satisfies readonly TextSize[];

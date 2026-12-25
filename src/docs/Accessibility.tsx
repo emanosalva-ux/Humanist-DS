@@ -5,7 +5,7 @@ import { DoDont } from "./DoDont";
 function Button({ focused = false }: { focused?: boolean }) {
   return (
     <div aria-hidden="true" className="flex justify-center">
-      <span className={`rounded-sm bg-brand px-4 py-2 text-sm font-semibold text-on-brand ${focused ? "outline-2 outline-focus" : ""}`}>
+      <span className={`rounded-sm bg-brand px-4 py-2 text-sm font-semibold tracking-wide text-on-brand ${focused ? "outline-2 outline-focus" : ""}`}>
         Guardar
       </span>
     </div>
@@ -25,7 +25,7 @@ export function FocusExample() {
 function Field({ help }: { help?: string }) {
   return (
     <div aria-hidden="true" className="space-y-1 text-sm">
-      <p className="font-medium text-default">Correo</p>
+      <p className="font-bold text-default">Correo</p>
       <p className="rounded-sm border border-error bg-surface px-3 py-2 text-default">ana@correo</p>
       {help && <p className="text-xs text-error">{help}</p>}
     </div>

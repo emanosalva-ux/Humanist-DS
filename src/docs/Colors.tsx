@@ -3,14 +3,6 @@ import { COLOR_USAGE } from "../tokens/color-usage";
 import { colorUseOf, type Category, type ColorUse, type SemanticToken } from "../tokens/parse-theme";
 import { model } from "./model";
 
-const CATEGORY_TITLES: Record<Category, string> = {
-  background: "Background",
-  foreground: "Foreground",
-  border: "Border",
-  chart: "Chart",
-  effect: "Effect",
-};
-
 const PROPERTY_TITLES: Partial<Record<Category, string>> = { background: "Fondo", foreground: "Texto", border: "Borde" };
 
 /**
@@ -97,5 +89,3 @@ export function ColorList({ use }: { use: ColorUse }) {
     </div>
   );
 }
-
-export { CATEGORY_TITLES };

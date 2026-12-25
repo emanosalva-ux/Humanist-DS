@@ -1,7 +1,7 @@
 /* Manrope variable (200–800), autoalojada desde @fontsource-variable/manrope.
    Se importa la hoja del paquete en lugar de apuntar a sus archivos: así la
    ruta la resuelve el empaquetador, tanto en este repositorio como en una app
-   que instala Humanist DS. La familia se llama "Manrope Variable" y es la que
+   que instala Humanist. La familia se llama "Manrope Variable" y es la que
    usa --font-sans en theme.css. Al ser variable, un solo archivo por
    subconjunto cubre todos los pesos, y el navegador solo descarga los
    subconjuntos que la página usa (unicode-range). */

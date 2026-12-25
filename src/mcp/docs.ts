@@ -61,6 +61,7 @@ const GENERATED: Record<string, (props: Record<string, string>) => string> = {
   DurationScale: () => tokensNote("duration"),
   BorderWidthScale: () => tokensNote("border-width"),
   OpacityScale: () => tokensNote("opacity"),
+  LayerScale: () => tokensNote("z-index"),
   HeadingStyles: () => tokensNote("text"),
   TextStyles: () => tokensNote("text"),
   MonoStyles: () => tokensNote("text"),

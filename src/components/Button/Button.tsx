@@ -22,7 +22,7 @@ export interface ButtonProps extends Omit<ComponentPropsWithRef<"button">, "type
 
 /** Ejecuta una acción. */
 export function Button({ type = "primary", size = "md", htmlType = "button", iconLeft, iconRight, className, children, ...rest }: ButtonProps) {
-  const classes = [BUTTON_BASE_CLASSES, SIZE_CLASSES[size], "text-sm font-semibold whitespace-nowrap", BUTTON_TYPE_CLASSES[type], className];
+  const classes = [BUTTON_BASE_CLASSES, SIZE_CLASSES[size], "text-sm font-semibold tracking-wide whitespace-nowrap", BUTTON_TYPE_CLASSES[type], className];
   return (
     <button {...rest} type={htmlType} className={classes.filter(Boolean).join(" ")}>
       {iconLeft && <span aria-hidden="true" className={BUTTON_ICON_CLASSES}>{iconLeft}</span>}

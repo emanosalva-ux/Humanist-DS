@@ -8,7 +8,7 @@ import { TOOLS, callTool } from "./tools";
 const SUPPORTED = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
 export const INSTRUCTIONS =
-  "Humanist DS es el sistema de diseño de la app: tokens para Tailwind v4 y componentes de React. " +
+  "Humanist es el sistema de diseño de la app: tokens para Tailwind v4 y componentes de React. " +
   "Antes de escribir una pantalla, mira qué componentes hay con list_components y lee la página de cada uno que uses. " +
   "Antes de escribir clases de estilo, busca la clase por su función con list_tokens y lee sus reglas con get_doc. " +
   "Si falta un componente o ningún token sirve, no lo construyas, no inventes clases ni uses valores sueltos: para y pregúntale a la persona (get_doc «contributing»).";
@@ -25,7 +25,7 @@ export interface ServerInfo {
   version: string;
 }
 
-/** Responde a un mensaje. Devuelve null para las notificaciones (sin id). */
+/** Responde a un mensaje. Devuelve null para las notificaciones (sin id), y una promesa si la herramienta tarda (check_classes). */
 export function handleMessage(info: ServerInfo, msg: Message): object | null {
   const isRequest = msg.id !== undefined && msg.id !== null;
   const ok = (result: object) => ({ jsonrpc: "2.0", id: msg.id, result });
@@ -40,7 +40,7 @@ export function handleMessage(info: ServerInfo, msg: Message): object | null {
       return ok({
         protocolVersion: typeof asked === "string" && SUPPORTED.includes(asked) ? asked : SUPPORTED[0],
         capabilities: { tools: {} },
-        serverInfo: { name: "humanist-ds", version: info.version },
+        serverInfo: { name: "humanist", version: info.version },
         instructions: INSTRUCTIONS,
       });
     }
@@ -52,10 +52,12 @@ export function handleMessage(info: ServerInfo, msg: Message): object | null {
       const name = msg.params?.name;
       if (typeof name !== "string") return fail(-32602, "Falta el nombre de la herramienta");
       const args = msg.params?.arguments;
+      const failed = (e: unknown) => ok({ content: [{ type: "text", text: `Error: ${(e as Error).message}` }], isError: true });
       try {
-        return ok(callTool(info.root, name, args && typeof args === "object" ? (args as Record<string, unknown>) : {}));
+        const result = callTool(info.root, name, args && typeof args === "object" ? (args as Record<string, unknown>) : {});
+        return result instanceof Promise ? result.then(ok, failed) : ok(result);
       } catch (e) {
-        return ok({ content: [{ type: "text", text: `Error: ${(e as Error).message}` }], isError: true });
+        return failed(e);
       }
     }
     default:

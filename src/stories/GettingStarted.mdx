@@ -5,90 +5,61 @@ import { PageFooter, PageHeader } from "../docs/PageFrame";
 
 <PageHeader>
 
-Hay dos cosas que se pueden hacer: ejecutar esta documentación y usar los tokens y los componentes en una aplicación. Al final hay un
-ejemplo mínimo para empezar.
-
 </PageHeader>
-
-## Ejecutar la documentación
-
-Requiere Node 22.12 o superior.
-
-```bash
-npm install
-npm run storybook        # http://localhost:6006
-```
-
-Otros comandos:
-
-```bash
-npm test                 # tokens y contraste WCAG (sin navegador)
-npm run typecheck        # TypeScript
-npm run build-storybook  # genera storybook-static/
-```
-
-La versión publicada está en GitHub Pages y se actualiza con cada push a `main`.
 
 ## Usar Humanist en una aplicación
 
-Humanist DS no se publica en npm: se instala desde GitHub, fijando una versión con su tag. Los tokens son CSS de Tailwind v4 (CSS-first), así que la app necesita Tailwind v4. Los componentes son de React y necesitan la versión 19 o superior.
+Humanist no se publica en npm: se instala desde GitHub, fijando una versión con su tag. Los tokens son CSS de Tailwind v4 (CSS-first), así que la app necesita Tailwind v4. Los componentes son de React y necesitan la versión 19 o superior.
 
 ### 1. Instalar
 
 ```bash
 npm install github:emanosalva-ux/Humanist-DS#v0.4.0
 npm install tailwindcss @tailwindcss/vite
+npm install lucide-react
 ```
 
 El `#v0.4.0` es la versión. Sin él se instala lo último de `main`, que puede cambiar sin aviso: fija siempre un tag.
 
-La fuente (Manrope) llega como dependencia de Humanist DS; no hace falta instalarla aparte.
+- **Iconos:** son de [Lucide](https://lucide.dev), en el paquete `lucide-react`. La app los importa directamente, y los componentes de Humanist también los usan.
+  Hace falta la versión 1. Cómo se usan está en [Iconography](?path=/docs/foundations-iconography--docs).
+- **Fuente:** Manrope llega con Humanist; no hace falta instalarla aparte.
 
 ### 2. Importar
 
 En el CSS de entrada de la app:
 
 ```css
-@import "humanist-ds";
+@import "humanist";
 ```
-
-Equivale a importar, en este orden, Tailwind, la fuente, los tokens y las clases que usan los componentes. Si la app necesita controlar el orden o prescindir de la fuente, se importan por separado:
-
-```css
-@import "tailwindcss";
-@import "humanist-ds/fonts.css";
-@import "humanist-ds/theme.css";
-@import "humanist-ds/components.css"; /* solo si usas los componentes */
-```
-
-Desde ahí funcionan clases como `bg-surface`, `text-default` o `p-4`. Las clases de la paleta por defecto de Tailwind (`bg-red-500`…) no existen: solo las de Humanist.
 
 ### 3. Usar los componentes
 
-Se importan de `humanist-ds/components`:
+Se importan de `humanist/components`:
 
 ```tsx
-import { Button } from "humanist-ds/components";
+import { Button } from "humanist/components";
 
-<Button type="secondary">Cancelar</Button>
+<Button type="tertiary">Cancelar</Button>
 ```
 
-Los que existen están en [Catalog](?path=/docs/catalog--docs), con sus props y sus ejemplos. Los iconos no vienen incluidos:
-instala `lucide-react` (ver [Iconography](?path=/docs/foundations-iconography--docs)).
+Los que existen están en [Catalog](?path=/docs/catalog--docs), con sus props y sus ejemplos.
 
 ### 4. Modo
 
-El modo se controla con el atributo `data-theme` en `<html>`, o en cualquier contenedor:
+Por defecto, la app sigue la preferencia del sistema operativo de cada persona: light o dark. No hay que hacer nada.
+
+Para fijar un modo, por ejemplo si la app deja elegirlo, pon el atributo `data-theme` en `<html>`, con `light` o `dark`:
 
 ```html
 <html data-theme="dark">
 ```
 
-- **No sigue la preferencia del sistema operativo.** La variante `dark:` de Tailwind responde al atributo, no a `prefers-color-scheme`. Si quieres respetar la preferencia del usuario, la aplicación debe poner el atributo.
-- **Un contenedor puede cambiar de modo.** `data-theme="light"` fuerza el modo light dentro de una zona en dark, y al revés.
+- **El modo es de toda la página.** `data-theme` solo funciona en `<html>`: un contenedor no puede tener otro modo.
+- **Para volver a seguir al sistema,** quita el atributo.
 - **Las clases no llevan condiciones.** Cada token tiene un valor por modo en `theme.css`: un componente usa `bg-surface` y el color cambia solo.
 
-En esta documentación, el selector de la barra superior de Storybook cambia el modo de toda la página.
+Esta documentación también empieza en el modo del sistema. Se cambia con el selector de la barra superior.
 
 ### Qué clases usar
 
@@ -96,6 +67,17 @@ Usa solo las clases que aparecen en esta documentación. Tailwind acepta otras d
 
 - **Valores entre corchetes**, como `opacity-[0.4]` o `p-[6px]`. Funcionan, pero no son de Humanist: si el token cambia, ese valor no cambia con él.
 - **Números que Tailwind trae de serie**, como `opacity-50`, `border-3` o `duration-250`. Funcionan, pero no son de Humanist.
+
+#### Comprobar las clases
+
+Una clase que no es de Humanist no da error. Este comando las busca en `src`, o en la carpeta que le digas, y dice cuál usar:
+
+```bash
+npx humanist-check
+```
+
+Si encuentra alguna, falla: ponlo en las comprobaciones de cada pull request. Las clases propias de tu app no dan aviso. Para que no
+revise una línea, escribe `humanist-ignore` en un comentario en ella o en la anterior, con el motivo.
 
 Si ninguna clase sirve, pide un token nuevo como explica [Contributing](?path=/docs/contributing--docs).
 
@@ -117,7 +99,7 @@ Con Humanist instalado, una tarjeta con título, texto y botón se escribe con s
 la caja y la separación:
 
 ```tsx
-import { Button, Heading, Text } from "humanist-ds/components";
+import { Button, Heading, Text } from "humanist/components";
 
 export function Tarjeta() {
   return (
@@ -133,6 +115,6 @@ export function Tarjeta() {
 ### Siguientes pasos
 
 - Qué color usar en cada caso: [Colors](?path=/docs/foundations-colors--docs).
-- Buscar una clase por su valor: [Equivalences](?path=/docs/reference-equivalences--docs).
+- Buscar un componente: [Catalog](?path=/docs/catalog--docs).
 
 <PageFooter related={["AI agents", "Changelog", "Foundations/Colors"]} />

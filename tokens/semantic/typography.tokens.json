@@ -10,21 +10,28 @@
       "$description": "Identificadores y códigos donde un carácter mal leído es un error: historia clínica, lote, factura, referencia. Siempre en peso normal"
     }
   },
+  "tracking": {
+    "$type": "dimension",
+    "wide": {
+      "$value": "{letter-spacing.42}",
+      "$description": "Texto en font-semibold: va siempre con él. La letra pequeña y gruesa necesita más espacio que un párrafo"
+    }
+  },
   "text": {
     "$type": "typography",
     "$description": "Los títulos (heading) tienen un solo peso. En los demás (text), es el peso por defecto y se cambia con font-*.",
     "h1": {
-      "$value": { "fontFamily": "{font.sans}", "fontSize": "{font-size.24}", "lineHeight": "{line-height.32}", "letterSpacing": "{letter-spacing.24}", "fontWeight": "{font-weight.bold}" },
+      "$value": { "fontFamily": "{font.sans}", "fontSize": "{font-size.24}", "lineHeight": "{line-height.32}", "letterSpacing": "{letter-spacing.36}", "fontWeight": "{font-weight.extrabold}" },
       "$description": "Título de pantalla",
       "$extensions": { "group": "heading", "textWrap": "balance" }
     },
     "h2": {
-      "$value": { "fontFamily": "{font.sans}", "fontSize": "{font-size.20}", "lineHeight": "{line-height.28}", "letterSpacing": "{letter-spacing.20}", "fontWeight": "{font-weight.bold}" },
+      "$value": { "fontFamily": "{font.sans}", "fontSize": "{font-size.20}", "lineHeight": "{line-height.28}", "letterSpacing": "{letter-spacing.30}", "fontWeight": "{font-weight.bold}" },
       "$description": "Título de sección",
       "$extensions": { "group": "heading", "textWrap": "balance" }
     },
     "h3": {
-      "$value": { "fontFamily": "{font.sans}", "fontSize": "{font-size.16}", "lineHeight": "{line-height.24}", "letterSpacing": "{letter-spacing.16}", "fontWeight": "{font-weight.bold}" },
+      "$value": { "fontFamily": "{font.sans}", "fontSize": "{font-size.16}", "lineHeight": "{line-height.24}", "letterSpacing": "{letter-spacing.24}", "fontWeight": "{font-weight.bold}" },
       "$description": "Título de subsección. Ej.: grupo de campos de un formulario largo",
       "$extensions": { "group": "heading", "textWrap": "balance" }
     },
@@ -39,7 +46,7 @@
       "$extensions": { "group": "text", "paragraphSpacing": "{scale.16}", "listSpacing": "{scale.8}", "textWrap": "pretty" }
     },
     "xs": {
-      "$value": { "fontFamily": "{font.sans}", "fontSize": "{font-size.12}", "lineHeight": "{line-height.16}", "letterSpacing": "{letter-spacing.24}", "fontWeight": "{font-weight.medium}" },
+      "$value": { "fontFamily": "{font.sans}", "fontSize": "{font-size.12}", "lineHeight": "{line-height.16}", "letterSpacing": "{letter-spacing.30}", "fontWeight": "{font-weight.medium}" },
       "$description": "Captions, helpers y metadatos. Nunca para texto principal",
       "$extensions": { "group": "text", "paragraphSpacing": "{scale.12}", "listSpacing": "{scale.4}", "textWrap": "pretty" }
     }

@@ -50,6 +50,7 @@
     "examples": {
       "Default": "<Button>Guardar</Button>",
       "Types": "<Button type=\"primary\">Primary</Button>\n<Button type=\"secondary\">Secondary</Button>\n<Button type=\"tertiary\">Tertiary</Button>\n<Button type=\"quaternary\">Quaternary</Button>\n<Button type=\"destructive\">Destructive</Button>",
+      "Destructive": "<Button type=\"destructive\">Eliminar agenda</Button>\n<Button type=\"tertiary\">Cancelar</Button>",
       "Sizes": "<Button size=\"sm\">Guardar</Button>\n<Button size=\"md\">Guardar</Button>\n<Button size=\"lg\">Guardar</Button>",
       "Icons": "<Button iconLeft={<Plus />}>Nuevo</Button>\n<Button iconRight={<Plus />}>Nuevo</Button>\n<Button iconLeft={<Plus />} iconRight={<Plus />}>Nuevo</Button>",
       "Disabled": "<Button type=\"primary\" disabled>Guardar</Button>\n<Button type=\"secondary\" disabled>Guardar</Button>\n<Button type=\"tertiary\" disabled>Guardar</Button>\n<Button type=\"quaternary\" disabled>Guardar</Button>\n<Button type=\"destructive\" disabled>Guardar</Button>"
@@ -57,7 +58,7 @@
   },
   {
     "name": "Heading",
-    "title": "Components/Text/Heading",
+    "title": "Components/Heading",
     "description": "Titula una pantalla, una sección o una subsección.",
     "props": [
       {
@@ -94,7 +95,8 @@
     "examples": {
       "Default": "<Heading>Historia clínica</Heading>",
       "Types": "<Heading type=\"h1\">Título de pantalla</Heading>\n<Heading type=\"h2\">Título de sección</Heading>\n<Heading type=\"h3\">Título de subsección</Heading>",
-      "As": "<Heading type=\"h3\" as=\"h2\">Datos personales</Heading>"
+      "As": "<Heading type=\"h3\" as=\"h2\">Datos personales</Heading>",
+      "MaxLines": "<Heading>Seguimiento de pacientes con riesgo cardiovascular en la sede El Rosario durante el primer semestre</Heading>\n<Heading maxLines={1}>Seguimiento de pacientes con riesgo cardiovascular en la sede El Rosario durante el primer semestre</Heading>"
     }
   },
   {
@@ -147,8 +149,52 @@
     }
   },
   {
+    "name": "Link",
+    "title": "Components/Link",
+    "description": "Lleva a otra página, a otra parte de la misma o a un sitio externo.",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "default": "",
+        "description": "El texto: dice a dónde lleva."
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "default": "",
+        "description": "La dirección. Obligatoria."
+      },
+      {
+        "name": "external",
+        "type": "boolean",
+        "default": "false",
+        "description": "Abre otra pestaña. Añade un icono y lo avisa a los lectores de pantalla."
+      },
+      {
+        "name": "foreground",
+        "type": "link | inherit",
+        "default": "link",
+        "description": "Color. `inherit` toma el del elemento que lo contiene, para fondos de color."
+      },
+      {
+        "name": "as",
+        "type": "a | componente",
+        "default": "a",
+        "description": "`a`, o el componente de enlace del router de la app. No cambia el aspecto."
+      }
+    ],
+    "examples": {
+      "Default": "<Link href=\"#historia\">Ver historia clínica</Link>",
+      "InText": "<Text as=\"p\">Revisa la <Link href=\"#historia\">historia clínica</Link> antes de firmar.</Text>\n<Text as=\"p\" size=\"sm\">Revisa la <Link href=\"#historia\">historia clínica</Link> antes de firmar.</Text>\n<Text as=\"p\" size=\"xs\" foreground=\"caption\">Revisa la <Link href=\"#historia\">historia clínica</Link> antes de firmar.</Text>",
+      "Standalone": "<Text size=\"sm\">\n  <Link href=\"#citas\">Ver todas las citas</Link>\n</Text>",
+      "External": "<Link href=\"https://www.w3.org/WAI/WCAG22/quickref/\" external>Guía rápida de WCAG</Link>",
+      "OnColor": "<div className=\"rounded-md bg-brand p-4 text-on-brand\">\n  <Text foreground=\"inherit\">Hay una versión nueva. <Link href=\"#novedades\" foreground=\"inherit\">Ver las novedades</Link></Text>\n</div>"
+    }
+  },
+  {
     "name": "Text",
-    "title": "Components/Text/Text",
+    "title": "Components/Text",
     "description": "Muestra texto con los tamaños, pesos y colores del sistema, y lo corta si no cabe.",
     "props": [
       {
@@ -167,7 +213,7 @@
         "name": "weight",
         "type": "normal | medium | semibold | bold",
         "default": "normal; en xs, medium",
-        "description": "Peso. Solo los que existen para cada tamaño: TypeScript rechaza los demás."
+        "description": "Peso. Solo existen estos: en base, normal, bold; en sm, normal, semibold, bold; en xs, medium, bold. semibold es solo para el texto de los botones."
       },
       {
         "name": "foreground",
@@ -189,15 +235,16 @@
       }
     ],
     "examples": {
-      "Default": "<Text>Próxima cita: 06/11/2026, 8:30</Text>",
-      "SizesAndWeights": "<Text as=\"p\" size=\"base\" weight=\"normal\">base · normal</Text>\n<Text as=\"p\" size=\"base\" weight=\"bold\">base · bold</Text>\n<Text as=\"p\" size=\"sm\" weight=\"normal\">sm · normal</Text>\n<Text as=\"p\" size=\"sm\" weight=\"semibold\">sm · semibold</Text>\n<Text as=\"p\" size=\"sm\" weight=\"bold\">sm · bold</Text>\n<Text as=\"p\" size=\"xs\" weight=\"medium\">xs · medium</Text>\n<Text as=\"p\" size=\"xs\" weight=\"bold\">xs · bold</Text>",
+      "Default": "<Text size=\"base\">Próxima cita: 06/11/2026, 8:30</Text>",
+      "Paragraph": "<Text as=\"p\" size=\"base\" weight=\"normal\">base · normal: el paciente asiste a control de medicina general y no presenta síntomas nuevos.</Text>\n<Text as=\"p\" size=\"base\" weight=\"bold\">base · bold: el paciente asiste a control de medicina general y no presenta síntomas nuevos.</Text>\n<Text as=\"p\" size=\"sm\" weight=\"normal\">sm · normal: el paciente asiste a control de medicina general y no presenta síntomas nuevos.</Text>\n<Text as=\"p\" size=\"sm\" weight=\"bold\">sm · bold: el paciente asiste a control de medicina general y no presenta síntomas nuevos.</Text>\n<Text as=\"p\" size=\"xs\" weight=\"medium\">xs · medium: el paciente asiste a control de medicina general y no presenta síntomas nuevos.</Text>\n<Text as=\"p\" size=\"xs\" weight=\"bold\">xs · bold: el paciente asiste a control de medicina general y no presenta síntomas nuevos.</Text>",
+      "ButtonText": "<Text size=\"sm\" weight=\"semibold\">Guardar cambios</Text>",
       "Foregrounds": "<Text as=\"p\" foreground=\"default\">default</Text>\n<Text as=\"p\" foreground=\"secondary\">secondary</Text>\n<Text as=\"p\" foreground=\"caption\">caption</Text>\n<Text as=\"p\" foreground=\"brand\">brand</Text>\n<Text as=\"p\" foreground=\"error\">error</Text>\n<Text as=\"p\" foreground=\"success\">success</Text>\n<Text as=\"p\" foreground=\"warning\">warning</Text>\n<Text as=\"p\" foreground=\"info\">info</Text>\n<Text as=\"p\" foreground=\"green\">green</Text>\n<Text as=\"p\" foreground=\"orange\">orange</Text>\n<Text as=\"p\" foreground=\"gray\">gray</Text>\n<Text as=\"p\" foreground=\"red\">red</Text>\n<Text as=\"p\" foreground=\"purple\">purple</Text>\n<Text as=\"p\" foreground=\"blue\">blue</Text>\n<Text as=\"p\" foreground=\"yellow\">yellow</Text>\n<div className=\"rounded-md bg-brand p-4 text-on-brand\">\n  <Text foreground=\"inherit\">inherit</Text>\n</div>",
       "MaxLines": "<Text maxLines={1}>Atención de medicina general para pacientes con seguimiento por riesgo cardiovascular en la sede El Rosario</Text>\n<Text maxLines={2}>Atención de medicina general para pacientes con seguimiento por riesgo cardiovascular en la sede El Rosario</Text>\n<Text>Atención de medicina general para pacientes con seguimiento por riesgo cardiovascular en la sede El Rosario</Text>"
     }
   },
   {
     "name": "TextMono",
-    "title": "Components/Text/TextMono",
+    "title": "Components/TextMono",
     "description": "Muestra identificadores y códigos en la fuente mono, para copiarlos, dictarlos o compararlos sin errores.",
     "props": [
       {

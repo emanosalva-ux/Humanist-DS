@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
-import { PlusIcon } from "../../docs/icons";
+import { Plus } from "lucide-react";
 import { Button } from "./Button";
 
 const TYPES = ["primary", "secondary", "tertiary", "quaternary", "destructive"] as const;
 const SIZES = ["sm", "md", "lg"] as const;
-const ICONS = { ninguno: undefined, plus: <PlusIcon /> };
+const ICONS = { ninguno: undefined, plus: <Plus /> };
 
 const meta = {
   title: "Components/Button",
@@ -65,6 +65,16 @@ export const Types: Story = {
   ),
 };
 
+/** En una confirmación, con «Cancelar» al lado. */
+export const Destructive: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button type="destructive">Eliminar agenda</Button>
+      <Button type="tertiary">Cancelar</Button>
+    </div>
+  ),
+};
+
 /** Los tres tamaños. */
 export const Sizes: Story = {
   render: () => (
@@ -80,9 +90,9 @@ export const Sizes: Story = {
 export const Icons: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-4">
-      <Button iconLeft={<PlusIcon />}>Nuevo</Button>
-      <Button iconRight={<PlusIcon />}>Nuevo</Button>
-      <Button iconLeft={<PlusIcon />} iconRight={<PlusIcon />}>Nuevo</Button>
+      <Button iconLeft={<Plus />}>Nuevo</Button>
+      <Button iconRight={<Plus />}>Nuevo</Button>
+      <Button iconLeft={<Plus />} iconRight={<Plus />}>Nuevo</Button>
     </div>
   ),
 };
@@ -98,12 +108,31 @@ export const Disabled: Story = {
   ),
 };
 
+/** El trazo del icono mide 1,5 px con cualquier tamaño, dentro y fuera de un componente. */
+export const TestIconStroke: Story = {
+  tags: ["!dev", "!autodocs"],
+  render: () => (
+    <div className="flex items-center gap-4 text-default">
+      <Button iconLeft={<Plus />}>Nuevo</Button>
+      {["size-4", "size-5", "size-6", "size-12"].map((size) => <Plus key={size} className={size} />)}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const icons = [...canvasElement.querySelectorAll("svg")];
+    await expect(icons.map((icon) => icon.getBoundingClientRect().width)).toEqual([20, 16, 20, 24, 48]);
+    for (const path of canvasElement.querySelectorAll("svg path")) {
+      await expect(getComputedStyle(path).strokeWidth).toBe("1.5px");
+      await expect(getComputedStyle(path).vectorEffect).toBe("non-scaling-stroke");
+    }
+  },
+};
+
 /** Vista previa de la página Catalog. */
 export const Catalog: Story = {
   render: () => (
     <div className="flex gap-3">
       <Button>Guardar</Button>
-      <Button type="secondary">Cancelar</Button>
+      <Button type="tertiary">Cancelar</Button>
     </div>
   ),
 };

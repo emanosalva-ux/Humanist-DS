@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
 // src/tokens/parse-theme.ts
 /** Estados del sistema y colores de categoría: primera palabra del rol (`success-subtle`, `green`). */
 var STATUS = [
@@ -127,18 +128,17 @@ function parseTheme(source) {
 	const palette = {};
 	const scale = {};
 	const alpha = {};
-	let light = {};
+	const light = {};
 	let dark = {};
 	let theme = {};
 	let inline = {};
 	for (const rule of top) {
 		const p = norm(rule.prelude);
-		if (p === ":root") {
-			for (const d of parseDecls(rule.body)) if (d.name.startsWith("--palette-")) palette[d.name.slice(10)] = d.value;
-			else if (d.name.startsWith("--scale-")) scale[d.name.slice(8)] = d.value;
-			else if (d.name.startsWith("--alpha-")) alpha[d.name.slice(8)] = d.value;
-		} else if (p === ":root,[data-theme=\"light\"]") light = toRecord(parseDecls(rule.body));
-		else if (p === "[data-theme=\"dark\"]") dark = toRecord(parseDecls(rule.body));
+		if (p === ":root") for (const d of parseDecls(rule.body)) if (d.name.startsWith("--palette-")) palette[d.name.slice(10)] = d.value;
+		else if (d.name.startsWith("--scale-")) scale[d.name.slice(8)] = d.value;
+		else if (d.name.startsWith("--alpha-")) alpha[d.name.slice(8)] = d.value;
+		else light[d.name] = d.value;
+		else if (p === ":root[data-theme=\"dark\"]") dark = toRecord(parseDecls(rule.body));
 		else if (p === "@theme") theme = {
 			...theme,
 			...toRecord(parseDecls(rule.body))
@@ -179,6 +179,7 @@ function parseTheme(source) {
 		name,
 		size: value,
 		lineHeight: theme[`--text-${name}--line-height`],
+		letterSpacing: theme[`--text-${name}--letter-spacing`],
 		weight: theme[`--text-${name}--font-weight`]
 	}));
 	const weights = pick("--font-weight-", theme).map(({ name, value }) => ({
@@ -197,10 +198,12 @@ function parseTheme(source) {
 		tokens,
 		text,
 		weights,
+		tracking: pick("--tracking-", theme),
 		radii: pick("--radius-", theme),
 		shadows,
 		ease: pick("--ease-", theme),
 		opacity: pick("--opacity-", theme),
+		zIndex: pick("--z-index-", theme),
 		sizing: pick("--width-", inline),
 		borderWidths: pick("--border-width-", theme),
 		containers: pick("--container-", theme),
@@ -231,6 +234,190 @@ function resolveScale(value, scale) {
 		return num === void 0 ? `var(--scale-${n})` : `${Number(num.toFixed(2))}px`;
 	};
 	return value.replace(/calc\(var\(--scale-([\w]+)\) \* -1\)/g, (_, n) => `-${px(n)}`).replace(/var\(--scale-([\w]+)\)/g, (_, n) => px(n));
+}
+// src/tokens/off-system.ts
+/**
+* Clases que Tailwind crea con cualquier valor y no son de Humanist: números (`border-3`, `opacity-50`) y valores a mano
+* (`p-[6px]`, `w-(--ancho)`, `min-[900px]:`). No se pueden quitar desde el tema, así que un test busca si alguien las usa y dice cuál poner.
+*/
+function findOffSystem(text, model) {
+	const steps = (tokens) => tokens.map((t) => Number(t.name)).sort((a, b) => a - b);
+	const widths = steps(model.borderWidths);
+	const durations = steps(model.durations);
+	const opacities = model.opacity.map((o) => `opacity-${o.name}`);
+	const layers = model.zIndex.map((z) => `z-${z.name}`).join(", ");
+	const eases = model.ease.map((e) => `ease-${e.name}`);
+	const near = (n, allowed, name) => {
+		if (n === 0 || allowed.includes(n)) return void 0;
+		return [allowed.filter((a) => a < n).at(-1), allowed.find((a) => a > n)].filter((a) => a !== void 0).map(name).join(" o ");
+	};
+	/** Los pasos más cercanos a una medida a mano: `p-[6px]` → `p-1 o p-2`. Si no es una medida, el grupo entero. */
+	const nearPx = (prefix, value, allowed, unit) => {
+		const n = (lengthToPx(value.slice(1, -1)) ?? NaN) / unit;
+		if (allowed.includes(n)) return `${prefix}-${n}`;
+		return n > 0 && near(n, allowed, (a) => `${prefix}-${a}`) || `un paso de ${prefix}-*`;
+	};
+	const spacing = steps(model.spacing);
+	const sizing = steps(model.sizing);
+	const BY_HAND = [
+		[/^(?:scroll-)?[pm][xytrblse]?$|^gap(?:-[xy])?$|^space-[xy]$|^inset(?:-[xy])?$|^(?:top|right|bottom|left|start|end)$/, (p, v) => nearPx(p, v, spacing, 4)],
+		[/^(?:(?:min|max)-)?[wh]$|^size$|^basis$/, (p, v) => nearPx(p, v, sizing, 4)],
+		[/^rounded(?:-[a-z]{1,2})?$/, (p) => model.radii.map((r) => `${p}-${r.name}`).join(", ")],
+		[/^(?:border|divide)(?:-[xytrblse])?$|^outline$/, (p) => `un grosor o un color de ${p}-*`],
+		[/^shadow$/, () => model.shadows.map((s) => `shadow-${s.name}`).join(", ")],
+		[/^(?:duration|delay)$/, () => durations.map((d) => `duration-${d}`).join(", ")],
+		[/^ease$/, () => eases.join(", ")],
+		[/^z$/, () => layers],
+		[/^font$/, () => [...model.fonts, ...model.weights].map((f) => `font-${f.name}`).join(", ")],
+		[/^leading$/, () => "un estilo de texto, que ya lo incluye (text-base, text-h2…)"],
+		[/^tracking$/, () => `un estilo de texto, que ya lo incluye, o ${model.tracking.map((t) => `tracking-${t.name}`).join(", ")}`],
+		[/^bg$/, (_, v) => /^\[(?:url|image|(?:repeating-)?(?:linear|radial|conic)-gradient)\b/.test(v) ? void 0 : "un color de bg-*"],
+		[/^(?:text|fill|stroke|ring|from|via|to|accent|caret|decoration|placeholder)$/, (p) => p === "text" ? "un estilo o un color de text-*" : `un color de ${p}-*`]
+	];
+	const RULES = [
+		[/^((?:border|divide)(?:-[xytrblse])?)-(\d+)$/, (m) => near(Number(m[2]), widths, (n) => n === 1 ? m[1] : `${m[1]}-${n}`)],
+		[/^duration-(\d+)$/, (m) => near(Number(m[1]), durations, (n) => `duration-${n}`)],
+		[/^opacity-(\d+(?:\.\d+)?|\[.+\]|\(.+\))$/, (m) => opacities.includes(m[0]) ? void 0 : m[1] === "0" ? "invisible o hidden" : m[1] === "100" ? "visible" : opacities.join(" o ")],
+		[/^ease-linear$/, () => eases.join(", ")],
+		[/^delay-(\d+)$/, (m) => near(Number(m[1]), durations, (n) => `delay-${n}`)],
+		[/^leading-\d+$/, () => "un estilo de texto, que ya lo incluye (text-base, text-h2…)"],
+		[/^(?:inset-)?ring(?:-offset)?-(\d+)$/, () => "outline-2 con outline-focus para el foco, o border-*"],
+		[/^z-(\d+)$/, (m) => m[1] === "0" ? void 0 : layers],
+		[/^outline-(\d+)$/, (m) => ["0", "2"].includes(m[1]) ? void 0 : "outline-2"]
+	];
+	const found = /* @__PURE__ */ new Map();
+	const add = (className, use) => found.set(className, {
+		className,
+		message: `${className} no existe en Humanist. Usa ${use}`
+	});
+	for (const [word] of text.matchAll(/(?<![\w-])(?:[\w-]+(?:\[[^\]\s]*\])?:)*!?(?:opacity-(?:\[[^\]\s]+\]|\([^)\s]+\)|\d+\.\d+)|[a-z]+(?:-[a-z0-9]+)+)!?(?![\w-])/g)) {
+		const base = word.slice(word.lastIndexOf(":") + 1).replaceAll("!", "");
+		for (const [pattern, suggest] of RULES) {
+			const match = base.match(pattern);
+			const use = match && suggest(match);
+			if (use) add(word, use);
+		}
+	}
+	for (const [word, prefix, value] of text.matchAll(/(?<![\w-])(?:[\w@-]+(?:\[[^\]\s]*\])?:)*!?-?([a-z]+(?:-[a-z]+)*)-(\[[^\]\s]+\]|\(--[^)\s]+\))!?(?![\w-]|:)/g)) {
+		const use = BY_HAND.find(([pattern]) => pattern.test(prefix))?.[1](prefix, value);
+		if (use) add(word, use);
+	}
+	for (const [variant, name] of text.matchAll(/(?<![\w@-])((?:@?(?:min|max)-|@)\[[^\]\s]+\]):/g)) add(variant, (name.startsWith("@") ? model.containers : model.breakpoints).map((b) => `${name.startsWith("@") ? "@" : ""}${b.name}:`).join(", "));
+	return [...found.values()];
+}
+// src/check/check.ts
+/**
+* Busca en el código de una app las clases que no son de Humanist. Lo usan el comando `humanist-check` y la
+* herramienta `check_classes` del servidor MCP. Junta dos comprobaciones:
+*
+*  1. Lo que Tailwind acepta y Humanist no: números y valores a mano (`findOffSystem`).
+*  2. Lo que existe en Tailwind y no en Humanist, que falla sin avisar: `bg-red-500`, `p-7`. Se pregunta a Tailwind
+*     con y sin theme.css; así una clase propia de la app, que no conoce ninguno de los dos, no da aviso.
+*/
+/** Una línea con esta palabra, y la que le sigue, no se comprueban. */
+var IGNORE = "humanist-ignore";
+/** Un posible nombre de clase con guiones, con sus variantes: `md:hover:bg-red-500`. Si le sigue un paréntesis, es una función de CSS. */
+var CANDIDATE = /(?<![\w@/.$-])(?:@?[\w-]+(?:\[[^\]\s]*\])?:)*!?-?[a-z]+(?:-[a-z0-9.]+)+(?:\/[\w.]+)?!?(?![\w(-])/g;
+/** Clases de una sola palabra. Fuera de `class` son palabras corrientes (`shadow` como nombre de una prop). */
+var BARE = /(?<![\w-])(?:[\w-]+:)*(?:shadow|rounded|blur|ring)(?![\w:-])/g;
+var CLASS_ATTRIBUTE = /\bclass(?:Name)?=(?:"[^"]*"|'[^']*'|\{\s*(?:"[^"]*"|'[^']*'|`[^`]*`)\s*\})/g;
+/** Borra los comentarios sin mover las líneas. */
+var withoutComments = (text) => text.replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|(?<=^|\s)\/\/[^\n]*/g, (c) => c.replace(/[^\n]/g, " "));
+/** En CSS solo hay clases en `@apply`; lo demás son propiedades (`text-shadow`). */
+var onlyApply = (text) => {
+	const kept = text.split("").map((c) => c === "\n" ? c : " ");
+	for (const m of text.matchAll(/@apply\s[^;}]*/g)) for (let i = m.index; i < m.index + m[0].length; i++) kept[i] = text[i];
+	return kept.join("");
+};
+/** `md:p-7` → `md\:p-7`, como lo escribe Tailwind en su selector. */
+var escapeClass = (name) => name.replace(/[^\w-]/g, (c) => `\\${c}`).replace(/^-?\d/, (d) => d.startsWith("-") ? `-\\3${d[1]} ` : `\\3${d} `);
+/** Clases de la lista que generan algún estilo con ese tema. */
+async function existing(css, names) {
+	const { compile } = await import("tailwindcss");
+	const out = (await compile(css)).build(names);
+	return new Set(names.filter((name) => {
+		const selector = `.${escapeClass(name)}`;
+		for (let at = out.indexOf(selector); at >= 0; at = out.indexOf(selector, at + 1)) if (!/[\w\\-]/.test(out[at + selector.length] ?? "")) return true;
+		return false;
+	}));
+}
+/** Qué usar en lugar de una clase de Tailwind que no existe en Humanist. */
+function suggest(name, model) {
+	const base = name.slice(name.lastIndexOf(":") + 1).replace(/^!|!$/g, "").replace(/^-/, "");
+	const list = (prefix, tokens) => tokens.map((t) => `${prefix}-${t.name}`).join(", ");
+	const color = base.match(/^(bg|text|border(?:-[xytrblse])?|divide|outline|fill|stroke|from|via|to|accent|caret|decoration)-(?:[a-z]+-\d+|black|white)$/)?.[1];
+	if (color) return `Usa un color de Humanist (${color}-*)`;
+	const step = base.match(/^([a-z-]+?)-(\d+(?:\.\d+)?)$/);
+	if (step) {
+		const prefix = step[1];
+		const n = Number(step[2]);
+		const steps = (/^(?:(?:min|max)-)?[wh]$|^size$|^basis$/.test(prefix) ? model.sizing : model.spacing).map((t) => Number(t.name)).filter((s) => !Number.isNaN(s)).sort((a, b) => a - b);
+		if (steps.includes(n)) return `Usa una variante que exista: ${[...model.breakpoints.map((b) => `${b.name}:`), ...model.containers.map((c) => `@${c.name}:`)].join(", ")}`;
+		const sign = /(?:^|:)!?-/.test(name) ? "-" : "";
+		return `Usa ${[steps.filter((s) => s < n).at(-1), steps.find((s) => s > n)].filter((s) => s !== void 0).map((s) => `${sign}${prefix}-${s}`).join(" o ")}`;
+	}
+	if (/^rounded\b/.test(base)) return `Usa ${list("rounded", model.radii)}`;
+	if (/^shadow\b/.test(base)) return `Usa ${list("shadow", model.shadows)}`;
+	if (/^text-(?:xs|sm|base|lg|\d?xl)$/.test(base)) return `Usa ${list("text", model.text)}`;
+	if (/^font-/.test(base)) return `Usa ${list("font", [...model.fonts, ...model.weights])}`;
+	if (/^leading-/.test(base)) return "Quítala: el estilo de texto ya trae su interlineado";
+	if (/^tracking-/.test(base)) return "Quítala: el estilo de texto ya trae su interletrado";
+	if (/^animate-/.test(base)) return "Usa animate-spin, la única animación que hay";
+	if (/^max-w-/.test(base)) return `Usa ${list("max-w", model.containers)}`;
+	return "Es de Tailwind y no existe en Humanist";
+}
+/** Comprueba varios archivos. `root` es la raíz del paquete de Humanist. */
+async function checkClasses(root, sources) {
+	const theme = readFileSync(join(root, "src", "styles", "theme.css"), "utf8");
+	const model = parseTheme(theme);
+	const findings = [];
+	const seen = [];
+	for (const { name: file, text } of sources) {
+		const original = text.replace(/\r\n/g, "\n");
+		const ignored = original.split("\n").map((l) => l.includes(IGNORE));
+		const clean = withoutComments(original);
+		const code = /\.(?:css|scss)$/.test(file) ? onlyApply(clean) : clean;
+		const skip = (line) => ignored[line] || ignored[line - 1];
+		code.split("\n").forEach((content, line) => {
+			if (skip(line)) return;
+			for (const { className, message } of findOffSystem(content, model)) findings.push({
+				file,
+				line: line + 1,
+				className,
+				use: message.slice(message.indexOf("Usa "))
+			});
+			for (const [className] of content.matchAll(CANDIDATE)) seen.push({
+				file,
+				line: line + 1,
+				className
+			});
+		});
+		for (const attribute of code.matchAll(CLASS_ATTRIBUTE)) for (const word of attribute[0].matchAll(BARE)) {
+			const line = code.slice(0, attribute.index + word.index).split("\n").length;
+			if (skip(line - 1)) continue;
+			if (word[0].endsWith("ring")) findings.push({
+				file,
+				line,
+				className: word[0],
+				use: "Usa outline-2 con outline-focus para el foco, o border-*"
+			});
+			else seen.push({
+				file,
+				line,
+				className: word[0]
+			});
+		}
+	}
+	const names = [...new Set(seen.map((s) => s.className))];
+	if (names.length) {
+		const defaults = readFileSync(createRequire(import.meta.url).resolve("tailwindcss/theme.css"), "utf8");
+		const [tailwind, humanist] = await Promise.all([existing(`${defaults}\n@tailwind utilities;`, names), existing(`${defaults}\n${theme}\n@tailwind utilities;`, names)]);
+		for (const s of seen) if (tailwind.has(s.className) && !humanist.has(s.className)) findings.push({
+			...s,
+			use: suggest(s.className, model)
+		});
+	}
+	return [...new Map(findings.map((f) => [`${f.file}:${f.line}:${f.className}`, f])).values()].sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line);
 }
 var background_tokens_default = { background: {
 	"$type": "color",
@@ -527,7 +714,7 @@ var border_tokens_default = { border: {
 	},
 	"on-color": {
 		"$value": "{color.neutral.10}",
-		"$description": "Bordes sobre un fondo de color sólido u oscuro",
+		"$description": "Bordes sobre un fondo de color sólido u oscuro. Es claro en los dos temas",
 		"$extensions": { "group": "on" }
 	}
 } };
@@ -836,12 +1023,7 @@ var CONTENT_SIZES = {
 	...descriptions(container_tokens_default.container),
 	full: sizing_tokens_default.sizing.full.$description
 };
-// src/tokens/type-usage.ts
-/**
-* Para qué sirve cada estilo de texto: la descripción que lleva en los JSON. Un test exige que todo
-* estilo la tenga.
-*/
-var TYPE_USAGE = descriptions({
+var typography_tokens_default = {
 	font: {
 		"$type": "fontFamily",
 		"sans": {
@@ -853,6 +1035,13 @@ var TYPE_USAGE = descriptions({
 			"$description": "Identificadores y códigos donde un carácter mal leído es un error: historia clínica, lote, factura, referencia. Siempre en peso normal"
 		}
 	},
+	tracking: {
+		"$type": "dimension",
+		"wide": {
+			"$value": "{letter-spacing.42}",
+			"$description": "Texto en font-semibold: va siempre con él. La letra pequeña y gruesa necesita más espacio que un párrafo"
+		}
+	},
 	text: {
 		"$type": "typography",
 		"$description": "Los títulos (heading) tienen un solo peso. En los demás (text), es el peso por defecto y se cambia con font-*.",
@@ -861,8 +1050,8 @@ var TYPE_USAGE = descriptions({
 				"fontFamily": "{font.sans}",
 				"fontSize": "{font-size.24}",
 				"lineHeight": "{line-height.32}",
-				"letterSpacing": "{letter-spacing.24}",
-				"fontWeight": "{font-weight.bold}"
+				"letterSpacing": "{letter-spacing.36}",
+				"fontWeight": "{font-weight.extrabold}"
 			},
 			"$description": "Título de pantalla",
 			"$extensions": {
@@ -875,7 +1064,7 @@ var TYPE_USAGE = descriptions({
 				"fontFamily": "{font.sans}",
 				"fontSize": "{font-size.20}",
 				"lineHeight": "{line-height.28}",
-				"letterSpacing": "{letter-spacing.20}",
+				"letterSpacing": "{letter-spacing.30}",
 				"fontWeight": "{font-weight.bold}"
 			},
 			"$description": "Título de sección",
@@ -889,7 +1078,7 @@ var TYPE_USAGE = descriptions({
 				"fontFamily": "{font.sans}",
 				"fontSize": "{font-size.16}",
 				"lineHeight": "{line-height.24}",
-				"letterSpacing": "{letter-spacing.16}",
+				"letterSpacing": "{letter-spacing.24}",
 				"fontWeight": "{font-weight.bold}"
 			},
 			"$description": "Título de subsección. Ej.: grupo de campos de un formulario largo",
@@ -935,7 +1124,7 @@ var TYPE_USAGE = descriptions({
 				"fontFamily": "{font.sans}",
 				"fontSize": "{font-size.12}",
 				"lineHeight": "{line-height.16}",
-				"letterSpacing": "{letter-spacing.24}",
+				"letterSpacing": "{letter-spacing.30}",
 				"fontWeight": "{font-weight.medium}"
 			},
 			"$description": "Captions, helpers y metadatos. Nunca para texto principal",
@@ -947,14 +1136,20 @@ var TYPE_USAGE = descriptions({
 			}
 		}
 	}
-}.text);
+};
+// src/tokens/type-usage.ts
+/**
+* Para qué sirve cada estilo de texto: la descripción que lleva en los JSON. Un test exige que todo
+* estilo la tenga.
+*/
+var TYPE_USAGE = descriptions(typography_tokens_default.text);
 /**
 * Uso propio de una variante de peso, cuando difiere del uso general de su
 * tamaño. Clave: `<tamaño>/<peso>`. Sin entrada, la variante hereda el uso del
 * tamaño (el peso solo cambia el énfasis).
 */
 var TYPE_VARIANT_USAGE = {
-	"sm/semibold": "Texto de los botones y columna destacada de una tabla",
+	"sm/semibold": "Solo el texto de los botones. Siempre con tracking-wide",
 	"sm/bold": "Énfasis, estados y etiqueta que nombra un campo. Ej.: badge"
 };
 var breakpoint_tokens_default = { breakpoint: {
@@ -996,6 +1191,100 @@ var breakpoint_tokens_default = { breakpoint: {
 		"$description": "Escritorio grande"
 	}
 } };
+// tokens/semantic/z-index.tokens.json
+var z_index_tokens_default = { "z-index": {
+	"$type": "number",
+	"$description": "Qué queda encima cuando dos elementos flotantes se superponen. Solo importa el orden, no el número: van de 10 en 10 para poder añadir un nivel en medio.",
+	"sticky": {
+		"$value": 10,
+		"$description": "Lo que se queda fijo al desplazar la página. Ej.: la cabecera de la aplicación"
+	},
+	"overlay": {
+		"$value": 20,
+		"$description": "Sheet y modal, con el velo que llevan detrás"
+	},
+	"popover": {
+		"$value": 30,
+		"$description": "Menú y popover. Van sobre el modal porque se pueden abrir dentro de él"
+	},
+	"toast": {
+		"$value": 40,
+		"$description": "Toast. Se ve aunque haya un modal o un menú abierto"
+	},
+	"tooltip": {
+		"$value": 50,
+		"$description": "Tooltip. Va sobre todo lo demás, porque puede explicar cualquier elemento"
+	}
+} };
+// src/tokens/resolve-color.ts
+var to2 = (n) => Math.round(Math.max(0, Math.min(1, n)) * 255).toString(16).padStart(2, "0");
+var toHex = (c) => `#${to2(c.r)}${to2(c.g)}${to2(c.b)}`;
+function parseHex(hex) {
+	const m = hex.match(/^#([\da-f]{2})([\da-f]{2})([\da-f]{2})([\da-f]{2})?$/i);
+	if (!m) throw new Error(`Color no válido: ${hex}`);
+	const [r, g, b, a] = m.slice(1).map((n) => n === void 0 ? 1 : parseInt(n, 16) / 255);
+	return {
+		r,
+		g,
+		b,
+		a
+	};
+}
+/**
+* Resuelve el valor de un token semántico a un color concreto en un modo.
+* Soporta var(--x) (a primitivos u otros semánticos) y
+* color-mix(in srgb, <color> N%, transparent) (N puede ser var(--alpha-N)), que son las únicas formas
+* que usa theme.css.
+*/
+function resolveColor(raw, mode, model) {
+	const semantic = new Map(model.tokens.map((t) => [t.cssVar, t]));
+	let primitive;
+	const resolve = (value, depth = 0) => {
+		if (depth > 8) throw new Error(`Referencia circular en ${raw}`);
+		const v = value.trim();
+		const variable = v.match(/^var\((--[a-z0-9-]+)\)$/);
+		if (variable) {
+			const name = variable[1];
+			if (name.startsWith("--palette-")) {
+				const key = name.slice(10);
+				const hex = model.palette[key];
+				if (!hex) throw new Error(`Primitivo inexistente: ${name}`);
+				if (depth === 0) primitive = key;
+				return parseHex(hex);
+			}
+			const token = semantic.get(name);
+			if (!token) throw new Error(`Token inexistente: ${name}`);
+			return resolve(mode === "light" ? token.light : token.dark, depth + 1);
+		}
+		const mix = v.replace(/var\(--alpha-(\d+)\)/g, (_, n) => model.alpha[n] ?? `var(--alpha-${n})`).match(/^color-mix\(in srgb, (.+) (\d+(?:\.\d+)?)%, transparent\)$/);
+		if (mix) {
+			const base = resolve(mix[1], depth + 1);
+			return {
+				...base,
+				a: base.a * (Number(mix[2]) / 100)
+			};
+		}
+		if (v.startsWith("#")) return parseHex(v);
+		throw new Error(`Valor de color no soportado: ${v}`);
+	};
+	const rgba = resolve(raw);
+	const hex = toHex(rgba);
+	return {
+		...rgba,
+		hex,
+		primitive,
+		label: rgba.a < 1 ? `${hex} · ${Math.round(rgba.a * 100)}%` : hex
+	};
+}
+/** El color como se escribe en CSS: `#202226` o `rgb(0 113 75 / 0.2)`. */
+function toCss(c) {
+	if (c.a >= 1) return toHex(c);
+	return `rgb(${[
+		c.r,
+		c.g,
+		c.b
+	].map((n) => Math.round(n * 255)).join(" ")} / ${Number(c.a.toFixed(2))})`;
+}
 var TYPE_VARIANTS = {
 	base: [{ weight: "normal" }, { weight: "bold" }],
 	sm: [
@@ -1011,7 +1300,8 @@ var TYPE_VARIANTS = {
 * si es una medida, su valor en px. Sale de theme.css (vía parseTheme) y de
 * las descripciones de los JSON, que ya usa la documentación, así que no puede desviarse.
 *
-* Los colores no llevan valor: la clase se elige por su función, no por su tono.
+* Los colores no llevan valor: la clase se elige por su función, no por su tono. Quien no puede usar clases,
+* como una herramienta de diseño, lo pide aparte (`withValues`).
 */
 var GROUPS = [
 	"background",
@@ -1030,14 +1320,15 @@ var GROUPS = [
 	"shadow",
 	"duration",
 	"ease",
-	"opacity"
+	"opacity",
+	"z-index"
 ];
 /** Página de la documentación (id de get_doc) con las reglas de cada grupo. */
 var GROUP_DOC = {
 	background: "foundations-colors",
 	foreground: "foundations-colors",
 	border: "foundations-colors",
-	chart: "foundations-charts-color",
+	chart: "foundations-colors",
 	effect: "foundations-colors",
 	text: "foundations-typography",
 	font: "foundations-typography",
@@ -1050,7 +1341,8 @@ var GROUP_DOC = {
 	shadow: "foundations-shadows",
 	duration: "foundations-motion",
 	ease: "foundations-motion",
-	opacity: "foundations-opacity"
+	opacity: "foundations-opacity",
+	"z-index": "foundations-layers"
 };
 function buildCatalog(model) {
 	const px = (value) => {
@@ -1082,16 +1374,27 @@ function buildCatalog(model) {
 			value: weight ? `${parts} · ${weight}` : parts
 		};
 	});
-	const fonts = [...model.fonts.map((f) => ({
-		name: `font-${f.name}`,
-		group: "font",
-		classes: [`font-${f.name}`]
-	})), ...model.weights.map((w) => ({
-		name: `font-weight-${w.name}`,
-		group: "font",
-		classes: [`font-${w.name}`],
-		value: w.value
-	}))];
+	const trackingUsage = descriptions(typography_tokens_default.tracking);
+	const fonts = [
+		...model.fonts.map((f) => ({
+			name: `font-${f.name}`,
+			group: "font",
+			classes: [`font-${f.name}`]
+		})),
+		...model.weights.map((w) => ({
+			name: `font-weight-${w.name}`,
+			group: "font",
+			classes: [`font-${w.name}`],
+			value: w.value
+		})),
+		...model.tracking.map((t) => ({
+			name: `tracking-${t.name}`,
+			group: "font",
+			classes: [`tracking-${t.name}`],
+			usage: trackingUsage[t.name],
+			value: px(t.value)
+		}))
+	];
 	const spacing = model.spacing.map((s) => ({
 		name: `spacing-${s.name}`,
 		group: "spacing",
@@ -1167,6 +1470,14 @@ function buildCatalog(model) {
 		classes: [`opacity-${o.name}`],
 		value: model.alpha[o.value.match(/--alpha-(\d+)/)?.[1] ?? ""] ?? o.value
 	}));
+	const zIndexUsage = descriptions(z_index_tokens_default["z-index"]);
+	const zIndex = model.zIndex.map((z) => ({
+		name: `z-index-${z.name}`,
+		group: "z-index",
+		classes: [`z-${z.name}`],
+		usage: zIndexUsage[z.name],
+		value: z.value
+	}));
 	return [
 		...colors,
 		...text,
@@ -1180,8 +1491,36 @@ function buildCatalog(model) {
 		...shadow,
 		...duration,
 		...ease,
-		...opacity
+		...opacity,
+		...zIndex
 	];
+}
+/** Los tokens con todo su valor en CSS: los colores y las sombras en cada modo, y los estilos de texto con su interletrado. */
+function withValues(catalog, model) {
+	const colors = new Map(model.tokens.map((t) => [t.name, t]));
+	const shadows = new Map(model.shadows.map((s) => [`shadow-${s.name}`, s.value]));
+	const byMode = (value) => `light: ${value("light")} · dark: ${value("dark")}`;
+	return catalog.map((e) => {
+		const color = colors.get(e.name);
+		if (color) return {
+			...e,
+			value: byMode((mode) => toCss(resolveColor(color[mode], mode, model)))
+		};
+		const shadow = shadows.get(e.name);
+		if (shadow) {
+			const css = (mode) => resolveScale(shadow, model.scale).replace(/var\(--effect-[\w-]+\)/g, (v) => toCss(resolveColor(v, mode, model)));
+			return {
+				...e,
+				value: byMode(css)
+			};
+		}
+		const spacing = e.group === "text" && lengthToPx(model.raw.theme[`--${e.name}--letter-spacing`] ?? "");
+		if (spacing) return {
+			...e,
+			value: `${e.value} · interletrado ${Number(spacing.toFixed(2))}px`
+		};
+		return e;
+	});
 }
 /** Filtra por grupo y por texto (en nombre, clases y uso, sin distinguir mayúsculas). */
 function filterCatalog(catalog, group, query) {
@@ -1240,7 +1579,7 @@ var exampleCode = (raw) => {
 * código; los controles, por la tabla de props, y los Do/Don't, por su texto y su código.
 */
 function componentBlocks(source, component, all) {
-	return source.replace(/<Meta\s+of=\{\w+\}\s*\/>/, "").replace(/<\/PageHeader>/, `</PageHeader>\n\nSe importa así:\n\n${fence(`import { ${component.name} } from "humanist-ds/components";`)}`).replace(/<Canvas\s+of=\{\w+\.(\w+)\}\s*\/>/g, (_, story) => component.examples[story] ? fence(component.examples[story]) : "_[Ejemplo interactivo: solo se ve en Storybook.]_").replace(/<Controls\s+of=\{[\w.]+\}\s*\/>/g, () => propsTable(component)).replace(/<DoDont\b([\s\S]*?)\n\/>/g, (_, raw) => ["good", "bad"].flatMap((kind) => {
+	return source.replace(/<Meta\s+of=\{\w+\}\s*\/>/, "").replace(/<\/PageHeader>/, `</PageHeader>\n\nSe importa así:\n\n${fence(`import { ${component.name} } from "humanist/components";`)}`).replace(/<Canvas\s+of=\{\w+\.(\w+)\}\s*\/>/g, (_, story) => component.examples[story] ? fence(component.examples[story]) : "_[Ejemplo interactivo: solo se ve en Storybook.]_").replace(/<Controls\s+of=\{[\w.]+\}\s*\/>/g, () => propsTable(component)).replace(/<DoDont\b([\s\S]*?)\n\/>/g, (_, raw) => ["good", "bad"].flatMap((kind) => {
 		const m = raw.match(new RegExp(`${kind}=\\{\\{\\s*example:\\s*([\\s\\S]*?),\\s*text:\\s*"([^"]*)",?\\s*\\}\\}`));
 		return m ? [`**${kind === "good" ? "Do" : "Don't"}:** ${m[2]}\n\n${fence(exampleCode(m[1]))}`] : [];
 	}).join("\n\n")).replace(/<RelatedComponents\s+names="([^"]*)"\s*\/>/g, (_, names) => names.split(",").flatMap((n) => all.find((c) => c.name === n.trim()) ?? []).map((c) => `- [${c.name}](doc:${storyId(c.title)}): ${c.description}`).join("\n"));
@@ -1308,6 +1647,7 @@ var GENERATED = {
 	DurationScale: () => tokensNote("duration"),
 	BorderWidthScale: () => tokensNote("border-width"),
 	OpacityScale: () => tokensNote("opacity"),
+	LayerScale: () => tokensNote("z-index"),
 	HeadingStyles: () => tokensNote("text"),
 	TextStyles: () => tokensNote("text"),
 	MonoStyles: () => tokensNote("text"),
@@ -1390,7 +1730,7 @@ function inlineHtml(s) {
 var TOOLS = [
 	{
 		name: "list_tokens",
-		description: "Busca tokens de Humanist DS y devuelve su clase de Tailwind, su uso y, si es una medida, su valor en px. Úsala para elegir la clase de un estilo por su función (fondo de una card, padding de 16 px, ancho de un modal). Sin argumentos, lista los grupos.",
+		description: "Busca tokens de Humanist y devuelve su clase de Tailwind, su uso y, si es una medida, su valor en px. Úsala para elegir la clase de un estilo por su función (fondo de una card, padding de 16 px, ancho de un modal). Sin argumentos, lista los grupos.",
 		inputSchema: {
 			type: "object",
 			properties: {
@@ -1402,6 +1742,10 @@ var TOOLS = [
 				query: {
 					type: "string",
 					description: "Texto a buscar en el nombre, la clase o el uso. Ej.: «card», «modal», «error»."
+				},
+				values: {
+					type: "boolean",
+					description: "Añade el valor de los colores y las sombras en light y dark. Solo para herramientas de diseño que no admiten clases, como Paper; en código usa la clase."
 				}
 			},
 			additionalProperties: false
@@ -1409,7 +1753,7 @@ var TOOLS = [
 	},
 	{
 		name: "list_components",
-		description: "Lista los componentes de Humanist DS con su descripción y el id de su página. Úsala antes de escribir una pantalla, para saber qué existe y qué falta. Las props y los ejemplos de cada uno están en su página: léela con get_doc.",
+		description: "Lista los componentes de Humanist con su descripción y el id de su página. Úsala antes de escribir una pantalla, para saber qué existe y qué falta. Las props y los ejemplos de cada uno están en su página: léela con get_doc.",
 		inputSchema: {
 			type: "object",
 			properties: {},
@@ -1418,7 +1762,7 @@ var TOOLS = [
 	},
 	{
 		name: "list_docs",
-		description: "Lista las páginas de la documentación de Humanist DS con el id que se pasa a get_doc.",
+		description: "Lista las páginas de la documentación de Humanist con el id que se pasa a get_doc.",
 		inputSchema: {
 			type: "object",
 			properties: {},
@@ -1437,6 +1781,19 @@ var TOOLS = [
 			required: ["id"],
 			additionalProperties: false
 		}
+	},
+	{
+		name: "check_classes",
+		description: "Revisa un fragmento de código y dice qué clases no son de Humanist y cuál usar en su lugar. Úsala con todo el código de interfaz que escribas, antes de entregarlo.",
+		inputSchema: {
+			type: "object",
+			properties: { code: {
+				type: "string",
+				description: "El código, completo o por partes. Sirve JSX, HTML o una lista de clases."
+			} },
+			required: ["code"],
+			additionalProperties: false
+		}
 	}
 ];
 var text = (t, isError = false) => ({
@@ -1448,8 +1805,8 @@ var text = (t, isError = false) => ({
 });
 function callTool(root, name, args = {}) {
 	switch (name) {
-		case "list_tokens": return listTokens(root, str(args.group), str(args.query));
-		case "list_components": return text(`${listComponents(root).map(formatComponent).join("\n")}\n\nSe importan de \`humanist-ds/components\`. Si falta el que necesitas, no lo construyas: para y pregúntale a la persona (ver get_doc «contributing»).`);
+		case "list_tokens": return listTokens(root, str(args.group), str(args.query), args.values === true);
+		case "list_components": return text(`${listComponents(root).map(formatComponent).join("\n")}\n\nSe importan de \`humanist/components\`. Si falta el que necesitas, no lo construyas: para y pregúntale a la persona (ver get_doc «contributing»).`);
 		case "list_docs": return text(listDocs(root).map((p) => `- \`${p.id}\` · ${p.title}`).join("\n"));
 		case "get_doc": {
 			const id = str(args.id);
@@ -1457,13 +1814,22 @@ function callTool(root, name, args = {}) {
 			if (!page) return text(`No existe la página «${id ?? ""}». Usa list_docs para ver los ids.`, true);
 			return text(readDoc(root, page));
 		}
+		case "check_classes": {
+			const code = str(args.code);
+			if (!code) return text("Falta `code`: pasa el código que quieres revisar.", true);
+			return checkClasses(root, [{
+				name: "code",
+				text: /[<"'`]/.test(code) ? code : `class="${code}"`
+			}]).then((found) => text(found.length ? `${found.map((f) => `- Línea ${f.line} · \`${f.className}\` · ${f.use}`).join("\n")}\n\nCorrígelas y vuelve a comprobar.` : "Todas las clases son de Humanist. Comprueba tú que cada una es la adecuada para su función (list_tokens)."));
+		}
 		default: return text(`Herramienta desconocida: ${name}.`, true);
 	}
 }
 var str = (v) => typeof v === "string" && v.trim() ? v.trim() : void 0;
-function listTokens(root, group, query) {
+function listTokens(root, group, query, values = false) {
 	if (group && !GROUPS.includes(group)) return text(`Grupo desconocido: «${group}». Grupos: ${GROUPS.join(", ")}.`, true);
-	const catalog = buildCatalog(parseTheme(readFileSync(join(root, "src", "styles", "theme.css"), "utf8")));
+	const model = parseTheme(readFileSync(join(root, "src", "styles", "theme.css"), "utf8"));
+	const catalog = values ? withValues(buildCatalog(model), model) : buildCatalog(model);
 	if (!group && !query) return text(`Grupos de tokens (pasa uno en \`group\`):\n\n${GROUPS.map((g) => `- \`${g}\` · ${catalog.filter((e) => e.group === g).length} tokens · reglas: \`${GROUP_DOC[g]}\``).join("\n")}`);
 	const found = filterCatalog(catalog, group, query);
 	if (!found.length) return text(`Ningún token coincide${group ? ` en \`${group}\`` : ""}${query ? ` con «${query}»` : ""}. Si ninguno sirve, no inventes una clase ni uses un valor suelto: para y pregúntale a la persona (ver get_doc «contributing»).`);
@@ -1483,8 +1849,8 @@ var SUPPORTED = [
 	"2025-03-26",
 	"2024-11-05"
 ];
-var INSTRUCTIONS = "Humanist DS es el sistema de diseño de la app: tokens para Tailwind v4 y componentes de React. Antes de escribir una pantalla, mira qué componentes hay con list_components y lee la página de cada uno que uses. Antes de escribir clases de estilo, busca la clase por su función con list_tokens y lee sus reglas con get_doc. Si falta un componente o ningún token sirve, no lo construyas, no inventes clases ni uses valores sueltos: para y pregúntale a la persona (get_doc «contributing»).";
-/** Responde a un mensaje. Devuelve null para las notificaciones (sin id). */
+var INSTRUCTIONS = "Humanist es el sistema de diseño de la app: tokens para Tailwind v4 y componentes de React. Antes de escribir una pantalla, mira qué componentes hay con list_components y lee la página de cada uno que uses. Antes de escribir clases de estilo, busca la clase por su función con list_tokens y lee sus reglas con get_doc. Si falta un componente o ningún token sirve, no lo construyas, no inventes clases ni uses valores sueltos: para y pregúntale a la persona (get_doc «contributing»).";
+/** Responde a un mensaje. Devuelve null para las notificaciones (sin id), y una promesa si la herramienta tarda (check_classes). */
 function handleMessage(info, msg) {
 	const isRequest = msg.id !== void 0 && msg.id !== null;
 	const ok = (result) => ({
@@ -1509,7 +1875,7 @@ function handleMessage(info, msg) {
 				protocolVersion: typeof asked === "string" && SUPPORTED.includes(asked) ? asked : SUPPORTED[0],
 				capabilities: { tools: {} },
 				serverInfo: {
-					name: "humanist-ds",
+					name: "humanist",
 					version: info.version
 				},
 				instructions: INSTRUCTIONS
@@ -1521,16 +1887,18 @@ function handleMessage(info, msg) {
 			const name = msg.params?.name;
 			if (typeof name !== "string") return fail(-32602, "Falta el nombre de la herramienta");
 			const args = msg.params?.arguments;
+			const failed = (e) => ok({
+				content: [{
+					type: "text",
+					text: `Error: ${e.message}`
+				}],
+				isError: true
+			});
 			try {
-				return ok(callTool(info.root, name, args && typeof args === "object" ? args : {}));
+				const result = callTool(info.root, name, args && typeof args === "object" ? args : {});
+				return result instanceof Promise ? result.then(ok, failed) : ok(result);
 			} catch (e) {
-				return ok({
-					content: [{
-						type: "text",
-						text: `Error: ${e.message}`
-					}],
-					isError: true
-				});
+				return failed(e);
 			}
 		}
 		default: return fail(-32601, `Method not found: ${msg.method}`);
@@ -1564,7 +1932,7 @@ function handleLine(info, line) {
 }
 // src/mcp/server.ts
 /**
-* Servidor MCP de Humanist DS por stdio. Se compila a mcp/server.js con
+* Servidor MCP de Humanist por stdio. Se compila a mcp/server.js con
 * `npm run build:mcp`; ese archivo es el que se instala con el paquete.
 *
 * Lee theme.css y las páginas .mdx del propio paquete en cada consulta, así
@@ -1573,12 +1941,16 @@ function handleLine(info, line) {
 var root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 var version = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version;
 var rl = createInterface({ input: process.stdin });
+var pending = /* @__PURE__ */ new Set();
 rl.on("line", (line) => {
-	const response = handleLine({
+	const answer = Promise.resolve(handleLine({
 		root,
 		version
-	}, line);
-	if (response) process.stdout.write(JSON.stringify(response) + "\n");
+	}, line)).then((response) => {
+		if (response) process.stdout.write(JSON.stringify(response) + "\n");
+		pending.delete(answer);
+	});
+	pending.add(answer);
 });
-rl.on("close", () => process.exit(0));
+rl.on("close", () => void Promise.all(pending).then(() => process.exit(0)));
 export {};

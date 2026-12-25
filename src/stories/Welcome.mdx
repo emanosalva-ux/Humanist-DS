@@ -4,36 +4,38 @@ import { PageFooter, PageHeader } from "../docs/PageFrame";
 
 <Meta title="Welcome" />
 
-<img
-  className="sb-unstyled page-banner"
-  src="./images/welcome-banner.webp"
-  alt="Banner de Welcome: una red de nodos naranjas unidos por líneas sobre fondo oscuro."
-/>
+<PageHeader title="Humanist">
 
-<PageHeader title="Humanist DS">
+Humanist es un sistema de diseño vivo y compartido que reúne principios, reglas, componentes reutilizables, tokens y documentación para
+ayudar a diseño y desarrollo a crear productos digitales coherentes, accesibles y escalables.
 
 </PageHeader>
 
+Más que una guía de estilos, conecta las decisiones de diseño con su implementación en código y evoluciona junto con el producto, guiado
+por una filosofía que pone en el centro la dignidad, la razón y el bienestar de las personas.
 
-<SectionCards>
+<SectionCards columns={2}>
   <SectionCard title="Foundations" href="?path=/docs/foundations-colors--docs">
-    Colores, tipografía, espaciado y el resto de tokens, con sus reglas de uso.
+    La base que establece los valores de los colores y las escalas, con sus reglas de uso.
   </SectionCard>
   <SectionCard title="Components" href="?path=/docs/catalog--docs">
-    Piezas de interfaz con sus props y sus reglas de uso, y un buscador en Catalog.
+    Piezas reutilizables que mantienen la coherencia visual y funcional de la interfaz.
   </SectionCard>
-  <SectionCard title="Patterns" href="?path=/docs/guides-ux-writing--docs">
-    Buenas prácticas para problemas que se repiten: textos, atajos y estados de carga.
+  <SectionCard title="Patterns" href="?path=/docs/patterns-skeleton-loading--docs">
+    Soluciones reutilizables para resolver problemas comunes de interfaz, interacción o estructura.
+  </SectionCard>
+  <SectionCard title="Guides" href="?path=/docs/guides-ux-writing--docs">
+    Lo que se aplica a toda la interfaz: textos, términos y atajos de teclado.
   </SectionCard>
 </SectionCards>
 
 
 ## Team
 
-Las personas que mantienen Humanist DS.
+Las personas que mantienen Humanist.
 
 <Team>
   <TeamMember name="Esteban Manosalva Rodriguez" role="Product Designer" />
 </Team>
 
-<PageFooter related={["Getting started", "Catalog", "Reference/Glossary"]} />
+<PageFooter related={["Getting started", "Catalog"]} />

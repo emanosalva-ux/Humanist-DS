@@ -5,7 +5,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseTheme } from "../tokens/parse-theme";
-import { GROUPS, GROUP_DOC, buildCatalog, filterCatalog, formatEntry } from "./catalog";
+import { checkClasses } from "../check/check";
+import { GROUPS, GROUP_DOC, buildCatalog, filterCatalog, formatEntry, withValues } from "./catalog";
 import { formatComponent, listComponents } from "./components";
 import { listDocs, readDoc } from "./docs";
 
@@ -24,7 +25,7 @@ export const TOOLS: ToolDef[] = [
   {
     name: "list_tokens",
     description:
-      "Busca tokens de Humanist DS y devuelve su clase de Tailwind, su uso y, si es una medida, su valor en px. " +
+      "Busca tokens de Humanist y devuelve su clase de Tailwind, su uso y, si es una medida, su valor en px. " +
       "Úsala para elegir la clase de un estilo por su función (fondo de una card, padding de 16 px, ancho de un modal). " +
       "Sin argumentos, lista los grupos.",
     inputSchema: {
@@ -32,6 +33,10 @@ export const TOOLS: ToolDef[] = [
       properties: {
         group: { type: "string", enum: [...GROUPS], description: "Grupo de tokens." },
         query: { type: "string", description: "Texto a buscar en el nombre, la clase o el uso. Ej.: «card», «modal», «error»." },
+        values: {
+          type: "boolean",
+          description: "Añade el valor de los colores y las sombras en light y dark. Solo para herramientas de diseño que no admiten clases, como Paper; en código usa la clase.",
+        },
       },
       additionalProperties: false,
     },
@@ -39,13 +44,13 @@ export const TOOLS: ToolDef[] = [
   {
     name: "list_components",
     description:
-      "Lista los componentes de Humanist DS con su descripción y el id de su página. Úsala antes de escribir una pantalla, " +
+      "Lista los componentes de Humanist con su descripción y el id de su página. Úsala antes de escribir una pantalla, " +
       "para saber qué existe y qué falta. Las props y los ejemplos de cada uno están en su página: léela con get_doc.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
   {
     name: "list_docs",
-    description: "Lista las páginas de la documentación de Humanist DS con el id que se pasa a get_doc.",
+    description: "Lista las páginas de la documentación de Humanist con el id que se pasa a get_doc.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
   {
@@ -60,17 +65,28 @@ export const TOOLS: ToolDef[] = [
       additionalProperties: false,
     },
   },
+  {
+    name: "check_classes",
+    description:
+      "Revisa un fragmento de código y dice qué clases no son de Humanist y cuál usar en su lugar. Úsala con todo el código de interfaz que escribas, antes de entregarlo.",
+    inputSchema: {
+      type: "object",
+      properties: { code: { type: "string", description: "El código, completo o por partes. Sirve JSX, HTML o una lista de clases." } },
+      required: ["code"],
+      additionalProperties: false,
+    },
+  },
 ];
 
 const text = (t: string, isError = false): ToolResult => ({ content: [{ type: "text", text: t }], ...(isError ? { isError } : {}) });
 
-export function callTool(root: string, name: string, args: Record<string, unknown> = {}): ToolResult {
+export function callTool(root: string, name: string, args: Record<string, unknown> = {}): ToolResult | Promise<ToolResult> {
   switch (name) {
     case "list_tokens":
-      return listTokens(root, str(args.group), str(args.query));
+      return listTokens(root, str(args.group), str(args.query), args.values === true);
     case "list_components":
       return text(
-        `${listComponents(root).map(formatComponent).join("\n")}\n\nSe importan de \`humanist-ds/components\`. Si falta el que necesitas, ` +
+        `${listComponents(root).map(formatComponent).join("\n")}\n\nSe importan de \`humanist/components\`. Si falta el que necesitas, ` +
           "no lo construyas: para y pregúntale a la persona (ver get_doc «contributing»).",
       );
     case "list_docs":
@@ -81,6 +97,19 @@ export function callTool(root: string, name: string, args: Record<string, unknow
       if (!page) return text(`No existe la página «${id ?? ""}». Usa list_docs para ver los ids.`, true);
       return text(readDoc(root, page));
     }
+    case "check_classes": {
+      const code = str(args.code);
+      if (!code) return text("Falta `code`: pasa el código que quieres revisar.", true);
+      // Sin atributos ni comillas, es una lista de clases.
+      const source = /[<"'`]/.test(code) ? code : `class="${code}"`;
+      return checkClasses(root, [{ name: "code", text: source }]).then((found) =>
+        text(
+          found.length
+            ? `${found.map((f) => `- Línea ${f.line} · \`${f.className}\` · ${f.use}`).join("\n")}\n\nCorrígelas y vuelve a comprobar.`
+            : "Todas las clases son de Humanist. Comprueba tú que cada una es la adecuada para su función (list_tokens).",
+        ),
+      );
+    }
     default:
       return text(`Herramienta desconocida: ${name}.`, true);
   }
@@ -88,11 +117,12 @@ export function callTool(root: string, name: string, args: Record<string, unknow
 
 const str = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : undefined);
 
-function listTokens(root: string, group?: string, query?: string): ToolResult {
+function listTokens(root: string, group?: string, query?: string, values = false): ToolResult {
   if (group && !(GROUPS as readonly string[]).includes(group)) {
     return text(`Grupo desconocido: «${group}». Grupos: ${GROUPS.join(", ")}.`, true);
   }
-  const catalog = buildCatalog(parseTheme(readFileSync(join(root, "src", "styles", "theme.css"), "utf8")));
+  const model = parseTheme(readFileSync(join(root, "src", "styles", "theme.css"), "utf8"));
+  const catalog = values ? withValues(buildCatalog(model), model) : buildCatalog(model);
 
   if (!group && !query) {
     const lines = GROUPS.map((g) => `- \`${g}\` · ${catalog.filter((e) => e.group === g).length} tokens · reglas: \`${GROUP_DOC[g]}\``);

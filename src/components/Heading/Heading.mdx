@@ -9,7 +9,7 @@ import * as HeadingStories from "./Heading.stories";
 
 <PageHeader title="Heading">
 
-Titula una pantalla, una sección o una subsección. Para el resto del texto usa [Text](?path=/docs/components-text-text--docs).
+Titula una pantalla, una sección o una subsección. Para el resto del texto usa [Text](?path=/docs/components-text--docs).
 
 </PageHeader>
 
@@ -41,6 +41,14 @@ Acepta también los atributos HTML de un título, `ref` y `className`. Usa `clas
 el aspecto y el nivel no coincidan.
 
 <Canvas of={HeadingStories.As} />
+
+## Content
+
+- **Un título largo salta de línea,** y las líneas quedan de un largo parecido.
+- **Si no hay sitio, córtalo con `maxLines`.** Termina en «…», y el texto completo se ve al pasar el cursor.
+- **Mide lo mismo en cualquier pantalla:** no cambia de tamaño en móvil.
+
+<Canvas of={HeadingStories.MaxLines} />
 
 ## Do's and don'ts
 

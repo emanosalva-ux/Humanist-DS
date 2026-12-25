@@ -8,8 +8,8 @@ const modules = {
     Catalog: {},
   },
   "b.stories.tsx": { default: { title: "Components/Dialogo", parameters: {} }, Default: {}, __namedExportsOrder: ["Default"] },
-  "c.stories.tsx": { default: { title: "Reference/Utilities check" }, Default: {} },
-  "d.stories.tsx": { default: { title: "Components/Text/Heading" }, Default: {} },
+  "c.stories.tsx": { default: { title: "Foundations/Colors" }, Default: {} },
+  "d.stories.tsx": { default: { title: "Components/Heading" }, Default: {} },
 };
 
 describe("Catalog", () => {

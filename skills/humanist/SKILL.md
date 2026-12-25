@@ -1,26 +1,27 @@
 ---
-name: humanist-ds
-description: Proceso obligatorio para diseñar interfaces con Humanist DS usando solo sus clases y componentes. Úsala antes de diseñar, programar, cambiar o revisar cualquier pantalla, componente, estilo o texto de interfaz en una app que tenga `humanist-ds`.
+name: humanist
+description: Proceso obligatorio para diseñar interfaces con Humanist usando solo sus clases y componentes. Úsala antes de diseñar, programar, cambiar o revisar cualquier pantalla, componente, estilo o texto de interfaz en una app que tenga `humanist`, en código o en una herramienta de diseño como Paper.
 ---
 
-# Humanist DS
+# Humanist
 
-Diseñas solo con lo que ya existe en Humanist DS: sus clases y sus componentes. Si falta algo, no lo construyes: lo
+Diseñas solo con lo que ya existe en Humanist: sus clases y sus componentes. Si falta algo, no lo construyes: lo
 dices y propones reportarlo.
 
-Sigue los pasos en orden. No escribas código de interfaz antes del paso 5.
+Sigue los pasos en orden. No escribas código de interfaz ni dibujes nada antes del paso 5. Si diseñas en Paper, los pasos son los
+mismos y el 5 y el 6 se hacen como dice «En Paper», al final.
 
 ## 1. Comprueba el servidor MCP
 
-El servidor MCP `humanist-ds` es obligatorio. Comprueba que tienes sus herramientas `list_tokens`, `list_components`,
-`list_docs` y `get_doc`, y llama a `list_tokens` sin argumentos.
+El servidor MCP `humanist` es obligatorio. Comprueba que tienes sus herramientas `list_tokens`, `list_components`,
+`list_docs`, `get_doc` y `check_classes`, y llama a `list_tokens` sin argumentos.
 
 **Si no responde o no tienes las herramientas, para.** No sigas de memoria ni leyendo los archivos del paquete, aunque
 te lo pidan con prisa. Guía a la persona para conectarlo:
 
 1. Di que el servidor no está conectado y que hace falta para continuar.
-2. Comprueba que `humanist-ds` está instalado. Si no lo está, empieza por ahí.
-3. Lee la sección «Instalación» de `node_modules/humanist-ds/src/stories/AIAgents.mdx`, el único archivo del paquete que
+2. Comprueba que `humanist` está instalado. Si no lo está, empieza por ahí.
+3. Lee «A mano», en la sección «Instalación» de `node_modules/humanist/src/stories/AIAgents.mdx`, el único archivo del paquete que
    puedes leer sin el servidor, y enseña el bloque que corresponde a su herramienta y en qué archivo va.
 4. Ofrece escribir ese archivo tú. Hazlo solo si la persona acepta.
 5. Pide que reinicie la sesión y apruebe el servidor. Al volver, empieza de nuevo por este paso.
@@ -60,9 +61,10 @@ Lee `get_doc` con `id: "contributing"` y responde a la persona, sin escribir có
 
 ## 5. Escribe
 
-- **Si hay un componente, úsalo.** Un botón es `Button` o `IconButton`; un título, `Heading`; un texto, `Text`. No los
+- **Si hay un componente, úsalo.** Un botón es `Button` o `IconButton`; un título, `Heading`; un enlace, `Link`; un texto, `Text`. No los
   rehagas con HTML ni les cambies el color o el tamaño con `className`.
-- **Los componentes se importan de `humanist-ds/components`.** `humanist-ds` a secas es el CSS.
+- **Los componentes se importan de `humanist/components`.** `humanist` a secas es el CSS.
+- **Los iconos se importan de `lucide-react`,** sin cambiar su trazo. No dibujes un SVG ni uses otra librería.
 - **Usa solo clases que hayas visto en una respuesta del servidor.** Los números de Tailwind que conoces pueden no
   existir aquí o medir otra cosa, y una clase que no existe no da error: simplemente no hace nada.
 
@@ -70,10 +72,28 @@ Lee `get_doc` con `id: "contributing"` y responde a la persona, sin escribir có
 
 Repasa el código que has escrito y corrige lo que no cumpla:
 
-- [ ] Cada clase de color, medida, texto, radio y sombra aparece en una respuesta de `list_tokens`. Busca de una en una
-      las que tengas dudas, sobre todo las de alto, ancho y espaciado.
-- [ ] No queda ningún `<button>`, `<h1>`–`<h6>` ni texto suelto que debiera ser un componente.
+- [ ] `check_classes`, con todo el código que has escrito, no encuentra ninguna clase que no sea de Humanist. Corrige lo que diga y
+      vuelve a pasarla.
+- [ ] Cada clase es la adecuada para su función según `list_tokens`: que exista no quiere decir que sea la correcta.
+- [ ] No queda ningún `<button>`, `<a>`, `<h1>`–`<h6>` ni texto suelto que debiera ser un componente.
 - [ ] No has construido ni simulado ninguna pieza que faltaba sin que la persona lo aprobara.
 - [ ] Los textos coinciden con UX writing, Terminology y Recurring copy.
 
 Al terminar, di qué has usado, qué falta por reportar y qué no has podido comprobar.
+
+## En Paper
+
+Paper no entiende las clases ni tiene los componentes de Humanist: se dibujan con sus valores. Lee antes la guía de Paper que da su
+propio servidor MCP. Los pasos 1 a 4 no cambian: si falta una pieza en Humanist, tampoco se dibuja aquí sin preguntar.
+
+- **Valores:** pide `list_tokens` con `values: true`. Devuelve los colores y las sombras en light y dark. Usa los de light, salvo que te
+  pidan dark. No escribas ningún valor que no venga de ahí.
+- **Tokens del archivo:** mira si Paper ya tiene los que necesitas. Si faltan, créalos con el nombre de Humanist
+  (`--background-surface`, `--spacing-4`), solo los que uses, y aplícalos con `var()`. Lo que Paper no admite como token, como las
+  sombras, va con su valor.
+- **Componentes:** dibuja cada uno igual que en el código. Sus clases están en `node_modules/humanist/lib/index.js`; busca el valor de cada
+  una. Pon a la capa el nombre del componente (`Button`), para que se reconozca al pasarlo a código.
+- **Letra:** Manrope, y JetBrains Mono para los códigos. Comprueba que Paper las tiene.
+- **Iconos:** el SVG de Lucide, sin redibujarlo, con un trazo de 1,5 px.
+
+Antes de entregar, haz una captura y repasa: cada valor sale de `list_tokens`, cada pieza existe en Humanist y los textos siguen las guías.

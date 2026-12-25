@@ -1,0 +1,11 @@
+{
+  "z-index": {
+    "$type": "number",
+    "$description": "Qué queda encima cuando dos elementos flotantes se superponen. Solo importa el orden, no el número: van de 10 en 10 para poder añadir un nivel en medio.",
+    "sticky": { "$value": 10, "$description": "Lo que se queda fijo al desplazar la página. Ej.: la cabecera de la aplicación" },
+    "overlay": { "$value": 20, "$description": "Sheet y modal, con el velo que llevan detrás" },
+    "popover": { "$value": 30, "$description": "Menú y popover. Van sobre el modal porque se pueden abrir dentro de él" },
+    "toast": { "$value": 40, "$description": "Toast. Se ve aunque haya un modal o un menú abierto" },
+    "tooltip": { "$value": 50, "$description": "Tooltip. Va sobre todo lo demás, porque puede explicar cualquier elemento" }
+  }
+}

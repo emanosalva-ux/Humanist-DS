@@ -10,7 +10,7 @@ import * as ButtonStories from "./Button.stories";
 <PageHeader title="Button">
 
 Ejecuta una acción: guardar, crear, cancelar o eliminar. Si no cabe un texto, usa
-[IconButton](?path=/docs/components-iconbutton--docs).
+[IconButton](?path=/docs/components-iconbutton--docs), y si lleva a otra página, [Link](?path=/docs/components-link--docs).
 
 </PageHeader>
 
@@ -25,6 +25,12 @@ Acepta también los atributos HTML de un botón, `ref` y `className`. Usa `class
 
 ## Usage
 
+- **Un solo `primary` por zona o por modal.** Con varios, ninguno destaca como la acción principal.
+- **Al lado de un `primary` va siempre un `tertiary`.** Así la acción principal se reconoce de un vistazo.
+- **Confirma antes de borrar algo que no se puede deshacer.** Los textos están en
+  [Recurring copy](?path=/docs/guides-recurring-copy--docs).
+- **Si la acción tarda, deshabilita el botón** hasta que termine, para que no se ejecute dos veces.
+- **Pon un icono solo si ayuda a entender la acción.**
 - Los textos de las acciones comunes están en [Recurring copy](?path=/docs/guides-recurring-copy--docs). Los demás siguen la regla 3 de
   [UX writing](?path=/docs/guides-ux-writing--docs).
 - `type` es la jerarquía visual. El `type` de HTML es `htmlType`: para enviar un formulario, usa `htmlType="submit"`.
@@ -33,15 +39,24 @@ Acepta también los atributos HTML de un botón, `ref` y `className`. Usa `class
 
 ### Types
 
-| `type` | Para qué |
-|---|---|
-| `primary` | La acción principal |
-| `secondary` | Una acción alternativa, con borde |
-| `tertiary` | Una acción de menos peso, sin borde ni fondo |
-| `quaternary` | La de menos peso, con el texto más suave |
-| `destructive` | Borrar, o lo que no se puede deshacer |
+| `type` | Cómo se ve | Cuándo usarlo |
+|---|---|---|
+| `primary` | Fondo de marca | La acción principal: "Guardar", "Agendar cita" |
+| `secondary` | Con borde | Por definir |
+| `tertiary` | Sin borde ni fondo | La acción que acompaña a un `primary`, como "Cancelar", y las que se repiten, como las de una fila |
+| `quaternary` | Como `tertiary`, con el texto más suave | Por definir |
+| `destructive` | Fondo y texto rojos | Eliminar algo de forma irreversible: "Eliminar agenda" |
 
 <Canvas of={ButtonStories.Types} />
+
+### Destructive
+
+- **Solo para lo que no se puede deshacer.** Desactivar o bloquear se puede revertir, así que no usa `destructive`.
+- **El texto nombra lo que se elimina:** "Eliminar agenda", no "Eliminar".
+- **Siempre pide confirmación.** En ella, el botón que elimina es `destructive` y ocupa el lugar del `primary`, con "Cancelar" en `tertiary`
+  al lado.
+
+<Canvas of={ButtonStories.Destructive} />
 
 ### Sizes
 
@@ -56,9 +71,25 @@ Acepta también los atributos HTML de un botón, `ref` y `className`. Usa `class
 
 <Canvas of={ButtonStories.Icons} />
 
-### Disabled
+## States
+
+| Estado | Qué pasa |
+|---|---|
+| Hover | Cambia el fondo |
+| Pressed | El fondo cambia un paso más mientras se pulsa |
+| Focus | Muestra el anillo de foco, solo al llegar con el teclado |
+| Disabled | Se atenúa y no se puede pulsar ni enfocar |
+
+El cambio de fondo es una transición corta, y es inmediato con movimiento reducido. No hay estado de carga: mientras la acción se
+completa, deshabilita el botón.
 
 <Canvas of={ButtonStories.Disabled} />
+
+## Content
+
+- **El texto no salta de línea ni se corta:** el botón crece con él. Por eso tiene que ser corto.
+- **El ancho es el del contenido.** Para que ocupe todo el espacio, usa `className="w-full"`.
+- **Mide lo mismo en cualquier pantalla:** no cambia de tamaño en móvil.
 
 ## Do's and don'ts
 
@@ -73,8 +104,30 @@ Acepta también los atributos HTML de un botón, `ref` y `className`. Usa `class
   }}
 />
 
+<DoDont
+  good={{
+    example: <div className="flex gap-3"><Button>Guardar</Button><Button type="tertiary">Cancelar</Button></div>,
+    text: "Acompaña el primary con un tertiary: se ve cuál es la acción principal.",
+  }}
+  bad={{
+    example: <div className="flex gap-3"><Button>Guardar</Button><Button>Cancelar</Button></div>,
+    text: "No pongas dos primary juntos: compiten entre sí.",
+  }}
+/>
+
+<DoDont
+  good={{
+    example: <Button type="destructive">Eliminar agenda</Button>,
+    text: "Usa destructive para lo que no se puede deshacer.",
+  }}
+  bad={{
+    example: <Button type="destructive">Desactivar agenda</Button>,
+    text: "No lo uses para algo que se puede revertir: alarma sin motivo.",
+  }}
+/>
+
 ## Related components
 
-<RelatedComponents names="IconButton" />
+<RelatedComponents names="IconButton, Link" />
 
 <PageFooter related={["Guides/UX writing", "Foundations/Accessibility"]} />

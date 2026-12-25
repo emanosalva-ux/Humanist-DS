@@ -10,7 +10,7 @@ import * as TextStories from "./Text.stories";
 <PageHeader title="Text">
 
 Muestra texto con los tamaños, pesos y colores del sistema, y lo corta si no cabe. Para títulos usa
-[Heading](?path=/docs/components-text-heading--docs) y para códigos, [TextMono](?path=/docs/components-text-textmono--docs).
+[Heading](?path=/docs/components-heading--docs) y para códigos, [TextMono](?path=/docs/components-textmono--docs).
 
 </PageHeader>
 
@@ -29,22 +29,54 @@ texto (márgenes, ancho), no para cambiar su tamaño, peso o color.
 - Por defecto es un `span`. Para un párrafo, usa `as="p"`.
 - **El peso lo define el componente.** Dentro de un componente no se cambia, salvo que tenga una propiedad para ello.
 - **Destaca con el peso, no con otro tamaño.** No mezcles dos tamaños en la misma línea.
-- **Subraya solo los links** (`underline`).
+- **No subrayes texto:** el subrayado es de los enlaces, que van con [Link](?path=/docs/components-link--docs).
 - **La etiqueta de un campo** va en `size="sm"` y `weight="bold"`.
 - **`xs` es solo para metadatos,** ayudas y contadores; nunca para texto principal.
 - **Corta solo lo que se puede leer completo en otro sitio.** Ej.: el nombre de un convenio en una tabla, que se lee
   entero al abrir el registro.
 - **No cortes datos clínicos críticos,** como alergias o dosis: van completos, en las líneas que necesiten. Un dato
-  cortado no se entiende de un vistazo, y eso rompe el principio [Avistar](?path=/docs/foundations-accessibility--docs).
+  cortado no se entiende de un vistazo, y eso rompe el principio [Avistar](?path=/docs/guides-ux-writing--docs).
 - Para qué sirve cada tamaño está en [Typography](?path=/docs/foundations-typography--docs).
 
 ## Variants
 
-### Sizes and weights
+Hay dos: el texto de párrafo y el de botón. `weight` solo acepta los pesos que existen para ese `size`: con otro, TypeScript da error.
+El espacio entre letras ya va incluido, y cuánto mide en cada caso está en
+[Typography](?path=/docs/foundations-typography--docs).
 
-Hay tres tamaños. `weight` solo acepta los pesos que existen para ese `size`: con otro, TypeScript da error.
+### Paragraph
 
-<Canvas of={TextStories.SizesAndWeights} />
+Para todo el texto que no es un título ni un botón. Si es un párrafo, usa `as="p"`.
+
+| `size` | `weight` |
+|---|---|
+| `base` | `normal` (por defecto) o `bold` |
+| `sm` | `normal` (por defecto) o `bold` |
+| `xs` | `medium` (por defecto) o `bold` |
+
+<Canvas of={TextStories.Paragraph} />
+
+### Button text
+
+Solo `size="sm"` con `weight="semibold"`. Las letras van más separadas que en un párrafo, porque pequeñas y gruesas se ven más
+juntas. [Button](?path=/docs/components-button--docs) ya trae este estilo: no pongas un `Text` dentro.
+
+<Canvas of={TextStories.ButtonText} />
+
+### Foreground
+
+`foreground` elige el color por lo que comunica el texto (ver [Colors](?path=/docs/foundations-colors--docs)). Sobre un fondo de color, usa
+`inherit`.
+
+<Canvas of={TextStories.Foregrounds} />
+
+## Content
+
+- **Un texto largo salta de línea.** La última no queda con una palabra suelta, si el navegador lo admite.
+- **Se corta solo si usas `maxLines`.** Termina en «…», y el texto completo se ve al pasar el cursor.
+- **Mide lo mismo en cualquier pantalla:** no cambia de tamaño en móvil.
+
+<Canvas of={TextStories.MaxLines} />
 
 ## Do's and don'ts
 
@@ -115,6 +147,6 @@ Hay tres tamaños. `weight` solo acepta los pesos que existen para ese `size`: c
 
 ## Related components
 
-<RelatedComponents names="Heading, TextMono" />
+<RelatedComponents names="Heading, TextMono, Link, Button" />
 
 <PageFooter related={["Foundations/Typography", "Foundations/Colors"]} />

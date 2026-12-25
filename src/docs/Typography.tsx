@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Text, TextMono } from "../components";
-import { MONO_SIZES, TYPE_VARIANTS, variantClasses } from "../tokens/type-variants";
+import { MONO_SIZES, TYPE_VARIANTS, isButtonVariant, variantClasses } from "../tokens/type-variants";
 import { model, px } from "./model";
 import { Code, Table, Td } from "./ui";
 
@@ -33,22 +33,26 @@ export function FontFamilies() {
   );
 }
 
-const sizeOf = (name: string) => px(model.text.find((x) => x.name === name)!.size);
-
-/** Un estilo: cómo se ve, su clase y su tamaño. */
-function StyleRow({ sample, classes, size }: { sample: ReactNode; classes: string; size: string }) {
+/** Un estilo: cómo se ve, su clase y sus medidas. `tracking` cambia el interletrado que trae el tamaño. */
+function StyleRow({ sample, classes, size, tracking }: { sample: ReactNode; classes: string; size: string; tracking?: string }) {
+  const style = model.text.find((x) => x.name === size)!;
+  const spacing = tracking ?? style.letterSpacing;
+  const percent = Math.round((parseFloat(px(spacing)) / parseFloat(px(style.size))) * 1000) / 10;
   return (
     <tr>
-      <Td className="w-1/3 whitespace-nowrap">{sample}</Td>
+      <Td className="w-1/4 whitespace-nowrap">{sample}</Td>
       <Td className="w-1/3 whitespace-nowrap">
         <Code>{classes}</Code>
       </Td>
-      <Td className="w-1/3 whitespace-nowrap text-secondary">{size}</Td>
+      <Td className="whitespace-nowrap text-secondary">{px(style.size)}</Td>
+      <Td className="whitespace-nowrap text-secondary">{px(style.lineHeight)}</Td>
+      <Td className="whitespace-nowrap text-secondary">{percent.toLocaleString("es")} %</Td>
     </tr>
   );
 }
 
-const HEAD = ["Estilo", "Clase", "Tamaño"];
+const HEAD = ["Estilo", "Clase", "Tamaño", "Interlineado", "Interletrado"];
+const WIDE = model.tracking.find((t) => t.name === "wide")!.value;
 
 /** Los títulos: una sola clase cada uno. */
 export function HeadingStyles() {
@@ -60,19 +64,19 @@ export function HeadingStyles() {
           // span: es una muestra, no un título de la página.
           sample={<span className={`text-${type} text-default`}>{type.toUpperCase()}</span>}
           classes={`text-${type}`}
-          size={sizeOf(type)}
+          size={type}
         />
       ))}
     </Table>
   );
 }
 
-/** Los textos: cada tamaño con sus pesos, de mayor a menor. */
-export function TextStyles() {
+/** Los textos de párrafo o los de botón: cada tamaño con sus pesos, de mayor a menor. */
+export function TextStyles({ use }: { use: "paragraph" | "button" }) {
   return (
     <Table head={HEAD}>
       {Object.entries(TYPE_VARIANTS).flatMap(([size, variants]) =>
-        variants.map((v) => (
+        variants.filter((v) => isButtonVariant(v) === (use === "button")).map((v) => (
           <StyleRow
             key={`${size}-${v.weight}`}
             sample={
@@ -81,7 +85,8 @@ export function TextStyles() {
               </Text>
             }
             classes={variantClasses(size, v)}
-            size={sizeOf(size)}
+            size={size}
+            tracking={isButtonVariant(v) ? WIDE : undefined}
           />
         )),
       )}
@@ -98,7 +103,7 @@ export function MonoStyles() {
           key={size}
           sample={<TextMono size={size}>Mono {size}</TextMono>}
           classes={`text-${size} font-mono`}
-          size={sizeOf(size)}
+          size={size}
         />
       ))}
     </Table>

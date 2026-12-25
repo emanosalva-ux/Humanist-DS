@@ -34,7 +34,7 @@ function themeFor(mode: Mode) {
   return {
     base: mode,
     colorPrimary: c("foreground-brand"),
-    colorSecondary: c("background-brand"),
+    // Sin colorSecondary: es el color del foco, y se deja el de Storybook (manager.ts).
 
     appBg: c("background-primary"),
     appContentBg: c("background-primary"),
@@ -64,11 +64,11 @@ function themeFor(mode: Mode) {
     inputTextColor: c("foreground-default"),
     inputBorderRadius: px("--radius-sm"),
 
-    // Logo en la cabecera del sidebar. brandTitle admite HTML. La imagen tiene
-    // letras oscuras: en dark se invierte para que se lea sobre la página.
+    // Logo en la cabecera del sidebar. brandTitle admite HTML. La imagen solo da la forma (mask):
+    // el color es el de los títulos en cada modo.
     brandTitle:
-      `<img src="./logo.webp" alt="Humanist · Green Apps" height="${px("--spacing-10")}" ` +
-      `style="display:block;width:auto${mode === "dark" ? ";filter:invert(1)" : ""}">`,
+      `<span role="img" aria-label="Humanist" style="display:block;height:${px("--spacing-6")}px;aspect-ratio:550/96;` +
+      `background:${c("foreground-default")};mask:url(./logo.webp) left center/contain no-repeat"></span>`,
     brandUrl: "./",
     brandTarget: "_self",
   };
@@ -90,7 +90,6 @@ function sidebarFor(mode: Mode) {
     selectedText: c("foreground-default"),
     menuHoverBg: c("background-primary-hover"),
     menuHoverText: c("foreground-default"),
-    focus: c("effect-focus"),
   };
 }
 
@@ -131,7 +130,9 @@ export const sidebarCss = `
     border-radius: ${px("--radius-2xs")}px !important;
     background: transparent !important;
   }
-  ${fill(":hover")}, ${fill("[data-focus-visible]")} { background: var(--humanist-sidebar-hoverBg) !important; }
+  ${fill(":hover")} { background: var(--humanist-sidebar-hoverBg) !important; }
+  /* El mismo anillo que dibuja Storybook en la fila, en nuestro fondo: el suyo se oculta arriba. */
+  ${fill("[data-focus-visible]")} { box-shadow: inset 0 0 0 2px var(--humanist-storybook-focus) !important; }
   ${row("[data-selected=\"true\"]")} {
     color: var(--humanist-sidebar-selectedText) !important;
     font-weight: ${model.raw.theme["--font-weight-bold"] ?? "700"} !important;
@@ -164,7 +165,6 @@ export const sidebarCss = `
     background: var(--humanist-sidebar-menuHoverBg) !important;
     color: var(--humanist-sidebar-menuHoverText) !important;
   }
-  ${menu(":focus-visible")} { outline: 2px solid var(--humanist-sidebar-focus) !important; }
   /* El icono de tipo (docs o story) solo se ve dentro de un componente, que es el tercer nivel. La flecha de carpetas y componentes se ve siempre: Storybook
      solo muestra la de los componentes al pasar el mouse, en lugar del icono. */
   ${row(" .hover-only")} { display: contents !important; }

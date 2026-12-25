@@ -24,8 +24,8 @@ const config: StorybookConfig = {
   // El orden de la barra lateral (en Storybook 11 va aquí, no en preview.tsx).
   storySorts: [
     {
-      // Las páginas, en src/docs/pages.ts; Utilities check es una story, no una página.
-      order: sidebarOrder({ Reference: ["Utilities check"] }),
+      // Las páginas, en src/docs/pages.ts.
+      order: sidebarOrder(),
     },
   ],
   addons: [

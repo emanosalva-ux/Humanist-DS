@@ -1,15 +1,11 @@
+import { Info } from "lucide-react";
 import type { ReactNode } from "react";
 
 /** Aviso destacado: fondo neutro, sin borde, con el icono `info` de Lucide a la izquierda. */
 export function Callout({ title, children }: { title: string; children: ReactNode }) {
   return (
     <aside className="docs-callout sb-unstyled my-4 flex gap-3 rounded-md bg-surface p-4 text-sm text-default">
-      {/* El trazado de Lucide va aquí: la documentación no instala su paquete por un solo icono. */}
-      <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-caption">
-        <circle cx="12" cy="12" r="10" />
-        <path d="M12 16v-4" />
-        <path d="M12 8h.01" />
-      </svg>
+      <Info className="size-5 shrink-0 text-caption" />
       <div className="min-w-0">
         <p className="mb-1 font-bold text-default">{title}</p>
         <div className="space-y-2">{children}</div>

@@ -47,7 +47,7 @@ function PageLink({ title, className, children }: { title: string; className?: s
 
 /**
  * Título y descripción. El título es el de la página; `title` lo cambia (Welcome
- * muestra «Humanist DS»). El estado de los componentes está en PENDIENTES.md.
+ * muestra «Humanist»). El estado de los componentes está en PENDIENTES.md.
  */
 export function PageHeader({ title, children }: { title?: string; children: ReactNode }) {
   const ref = usePublishedHeight<HTMLElement>("--docs-header-height");

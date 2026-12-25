@@ -28,6 +28,9 @@ describe("clases que no son de Humanist", () => {
     expect(messages("opacity-0")).toEqual(["opacity-0 no existe en Humanist. Usa invisible o hidden"]);
     expect(messages("opacity-100")).toEqual(["opacity-100 no existe en Humanist. Usa visible"]);
     expect(messages("ease-linear")[0]).toContain("Usa ease-out, ease-in");
+    expect(messages("delay-250")).toEqual(["delay-250 no existe en Humanist. Usa delay-200 o delay-300"]);
+    for (const c of ["leading-5", "ring-2", "ring-offset-2", "outline-3", "z-50", "md:z-10", "z-[999]"]) expect(messages(c), c).toHaveLength(1);
+    expect(messages("delay-150 delay-0 outline-2 outline-0 leading-none z-0 z-auto z-overlay")).toEqual([]);
   });
 
   it("también con variantes", () => {
@@ -42,7 +45,7 @@ describe("clases que no son de Humanist", () => {
     expect(messages("p-[6px]")).toEqual(["p-[6px] no existe en Humanist. Usa p-1 o p-2"]);
     expect(messages("md:w-[24rem]")).toEqual(["md:w-[24rem] no existe en Humanist. Usa w-96"]);
     expect(messages("min-[900px]:p-4")).toEqual(["min-[900px]: no existe en Humanist. Usa md:, lg:"]);
-    for (const c of ["-mt-[3px]", "max-w-[50%]", "w-(--ancho)", "border-[3px]", "border-t-[3px]", "rounded-[7px]", "rounded-tl-[7px]", "text-[13px]", "text-[#2F6FED]", "bg-[color:red]", "bg-(--palette-red-500)", "font-[550]", "leading-[1.3]", "shadow-[0_0_4px_red]", "duration-[250ms]", "ease-[linear]", "@[400px]:", "hover:bg-[#fff]"]) expect(messages(`"${c}"`), c).toHaveLength(1);
+    for (const c of ["-mt-[3px]", "max-w-[50%]", "w-(--ancho)", "border-[3px]", "border-t-[3px]", "rounded-[7px]", "rounded-tl-[7px]", "text-[13px]", "text-[#2F6FED]", "bg-[color:red]", "bg-(--palette-red-500)", "font-[550]", "leading-[1.3]", "tracking-[0.03em]", "shadow-[0_0_4px_red]", "duration-[250ms]", "ease-[linear]", "@[400px]:", "hover:bg-[#fff]"]) expect(messages(`"${c}"`), c).toHaveLength(1);
   });
 
   it("no avisa si la propiedad no tiene tokens o el corchete es una condición", () => {
@@ -63,10 +66,17 @@ describe("clases que no son de Humanist", () => {
     expect([...new Set(used)].filter((v) => !themeSource.includes(`  ${v}:`))).toEqual([]);
   });
 
+  it("font-semibold va siempre con tracking-wide", () => {
+    const files = readdirSync(join(ROOT, "src"), { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".tsx"));
+    const uses = files.flatMap((f) => readFileSync(join(ROOT, "src", f), "utf8").split("\n").filter((l) => /\bfont-semibold\b/.test(l)).map((l) => `${f}: ${l.trim()}`));
+    expect(uses.length).toBeGreaterThan(0);
+    expect(uses.filter((l) => !l.includes("font-semibold tracking-wide"))).toEqual([]);
+  });
+
   it("nadie las usa en este repositorio", () => {
     const files = ["src", ".storybook"].flatMap((dir) =>
       readdirSync(join(ROOT, dir), { recursive: true, encoding: "utf8" })
-        .filter((f) => /\.(tsx?|mdx|css)$/.test(f) && !/off-system|\.test\.ts$|theme\.css$/.test(f))
+        .filter((f) => /\.(tsx?|mdx|css)$/.test(f) && !/off-system|\.test\.ts$|src.check|theme\.css$/.test(f))
         .map((f) => join(dir, f)),
     );
     // La documentación las nombra para decir que no se usan: esas líneas llevan «no son de Humanist» o «suelto».
