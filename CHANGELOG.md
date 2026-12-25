@@ -2,12 +2,13 @@
 
 Los cambios relevantes de Humanist, de lo más reciente a lo más antiguo. Cada versión enlaza a sus notas en GitHub Releases; el detalle completo está en el historial de git.
 
-## Sin publicar
+## [0.5.1](https://github.com/emanosalva-ux/Humanist-DS/releases/tag/v0.5.1) · 25 de diciembre de 2026
 
-- **Servidor MCP:** `list_tokens` entiende búsquedas de varias palabras, como «fondo de una card» o «padding de 16 px», y con `values` da
-  también el nombre de cada token. `check_classes` avisa con claridad si falta Tailwind en la app.
-- **Skill `humanist`:** en Paper, los textos llevan su interletrado y los tokens se crean con su nombre. Hay que copiarla de nuevo.
-- **Getting started:** explica cómo añadir el plugin de Tailwind en Vite.
+Mejoras para los agentes de IA. No cambian los estilos ni los componentes.
+
+- **Servidor MCP:** la búsqueda de tokens entiende frases como «fondo de una card», y la revisión de clases avisa si falta Tailwind en la app.
+- **Skill `humanist`:** en Paper, los textos llevan su interletrado y los tokens se crean con su nombre.
+- **Getting started:** explica cómo activar Tailwind en Vite.
 
 ## [0.5.0](https://github.com/emanosalva-ux/Humanist-DS/releases/tag/v0.5.0) · 25 de diciembre de 2026
 
