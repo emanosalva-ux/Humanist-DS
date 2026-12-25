@@ -1,7 +1,7 @@
 {
   "name": "humanist",
   "private": true,
-  "version": "0.5.1",
+  "version": "0.5.2",
   "type": "module",
   "description": "Sistema de diseño Humanist: tokens (theme.css) para Tailwind v4, componentes de React y documentación en Storybook.",
   "files": [

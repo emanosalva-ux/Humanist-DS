@@ -2,10 +2,12 @@
 
 Los cambios relevantes de Humanist, de lo más reciente a lo más antiguo. Cada versión enlaza a sus notas en GitHub Releases; el detalle completo está en el historial de git.
 
-## Sin publicar
+## [0.5.2](https://github.com/emanosalva-ux/Humanist-DS/releases/tag/v0.5.2) · 25 de diciembre de 2026
 
-- **Skill `humanist`:** lo de Paper va en un archivo aparte, `paper.md`, que solo se lee si se usa Paper. Explica también cómo pasar un diseño a código. Hay que copiar de nuevo la carpeta.
-- **Servidor MCP:** `list_tokens` encuentra un token por su nombre, como `--background-surface`.
+Mejoras para los agentes de IA. No cambian los estilos ni los componentes.
+
+- **Skill `humanist`:** lo de Paper va en un archivo aparte, que solo se lee si se usa Paper. Explica también cómo pasar un diseño a código: cada token, a su clase, y cada capa, a su componente.
+- **Servidor MCP:** la búsqueda encuentra un token por su nombre, como `--background-surface`.
 
 ## [0.5.1](https://github.com/emanosalva-ux/Humanist-DS/releases/tag/v0.5.1) · 25 de diciembre de 2026
 
