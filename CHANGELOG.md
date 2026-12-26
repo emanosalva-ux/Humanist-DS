@@ -2,6 +2,11 @@
 
 Los cambios relevantes de Humanist, de lo más reciente a lo más antiguo. Cada versión enlaza a sus notas en GitHub Releases; el detalle completo está en el historial de git.
 
+## Sin publicar
+
+- **Skill `humanist`, con Paper:** dibuja por secciones y con menos llamadas, relee el diseño antes de cambiarlo y avisa si un token del archivo no
+  coincide con el de Humanist. Hay que copiar de nuevo la carpeta.
+
 ## [0.5.2](https://github.com/emanosalva-ux/Humanist-DS/releases/tag/v0.5.2) · 25 de diciembre de 2026
 
 Mejoras para los agentes de IA. No cambian los estilos ni los componentes.

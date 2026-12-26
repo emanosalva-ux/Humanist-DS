@@ -2,6 +2,19 @@
 
 Solo para cuando se usa Paper. Completa los pasos de `SKILL.md`; no los sustituye.
 
+## Pocas llamadas
+
+Cada llamada gasta tokens. Haz el mismo trabajo con las menos posibles:
+
+- **Lee una vez y a la vez.** Lanza juntas las lecturas que no dependen entre sí. Pide solo los grupos de tokens que uses y no repitas lo que
+  ya tienes.
+- **Dibuja por secciones,** una llamada por cada una: cabecera, panel, acciones. Ni la pantalla entera de golpe ni elemento por elemento. Una
+  lista va entera, con todas sus filas y sus textos definitivos, en la llamada de su panel.
+- **Haz una sola captura, al terminar,** aunque la guía de Paper pida una por sección. Corrige juntos todos los fallos que veas y captura de nuevo
+  solo lo corregido. Si sale en negro, no la repitas: comprueba las medidas con `get_tree_summary` y di que no has podido verla.
+- **Relee solo lo que vas a tocar.** La persona puede haber cambiado el lienzo a mano: antes de editar o de pasar a código algo dibujado en un
+  mensaje anterior, léelo otra vez con `get_jsx`. Solo esa pantalla o sección, y no si la acabas de dibujar.
+
 ## Diseñar en Paper
 
 Paper no entiende las clases ni tiene los componentes de Humanist: se dibujan con sus valores. Lee antes la guía de Paper que da su
@@ -9,12 +22,14 @@ propio servidor MCP. Los pasos 1 a 4 no cambian, y el 5 y el 6 se hacen como dic
 
 - **Valores:** pide `list_tokens` con `values: true` en todos los grupos que uses. Devuelve el nombre de cada token, y los colores y las sombras en light y dark. Usa los de light, salvo que te
   pidan dark. No escribas ningún valor que no venga de ahí.
-- **Tokens del archivo:** mira si Paper ya tiene los que necesitas. Si faltan, créalos con el nombre que da
+- **Tokens del archivo:** `get_basic_info` ya los da con su valor. Si faltan, créalos todos en una llamada, con el nombre que da
   `list_tokens` (`--background-surface`, `--spacing-4`), no con el de la clase (`bg-surface`): solo los que uses, y aplícalos con `var()`,
   también en `gap`, `padding` y el radio. Lo que Paper no admite como token, como las
-  sombras, va con su valor.
-- **Componentes:** dibuja cada uno igual que en el código. Sus clases están en `node_modules/humanist/lib/index.js`; busca el valor de cada
-  una. Pon a la capa el nombre del componente (`Button`), para que se reconozca al pasarlo a código.
+  sombras, va con su valor. Si uno que ya está tiene un valor distinto al de Humanist, no lo cambies: di cuál es y pregunta, porque afecta a
+  todo lo que lo usa. Un token cambiado en Paper tampoco cambia el código: es una propuesta.
+- **Componentes:** dibuja cada uno igual que en el código. Sus clases están en `node_modules/humanist/lib/index.js`: es corto, léelo entero
+  una vez, y saca el valor de cada una de `list_tokens`. Pon a la capa el nombre del componente con
+  `layer-name="Button"`, para que se reconozca al pasarlo a código. Con `data-name` se pierde.
 - **Letra:** Manrope, y JetBrains Mono para los códigos. Comprueba que Paper las tiene. En código la clase pone sola el tamaño, el alto de
   línea, el peso y el interletrado; aquí escribe los cuatro en cada texto, también `letterSpacing`.
 - **Iconos:** el SVG de Lucide, sin redibujarlo, con un trazo de 1,5 px.
