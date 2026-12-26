@@ -2,10 +2,12 @@
 
 Los cambios relevantes de Humanist, de lo más reciente a lo más antiguo. Cada versión enlaza a sus notas en GitHub Releases; el detalle completo está en el historial de git.
 
-## Sin publicar
+## [0.5.3](https://github.com/emanosalva-ux/Humanist-DS/releases/tag/v0.5.3) · 25 de diciembre de 2026
 
-- **Skill `humanist`, con Paper:** dibuja por secciones y con menos llamadas, relee el diseño antes de cambiarlo y avisa si un token del archivo no
-  coincide con el de Humanist. Hay que copiar de nuevo la carpeta.
+Mejoras de la skill `humanist` al diseñar en Paper. No cambian los estilos ni los componentes.
+
+- **Menos llamadas:** lee todo junto, dibuja por secciones y hace una sola captura al terminar.
+- **Más cuidado con el archivo:** relee el diseño antes de cambiarlo y avisa si un token no coincide con el de Humanist.
 
 ## [0.5.2](https://github.com/emanosalva-ux/Humanist-DS/releases/tag/v0.5.2) · 25 de diciembre de 2026
 
