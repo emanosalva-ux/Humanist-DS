@@ -137,7 +137,7 @@ El componente sale solo en la página Catalog, en el paquete y en el servidor MC
 
 ## Ciclo de vida
 
-**Propuesta, por aprobar.** El estado dice cuánto puede confiar una app en un componente:
+El estado dice cuánto puede confiar una app en un componente:
 
 | Estado | Qué significa | Para llegar a él |
 |---|---|---|

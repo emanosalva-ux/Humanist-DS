@@ -12,6 +12,9 @@ nueva que diga cuál sustituye; la anterior no se borra.
 
 | Fecha | Decisión | Por qué | Dónde está la regla |
 |---|---|---|---|
+| 25/12/2026 | Un componente es `beta`, `stable` o `deprecated` | Quien lo usa sabe cuánto puede cambiar | [Componentes](componentes.md#ciclo-de-vida) |
+| 25/12/2026 | Los tests de las stories se ejecutan al terminar cada componente, no en GitHub en cada push | Es entonces cuando pueden fallar | [Contributing](../src/stories/Contributing.mdx) |
+| 25/12/2026 | Las introducciones de las páginas se quedan breves, y Catalog, Radius y Opacity no tienen | Es así a propósito: no hay que completarlas | — |
 | 25/12/2026 | Las capas van en este orden, de abajo arriba: cabecera fija, sheet y modal, menú y popover, toast, tooltip | Un menú abierto dentro de un modal tiene que verse, y un aviso no puede quedar tapado | [Layers](../src/stories/foundations/Layers.mdx) |
 | 25/12/2026 | Las capas son tokens semánticos sin primitivo, y dos se llaman como su componente (`toast`, `tooltip`) | Cada número se usa una vez y solo importa el orden. Son niveles de un orden común, no medidas de un componente | [Tokens](tokens.md#cómo-se-añade-un-token) |
 | 25/12/2026 | `border-on-color` es igual en light y en dark | El fondo de marca y los de estado no cambian con el tema, así que su borde tampoco | [Colors](../src/stories/foundations/Colors.mdx) |

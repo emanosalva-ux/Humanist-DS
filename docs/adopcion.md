@@ -1,19 +1,8 @@
 # Adopción
 
-Qué apps usan Humanist. Sirve para saber a quién avisar cuando algo cambia y cuándo se puede retirar algo sin romper a nadie.
+Qué apps usan Humanist. Está diseñado para una sola: un sistema de información hospitalario. Sirve para saber a quién avisar cuando algo cambia y cuándo se puede retirar algo sin romper a nadie.
 
-## Apps
-
-| App | Versión instalada | Contacto | Última revisión |
-|---|---|---|---|
-| Por completar | | | |
-
-La versión es el tag de `humanist` en el `package.json` de la app.
-
-## Cuándo se actualiza
-
-- Cuando una app empieza a usar Humanist o cambia de versión.
-- En la revisión de cada versión, en [Mantenimiento](mantenimiento.md).
+La versión instalada es el tag de `humanist` en el `package.json` de la app. Si otra app empieza a usarlo, se anota aquí.
 
 ## Cómo saber si una app usa bien el sistema
 

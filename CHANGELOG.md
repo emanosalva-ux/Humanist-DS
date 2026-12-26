@@ -2,6 +2,10 @@
 
 Los cambios relevantes de Humanist, de lo más reciente a lo más antiguo. Cada versión enlaza a sus notas en GitHub Releases; el detalle completo está en el historial de git.
 
+## Sin publicar
+
+- **Hotkeys:** los atajos `Shift+A`, `Shift+E` y `Shift+R` quedan aprobados.
+
 ## [0.5.3](https://github.com/emanosalva-ux/Humanist-DS/releases/tag/v0.5.3) · 25 de diciembre de 2026
 
 Mejoras de la skill `humanist` al diseñar en Paper. No cambian los estilos ni los componentes.

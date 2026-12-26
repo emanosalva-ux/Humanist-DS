@@ -85,7 +85,7 @@ los JSON en CSS, genera `src/styles/theme.css`. Ese archivo no se edita a mano, 
 ### Antes del pull request
 
 1. `npm test` y `npm run typecheck` pasan.
-2. Si cambian stories o páginas con componentes, también `npm run test:stories`.
+2. Al terminar un componente, y si cambian stories o páginas con componentes, también `npm run test:stories`. GitHub no los ejecuta.
 3. Revisa el cambio en light y en dark.
 4. Si cambias `src/mcp/`, `src/check/` o los textos de uso de los `token`, compila el servidor y el comando con `npm run build:mcp`.
 5. Si cambias un componente o sus stories, compila `lib/` con `npm run build:components`. Es lo que instalan las apps.

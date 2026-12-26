@@ -2,9 +2,12 @@
 
 Lo que conviene revisar cada cierto tiempo, además de lo que ya comprueban los tests. Los plazos son una propuesta.
 
+## Cada semana
+
+- **Issues:** responder los nuevos, en el plazo que marca [Gobierno](gobierno.md#qué-pasa-con-una-petición).
+
 ## Cada mes
 
-- **Issues:** que ninguno siga sin respuesta.
 - **[Pendientes](../PENDIENTES.md):** quitar lo que ya no aplica y elegir lo siguiente.
 
 ## Con cada versión
@@ -17,7 +20,8 @@ Lo que conviene revisar cada cierto tiempo, además de lo que ya comprueban los 
 ## Cada tres meses
 
 - **Dependencias:** `npm outdated` y `npm audit`. Las que pueden cambiar algo en las apps son Tailwind, React y `lucide-react`.
-- **Storybook:** al subirlo hay que revisar su parche. Está explicado en [Pendientes](../PENDIENTES.md).
+- **Storybook:** `patches/storybook+11.0.7.patch` cambia el alto de las filas del sidebar de 28 a 32 px. Al subir de versión, rehacerlo
+  con `npx patch-package storybook`, o quitarlo si Storybook ya deja elegir el alto.
 - **Accesibilidad:** recorrer los componentes con teclado y con un lector de pantalla, en light y en dark, con zoom al 200 %. Los tests
   no ven todo.
 - **Documentación:** abrir cada página de Foundations y comprobar que lo que dice sigue siendo cierto.

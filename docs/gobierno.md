@@ -28,11 +28,9 @@ Cómo se reporta y qué debe incluir está en [Contributing](../src/stories/Cont
 1. **Llega** como issue.
 2. **Se comprueba** que no hay ya una forma prevista de resolverlo.
 3. **Se decide** con las preguntas de abajo.
-4. **Se responde** en el issue, con el motivo. Un «no» también se explica.
+4. **Se responde** en el issue, en el plazo de una semana y con el motivo. Un «no» también se explica.
 5. **Se hace,** o se anota en [Pendientes](../PENDIENTES.md) si queda para después.
 6. **Se publica** y se avisa a las apps de [Adopción](adopcion.md) si tienen que cambiar algo.
-
-El plazo de respuesta está por definir.
 
 ## Cómo se decide si algo entra
 
