@@ -1,4 +1,5 @@
 import { Meta } from "@storybook/addon-docs/blocks";
+import { AccessibilityExample } from "../../docs/Accessibility";
 import { PageFooter, PageHeader } from "../../docs/PageFrame";
 
 <Meta title="Patterns/Skeleton loading" />
@@ -35,7 +36,8 @@ Esta página es la especificación del patrón. El componente se construirá en 
 
 - **Sí:** cargas de datos en las que se conoce la forma del contenido (tarjetas, listas, tablas, perfiles, gráficos).
 - **No:** controles cuyo contenido es estático (botón, campo, checkbox, tabs): su etiqueta llega con el código y no carga.
-- **No:** acciones puntuales (guardar, enviar): van con un indicador de progreso en el propio control.
+- **No:** acciones puntuales (guardar, enviar): van con un estado de carga en la pantalla, como explica
+  [Button](?path=/docs/components-actions-and-navigation-button--docs).
 - **No:** contenido de forma desconocida: va un indicador de progreso.
 
 ## Comportamiento
@@ -80,18 +82,28 @@ Esta página es la especificación del patrón. El componente se construirá en 
 - La franja va de izquierda a derecha y entra y sale por completo del bloque.
 - **Sincronía:** para que todos los bloques barran a la vez, cada uno se desfasa según el reloj de la página (`animation-delay` negativo igual a `performance.now() % 1600`).
 
+- **Movimiento reducido:** si la persona lo pide (`prefers-reduced-motion`), el skeleton se queda sin franja, como un bloque estático con el
+  color base (WCAG 2.3.3).
+
+<AccessibilityExample of="motion" />
+
+## Accesibilidad
+
+- Los bloques son decorativos (`aria-hidden="true"`): el lector de pantalla no recorre bloques vacíos.
+- Cada zona que carga es una región `role="status"` con un texto oculto, concreto si se puede ("Cargando mensajes"): la carga se anuncia una sola vez, de forma no intrusiva. Durante el retardo de 300 ms no se anuncia.
+- La región `status` **no** lleva `aria-busy`. En una región viva, `aria-busy="true"` hace que el lector espere y silencia el aviso. `aria-busy` va en la zona que recibe el contenido final, mientras carga.
+- Cuando llega el contenido, el skeleton desaparece y el contenido ocupa su lugar sin mover el foco.
+
 ## Especificación para implementar
 
 ### Piezas previstas
 
 No habrá un skeleton por componente (`CardSkeleton`, `TableSkeleton`…). Un componente que carga datos tendrá un estado `loading` que compone su skeleton por dentro, sobre su propio layout, para que la forma no se desincronice.
 
-| Pieza | Qué es |
-|---|---|
-| `Skeleton` | Primitivo con tres formas: texto, bloque y círculo |
-| `SkeletonText` | Preset de párrafo: número de líneas, la última más corta y alto de línea por estilo |
-| `SkeletonGroup` | Región `role="status"` que anuncia la carga; en fase de retardo reserva el espacio sin verse ni anunciarse |
-| `useSkeleton(loading)` | Aplica el retardo y el tiempo mínimo. Devuelve `"pending"`, `"skeleton"` o `"content"` |
+- **`Skeleton`:** primitivo con tres formas: texto, bloque y círculo.
+- **`SkeletonText`:** preset de párrafo: número de líneas, la última más corta y alto de línea por estilo.
+- **`SkeletonGroup`:** región `role="status"` que anuncia la carga; en fase de retardo reserva el espacio sin verse ni anunciarse.
+- **`useSkeleton(loading)`:** aplica el retardo y el tiempo mínimo. Devuelve `"pending"`, `"skeleton"` o `"content"`.
 
 Un preset solo existe si aporta una regla, no una forma: un avatar es el primitivo en círculo y no necesita pieza propia.
 
@@ -126,4 +138,4 @@ Un preset solo existe si aporta una regla, no una forma: un avatar es el primiti
 - Si una forma trae un alto o un radio por defecto, el que se pase por clase debe sustituirlo, no convivir con él: con `h-4` y `h-3` a la vez gana el que Tailwind ordena después, no el que se pidió.
 - Tests: los altos de `SkeletonText` por estilo, una carga de menos de 300 ms que nunca muestra skeleton y una lenta que lo muestra, lo anuncia y lo sustituye.
 
-<PageFooter related={["Foundations/Accessibility", "Foundations/Motion", "Foundations/Colors"]} />
+<PageFooter related={["Foundations/Accessibility", "Foundations/Effects/Motion", "Foundations/Colors"]} />

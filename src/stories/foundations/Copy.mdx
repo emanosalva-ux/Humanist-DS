@@ -1,0 +1,105 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+
+<Meta title="Foundations/Copy" />
+
+<PageHeader>
+
+`copy` reúne los textos que se repiten en la interfaz, como "Guardar" o "Este campo es obligatorio". Se importan por su nombre y sirven
+para cualquier componente, así el mismo texto se escribe igual en todas las pantallas.
+
+</PageHeader>
+
+`copy` no es un `token`: los `token` dan el aspecto con clases, y `copy` da el contenido, que se pasa al componente desde el código.
+
+## Cómo usarlo
+
+Se importa de `humanist/copy`. Cada nombre es un texto normal, así que va en cualquier sitio que acepte uno: el contenido de un
+componente, una prop o un `aria-label`.
+
+```ts
+import { copy } from "humanist/copy";
+
+copy.action.save; // "Guardar"
+copy.status.saving; // "Guardando…"
+```
+
+## Textos disponibles
+
+El nombre dice la función del texto, no sus palabras: si el texto cambia, la app no tiene que cambiar nada.
+
+### Action
+
+Botones y navegación.
+
+| Nombre | Texto | Cuándo |
+|---|---|---|
+| `copy.action.create` | Nuevo | Crear un registro. Sin objeto: el título del formulario sí lo nombra ("Nuevo paciente") |
+| `copy.action.save` | Guardar | Guardar un registro nuevo |
+| `copy.action.saveChanges` | Guardar cambios | Guardar la edición de un registro que ya existe |
+| `copy.action.cancel` | Cancelar | Descartar sin guardar |
+| `copy.action.export` | Exportar | Sacar datos a un archivo |
+| `copy.action.remove` | Quitar | Quitar algo sin borrarlo, como un filtro aplicado. Para borrar un registro, "Eliminar" |
+| `copy.action.back` | Volver | Salir de una pantalla y regresar a la anterior |
+| `copy.action.previousStep` | Atrás | Paso anterior de un formulario |
+| `copy.action.previousPage` | Anterior | Página anterior de una tabla o un listado |
+| `copy.action.next` | Siguiente | Paso o página siguiente |
+
+### Status
+
+Lo que está pasando o acaba de pasar, dentro del propio elemento.
+
+| Nombre | Texto | Cuándo |
+|---|---|---|
+| `copy.status.loading` | Cargando… | Mientras carga |
+| `copy.status.saving` | Guardando… | Mientras guarda |
+| `copy.status.saved` | Guardado | El botón, después de guardar cambios. Queda deshabilitado hasta el siguiente cambio |
+
+### Error
+
+Errores de un campo y del sistema.
+
+| Nombre | Texto | Cuándo |
+|---|---|---|
+| `copy.error.required` | Este campo es obligatorio | Campo obligatorio vacío |
+| `copy.error.loadFailed` | No se pudo cargar la información. Intenta de nuevo | Fallo al cargar datos |
+| `copy.error.saveFailed` | No se guardaron los cambios. Intenta de nuevo | Fallo al guardar |
+| `copy.error.offline` | Sin conexión. Revisa tu red e intenta de nuevo | Sin conexión, y la acción no se guarda para después |
+
+### Toast
+
+Avisos de que una acción terminó bien.
+
+| Nombre | Texto | Cuándo |
+|---|---|---|
+| `copy.toast.changesSaved` | Cambios guardados | Se guardó una edición |
+
+### Confirm
+
+Descripción de una confirmación.
+
+| Nombre | Texto | Cuándo |
+|---|---|---|
+| `copy.confirm.irreversible` | Esta acción no se puede deshacer. | Al eliminar |
+
+### Empty
+
+Estados vacíos.
+
+| Nombre | Texto | Cuándo |
+|---|---|---|
+| `copy.empty.noResultsTitle` | No hay resultados | Título de una búsqueda sin resultados |
+| `copy.empty.noResultsDescription` | Prueba con otra búsqueda o cambia los filtros. | Su descripción |
+
+## Reglas de uso
+
+- **Si el texto está en `copy`, se importa.** No se vuelve a escribir a mano.
+- **Se usa entero.** No se une con otras palabras para formar una frase: "Guardar cambios" es `copy.action.saveChanges`, no
+  `copy.action.save` más "cambios".
+- **Se elige por su función, no por sus palabras.** "Atrás" es para los pasos de un formulario y "Anterior" para la paginación, aunque
+  signifiquen casi lo mismo.
+- **Si el texto que buscas no está,** escríbelo con las reglas de [UX writing](?path=/docs/guides-ux-writing--docs). Es lo normal en los
+  que nombran un objeto, como "Eliminar agenda" o "Paciente creado".
+- **La terminología clínica y la de cada módulo no van aquí.** Tampoco los textos que aparecen en una sola pantalla.
+
+<PageFooter related={["Guides/UX writing", "Guides/Terminology", "Foundations/Accessibility"]} />

@@ -26,6 +26,8 @@ describe("clases que no son de Humanist", () => {
     expect(messages("border-t-12")).toEqual(["border-t-12 no existe en Humanist. Usa border-t-8"]);
     expect(messages("opacity-50")).toEqual(["opacity-50 no existe en Humanist. Usa opacity-disabled o opacity-dimmed"]);
     expect(messages("opacity-0")).toEqual(["opacity-0 no existe en Humanist. Usa invisible o hidden"]);
+    expect(messages("starting:opacity-0 motion-reduce:starting:opacity-0")).toEqual([]);
+    expect(messages("starting:opacity-50")).toHaveLength(1);
     expect(messages("opacity-100")).toEqual(["opacity-100 no existe en Humanist. Usa visible"]);
     expect(messages("ease-linear")[0]).toContain("Usa ease-out, ease-in");
     expect(messages("delay-250")).toEqual(["delay-250 no existe en Humanist. Usa delay-200 o delay-300"]);

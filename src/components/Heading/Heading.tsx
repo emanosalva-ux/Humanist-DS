@@ -33,10 +33,16 @@ export function Heading({
   className,
   style,
   title,
+  tabIndex,
   ...rest
 }: HeadingProps) {
   const classes = `${TYPE_CLASSES[type]} text-balance ${FOREGROUND_CLASSES[foreground]}`;
-  const shared = useMaxLines({ tag: Tag, classes, maxLines, ref: ref as Ref<HTMLElement>, className, style, title });
+  const { props: shared, tooltip } = useMaxLines({ tag: Tag, classes, maxLines, ref: ref as Ref<HTMLElement>, className, style, title, tabIndex });
 
-  return <Tag {...rest} {...shared} />;
+  return (
+    <>
+      <Tag {...rest} {...shared} />
+      {tooltip}
+    </>
+  );
 }

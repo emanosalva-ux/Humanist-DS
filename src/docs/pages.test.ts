@@ -2,7 +2,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { listDocs } from "../mcp/docs";
-import { COMPONENT_PAGES, PAGES, findPage, nextPage, pageById, sidebarOrder } from "./pages";
+import { COMPONENT_PAGES, PAGES, findPage, nextPage, pageById, pageName, pageSection, sidebarOrder } from "./pages";
+import { docsHref } from "./storybook-id";
 
 const root = join(__dirname, "..", "..");
 const docs = listDocs(root);
@@ -36,17 +37,52 @@ describe("pages", () => {
     }
   });
 
+  it("la cabecera dice la carpeta principal, salvo en las páginas sueltas y en las introducciones", () => {
+    expect(pageSection("Foundations/Colors")).toBe("Foundations");
+    expect(pageSection("Foundations/Effects/Motion")).toBe("Foundations");
+    expect(pageSection("Getting started")).toBeUndefined();
+    expect(pageSection("Foundations/Introduction")).toBeUndefined();
+  });
+
+  it("cada sección tiene una introducción y Welcome lleva a ella; la de Foundations y la de Guides enlazan todas sus páginas", () => {
+    const all = [...PAGES, ...COMPONENT_PAGES];
+    const welcome = readFileSync(join(root, findPage("Welcome")!.file), "utf8");
+    for (const section of new Set(all.filter((p) => p.title.includes("/")).map((p) => p.title.split("/")[0]!))) {
+      const intro = findPage(`${section}/Introduction`);
+      expect(intro, section).toBeDefined();
+      expect(pageName(intro!.title)).toBe(section);
+      expect(welcome, section).toContain(`title="${section}" href="${docsHref(intro!.title)}"`);
+      // Los componentes se buscan en Catalog o con list_components: su introducción no los lista.
+      if (section !== "Foundations" && section !== "Guides") continue;
+      const source = readFileSync(join(root, intro!.file), "utf8");
+      for (const { title } of all) {
+        if (title.startsWith(`${section}/`) && title !== intro!.title) expect(source, title).toContain(`](${docsHref(title)})`);
+      }
+    }
+  });
+
   it("arma el orden de la barra lateral con los grupos y sus hijas", () => {
     const order = sidebarOrder();
     expect(order.slice(0, 6)).toEqual(["Welcome", "Getting started", "Catalog", "AI agents", "Contributing", "Changelog"]);
-    expect(order[order.indexOf("Components") + 1]).toEqual(["Button", "Heading", "IconButton", "Link", "Text", "TextMono"]);
+    expect(order[order.indexOf("Components") + 1]).toEqual([
+      "Introduction",
+      "Actions and navigation", ["Button", "ContextualMenu", "IconButton", "Link"],
+      "Form fields", ["InputField", "InputFieldOptions", "InputOtp", "TextArea"],
+      "Layout and structure", ["Divider"],
+      "Status and feedback", ["Badge", "BadgeFilter", "Tooltip"],
+      "Text and icons", ["Heading", "Icon", "Text", "TextMono"],
+    ]);
+    const foundations = order[order.indexOf("Foundations") + 1] as unknown[];
+    expect(foundations[foundations.indexOf("Scale") + 1]).toEqual(["Spacing", "Sizing", "Breakpoints"]);
+    expect(foundations[foundations.indexOf("Border") + 1]).toEqual(["Width", "Radius"]);
+    expect(foundations[foundations.indexOf("Effects") + 1]).toEqual(["Shadows", "Layers", "Motion", "Opacity"]);
     expect(order.filter((o) => typeof o === "string").slice(6)).toEqual(["Foundations", "Guides", "Components", "Patterns"]);
   });
 
   it("da la página siguiente y la página de un id", () => {
-    expect(nextPage("Changelog")?.title).toBe("Foundations/Accessibility");
-    expect(nextPage("Guides/Hotkeys")?.title).toBe("Components/Button");
-    expect(nextPage(COMPONENT_PAGES.at(-1)!.title)?.title).toBe("Patterns/Skeleton loading");
+    expect(nextPage("Changelog")?.title).toBe("Foundations/Introduction");
+    expect(nextPage("Guides/Hotkeys")?.title).toBe("Components/Introduction");
+    expect(nextPage(COMPONENT_PAGES.at(-1)!.title)?.title).toBe("Patterns/Introduction");
     expect(nextPage("Patterns/Skeleton loading")).toBeUndefined();
     expect(pageById("patterns-skeleton-loading--docs")?.title).toBe("Patterns/Skeleton loading");
   });

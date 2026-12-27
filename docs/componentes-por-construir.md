@@ -3,26 +3,22 @@
 Reglas de uso recogidas para los componentes que aún no existen. Son un **punto de partida, no una decisión**: se revisan al
 proponer cada componente. Cuando se construye, sus reglas pasan a su página de Storybook y su sección se borra de aquí.
 
-Las que ya están en otra página no se repiten: los textos están en [Recurring copy](../src/stories/guides/RecurringCopy.mdx) y en
+Las que ya están en otra página no se repiten: los textos están en [Copy](../src/stories/foundations/Copy.mdx) y en
 [UX writing](../src/stories/guides/UXWriting.mdx), los estados de cada registro en
 [Terminology](../src/stories/guides/Terminology.mdx), y el foco en
 [Componentes](componentes.md#foco-y-contraste).
 
 - [Qué componente usar](#qué-componente-usar)
 - [Avatar](#avatar)
-- [Badge](#badge)
-- [Campos de formulario](#campos-de-formulario)
 - [Charts](#charts)
 - [Checkbox y radio button](#checkbox-y-radio-button)
-- [Divider](#divider)
 - [Empty state](#empty-state)
-- [Menú contextual](#menú-contextual)
 - [Pagination](#pagination)
 - [Search](#search)
 - [Segmented button](#segmented-button)
+- [Sidebar rail](#sidebar-rail)
 - [Split button](#split-button)
 - [Table](#table)
-- [Tooltip](#tooltip)
 
 ## Qué componente usar
 
@@ -34,9 +30,10 @@ Las que ya están en otra página no se repiten: los textos están en [Recurring
 | Activar o desactivar algo al instante | Switch |
 | Cambiar entre 2 o 3 vistas del mismo contenido | Segmented button |
 | Cambiar entre secciones de contenido extensas | Pestañas |
-| Reunir las acciones secundarias de un elemento | Menú contextual |
+| Reunir las acciones secundarias de un elemento | [`ContextualMenu`](../src/components/ContextualMenu/ContextualMenu.mdx), ya construido |
 | Encontrar un elemento escribiendo parte de su nombre | Search |
-| Mostrar un estado o una categoría | Badge |
+| Mostrar un estado o una categoría | [`Badge`](../src/components/Badge/Badge.mdx), ya construido |
+| Mostrar un filtro aplicado y poder quitarlo | [`BadgeFilter`](../src/components/BadgeFilter/BadgeFilter.mdx), ya construido |
 | Decir que no hay nada que mostrar | Empty state |
 
 ## Avatar
@@ -45,30 +42,10 @@ Identifica a una persona en poco espacio: el responsable de una cita, el autor d
 
 - Una o dos iniciales, en mayúscula y sin puntos: "JP".
 - El color sale del identificador de la persona, así que es el mismo en todas las pantallas. No se elige a mano.
-- No es el único dato: el nombre va al lado o en un tooltip.
+- No es el único dato: el nombre va al lado o en un [`Tooltip`](../src/components/Tooltip/Tooltip.mdx).
 - **Grupo:** cuatro círculos como máximo. Con más de cuatro personas, tres avatares y "+N" con las que faltan.
 - No es interactivo. Si abre algo, va dentro de un elemento que sí lo sea.
 - No indica estados ni categorías: eso es un badge.
-
-## Badge
-
-Marca el estado, la categoría o un dato corto de un registro.
-
-- Una o dos palabras, sin salto de línea. Crece con su texto.
-- El mismo estado o categoría lleva el mismo color en todo el producto, y siempre con un texto claro.
-- Un dato neutro, como una fecha, va en una versión sin color. Esa versión no se usa para estados.
-- No responde al clic. Para una acción, un botón.
-- **Filtro aplicado:** es una pieza distinta, con una x que lo quita. Dice el filtro y su valor: "Estado: Vencida".
-
-## Campos de formulario
-
-- Cada campo tiene una etiqueta visible, unida a él con `label` y `htmlFor`. El placeholder no la sustituye.
-- La ayuda y el error se unen al campo con `aria-describedby`, y el campo con error lleva `aria-invalid="true"`.
-- Lo obligatorio lleva el "\*" visual y además se indica en código (`aria-required`).
-- Al enviar con errores, el foco va al primer campo que hay que corregir y no se borra lo que ya estaba escrito.
-- No se pide dos veces lo mismo en un proceso (WCAG 3.3.7).
-- Los datos de la propia persona llevan `autocomplete` (WCAG 1.3.5). Los de un paciente, no.
-- Se puede pegar en todos los campos, también en el de la contraseña (WCAG 3.3.8).
 
 ## Charts
 
@@ -87,14 +64,6 @@ Marca el estado, la categoría o un dato corto de un registro.
 - **Opción "Ninguna":** va al final y desmarca las demás.
 - **Error:** se muestra con el texto de ayuda del grupo, no cambiando el color de cada control. Vale para los dos.
 
-## Divider
-
-Separa grupos de contenido que comparten superficie, cuando el espacio no basta para que se entienda.
-
-- No va entre cada elemento de una lista: ahí basta el espacio.
-- No da énfasis: un grosor mayor no hace más importante una sección.
-- Ocupa todo el largo de su contenedor.
-
 ## Empty state
 
 Ocupa el lugar del contenido cuando no hay nada que mostrar, y dice por qué.
@@ -104,19 +73,6 @@ Ocupa el lugar del contenido cuando no hay nada que mostrar, y dice por qué.
 - **Sin registros y sin resultados son casos distintos.** Si los filtros no devuelven nada, la acción es "Limpiar filtros".
 - No se usa mientras carga (ver [Skeleton loading](../src/stories/patterns/SkeletonLoading.mdx)) ni para un error del sistema.
 - Dentro de un contenedor con fondo no añade el suyo.
-
-## Menú contextual
-
-Reúne las acciones secundarias de una fila o una tarjeta.
-
-- La acción principal no va dentro: es un botón visible. En una tabla, **editar** y **ver detalle** son botones de la fila.
-- Con una sola opción no hace falta menú: usa el botón.
-- Las más usadas van primero. Un separador aparta las de otro tipo, como ir a otro registro.
-- Cada opción empieza por un verbo en infinitivo.
-- Si una opción cambia entre dos estados, muestra solo la acción posible: "Activar" o "Desactivar".
-- El estilo de peligro es para lo que borra o no se puede deshacer, no para desactivar.
-- Un atajo se muestra solo si existe (ver [Hotkeys](../src/stories/guides/Hotkeys.mdx)).
-- Se cierra al elegir, al pulsar fuera o con `Esc`.
 
 ## Pagination
 
@@ -133,7 +89,7 @@ Reúne las acciones secundarias de una fila o una tarjeta.
 
 - Muestra resultados desde el primer carácter.
 - `Esc` cierra los resultados sin borrar el texto. El botón de borrar mantiene el foco en el campo.
-- Sin resultados lo dice, con el texto de [Recurring copy](../src/stories/guides/RecurringCopy.mdx).
+- Sin resultados lo dice, con el texto de [Copy](../src/stories/foundations/Copy.mdx).
 - El placeholder es "Buscar", y puede concretar: "Buscar paciente".
 - No es un campo de formulario: no tiene validación.
 
@@ -144,11 +100,17 @@ Reúne las acciones secundarias de una fila o una tarjeta.
 - El icono acompaña al texto y no lo sustituye.
 - No ejecuta acciones: para eso está `Button`.
 
+## Sidebar rail
+
+- Cada botón de módulo lleva un tooltip con el nombre del módulo, en estilo oración y sin punto final.
+- Los módulos: Agenda médica y admisiones, Historia clínica, Cumplimiento de metas PyM, Convenios y contratos, Farmacia y Financiera.
+
 ## Split button
 
 Una acción principal con un menú de otras parecidas que se usan menos: "Guardar" y "Guardar como borrador".
 
 - La parte izquierda ejecuta la acción principal y la flecha abre el menú.
+- Si abre el formulario de un registro nuevo, dice lo mismo que la primera palabra de su opción en el menú.
 
 ## Table
 
@@ -190,8 +152,3 @@ columnas está en [Sizing](../src/stories/foundations/Sizing.mdx).
 
 - En orden: ver detalle, editar y más opciones.
 - Una columna lleva solo botones con icono o solo botones con texto, no los dos.
-
-## Tooltip
-
-- Cada `IconButton` lleva uno con su nombre, porque el icono solo no siempre se entiende.
-- Muestra el nombre completo de un avatar.

@@ -23,36 +23,49 @@ export const PAGES: Page[] = [
   page("AI agents", "AIAgents.mdx"),
   page("Contributing", "Contributing.mdx"),
   page("Changelog", "Changelog.mdx"),
+  page("Foundations/Introduction", "foundations/Introduction.mdx"),
   page("Foundations/Accessibility", "foundations/Accessibility.mdx"),
   page("Foundations/Colors", "foundations/Colors.mdx"),
   page("Foundations/Typography", "foundations/Typography.mdx"),
-  page("Foundations/Spacing", "foundations/Spacing.mdx"),
-  page("Foundations/Sizing", "foundations/Sizing.mdx"),
-  page("Foundations/Breakpoints", "foundations/Breakpoints.mdx"),
-  page("Foundations/Border", "foundations/Border.mdx"),
-  page("Foundations/Radius", "foundations/Radius.mdx"),
-  page("Foundations/Shadows", "foundations/Shadows.mdx"),
-  page("Foundations/Layers", "foundations/Layers.mdx"),
-  page("Foundations/Motion", "foundations/Motion.mdx"),
-  page("Foundations/Opacity", "foundations/Opacity.mdx"),
-  page("Foundations/Iconography", "foundations/Iconography.mdx"),
+  page("Foundations/Scale/Spacing", "foundations/Spacing.mdx"),
+  page("Foundations/Scale/Sizing", "foundations/Sizing.mdx"),
+  page("Foundations/Scale/Breakpoints", "foundations/Breakpoints.mdx"),
+  page("Foundations/Border/Width", "foundations/Width.mdx"),
+  page("Foundations/Border/Radius", "foundations/Radius.mdx"),
+  page("Foundations/Effects/Shadows", "foundations/Shadows.mdx"),
+  page("Foundations/Effects/Layers", "foundations/Layers.mdx"),
+  page("Foundations/Effects/Motion", "foundations/Motion.mdx"),
+  page("Foundations/Effects/Opacity", "foundations/Opacity.mdx"),
+  page("Foundations/Copy", "foundations/Copy.mdx"),
+  page("Guides/Introduction", "guides/Introduction.mdx"),
   page("Guides/UX writing", "guides/UXWriting.mdx"),
   page("Guides/Terminology", "guides/Terminology.mdx"),
-  page("Guides/Recurring copy", "guides/RecurringCopy.mdx"),
   page("Guides/Hotkeys", "guides/Hotkeys.mdx"),
+  page("Components/Introduction", "components/Introduction.mdx"),
+  page("Patterns/Introduction", "patterns/Introduction.mdx"),
   page("Patterns/Skeleton loading", "patterns/SkeletonLoading.mdx"),
 ];
 
-const component = (name: string): Page => ({ title: `Components/${name}`, file: `src/components/${name}/${name}.mdx` });
+const component = (group: string, name: string): Page => ({ title: `Components/${group}/${name}`, file: `src/components/${name}/${name}.mdx` });
 
-/** Las páginas de los componentes, que viven junto a cada uno, en orden alfabético. */
+/** Las páginas de los componentes, que viven junto a cada uno, por grupos según para qué sirven. Los grupos y sus componentes van en orden alfabético. */
 export const COMPONENT_PAGES: Page[] = [
-  component("Button"),
-  component("Heading"),
-  component("IconButton"),
-  component("Link"),
-  component("Text"),
-  component("TextMono"),
+  component("Actions and navigation", "Button"),
+  component("Actions and navigation", "ContextualMenu"),
+  component("Actions and navigation", "IconButton"),
+  component("Actions and navigation", "Link"),
+  component("Form fields", "InputField"),
+  component("Form fields", "InputFieldOptions"),
+  component("Form fields", "InputOtp"),
+  component("Form fields", "TextArea"),
+  component("Layout and structure", "Divider"),
+  component("Status and feedback", "Badge"),
+  component("Status and feedback", "BadgeFilter"),
+  component("Status and feedback", "Tooltip"),
+  component("Text and icons", "Heading"),
+  component("Text and icons", "Icon"),
+  component("Text and icons", "Text"),
+  component("Text and icons", "TextMono"),
 ];
 
 const isPattern = (p: Page) => p.title.startsWith("Patterns/");
@@ -67,13 +80,14 @@ type SidebarOrder = (string | SidebarOrder)[];
 export function sidebarOrder(): SidebarOrder {
   const order: SidebarOrder = [];
   for (const { title } of ALL) {
-    const [group, name] = title.includes("/") ? title.split("/") : [undefined, title];
-    if (!group) {
-      order.push(name!);
-      continue;
+    const groups = title.split("/");
+    const name = groups.pop()!;
+    let level = order;
+    for (const group of groups) {
+      if (level.at(-2) !== group) level.push(group, []);
+      level = level.at(-1) as SidebarOrder;
     }
-    if (order.at(-2) !== group) order.push(group, []);
-    (order.at(-1) as string[]).push(name!);
+    level.push(name);
   }
   return order;
 }
@@ -89,5 +103,8 @@ export function nextPage(title: string): Page | undefined {
   return i >= 0 ? ALL[i + 1] : undefined;
 }
 
-/** El nombre que se muestra: la última parte del título (`Colors`). */
-export const pageName = (title: string) => title.split("/").at(-1)!;
+/** El nombre que se muestra: la última parte del título (`Colors`). La introducción de una sección lleva el de la sección. */
+export const pageName = (title: string) => title.replace(/\/Introduction$/, "").split("/").at(-1)!;
+
+/** La carpeta principal (`Foundations`). No la tienen las páginas sueltas ni las introducciones, que ya llevan su nombre en el título. */
+export const pageSection = (title: string) => (/^[^/]+$|\/Introduction$/.test(title) ? undefined : title.split("/")[0]);

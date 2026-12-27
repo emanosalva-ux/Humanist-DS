@@ -10,7 +10,7 @@ import * as ButtonStories from "./Button.stories";
 <PageHeader title="Button">
 
 Ejecuta una acción: guardar, crear, cancelar o eliminar. Si no cabe un texto, usa
-[IconButton](?path=/docs/components-iconbutton--docs), y si lleva a otra página, [Link](?path=/docs/components-link--docs).
+[IconButton](?path=/docs/components-actions-and-navigation-iconbutton--docs), y si lleva a otra página, [Link](?path=/docs/components-actions-and-navigation-link--docs).
 
 </PageHeader>
 
@@ -27,11 +27,13 @@ Acepta también los atributos HTML de un botón, `ref` y `className`. Usa `class
 
 - **Un solo `primary` por zona o por modal.** Con varios, ninguno destaca como la acción principal.
 - **Al lado de un `primary` va siempre un `tertiary`.** Así la acción principal se reconoce de un vistazo.
-- **Confirma antes de borrar algo que no se puede deshacer.** Los textos están en
-  [Recurring copy](?path=/docs/guides-recurring-copy--docs).
-- **Si la acción tarda, deshabilita el botón** hasta que termine, para que no se ejecute dos veces.
-- **Pon un icono solo si ayuda a entender la acción.**
-- Los textos de las acciones comunes están en [Recurring copy](?path=/docs/guides-recurring-copy--docs). Los demás siguen la regla 3 de
+- **Confirma antes de borrar algo que no se puede deshacer.** Cómo se escribe está en la
+  regla 6 de [UX writing](?path=/docs/guides-ux-writing--docs).
+- **Si la acción tarda, muestra un estado de carga en la pantalla,** mejor que deshabilitar el botón: un botón apagado no dice qué está
+  pasando. Mientras se ve, la app no repite la acción si se vuelve a pulsar. Cómo es ese estado está por definir; el de los datos que
+  llegan es [Skeleton loading](?path=/docs/patterns-skeleton-loading--docs).
+- **Pon un icono solo si hay uno exacto para la acción,** como explica [Icon](?path=/docs/components-text-and-icons-icon--docs).
+- Los textos de las acciones comunes están en [Copy](?path=/docs/foundations-copy--docs). Los demás siguen la regla 3 de
   [UX writing](?path=/docs/guides-ux-writing--docs).
 - `type` es la jerarquía visual. El `type` de HTML es `htmlType`: para enviar un formulario, usa `htmlType="submit"`.
 
@@ -42,9 +44,9 @@ Acepta también los atributos HTML de un botón, `ref` y `className`. Usa `class
 | `type` | Cómo se ve | Cuándo usarlo |
 |---|---|---|
 | `primary` | Fondo de marca | La acción principal: "Guardar", "Agendar cita" |
-| `secondary` | Con borde | Por definir |
+| `secondary` | Con borde | Los filtros |
 | `tertiary` | Sin borde ni fondo | La acción que acompaña a un `primary`, como "Cancelar", y las que se repiten, como las de una fila |
-| `quaternary` | Como `tertiary`, con el texto más suave | Por definir |
+| `quaternary` | Como `tertiary`, con el texto más suave | Una acción poco importante que tiene que estar a la vista, como contraer la barra lateral, o cualquiera que no deba distraer de la tarea principal de la pantalla |
 | `destructive` | Fondo y texto rojos | Eliminar algo de forma irreversible: "Eliminar agenda" |
 
 <Canvas of={ButtonStories.Types} />
@@ -67,11 +69,17 @@ Acepta también los atributos HTML de un botón, `ref` y `className`. Usa `class
 ### Icons
 
 `iconLeft` e `iconRight` ponen un icono de 20 px a cada lado del texto. Los iconos son de Lucide (ver
-[Iconography](?path=/docs/foundations-iconography--docs)).
+[Icon](?path=/docs/components-text-and-icons-icon--docs)).
 
 <Canvas of={ButtonStories.Icons} />
 
-## States
+## Layout
+
+- Icono izquierdo, texto e icono derecho en una fila, centrados.
+- **Alto:** 28 px en `sm`, 36 en `md` y 44 en `lg`. Los iconos miden siempre 20 px.
+- **Ancho:** el del contenido. Para que ocupe todo el espacio, usa `className="w-full"`.
+
+## States and interactions
 
 | Estado | Qué pasa |
 |---|---|
@@ -79,17 +87,27 @@ Acepta también los atributos HTML de un botón, `ref` y `className`. Usa `class
 | Pressed | El fondo cambia un paso más mientras se pulsa |
 | Focus | Muestra el anillo de foco, solo al llegar con el teclado |
 | Disabled | Se atenúa y no se puede pulsar ni enfocar |
-
-El cambio de fondo es una transición corta, y es inmediato con movimiento reducido. No hay estado de carga: mientras la acción se
-completa, deshabilita el botón.
+| Carga | No tiene. La carga se muestra en la pantalla, como explica Usage |
 
 <Canvas of={ButtonStories.Disabled} />
 
-## Content
+## Edge cases
 
-- **El texto no salta de línea ni se corta:** el botón crece con él. Por eso tiene que ser corto.
-- **El ancho es el del contenido.** Para que ocupe todo el espacio, usa `className="w-full"`.
-- **Mide lo mismo en cualquier pantalla:** no cambia de tamaño en móvil.
+- **Texto largo:** no salta de línea ni se corta, y el botón crece con él. Por eso tiene que ser corto, también en otro idioma.
+- **Conexión lenta:** sin un estado de carga, parece que no pasó nada y se vuelve a pulsar.
+- **Sin texto:** no lo uses así. Para un icono solo está [IconButton](?path=/docs/components-actions-and-navigation-iconbutton--docs).
+
+## Motion
+
+El cambio de fondo es una transición de color de 150 ms con `ease-out`. Con movimiento reducido, es inmediato.
+
+## Accessibility
+
+- **Nombre:** su texto. Los iconos no se leen.
+- **Teclado:** `Enter` y `Espacio` lo pulsan.
+- **Contraste alto de Windows:** todos los tipos muestran un borde, porque ese modo quita los fondos.
+
+Lo que vale para toda la app está en [Accessibility](?path=/docs/foundations-accessibility--docs).
 
 ## Do's and don'ts
 

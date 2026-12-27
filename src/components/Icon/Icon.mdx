@@ -1,0 +1,131 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { CircleAlert, Pencil } from "lucide-react";
+import { RelatedComponents } from "../../docs/Catalog";
+import { DoDont } from "../../docs/DoDont";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { IconButton } from "../IconButton/IconButton";
+import { Text } from "../Text/Text";
+import { Icon } from "./Icon";
+import * as IconStories from "./Icon.stories";
+
+<Meta of={IconStories} />
+
+<PageHeader title="Icon">
+
+Ayuda a reconocer un dato o un estado con un icono de Lucide, en los tamaños y colores del sistema. Si al pulsarlo pasa algo, usa
+[IconButton](?path=/docs/components-actions-and-navigation-iconbutton--docs).
+
+</PageHeader>
+
+<Canvas of={IconStories.Default} />
+
+## Props
+
+Acepta también los atributos HTML de un `span`, `ref` y `className`. Usa `className` solo para colocarlo (márgenes), no para
+cambiar su tamaño o su color.
+
+<Controls of={IconStories.Default} />
+
+## Usage
+
+- **Usa un icono solo si existe uno exacto para la acción o el dato.** Debe entenderse sin pensarlo, como la papelera para eliminar. Si dudas
+  entre varios o solo se parece, deja el texto solo: un icono adivinado confunde más de lo que ayuda.
+- **Si el diseño no lleva icono, no lo añadas.**
+- **Los iconos son de [Lucide](https://lucide.dev)** ([repositorio](https://github.com/lucide-icons/lucide)) y se importan de
+  `lucide-react`. Busca el icono por su nombre en Lucide. No dibujes un SVG ni uses otra librería: se notaría la diferencia de estilo.
+- **Dentro de un componente con prop para el icono, no hace falta `Icon`.** Pasa el de Lucide y el componente le da el tamaño y el color:
+
+```tsx
+import { Info, Plus } from "lucide-react";
+import { Button, Icon } from "humanist/components";
+
+<Button iconLeft={<Plus />}>Nuevo</Button>
+<Icon icon={<Info />} foreground="caption" />
+```
+
+- **El estilo es siempre el mismo:** de línea, sin versiones rellenas, y con puntas y uniones redondeadas.
+- **El trazo mide 1,5 px** con cualquier tamaño. Humanist lo aplica solo: no uses `strokeWidth` ni `absoluteStrokeWidth`.
+
+## Variants
+
+### Sizes
+
+`sm` mide 16 px; `md`, 20 px, y `lg`, 24 px. Con un texto de 16 px va `md`; con uno de 14 o 12 px, `sm`.
+
+<Canvas of={IconStories.Sizes} />
+
+### Foregrounds
+
+Los mismos colores que [Text](?path=/docs/components-text-and-icons-text--docs). Por defecto, `inherit` toma el del texto que lo rodea, también sobre un
+fondo de color. Cuándo usar cada uno está en [Colors](?path=/docs/foundations-colors--docs).
+
+<Canvas of={IconStories.Foregrounds} />
+
+### With text
+
+Icono y texto van en una fila, con el mismo color y `gap-2` entre ellos. El texto ya lo dice todo, así que el icono no lleva `aria-label`.
+
+<Canvas of={IconStories.WithText} />
+
+### Standalone
+
+Si el icono informa y no tiene un texto al lado, `aria-label` dice lo que significa, no qué dibujo es: "Vacuna aplicada", no "Círculo con
+visto".
+
+<Canvas of={IconStories.Standalone} />
+
+## Layout
+
+Un cuadrado de 16 px en `sm`, 20 en `md` y 24 en `lg`. No se encoge si falta espacio, y no trae margen: lo pone quien lo contiene.
+
+## Edge cases
+
+- **Junto a un texto de varias líneas:** alinéalo con la primera (`items-start`), no con el centro.
+- **Sobre un fondo de color:** usa `inherit`, para que contraste igual que el texto.
+
+## Accessibility
+
+- **Sin `aria-label`,** los lectores de pantalla lo ignoran: es decorativo.
+- **Con `aria-label`,** se lee como una imagen con ese nombre.
+
+Lo que vale para toda la app está en [Accessibility](?path=/docs/foundations-accessibility--docs).
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: (
+      <Text as="div" size="sm" foreground="error" className="flex items-center gap-2">
+        <Icon size="sm" icon={<CircleAlert />} />
+        Este campo es obligatorio
+      </Text>
+    ),
+    text: "Usa el icono y el texto con el mismo color.",
+  }}
+  bad={{
+    example: (
+      <Text as="div" size="sm" foreground="error" className="flex items-center gap-2">
+        <Icon size="lg" foreground="info" icon={<CircleAlert />} />
+        Este campo es obligatorio
+      </Text>
+    ),
+    text: "No le des otro color ni un tamaño mayor que el del texto.",
+  }}
+/>
+
+<DoDont
+  good={{
+    example: <IconButton type="tertiary" icon={<Pencil />} aria-label="Editar paciente" />,
+    text: "Usa IconButton si al pulsarlo pasa algo.",
+  }}
+  bad={{
+    example: <Icon icon={<Pencil />} />,
+    text: "No pongas un clic en Icon: no se llega a él con el teclado.",
+  }}
+/>
+
+## Related components
+
+<RelatedComponents names="IconButton, Button, Text" />
+
+<PageFooter related={["Foundations/Colors", "Foundations/Accessibility"]} />

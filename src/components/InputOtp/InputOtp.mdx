@@ -1,0 +1,114 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { RelatedComponents } from "../../docs/Catalog";
+import { DoDont } from "../../docs/DoDont";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { InputOtp } from "./InputOtp";
+import * as InputOtpStories from "./InputOtp.stories";
+
+<Meta of={InputOtpStories} />
+
+<PageHeader title="InputOtp">
+
+Recoge un código de verificación de seis dígitos, como el que llega por mensaje para entrar. Para cualquier otro número, usa
+[InputField](?path=/docs/components-form-fields-inputfield--docs).
+
+</PageHeader>
+
+<Canvas of={InputOtpStories.Default} />
+
+## Props
+
+Acepta también los atributos HTML de un `input` y `ref`, que van al control. `className` va al conjunto: úsala solo para colocarlo
+(márgenes, ancho), no para cambiar su color o su tamaño.
+
+<Controls of={InputOtpStories.Default} />
+
+## Usage
+
+- **Solo para códigos de un solo uso.** Un documento o una historia clínica se escriben en un campo normal.
+- **La etiqueta dice cuántos dígitos son:** "Código de 6 dígitos". Quien usa lector de pantalla no ve las casillas.
+- **`info` dice a dónde se envió el código** y cuándo vence. La validación y `helper` funcionan como en
+  [InputField](?path=/docs/components-form-fields-inputfield--docs).
+- **Agrupa los dígitos como en el mensaje** que recibe la persona: es más fácil copiarlos.
+- **La app recibe el código limpio.** `event.target.value` trae solo dígitos, aunque se pegue "123-456". Está completo con seis.
+- **Si el código no es válido,** no lo borres: puede ser un solo dígito equivocado.
+- **Ofrece pedir otro código** junto al campo, por si no llegó o caducó.
+
+## Variants
+
+### Layouts
+
+<Canvas of={InputOtpStories.Layouts} />
+
+## Layout
+
+- Etiqueta, asterisco e icono de información arriba, en ese orden; debajo el campo y, con error, el mensaje de `helper`. Hay 8 px entre cada uno.
+- **Casillas:** seis de 40 × 40 px, juntas. Entre un grupo y otro hay un guion de 24 px de ancho.
+- **Ancho:** fijo, entre 240 px con `layout="6"` y 288 px con `layout="2-2-2"`.
+
+## States and interactions
+
+| Estado | Qué pasa |
+|---|---|
+| Hover | El borde de las seis casillas se marca un poco más. Con error sigue rojo |
+| Focus | El anillo de foco marca la casilla donde se va a escribir, no el campo entero |
+| Error | Con `validation="error"`, el borde pasa a rojo y aparece el mensaje de `helper`. Ponlo siempre: el color solo no dice qué pasa |
+| Disabled | Cambia el fondo y el color del texto. No se puede escribir ni enfocar |
+| Solo lectura | Con `readOnly`, se ve como deshabilitado, con el texto en su color normal para que se lea bien. No se puede poner el cursor dentro, ni con el mouse ni con el teclado. El dato se envía con el formulario |
+| Carga | No tiene. Mientras la app comprueba el código, deshabilita el campo |
+
+<Canvas of={InputOtpStories.Error} />
+
+<Canvas of={InputOtpStories.Disabled} />
+
+### Al escribir
+
+- Cada dígito pasa a la casilla siguiente. Las letras no se escriben.
+- El mouse elige una casilla, y lo que se escribe reemplaza su dígito.
+- Un código completo se pega de una vez, y sustituye al anterior.
+- El móvil lo ofrece al recibir el mensaje, si el sistema lo permite.
+
+## Responsive behavior
+
+Mide lo mismo en cualquier pantalla, y cabe en móvil con los tres `layout`. En móvil abre el teclado de números.
+
+## Edge cases
+
+- **Son siempre seis dígitos.** No acepta letras ni otra cantidad.
+- **Casillas vacías:** muestran un 0 suave, para no confundirlo con un 0 escrito, que va en negrita.
+- **Código pegado con guiones o espacios:** se queda solo con los dígitos.
+- **Etiqueta o mensaje largos:** saltan de línea; no se cortan.
+
+## Motion
+
+El borde cambia con una transición de color de 150 ms y `ease-out`. Con movimiento reducido, es inmediato.
+
+## Accessibility
+
+- **Nombre:** la etiqueta, unida al campo. Pulsarla lleva el foco a él.
+- **Icono de información:** es un botón aparte. Se llama «Más información sobre» y la etiqueta, y al llegar a él se lee `info`.
+- **Mensaje de error:** `helper` se anuncia al aparecer o cambiar, sin mover el foco, y se lee después del nombre.
+- **Estado:** los lectores de pantalla dicen si es obligatorio y si tiene un error. El asterisco no se lee.
+- **Es un solo campo:** el lector de pantalla lee el código una vez, no seis casillas.
+- **Teclado:** las flechas, `Inicio` y `Fin` cambian de casilla.
+
+Lo que vale para toda la app está en [Accessibility](?path=/docs/foundations-accessibility--docs).
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: <InputOtp label="Código de 6 dígitos" info="Lo enviamos a tu correo. Vence en 10 minutos." />,
+    text: "Di cuántos dígitos son y dónde encontrar el código.",
+  }}
+  bad={{
+    example: <InputOtp label="Número de documento" />,
+    text: "No lo uses para un dato que no es un código de un solo uso.",
+  }}
+/>
+
+## Related components
+
+<RelatedComponents names="InputField" />
+
+<PageFooter related={["Foundations/Accessibility"]} />

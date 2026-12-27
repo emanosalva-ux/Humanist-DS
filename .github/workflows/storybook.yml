@@ -1,7 +1,7 @@
 name: Storybook
 
-# En cada push y PR: tipos, tests de tokens y contraste, y build de Storybook.
-# Solo al hacer push a main se publica en GitHub Pages.
+# En cada push y PR: tipos, tests de tokens y contraste, tests de las stories y build de Storybook.
+# Solo al hacer push a main se publica en GitHub Pages, y solo si todo pasa.
 # Requiere: Settings → Pages → Source: "GitHub Actions".
 
 on:
@@ -53,9 +53,29 @@ jobs:
           path: storybook-static
           retention-days: 7
 
+  # Aparte de build, para que corran a la vez.
+  stories:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Tests de las stories y accesibilidad
+        run: npm run test:stories
+
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    needs: build
+    needs: [build, stories]
     runs-on: ubuntu-latest
     permissions:
       pages: write

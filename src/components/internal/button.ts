@@ -10,7 +10,8 @@ const HOVER_ON_PRIMARY = "enabled:hover:bg-primary-hover enabled:active:bg-prima
 export const BUTTON_TYPE_CLASSES: Record<ButtonType, string> = {
   primary: `bg-brand text-on-brand enabled:hover:bg-brand-hover enabled:active:bg-brand-pressed ${FORCED_BORDER}`,
   // El borde se dibuja encima (after): así no suma 2 px y todos los tipos miden lo mismo.
-  secondary: `relative text-default after:pointer-events-none after:absolute after:inset-0 after:rounded-sm after:border after:border-default ${HOVER_ON_PRIMARY}`,
+  // El anillo de foco ocupa su sitio.
+  secondary: `relative -outline-offset-1 text-default after:pointer-events-none after:absolute after:inset-0 after:rounded-sm after:border after:border-default focus-visible:after:border-transparent ${HOVER_ON_PRIMARY}`,
   tertiary: `text-default ${HOVER_ON_PRIMARY} ${FORCED_BORDER}`,
   // Al pulsar, el texto pasa a default: caption no contrasta con ese fondo en dark.
   quaternary: `text-caption enabled:active:text-default ${HOVER_ON_PRIMARY} ${FORCED_BORDER}`,

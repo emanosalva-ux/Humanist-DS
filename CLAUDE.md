@@ -6,7 +6,7 @@ Sistema de diseño: tokens para Tailwind v4, componentes de React (`src/componen
 
 - **El código manda.** Los tokens viven en los JSON de `tokens/`; si un nombre difiere en otro sitio, vale el de los JSON.
 - **`src/styles/theme.css` se genera** con `npm run build:tokens`. No lo edites: cambia el JSON, genera y guarda los dos juntos. Un test avisa si no coinciden.
-- **`lib/` se genera** con `npm run build:components`: es lo que reciben las apps y el servidor MCP. No lo edites; ejecútalo al cambiar un componente o sus stories.
+- **`lib/` se genera** con `npm run build:components`: es lo que reciben las apps y el servidor MCP. No lo edites; ejecútalo al cambiar un componente, sus stories o `src/copy/`.
 - **Cada regla vive en un solo sitio.** Léela en la rama en la que trabajas antes de actuar. Enlázala; no la copies.
   - **Uso** (qué clase va en cada sitio, accesibilidad, textos): en las páginas `src/stories/**/*.mdx`.
   - **Tokens** (capas, nombres, grupos, sufijos, cómo se añaden): en `docs/tokens.md`.
@@ -60,7 +60,9 @@ Sigue la lista «Antes del pull request» de `src/stories/Contributing.mdx`.
 Antes de crear o cambiar un componente, sin esperar a que se pida:
 
 1. Carga la skill `design:design-handoff`. Si no está instalada, dilo y explica cómo instalarla (`docs/componentes.md`).
-2. Lee `docs/componentes.md` y sigue sus pasos: primero se propone, y solo se aplica con aprobación.
+2. Lee `docs/componentes.md` y sigue sus pasos.
+3. Presenta la propuesta como **Handoff spec**, con la estructura de la skill («Paso 1»). Cargar la skill sin escribir el spec no cuenta.
+4. No escribas código hasta que se apruebe. Al construirlo, el spec pasa a ser la página del componente.
 
 ## Agentes
 

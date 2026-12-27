@@ -15,14 +15,18 @@ Se completa a medida que las pantallas los incorporan.
 ## Reglas de uso
 
 - El mismo atajo no puede significar dos acciones en la misma pantalla. En cada fila de la tabla se indica dónde vale.
-- Si el atajo se muestra en la interfaz (por ejemplo, en un `ContextualMenuItem`), debe funcionar de verdad. No se muestran atajos de relleno.
+- Si el atajo se muestra en la interfaz (por ejemplo, en la opción de un menú), debe funcionar de verdad. No se muestran atajos de relleno.
 - Todo atajo que funciona se muestra junto a su acción. Si no se ve, nadie lo descubre.
 - Un atajo sobre una fila vale solo con el foco en la fila o con su menú abierto, no en toda la pantalla. Así no se dispara al escribir
   o al dictar por voz en otra parte, ni hay duda de a qué fila afecta.
 - `Ctrl+Enter` queda para enviar un formulario. No se usa para otra acción.
 - No se usan atajos que el navegador o el sistema ya reservan (Ctrl+T, Ctrl+W, Ctrl+R, F5, F12, etc.).
 
-Las reglas de accesibilidad de los atajos están en [Accessibility](?path=/docs/foundations-accessibility--docs).
+### Accesibilidad
+
+- Un atajo representa una acción que ya existe con el mouse; nunca es la única vía (WCAG 2.1.1).
+- Los atajos de una sola letra, con o sin Shift, valen solo con el foco en el componente que los usa o con su menú abierto (WCAG 2.1.4).
+- Cada atajo se anuncia a los lectores de pantalla con `aria-keyshortcuts` en el elemento.
 
 ## Formato
 
@@ -35,8 +39,7 @@ Texto con `+` y nombres de tecla en inglés tal como aparecen en el teclado (`Sh
 
 | Acción | Atajo | Dónde vale | Se muestra | Estado |
 |---|---|---|---|---|
-| Activar / Desactivar | `Shift+A` | Opciones de una fila de tabla | Sí, en el `ContextualMenu` | Aprobado |
-| Exportar | `Shift+E` | Opciones de una fila de tabla | Sí, en el `ContextualMenu` | Aprobado |
-| Ir al registro de seguridad | `Shift+R` | Opciones de una fila de tabla | Sí, en el `ContextualMenu` | Aprobado |
+| **Activar / Desactivar** | `Shift+A` | Opciones de una fila de tabla | Sí, en el menú de la fila | Aprobado |
+| **Exportar** | `Shift+E` | Opciones de una fila de tabla | Sí, en el menú de la fila | Aprobado |
 
 <PageFooter related={["Foundations/Accessibility", "Guides/UX writing"]} />

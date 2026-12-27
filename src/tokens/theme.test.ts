@@ -8,6 +8,8 @@ import { COLORS, COLOR_USES, STATUS, colorUseOf } from "./parse-theme";
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 /** Páginas y componentes que documentan los primitivos y por eso los nombran. */
 const PRIMITIVE_DOCS = ["docs/Scales.tsx", "docs/model.ts"];
+/** El código en línea de la documentación (.storybook/docs.css) es la única regla que pinta con la paleta: no hay token de brand claro. */
+const INLINE_CODE_RULE = /^\.sbdocs :not\(pre\) > code \{[^}]*\}/m;
 
 describe("parser de theme.css", () => {
   it("lee la paleta y los tokens semánticos", () => {
@@ -68,7 +70,7 @@ describe("reglas del sistema", () => {
         const path = join(dir, entry);
         if (statSync(path).isDirectory()) walk(path);
         else if (/\.(css|tsx?|mdx|html|json)$/.test(entry) && path !== THEME_PATH && !entry.endsWith(".test.ts") && !PRIMITIVE_DOCS.some((f) => path.replaceAll("\\", "/").endsWith(f))) {
-          if (/--(palette|scale|alpha)-/.test(readFileSync(path, "utf8"))) offenders.push(relative(ROOT, path));
+          if (/--(palette|scale|alpha)-/.test(entry === "docs.css" ? readFileSync(path, "utf8").replace(INLINE_CODE_RULE, "") : readFileSync(path, "utf8"))) offenders.push(relative(ROOT, path));
         }
       }
     };

@@ -25,6 +25,10 @@
       "types": "./lib/types/components/index.d.ts",
       "default": "./lib/index.js"
     },
+    "./copy": {
+      "types": "./lib/types/copy/index.d.ts",
+      "default": "./lib/copy.js"
+    },
     "./package.json": "./package.json"
   },
   "style": "./src/styles/index.css",
@@ -54,6 +58,7 @@
   "peerDependencies": {
     "lucide-react": "^1.0.0",
     "react": ">=19",
+    "react-dom": ">=19",
     "tailwindcss": "^4.1.0"
   },
   "devDependencies": {
@@ -70,6 +75,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/browser": "^5.1.2",
     "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
     "culori": "^4.0.2",
     "lucide-react": "^1.96.0",
     "patch-package": "^8.0.1",

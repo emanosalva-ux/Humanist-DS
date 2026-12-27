@@ -278,6 +278,7 @@ function findOffSystem(text, model) {
 	});
 	for (const [word] of text.matchAll(/(?<![\w-])(?:[\w-]+(?:\[[^\]\s]*\])?:)*!?(?:opacity-(?:\[[^\]\s]+\]|\([^)\s]+\)|\d+\.\d+)|[a-z]+(?:-[a-z0-9]+)+)!?(?![\w-])/g)) {
 		const base = word.slice(word.lastIndexOf(":") + 1).replaceAll("!", "");
+		if (/(?:^|:)starting:opacity-0$/.test(word)) continue;
 		for (const [pattern, suggest] of RULES) {
 			const match = base.match(pattern);
 			const use = match && suggest(match);

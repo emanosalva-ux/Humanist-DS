@@ -9,7 +9,7 @@ export function DoDont({
   bad: { example: ReactNode; text: string };
 }) {
   return (
-    <div className="sb-unstyled my-6 grid gap-6 md:grid-cols-2">
+    <div className="sb-unstyled docs-do-dont my-6 grid gap-6 md:grid-cols-2">
       <Side label="Do" mark="✓" tone="bg-success-subtle text-success" {...good} />
       <Side label="Don't" mark="✕" tone="bg-error-subtle text-error" {...bad} />
     </div>

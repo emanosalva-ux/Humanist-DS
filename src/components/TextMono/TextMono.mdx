@@ -11,7 +11,7 @@ import * as TextMonoStories from "./TextMono.stories";
 <PageHeader title="TextMono">
 
 Muestra identificadores y códigos en la fuente mono, donde un carácter mal leído es un error. Para el resto del texto usa
-[Text](?path=/docs/components-text--docs).
+[Text](?path=/docs/components-text-and-icons-text--docs).
 
 </PageHeader>
 
@@ -42,10 +42,26 @@ Hay dos tamaños, siempre en peso normal: `base` (16 px) y `sm` (14 px).
 
 <Canvas of={TextMonoStories.InText} />
 
-## Content
+## Layout
 
-- **Muestra el código completo siempre que quepa.** Si lo cortas con `maxLines`, dos códigos distintos pueden verse iguales.
-- **Escríbelo tal como es,** con sus guiones, ceros y mayúsculas.
+Ocupa lo que ocupe su etiqueta, como [Text](?path=/docs/components-text-and-icons-text--docs). No trae márgenes.
+
+## Responsive behavior
+
+Mide lo mismo en cualquier pantalla. En una columna estrecha, da sitio al código antes que a otros datos.
+
+## Edge cases
+
+- **Código largo:** muéstralo completo siempre que quepa. Si lo cortas con `maxLines`, dos códigos distintos pueden verse iguales. El
+  código completo sale en un tooltip, como en `Text`.
+- **Guiones, ceros y mayúsculas:** escríbelos tal como son.
+- **Mientras carga:** muestra su [skeleton](?path=/docs/patterns-skeleton-loading--docs).
+
+## Accessibility
+
+- **La fuente no se anuncia.** El texto de al lado dice qué es el código: «Lote», «Historia clínica».
+
+Lo que vale para toda la app está en [Accessibility](?path=/docs/foundations-accessibility--docs).
 
 ## Do's and don'ts
 

@@ -10,6 +10,9 @@ Al crear o cambiar un componente con un agente de IA se usa la skill `design-han
 ([repositorio](https://github.com/anthropics/knowledge-work-plugins/tree/main/design)). Ayuda a no dejar nada sin especificar: estados,
 textos largos, casos extremos, teclado y movimiento. `CLAUDE.md` le dice al agente que la cargue sin que se lo pidan.
 
+Se usa dos veces, con la misma estructura: primero es la [propuesta](#paso-1--propuesta) que se aprueba, y después, la
+[página del componente](#secciones-de-la-página).
+
 El repositorio ya la referencia en `.claude/settings.json`, pero cada persona la instala una vez en su equipo:
 
 ```bash
@@ -21,13 +24,29 @@ En la app de escritorio también se instala desde **+ › Add plugins**.
 
 Si dice algo distinto de esta página, vale esta página. En especial, no se copian valores ni listas de tokens.
 
+## Component Gallery
+
+Antes de escribir o cambiar la descripción de un componente se consulta [Component Gallery](https://component.gallery/components/), que
+reúne cómo lo resuelven otros sistemas de diseño. Cada componente tiene su página: `component.gallery/components/tooltip/`.
+
+1. **Busca el componente** por su nombre o por los que recibe en otros sistemas: `ContextualMenu` está como «Dropdown menu».
+2. **Lee su descripción, sus otros nombres y los componentes relacionados.** Ayudan a decir para qué sirve y con cuál se confunde.
+3. **Abre dos o tres ejemplos** con la etiqueta «Usage guidelines»: la web no trae las reglas de uso, solo enlaza a las de cada sistema.
+4. **Mejora con eso** la descripción, la cabecera, Usage, Do's and don'ts y Related components.
+
+- **Es una referencia, no una fuente de reglas:** si dice algo distinto de Humanist, vale Humanist. Una regla nueva se propone; no se añade
+  sin aprobación.
+- **No se copia ni se traduce el texto.** Se escribe con palabras propias, según el idioma de la documentación de `CLAUDE.md`.
+- **No cambia los nombres** de componentes ni de props.
+- Si el componente no está o la web no carga, se dice en la propuesta y se sigue sin ella.
+
 ## Qué leer antes
 
 Lee en la rama en la que trabajas (`git branch --show-current`), nunca de memoria ni de la web publicada:
 
 1. `src/stories/foundations/Accessibility.mdx`: siempre.
-2. Las páginas de Foundations de lo que use el componente (Colors, Spacing, Typography, Radius, Shadows, Motion, Sizing…).
-3. Si el componente muestra texto al usuario: `src/stories/guides/UXWriting.mdx`, `guides/Terminology.mdx` y `guides/RecurringCopy.mdx`.
+2. Las páginas de Foundations de lo que use el componente (Colors, Typography, Spacing, Sizing, Radius, Shadows, Motion…).
+3. Si el componente muestra texto al usuario: `src/stories/guides/UXWriting.mdx`, `guides/Terminology.mdx` y `foundations/Copy.mdx`.
 4. Lo que aplique de `patterns/SkeletonLoading.mdx` (estados de carga) y `guides/Hotkeys.mdx` (atajos).
 5. `PENDIENTES.md`, sección Componentes: puede haber decisiones ya tomadas sobre el componente. Si es nuevo, también su sección de `docs/componentes-por-construir.md`: al construirlo, sus reglas pasan a su página y la sección se borra.
 6. `src/styles/theme.css` para confirmar que las clases que vas a usar existen.
@@ -44,6 +63,8 @@ Lee en la rama en la que trabajas (`git branch --show-current`), nunca de memori
 
 - **El anillo es un `outline`** por fuera del elemento, pegado a su borde y con su mismo radio: `focus-visible:outline-2` y
   `focus-visible:outline-focus`. No se dibuja con `ring` ni con sombras: no se ven en el contraste alto de Windows.
+- **Si el elemento tiene borde, el anillo ocupa su sitio:** `-outline-offset-1` lo mete 1 px hacia dentro, y con el foco el borde pasa a
+  `border-transparent`, porque el anillo deja ver lo que tiene debajo. Donde no hay borde no se pone, para que se vea entero por fuera.
 - **Los controles donde se escribe** lo muestran también al pulsarlos con el mouse: `focus:` en lugar de `focus-visible:`.
 - **Nada tapa el foco:** ni barras fijas ni menús.
 - **Al cerrar un `overlay`,** el foco vuelve al elemento que lo abrió. Si ya no existe, va al más cercano que tenga sentido.
@@ -55,10 +76,19 @@ Lee en la rama en la que trabajas (`git branch --show-current`), nunca de memori
 
 ### Iconos
 
-- Se importan de `lucide-react`, también en las stories. Nunca se copia el SVG. Las reglas de uso están en `foundations/Iconography.mdx`.
+- Se importan de `lucide-react`, también en las stories. Nunca se copia el SVG. Las reglas de uso están en `src/components/Icon/Icon.mdx`.
 - **Propios del componente** (la flecha de un Select): el componente los importa. No se exponen como prop.
 - **Los que elige quien lo usa:** una prop `ReactNode`, como `iconLeft` en `Button`. El componente pone el tamaño y hereda el color.
 - El trazo sale de `src/styles/icons.css`: el componente no lo cambia.
+
+### Textos
+
+- **Los textos que se repiten salen de `src/copy/index.ts`.** Un componente que trae un texto propio («Anterior» en una paginación) lo toma
+  de `copy` como valor por defecto de una prop, para que la app pueda cambiarlo.
+- **Añadir o cambiar un texto requiere aprobación.** Se nombra por su función (`action.save`), no por sus palabras, y se cambia a la vez
+  en `src/copy/index.ts` y en Foundations/Copy: un test avisa si no coinciden. Después, `npm run build:components`.
+- **Los textos se renombran, no se eliminan,** igual que los tokens: las apps los importan por su nombre.
+- **Solo entra un texto que ya se repite,** sin variables ni terminología clínica.
 
 ### Nombres de componentes
 
@@ -68,9 +98,11 @@ PascalCase, sin espacios, barras ni prefijos.
 |---|---|---|
 | Componente | `Button`, `IconButton` | Sí |
 | Familia relacionada | `CardFeedback`, `CardPatient` | Sí |
-| Pieza para un slot | `PaginationItem`, `RadioButtonItem`, `SegmentedButtonItem` | Sí |
+| Pieza para un slot | `ContextualMenuItem`, `PaginationItem`, `RadioButtonItem`, `SegmentedButtonItem` | Sí |
 | Pieza interna (sub-componente) | `TableCell`, `FilterField` | No |
 
+- **Una pieza que solo funciona dentro de otro componente** (`ContextualMenuItem`) va en la carpeta y en la página de ese componente. No
+  lleva página propia.
 - **Familias y piezas:** el nombre empieza por el componente base (`Card` → `CardFeedback`), así quedan juntas al ordenar alfabéticamente.
 - **Siglas:** solo la primera letra en mayúscula: `CardKpiStatus`, no `CardKPIStatus`.
 - **Sin tipo en el nombre:** si es un componente, un pattern o un template lo indica la documentación. No se usan `CMP/`, `UDL/`, etc.
@@ -85,25 +117,50 @@ Cada prop describe **una sola cosa** y se llama igual en todos los componentes.
 | `type` | Familia de botones: jerarquía visual | `primary`, `secondary`, `tertiary`, `quaternary`, `destructive` |
 | `htmlType` | Familia de botones: el `type` de HTML | `button`, `submit`, `reset` |
 | `type` | `Heading`: estilo del título | `h1`, `h2`, `h3` |
+| `type` | `InputField`: el `type` de HTML | `text`, `email`, `tel`, `url`, `password` |
+| `type` | `ContextualMenuItem`: si borra o no se puede deshacer | `option`, `destructive` |
+| `type` | `Badge`: con fondo de color o con borde | `filled`, `outline` |
+| `type` | `BadgeFilter`: qué se aplicó. Cambia el icono | `filter`, `sort` |
 | `type` | Resto de componentes: tipo de contenido o forma | `text`, `number`, `badge`, `initials`… |
 | `size` | Tamaño | `sm`, `md`, `lg` |
 | `size` | `Text`: tamaño del texto, con los nombres de la escala | `xs`, `sm`, `base` |
 | `size` | `TextMono`: tamaño del texto | `sm`, `base` |
+| `size` | `Icon`: tamaño del icono: 16, 20 o 24 px | `sm`, `md`, `lg` |
 | `weight` | Peso del texto | Los que Typography permite para cada `size` |
 | `foreground` | Color del texto | Los `foreground` de `src/components/internal/foreground.ts` e `inherit` |
 | `maxLines` | Líneas antes de cortar con «…» | `1`, `2`… |
 | `foreground` | `Link`: color del enlace | `link`, `inherit` |
 | `as` | Etiqueta HTML. No cambia el aspecto | `span`, `p`, `h2`… |
-| `as` | `Link`: la etiqueta, o el componente de enlace del router de la app | `a`, un componente |
+| `as` | `Link` y `ContextualMenuItem`: la etiqueta, o el componente de enlace del router de la app | `a`, un componente |
 | `external` | `Link`: abre otra pestaña | `true`, `false` |
 | `state` | **Solo interacción** | `default`, `hover`, `focus`, `pressed`, `disabled` |
 | `selected` | Si está seleccionado | `true`, `false` |
 | `filled` | Si tiene contenido | `true`, `false` |
 | `validation` | Resultado de validación | `none`, `error` (y `warning`, `success` si existen) |
+| `label` | Campos: la etiqueta, siempre visible | Texto |
+| `required` | Campos: obligatorio | `true`, `false` |
+| `readOnly` | Campos: se ve deshabilitado y no se puede enfocar, pero se envía | `true`, `false` |
+| `helper` | Campos: el mensaje de error, debajo. Sin error no se ve | Texto |
+| `info` | Campos: explica el campo, en un tooltip junto a la etiqueta | Texto |
+| `showInfo` | Campos: muestra el icono de información | `true`, `false` |
+| `trigger` | El botón que abre un elemento flotante | `Button`, `IconButton` |
+| `placement` | `Tooltip`: de qué lado aparece | `top`, `bottom`, `left`, `right` |
+| `text`, `title` | `Tooltip`: la explicación y su título | Texto |
+| `align` | Elementos flotantes: con qué lado del botón se alinean | `start`, `end` |
+| `hotkey` | El atajo de una acción | `Shift+E`… |
+| `onSelect` | `ContextualMenuItem`: qué hace al elegirla | Función |
+| `iconLeft`, `iconRight` | Un icono antes o después del texto | Un icono de Lucide |
+| `onRemove` | `BadgeFilter`: qué hace la × | Función |
+| `removeLabel` | `BadgeFilter`: el nombre de la × | Texto |
+| `unit` | `InputField`: la unidad de medida | `kg`, `cm`… |
+| `layout` | `InputOtp`: cómo se agrupan los dígitos | `6`, `3-3`, `2-2-2` |
 | `open` | Abierto o cerrado | `true`, `false` |
 | `color` | Color de acento | `gray`, `blue`, `green`, `purple`, `yellow`, `orange`, `red` |
 | `columns` | Número de columnas | `1`, `2`… |
 | `content` | Contenido predefinido | `patient`, `custom`… |
+
+- **Los campos de formulario** comparten `label`, `required`, `info`, `showInfo`, `helper` y `validation`, que salen de `src/components/internal/FormField.tsx`. No
+  tienen `state` ni `filled`: el foco y el contenido los sabe el navegador, y para deshabilitar está `disabled`.
 
 Si un estado combina dos cosas, se separa en dos props: `state=selected-hover` → `selected=true, state=hover`; `state=empty-error` → `state=default, filled=false, validation=error`.
 
@@ -121,19 +178,44 @@ Cada componente tiene su story en Storybook. Sigue el idioma de la documentació
 El componente sale solo en la página Catalog, en el paquete y en el servidor MCP si cumple esto:
 
 - **Export:** está en `src/components/index.ts`, con sus tipos.
-- **Título** de las stories `Components/<Nombre>` en el `meta`, sueltos y en orden alfabético. La única carpeta es la de los gráficos: `Components/Charts/<Nombre>`.
+- **Formato** de las stories: CSF 4. El `meta` se crea con `preview.meta({ … })`, importando `preview` de `.storybook/preview`; cada story, con
+  `meta.story({ … })`, y una que parte de otra, con `Default.extend({ … })`. Sin `export default`.
+- **Título** de las stories `Components/<Grupo>/<Nombre>` en el `meta`. El grupo sale de para qué sirve, no de cómo se ve: están en
+  `src/stories/components/Introduction.mdx`. Grupos y componentes van en orden alfabético. Si no encaja en ninguno, se propone uno nuevo
+  con un nombre que diga qué contiene; los gráficos irán en `Components/Charts`. En el código no hay carpetas por grupo.
 - **Component o pattern:** una pieza suelta va en Components. Cómo se combinan varias para resolver algo va en Patterns, en `src/stories/patterns/`. Ej.: el UI Shell es un pattern; su cabecera y su barra lateral, si se importan sueltas, son componentes.
 - **Página Docs** (`tags: ["autodocs"]` o una página `.mdx` con `<Meta of={…}>`): la tarjeta enlaza a ella.
 - **Props:** cada una en `argTypes`, con `description` y, en `table`, su `type` y su `defaultValue`. Es la tabla que ven Storybook y los agentes de IA.
 - **Ejemplos:** una story por variante, solo con componentes exportados. Las que usan estado de React solo se ven en Storybook.
-- **Descripción** de una frase en `parameters.docs.description.component`: para qué sirve, no cómo se ve. Es el texto que se busca.
-- **Secciones de la página,** en este orden: Props, Usage, Variants, States, Content y Do's and don'ts. Se omite la que no aplique.
-  - **States:** qué pasa en cada uno (hover, pressed, focus, disabled, carga, error, vacío). Si falta uno que alguien esperaría, se dice.
-  - **Content:** qué pasa con un texto largo, si falta el dato y si cambia en móvil.
-  - Se explica el motivo de cada regla. Lo que no está decidido se escribe «Por definir»; no se inventa.
+- **Descripción** de una frase en `parameters.docs.description.component`: para qué sirve, no cómo se ve. Es el texto que se busca. Se contrasta con [Component Gallery](#component-gallery).
+- **Secciones:** las de [Secciones de la página](#secciones-de-la-página), en ese orden y sin las que no apliquen. Un test lo comprueba.
 - **Footer:** la página `.mdx` termina con `PageFooter` y se añade a `COMPONENT_PAGES` en `src/docs/pages.ts`.
-- **Accesibilidad:** sus reglas no van en su página, sino en `src/stories/foundations/Accessibility.mdx`, dentro del tema que toque.
+- **Accesibilidad:** lo que vale para toda la app va en `src/stories/foundations/Accessibility.mdx`, dentro del tema que toque. Lo que es solo de
+  un componente va en su página.
 - **Vista previa:** la story `Catalog` si existe; si no, la primera. Debe caber en una tarjeta pequeña y verse sin interactuar.
+
+### Secciones de la página
+
+Es la estructura de la skill Handoff, con los ejemplos de Humanist. Van en este orden, y **la que no aplica se omite:** no se escribe una
+sección para decir «No tiene» o «No cambia».
+
+| Sección | Qué responde | En la skill |
+|---|---|---|
+| Cabecera | Para qué sirve y cuándo usar otro | Overview |
+| Props | Qué se puede configurar | Components |
+| Usage | Cuándo y cómo se usa | Overview |
+| Variants | Qué versión va en cada caso | Components |
+| Layout | Partes, orden, medidas y ancho | Layout |
+| States and interactions | Qué pasa en cada estado: hover, pressed, focus, disabled, carga, error | States and Interactions |
+| Responsive behavior | Qué cambia en móvil | Responsive Behavior |
+| Edge cases | Texto largo, dato vacío, conexión lenta | Edge Cases |
+| Motion | Qué se anima, cuánto dura y qué pasa con movimiento reducido | Animation / Motion |
+| Accessibility | Nombre, teclado y lo que dice el lector de pantalla. Solo lo propio del componente | Accessibility Notes |
+| Do's and don'ts | Ejemplos correctos y errores comunes | — |
+| Related components | Con cuáles se combina o se confunde | — |
+
+- **Design Tokens Used,** de la skill, se omite: las clases están en el código del componente.
+- Se explica el motivo de cada regla. Lo que no está decidido se escribe «Por definir»; no se inventa.
 
 ## Ciclo de vida
 
@@ -149,17 +231,31 @@ Un componente `deprecated` se retira en una versión que rompe, cuando ninguna a
 
 ## Paso 1 · Propuesta
 
-Primero se propone, sin modificar ningún archivo:
+La propuesta **es el Handoff spec** de la skill. Se presenta en el chat, sin modificar ningún archivo, y no se escribe código hasta que se
+aprueba.
 
-- **Qué se pide** y si ya existe un componente que sirva.
-- **El componente:** nombre, props con sus valores, estados, y las clases que usará cada parte.
-- **Accesibilidad:** rol, nombre accesible, teclado y foco.
-- **Archivos que se crearán o tocarán.**
-- **Tokens que faltan,** si los hay, para que los proponga el agente `token-master`.
+1. **Carga la skill** antes de proponer. Si hay un diseño, saca de él las medidas y los estados.
+2. **Consulta [Component Gallery](#component-gallery)** y di en la propuesta qué aportó.
+3. **Mira qué piezas necesita.** Si le falta alguna que otros componentes también usarán, como un divisor, se propone primero esa. Si una
+   regla de la documentación choca con el diseño, se dice en la propuesta.
+4. **Escribe el spec** con el título `## Handoff spec: <Nombre>` y las [secciones de la página](#secciones-de-la-página), en ese orden, hasta
+   Accessibility. En Props van sus valores y cuál es el de por defecto. Las que no aplican se nombran juntas en una línea, para poder
+   revisarlo; en la página no salen.
+5. **Termina con lo que hay que decidir:**
+   - **Ya existe:** si un componente actual sirve, o basta con ampliarlo.
+   - **Diferencias con el diseño,** y por qué.
+   - **Tokens o textos que faltan.** Los tokens los propone el agente `token-master`.
+   - **Archivos que se crearán o tocarán.**
+   - **Por definir:** lo que nadie ha decidido, como pregunta.
+
+**Si son varios componentes,** va un spec por cada uno; lo que comparten se escribe una vez. **Si es un cambio,** el spec lleva solo las secciones
+que cambian, con el antes y el después. Si la persona ya pidió un cambio concreto, esa petición es la aprobación.
 
 ## Paso 2 · Aplicación
 
 Solo con la propuesta aprobada.
+
+El spec aprobado pasa a la página del componente: las mismas secciones, con lo que cambió al construirlo.
 
 Crea o cambia el componente, sus stories y sus tests. Si cambia una regla de esta página, se actualiza aquí.
 
@@ -172,6 +268,7 @@ Después, la lista «Antes del pull request» de [Contributing](../src/stories/C
 Los tests ya comprueban primitivos, escala, contraste y las clases de los ejemplos. Queda por mirar lo que un test no ve:
 
 - Si la clase elegida es la adecuada para su función, no solo si existe.
-- Si los textos siguen UX writing, Terminology y Recurring copy.
+- Si los textos siguen UX writing, Terminology y Copy.
+- Si el resultado coincide con el spec aprobado, y si se avisó de lo que cambió.
 - Si la documentación copia una regla de otra página en vez de enlazarla.
 - Si se cumple la accesibilidad (foco, nombres accesibles, estados), en light y en dark.

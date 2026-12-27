@@ -52,12 +52,18 @@ export function Text<E extends TextElement = "span">(props: TextProps<E>) {
     className,
     style,
     title,
+    tabIndex,
     ...rest
   } = props as TextProps;
 
   const Tag: ElementType = as;
   const classes = `${SIZE_CLASSES[size]} ${WEIGHT_CLASSES[weight]} text-pretty ${FOREGROUND_CLASSES[foreground]}`;
-  const shared = useMaxLines({ tag: as, classes, maxLines, ref: ref as Ref<HTMLElement>, className, style, title });
+  const { props: shared, tooltip } = useMaxLines({ tag: as, classes, maxLines, ref: ref as Ref<HTMLElement>, className, style, title, tabIndex });
 
-  return <Tag {...rest} {...shared} />;
+  return (
+    <>
+      <Tag {...rest} {...shared} />
+      {tooltip}
+    </>
+  );
 }

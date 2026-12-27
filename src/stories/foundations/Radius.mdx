@@ -2,7 +2,7 @@ import { Meta } from "@storybook/addon-docs/blocks";
 import { RadiiScale } from "../../docs/Scales";
 import { PageFooter, PageHeader } from "../../docs/PageFrame";
 
-<Meta title="Foundations/Radius" />
+<Meta title="Foundations/Border/Radius" />
 
 <PageHeader>
 
@@ -14,10 +14,14 @@ import { PageFooter, PageHeader } from "../../docs/PageFrame";
 
 ## Reglas de uso
 
-- Los detalles pequeños, el código en línea, los badges y las etiquetas de texto usan `rounded-2xs`. Ej.: muestra de color, tag.
+- Los detalles pequeños, el código en línea y las etiquetas de texto usan `rounded-2xs`. Ej.: muestra de color.
 - Los controles (lo que se pulsa, se rellena o se selecciona) usan `rounded-sm`. Ej.: campo, botón.
 - Los contenedores que agrupan otros elementos usan `rounded-md`. Ej.: menú, tarjeta principal del UI Shell.
+- Las píldoras de una línea, hasta 32 px de alto, usan `rounded-lg`: `rounded-full` les daría forma de óvalo. Ej.: badge.
+- **Un contenedor con otro elemento redondeado pegado a su borde suma su padding al radio de ese elemento.** Así las dos curvas van
+  paralelas. Para eso están también `rounded-lg` y `rounded-xl`. Ej.: un botón `rounded-sm` (8 px) en un contenedor con `p-2` (8 px)
+  pide `rounded-lg` (16 px); una tarjeta `rounded-md` (12 px) con el mismo padding, `rounded-xl` (20 px).
 - Los elementos circulares por forma usan `rounded-full`. Ej.: radio button, avatar, marcador.
 - Nunca radios con valores fijos en px.
 
-<PageFooter related={["Foundations/Border", "Foundations/Spacing", "Foundations/Accessibility"]} />
+<PageFooter related={["Foundations/Border/Width", "Foundations/Scale/Spacing"]} />

@@ -30,9 +30,13 @@ te lo pidan con prisa. Guía a la persona para conectarlo:
 
 ## 2. Haz el inventario
 
+Lee antes, con `get_doc`, las reglas de cada parte del sistema: `foundations-introduction`, `components-introduction`,
+`patterns-introduction` y `guides-introduction`.
+
 Divide lo que te piden en piezas (campo, tabla, modal, botón, título, etiqueta de estado…) y busca cada una:
 
 - **Componentes:** mira cuáles hay con `list_components` y lee con `get_doc` la página de cada uno que vayas a usar.
+- **Patrones:** mira en `list_docs` si hay uno para cada situación de la pantalla, como la carga.
 - **Estilos:** busca cada clase por su función con `list_tokens`.
 
 Marca cada pieza como «existe» o «falta». Las cajas que solo ordenan contenido (`div`, `section`, `main`) no cuentan
@@ -58,15 +62,21 @@ Lee `get_doc` con `id: "contributing"` y responde a la persona, sin escribir có
 
 `list_tokens` dice qué clases hay; la página dice cuándo usarlas. Lee con `get_doc` (`id` de `list_docs`):
 
-- Siempre: `foundations-accessibility`, `guides-ux-writing`, `guides-terminology` y `guides-recurring-copy`.
+- Siempre: `foundations-accessibility`, `guides-ux-writing`, `guides-terminology` y `foundations-copy`.
 - La página de Foundations de cada grupo de clases que uses: colores, radio, tamaños, sombras…
 
 ## 5. Escribe
 
-- **Si hay un componente, úsalo.** Un botón es `Button` o `IconButton`; un título, `Heading`; un enlace, `Link`; un texto, `Text`. No los
+- **Si hay un componente, úsalo.** Un botón es `Button` o `IconButton`; un título, `Heading`; un enlace, `Link`; un texto, `Text`; un icono suelto, `Icon`. No los
   rehagas con HTML ni les cambies el color o el tamaño con `className`.
 - **Los componentes se importan de `humanist/components`.** `humanist` a secas es el CSS.
-- **Los iconos se importan de `lucide-react`,** sin cambiar su trazo. No dibujes un SVG ni uses otra librería.
+- **Los textos que están en `copy` se importan de `humanist/copy`,** no se escriben a mano. La lista está en `foundations-copy`: busca por
+  lo que significa y no por la palabra, porque el que te piden puede estar con otro nombre.
+- **Si la persona usa una palabra que Terminology cambia por otra,** escribe la de Terminology y dilo al terminar.
+- **Los textos de los ejemplos de una página son solo ejemplos.** No los copies como si fueran ciertos en tu pantalla, ni añadas ayudas (`info`) o
+  datos que nadie te pidió. Si te piden una explicación clínica, escríbela y di al terminar que alguien del área la revise.
+- **Los iconos se importan de `lucide-react`,** sin cambiar su trazo, y van en `Icon` o en la prop de un componente. No dibujes un SVG ni uses otra librería.
+  Pon uno solo si es exacto para la acción; si dudas, o si el diseño no lo lleva, no pongas ninguno.
 - **Usa solo clases que hayas visto en una respuesta del servidor.** Los números de Tailwind que conoces pueden no
   existir aquí o medir otra cosa, y una clase que no existe no da error: simplemente no hace nada.
 
@@ -78,7 +88,9 @@ Repasa el código que has escrito y corrige lo que no cumpla:
       vuelve a pasarla.
 - [ ] Cada clase es la adecuada para su función según `list_tokens`: que exista no quiere decir que sea la correcta.
 - [ ] No queda ningún `<button>`, `<a>`, `<h1>`–`<h6>` ni texto suelto que debiera ser un componente.
+- [ ] Has vuelto a leer Usage, States and interactions y Accessibility de cada componente que usaste, y has hecho lo que dejan en manos de la app:
+      a dónde va el foco al quitar algo, qué se ve mientras una acción tarda, qué pasa si falla.
 - [ ] No has construido ni simulado ninguna pieza que faltaba sin que la persona lo aprobara.
-- [ ] Los textos coinciden con UX writing, Terminology y Recurring copy.
+- [ ] Los textos coinciden con UX writing, Terminology y Copy.
 
 Al terminar, di qué has usado, qué falta por reportar y qué no has podido comprobar.

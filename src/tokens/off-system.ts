@@ -67,6 +67,8 @@ export function findOffSystem(text: string, model: ThemeModel): OffSystem[] {
   // Un candidato es una palabra con guiones y, delante, sus variantes: `md:hover:border-3`.
   for (const [word] of text.matchAll(/(?<![\w-])(?:[\w-]+(?:\[[^\]\s]*\])?:)*!?(?:opacity-(?:\[[^\]\s]+\]|\([^)\s]+\)|\d+\.\d+)|[a-z]+(?:-[a-z0-9]+)+)!?(?![\w-])/g)) {
     const base = word.slice(word.lastIndexOf(":") + 1).replaceAll("!", "");
+    // Aparecer con un fundido empieza siempre en 0: es el único uso de `opacity-0`.
+    if (/(?:^|:)starting:opacity-0$/.test(word)) continue;
     for (const [pattern, suggest] of RULES) {
       const match = base.match(pattern);
       const use = match && suggest(match);

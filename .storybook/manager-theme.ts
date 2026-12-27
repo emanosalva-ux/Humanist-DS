@@ -165,9 +165,9 @@ export const sidebarCss = `
     background: var(--humanist-sidebar-menuHoverBg) !important;
     color: var(--humanist-sidebar-menuHoverText) !important;
   }
-  /* El icono de tipo (docs o story) solo se ve dentro de un componente, que es el tercer nivel. La flecha de carpetas y componentes se ve siempre: Storybook
+  /* El icono de tipo (docs o story) solo se ve dentro de un componente, que es el tercer nivel; las páginas de una carpeta de Foundations no lo llevan. La flecha de carpetas y componentes se ve siempre: Storybook
      solo muestra la de los componentes al pasar el mouse, en lugar del icono. */
   ${row(" .hover-only")} { display: contents !important; }
   ${row(" .static-only")} { display: none !important; }
-  .sidebar-item:is([aria-level="1"], [aria-level="2"]) svg[type] { display: none !important; }
+  .sidebar-item:is([aria-level="1"], [aria-level="2"], [data-item-id^="foundations-"]) svg[type] { display: none !important; }
 `;

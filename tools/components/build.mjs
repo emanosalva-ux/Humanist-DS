@@ -2,7 +2,8 @@
  * Compila los componentes para las apps: `npm run build:components` escribe `lib/`.
  *
  * - `lib/index.js`: los componentes que exporta `src/components/index.ts`.
- * - `lib/types/`: sus tipos.
+ * - `lib/copy.js`: los textos que se repiten, de `src/copy/index.ts`.
+ * - `lib/types/`: los tipos de los dos.
  * - `lib/components.json`: lo que el servidor MCP cuenta de cada uno (descripción, props y
  *   ejemplos). Sale de sus stories, igual que en Storybook: no hay otra lista que mantener.
  *
@@ -16,7 +17,7 @@ import { build, createServer } from "vite";
 import { describeStories } from "./describe.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const entry = join(root, "src/components/index.ts");
+const entry = { index: join(root, "src/components/index.ts"), copy: join(root, "src/copy/index.ts") };
 const jsx = { oxc: { jsx: { runtime: "automatic", development: false } } };
 
 async function buildJs(outDir) {
@@ -31,10 +32,10 @@ async function buildJs(outDir) {
       emptyOutDir: false,
       target: "es2022",
       minify: false,
-      lib: { entry, formats: ["es"], fileName: () => "index.js" },
+      lib: { entry, formats: ["es"], fileName: (_format, name) => `${name}.js` },
       rollupOptions: {
-        external: [/^(react|lucide-react)($|\/)/],
-        output: { banner: "// Generado por `npm run build:components` desde src/components. No lo edites a mano." },
+        external: [/^(react|react-dom|lucide-react)($|\/)/],
+        output: { banner: "// Generado por `npm run build:components` desde src/. No lo edites a mano." },
       },
     },
   });
@@ -43,7 +44,7 @@ async function buildJs(outDir) {
 function buildTypes(outDir) {
   const { config } = ts.readConfigFile(join(root, "tsconfig.json"), ts.sys.readFile);
   const { options } = ts.convertCompilerOptionsFromJson(config.compilerOptions, root);
-  const program = ts.createProgram([entry], {
+  const program = ts.createProgram(Object.values(entry), {
     ...options,
     noEmit: false,
     declaration: true,
@@ -63,6 +64,21 @@ function buildTypes(outDir) {
   if (errors.length) throw new Error(ts.formatDiagnostics(errors, { getCanonicalFileName: (f) => f, getCurrentDirectory: () => root, getNewLine: () => "\n" }));
 }
 
+/**
+ * Las stories importan `.storybook/preview`, que solo funciona en el navegador. Para leer sus datos basta con
+ * que `preview.meta()` y `meta.story()` los guarden, con la misma forma que en Storybook.
+ */
+const previewStub = {
+  name: "humanist:preview-stub",
+  enforce: "pre",
+  resolveId: (id) => (id.endsWith("/.storybook/preview") ? "\0preview-stub" : undefined),
+  load: (id) =>
+    id === "\0preview-stub"
+      ? `const story = (input, meta) => ({ input, meta, extend: (more) => story({ ...input, ...more }, meta) });
+export default { meta: (input) => ({ input, story(data = {}) { return story(typeof data === "function" ? { render: data } : data, this); } }) };`
+      : undefined,
+};
+
 async function buildCatalog(outDir) {
   const server = await createServer({
     root,
@@ -71,6 +87,7 @@ async function buildCatalog(outDir) {
     appType: "custom",
     server: { middlewareMode: true, hmr: false, ws: false, watch: null },
     optimizeDeps: { noDiscovery: true, include: [] },
+    plugins: [previewStub],
     ...jsx,
   });
   try {

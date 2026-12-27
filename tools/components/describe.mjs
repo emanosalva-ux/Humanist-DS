@@ -7,11 +7,12 @@ import { Fragment, createElement, isValidElement } from "react";
 
 /** `known`: los nombres que exporta el paquete. Un ejemplo que usa algo que no es de ahí ni de Lucide no se puede copiar y se omite. */
 export function describeStories(name, module, known) {
-  const { default: meta, ...stories } = module;
+  const stories = Object.entries(module);
+  const meta = stories[0][1].meta.input;
   const examples = {};
-  for (const [key, story] of Object.entries(stories)) {
+  for (const [key, { input: story }] of stories) {
     // Catalog es la vista previa de la tarjeta: repite otros ejemplos.
-    if (key === "__namedExportsOrder" || key === "Catalog" || story.tags?.includes("!dev")) continue;
+    if (key === "Catalog" || story.tags?.includes("!dev")) continue;
     const args = { ...meta.args, ...story.args };
     let code;
     try {

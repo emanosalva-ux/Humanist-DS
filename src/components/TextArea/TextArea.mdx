@@ -1,0 +1,118 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { RelatedComponents } from "../../docs/Catalog";
+import { DoDont } from "../../docs/DoDont";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { TextArea } from "./TextArea";
+import * as TextAreaStories from "./TextArea.stories";
+
+<Meta of={TextAreaStories} />
+
+<PageHeader title="TextArea">
+
+Recoge un texto largo, de varias líneas: una nota, un motivo de consulta o una observación. Para un dato corto, usa
+[InputField](?path=/docs/components-form-fields-inputfield--docs).
+
+</PageHeader>
+
+<Canvas of={TextAreaStories.Default} />
+
+## Props
+
+Acepta también los atributos HTML de un `textarea` y `ref`, que van al control. `className` va al conjunto: úsala solo para colocarlo
+(márgenes, ancho), no para cambiar su color o su tamaño.
+
+<Controls of={TextAreaStories.Default} />
+
+## Usage
+
+- **Pon `maxLength` solo si hay un límite real,** como el de un documento que se envía a otra entidad.
+- **El límite no corta el texto.** Se puede seguir escribiendo o pegar algo más largo, y el campo dice que hay que acortarlo. Así no se pierde
+  parte de una nota clínica sin que nadie lo note. La app no debe guardar mientras se pase.
+- **`showMicrophone` solo si la app sabe dictar.** El componente pone el botón y avisa en `onDictatingChange`; la app escucha y escribe el
+  texto en `value`.
+- La validación, `info` y `helper` funcionan como en [InputField](?path=/docs/components-form-fields-inputfield--docs).
+
+## Variants
+
+### Counter
+
+Con `maxLength` aparece cuántos caracteres van, debajo del campo. `showCounter={false}` lo oculta, y el límite sigue valiendo.
+
+<Canvas of={TextAreaStories.Counter} />
+
+### Microphone
+
+El micrófono empieza y termina el dictado. Mientras se dicta va en color de marca, sobre un fondo suave.
+
+<Canvas of={TextAreaStories.Microphone} />
+
+## Layout
+
+- Etiqueta, asterisco e icono de información arriba, en ese orden; debajo el campo y, con error, el mensaje de `helper`. Hay 8 px entre cada uno.
+- **Dentro del campo:** el texto y el micrófono, arriba a la derecha.
+- **Contador:** debajo del campo, a la derecha, en la misma línea que el mensaje de error.
+- **Alto:** empieza con dos líneas y mide 96 px como mínimo. `rows` muestra más. Se puede estirar hacia abajo desde su esquina, no hacia los lados. El indicador queda a 4 px del borde.
+- **Ancho:** todo el disponible. Limítalo en quien lo contiene o con `className`.
+
+## States and interactions
+
+| Estado | Qué pasa |
+|---|---|
+| Hover | El borde se marca un poco más. Con error sigue rojo |
+| Focus | Muestra el anillo de foco, también al pulsar con el mouse, para ver dónde se está escribiendo. Ocupa el sitio del borde, también con error |
+| Error | Con `validation="error"`, el borde pasa a rojo y aparece el mensaje de `helper`. Ponlo siempre: el color solo no dice qué pasa |
+| Límite superado | El borde y el contador pasan a rojo, y un mensaje dice cuál es el máximo. Sustituye a `helper` hasta que se corrige |
+| Dictando | El micrófono pasa a color de marca, sobre un fondo suave |
+| Disabled | Cambia el fondo y el color del texto. No se puede escribir ni enfocar |
+| Solo lectura | Con `readOnly`, se ve como deshabilitado, con el texto en su color normal para que se lea bien. No se puede poner el cursor dentro, ni con el mouse ni con el teclado. El dato se envía con el formulario. Crece para mostrar todo el texto. No se puede dictar |
+| Carga | No tiene. Mientras llegan los datos del formulario, se muestra su [skeleton](?path=/docs/patterns-skeleton-loading--docs) |
+
+<Canvas of={TextAreaStories.Error} />
+
+<Canvas of={TextAreaStories.Disabled} />
+
+## Responsive behavior
+
+Ocupa el ancho disponible en cualquier pantalla.
+
+## Edge cases
+
+- **Texto más largo que el campo:** se desplaza dentro.
+- **Texto pegado que pasa del límite:** no se corta; el campo pide acortarlo.
+- **Si la app vacía el campo,** controla el texto con `value`: el contador no se entera de un `reset` del formulario.
+- **Etiqueta o mensaje largos:** saltan de línea; no se cortan. El contador se queda a la derecha.
+- **Vacío y obligatorio:** el campo no lo comprueba. La app pone el error al salir del campo o al enviar.
+
+## Motion
+
+El borde cambia con una transición de color de 150 ms y `ease-out`. Con movimiento reducido, es inmediato.
+
+## Accessibility
+
+- **Nombre:** la etiqueta, unida al campo. Pulsarla lleva el foco a él.
+- **Icono de información:** es un botón aparte. Se llama «Más información sobre» y la etiqueta, y al llegar a él se lee `info`.
+- **Mensaje de error:** `helper` se anuncia al aparecer o cambiar, sin mover el foco, y se lee después del nombre.
+- **Estado:** los lectores de pantalla dicen si es obligatorio y si tiene un error. El asterisco no se lee.
+- **Contador:** se lee al entrar en el campo, no en cada letra.
+- **Micrófono:** es un botón aparte. El lector de pantalla dice si está activado, y su nombre es `microphoneLabel`.
+
+Lo que vale para toda la app está en [Accessibility](?path=/docs/foundations-accessibility--docs).
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: <TextArea label="Observación" placeholder="Escribe aquí" />,
+    text: "Úsalo cuando se espera más de una frase.",
+  }}
+  bad={{
+    example: <TextArea label="Número de documento" placeholder="1.032.568.998" />,
+    text: "No lo uses para un dato corto: el espacio sugiere que falta texto.",
+  }}
+/>
+
+## Related components
+
+<RelatedComponents names="InputField" />
+
+<PageFooter related={["Guides/UX writing", "Foundations/Accessibility"]} />

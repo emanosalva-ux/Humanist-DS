@@ -1,0 +1,95 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { DoDont } from "../../docs/DoDont";
+import { RelatedComponents } from "../../docs/Catalog";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { BadgeFilter } from "./BadgeFilter";
+import * as BadgeFilterStories from "./BadgeFilter.stories";
+
+<Meta of={BadgeFilterStories} />
+
+<PageHeader title="BadgeFilter">
+
+Muestra un filtro o un orden aplicado a una lista, con una × para quitarlo. Para un estado o una categoría, usa
+[Badge](?path=/docs/components-status-and-feedback-badge--docs).
+
+</PageHeader>
+
+<Canvas of={BadgeFilterStories.Default} />
+
+## Props
+
+Acepta también los atributos HTML de un `span` y `ref`. `className` sirve para colocarlo, no para cambiar su color ni su tamaño.
+
+<Controls of={BadgeFilterStories.Default} />
+
+## Usage
+
+- **Di el filtro y su valor:** «Estado: Vencida». Solo «Vencida» no dice qué se está filtrando. En un orden, di que lo es: «Orden: más
+  recientes». El icono no se lee.
+- **`onRemove` avisa a la app,** que quita el filtro y actualiza los resultados. El componente no desaparece solo.
+- **Varios filtros van en una lista** (`ul`), con 8 px entre ellos.
+
+<Canvas of={BadgeFilterStories.Group} />
+
+## Variants
+
+### Types
+
+`type` dice qué se aplicó, y el componente pone el icono:
+
+- **`filter`:** muestra solo una parte de la lista.
+- **`sort`:** cambia el orden de la lista.
+
+<Canvas of={BadgeFilterStories.Types} />
+
+## Layout
+
+- **Orden:** icono, texto y ×, con 4 px entre ellos. Los iconos miden 16 px.
+- **Alto:** 28 px, como `Badge` en `md`.
+- **Ancho:** el de su texto, sin pasar del de su contenedor.
+- **Área de la ×:** 24 × 24 px, más grande que el icono, para acertar con facilidad.
+
+## States and interactions
+
+| Estado | Qué pasa |
+|---|---|
+| Hover en la × | Cambia el cursor. El fondo no cambia |
+| Focus | El anillo rodea todo el filtro: sobre el gris no contrastaría lo suficiente |
+| Clic en la × | Llama a `onRemove`. El resto del filtro no responde al clic |
+
+## Responsive behavior
+
+Los filtros que no caben pasan a la línea siguiente si su contenedor lleva `flex-wrap`.
+
+## Edge cases
+
+- **Valor largo:** el texto se corta con «…» y la × se ve siempre. Un tooltip muestra el texto completo con el mouse, al
+  tocarlo o al llegar a la × con el teclado.
+- **Conexión lenta:** quita el filtro enseguida y muestra la carga en los resultados.
+
+## Accessibility
+
+- **Nombre de la ×:** «Quitar» y el texto del filtro: «Quitar Estado: Vencida».
+- **Teclado:** `Tab` lleva a la × y `Enter` o `Espacio` la pulsan.
+- **Al quitar un filtro,** la app lleva el foco al siguiente, o al anterior si era el último. Si no queda ninguno, al botón de filtrar. Si no, el foco
+  se pierde.
+- **Los resultados nuevos** se anuncian, como explica [Accessibility](?path=/docs/foundations-accessibility--docs).
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: <BadgeFilter onRemove={() => {}}>Sede: Norte</BadgeFilter>,
+    text: "Di qué se filtra y con qué valor.",
+  }}
+  bad={{
+    example: <BadgeFilter onRemove={() => {}}>Norte</BadgeFilter>,
+    text: "No pongas solo el valor: no se sabe a qué se refiere.",
+  }}
+/>
+
+## Related components
+
+<RelatedComponents names="Badge" />
+
+<PageFooter related={["Foundations/Copy", "Foundations/Accessibility"]} />

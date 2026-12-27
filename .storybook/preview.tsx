@@ -1,7 +1,10 @@
 import type { ComponentProps } from "react";
-import type { Preview } from "@storybook/react-vite";
-import { withThemeByDataAttribute } from "@storybook/addon-themes";
+import { definePreview } from "@storybook/react-vite";
+import addonA11y from "@storybook/addon-a11y";
+import addonDocs from "@storybook/addon-docs";
+import addonThemes, { withThemeByDataAttribute } from "@storybook/addon-themes";
 import { addons } from "storybook/preview-api";
+import { exampleCode } from "../src/docs/example-code";
 import { model } from "../src/docs/model";
 import "../src/styles/index.css";
 import "./docs.css";
@@ -34,7 +37,25 @@ const channel = addons.getChannel();
 channel.on("setGlobals", syncTheme);
 channel.on("globalsUpdated", syncTheme);
 
-const preview: Preview = {
+/** Va aparte porque los tipos de addon-docs no incluyen `components`, aunque sí lo usa. */
+const docs = {
+  // Los bloques de código del MDX se ven siempre en dark: data-docs-mode hace que
+  // sus tokens tomen el valor de dark, sin tokens nuevos.
+  components: { pre: (props: ComponentProps<"pre">) => <pre {...props} data-docs-mode="dark" /> },
+  source: { transform: exampleCode },
+  // Índice de cada página, con sus secciones (h2) y subsecciones (h3). Su aspecto está en docs.css.
+  toc: {
+    title: "En esta página",
+    headingSelector: "h2, h3",
+    ignoreSelector: ".sb-unstyled *, .docs-story *",
+    // Con movimiento reducido, salta a la sección sin desplazarse.
+    unsafeTocbotOptions: matchMedia("(prefers-reduced-motion: reduce)").matches ? { scrollSmoothDuration: 1 } : {},
+  },
+};
+
+/** De aquí sale el `meta` de cada archivo de stories: `preview.meta({ … })`. */
+export default definePreview({
+  addons: [addonDocs(), addonA11y(), addonThemes()],
   decorators: [
     // Selector light/dark en la barra: escribe data-theme en <html>.
     withThemeByDataAttribute({
@@ -52,21 +73,7 @@ const preview: Preview = {
       },
     },
     controls: { expanded: true },
-    // Los bloques de código del MDX se ven siempre en dark: data-docs-mode hace que
-    // sus tokens tomen el valor de dark, sin tokens nuevos.
-    docs: {
-      components: { pre: (props: ComponentProps<"pre">) => <pre {...props} data-docs-mode="dark" /> },
-      // Índice de cada página, con sus secciones (h2) y subsecciones (h3). Su aspecto está en docs.css.
-      toc: {
-        title: "En esta página",
-        headingSelector: "h2, h3",
-        ignoreSelector: ".sb-unstyled *, .docs-story *",
-        // Con movimiento reducido, salta a la sección sin desplazarse.
-        unsafeTocbotOptions: matchMedia("(prefers-reduced-motion: reduce)").matches ? { scrollSmoothDuration: 1 } : {},
-      },
-    },
+    docs,
     a11y: { test: "error" },
   },
-};
-
-export default preview;
+});

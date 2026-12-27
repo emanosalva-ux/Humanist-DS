@@ -1,5 +1,6 @@
 import motion from "../../tokens/semantic/motion.tokens.json";
 import opacity from "../../tokens/semantic/opacity.tokens.json";
+import shadow from "../../tokens/semantic/shadow.tokens.json";
 import zIndex from "../../tokens/semantic/z-index.tokens.json";
 import { descriptions } from "../tokens/descriptions";
 import { model, px } from "./model";
@@ -45,6 +46,27 @@ export function ShadowScale() {
         </div>
       ))}
     </div>
+  );
+}
+
+const shadowUse = descriptions(shadow.shadow);
+
+/** Una descripción de los tokens, para ir detrás de dos puntos: empieza en minúscula y termina en punto. */
+const sentence = (text = "") => `${text.charAt(0).toLowerCase()}${text.slice(1)}.`;
+
+/** Para qué sirve cada sombra, con su clase. */
+export function ShadowUsage() {
+  return (
+    <ul>
+      {model.shadows.map((s) => (
+        <li key={s.name}>
+          <strong>
+            <Code>shadow-{s.name}</Code>:
+          </strong>{" "}
+          {sentence(shadowUse[s.name])}
+        </li>
+      ))}
+    </ul>
   );
 }
 

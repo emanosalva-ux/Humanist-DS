@@ -1,22 +1,27 @@
 import { Meta } from "@storybook/addon-docs/blocks";
-import { ShadowScale } from "../../docs/Scales";
+import { ShadowScale, ShadowUsage } from "../../docs/Scales";
 import { PageFooter, PageHeader } from "../../docs/PageFrame";
 
-<Meta title="Foundations/Shadows" />
+<Meta title="Foundations/Effects/Shadows" />
 
 <PageHeader>
 
-Cuatro niveles de elevación, de menor a mayor: `shadow-xs`, `shadow-sm`, `shadow-md` y `shadow-lg`.
+Las sombras dicen a qué altura está un elemento sobre la página. Son cuatro niveles, de menor a mayor: `shadow-xs`, `shadow-sm`,
+`shadow-md` y `shadow-lg`. `shadow-md-left` es `shadow-md` proyectada hacia la izquierda.
 
 </PageHeader>
 
-Ej.: `shadow-md`.
-
 <ShadowScale />
+
+## Cuándo usar cada una
+
+Se elige por cómo aparece el elemento, no por su aspecto.
+
+<ShadowUsage />
 
 ## Superficies
 
-Lo que flota lleva `bg-raised` y su sombra. Ej.: un menú usa `bg-raised` y `shadow-sm`. Detrás de un modal o un drawer va el velo
+Lo que flota lleva `bg-raised` y su sombra. Ej.: un menú usa `bg-raised` y `shadow-sm`. Detrás de un modal o un sheet va el velo
 `bg-overlay`.
 
-<PageFooter related={["Foundations/Colors", "Foundations/Accessibility"]} />
+<PageFooter related={["Foundations/Colors", "Foundations/Effects/Layers"]} />

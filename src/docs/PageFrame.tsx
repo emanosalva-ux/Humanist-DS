@@ -4,8 +4,10 @@
  * Relacionadas, ¿Falta algo? y Ver el código en GitHub.
  */
 import { type ReactNode, useLayoutEffect, useRef } from "react";
+import { Text } from "../components/Text/Text";
+import { SECTIONS } from "./sections";
 import { docsHref } from "./storybook-id";
-import { REPO_URL, findPage, nextPage, pageById, pageName } from "./pages";
+import { REPO_URL, findPage, nextPage, pageById, pageName, pageSection } from "./pages";
 
 /** La página que se está viendo, por el id de la URL del iframe de Storybook. */
 function currentPage() {
@@ -46,15 +48,22 @@ function PageLink({ title, className, children }: { title: string; className?: s
 }
 
 /**
- * Título y descripción. El título es el de la página; `title` lo cambia (Welcome
- * muestra «Humanist»).
+ * Carpeta principal, con su color de `SECTIONS`, título y descripción. El título es el de la página; `title` lo cambia (Welcome
+ * muestra «Humanist»). `toc={false}` quita el índice «En esta página» (docs.css).
  */
-export function PageHeader({ title, children }: { title?: string; children: ReactNode }) {
+export function PageHeader({ title, toc = true, children }: { title?: string; toc?: boolean; children: ReactNode }) {
   const ref = usePublishedHeight<HTMLElement>("--docs-header-height");
-  const heading = title ?? pageName(currentPage()?.title ?? "");
+  const pageTitle = currentPage()?.title ?? "";
+  const heading = title ?? pageName(pageTitle);
+  const section = pageSection(pageTitle);
   return (
     // page-header (docs.css): banda de borde a borde, separada del contenido por una línea.
-    <header ref={ref} className="page-header">
+    <header ref={ref} className="page-header" data-toc={toc}>
+      {section && (
+        <div className="sb-unstyled">
+          <Text as="p" size="xs" weight="bold" foreground={SECTIONS[section]?.foreground ?? "caption"}>{section}</Text>
+        </div>
+      )}
       <h1>{heading}</h1>
       {/* La descripción es un párrafo normal: MDX ya la envuelve en un <p>. */}
       {children}
@@ -71,7 +80,7 @@ export function PageFooter({ related = [] }: { related?: string[] }) {
   const links = related.filter((t) => findPage(t));
   const link = "text-link underline";
   const card =
-    "flex flex-col rounded-lg border border-default bg-primary p-6 no-underline hover:border-default-hover";
+    "flex flex-col rounded-lg border border-default bg-primary p-6 no-underline transition-colors hover:border-default-hover motion-reduce:transition-none";
   return (
     // page-footer (docs.css): banda de borde a borde, pegada al final de la página.
     <footer ref={ref} className="sb-unstyled page-footer mt-16 bg-surface py-12 text-base text-default">

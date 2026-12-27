@@ -1,4 +1,5 @@
 import { type CSSProperties, type Ref, useImperativeHandle, useRef } from "react";
+import { useAutoTooltip } from "./tooltip";
 import { useIsTruncated } from "./useIsTruncated";
 
 interface Options {
@@ -11,13 +12,14 @@ interface Options {
   className?: string;
   style?: CSSProperties;
   title?: string;
+  tabIndex?: number;
 }
 
 /**
- * Lo que comparten `Text` y `Heading`: corta el texto en `maxLines` líneas y, solo si
- * de verdad se corta, pone el texto completo en `title`. Un `title` propio se respeta.
+ * Lo que comparten `Text`, `Heading` y `TextMono`: corta el texto en `maxLines` líneas y, solo si de verdad se corta, lo muestra
+ * entero en un tooltip. Entonces el texto recibe el foco, salvo dentro de algo que ya lo recibe. Con un `title` propio no hay tooltip.
  */
-export function useMaxLines({ tag, classes, maxLines, ref, className, style, title }: Options) {
+export function useMaxLines({ tag, classes, maxLines, ref, className, style, title, tabIndex }: Options) {
   const clamped = maxLines !== undefined && maxLines >= 1;
   // En una sola línea se corta por letra; en varias, solo se parte la palabra que no cabe.
   const clamp = clamped && `line-clamp-(--max-lines) ${maxLines === 1 ? "break-all" : "wrap-break-word"}`;
@@ -30,10 +32,14 @@ export function useMaxLines({ tag, classes, maxLines, ref, className, style, tit
     styleKey: `${tag} ${maxLines} ${allClasses}`,
   });
 
-  return {
+  const { focusable, tooltip } = useAutoTooltip(element, fullText);
+
+  const props = {
     ref: element as Ref<never>,
-    className: allClasses,
+    className: focusable ? `${allClasses} rounded-2xs focus-visible:outline-2 focus-visible:outline-focus` : allClasses,
     style: clamped ? ({ ...style, "--max-lines": maxLines } as CSSProperties) : style,
-    title: title ?? fullText,
+    title,
+    tabIndex: tabIndex ?? (focusable ? 0 : undefined),
   };
+  return { props, tooltip };
 }

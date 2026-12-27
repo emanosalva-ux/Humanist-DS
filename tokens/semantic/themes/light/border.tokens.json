@@ -12,7 +12,7 @@
       "$extensions": { "group": "base" }
     },
     "strong": {
-      "$value": "{color.neutral.300}",
+      "$value": "{color.neutral.400}",
       "$description": "Contornos con más contraste que border-default",
       "$extensions": { "group": "base" }
     },
@@ -22,7 +22,7 @@
       "$extensions": { "group": "brand" }
     },
     "default-hover": {
-      "$value": "{color.neutral.300}",
+      "$value": "{color.neutral.400}",
       "$description": "Hover de border-default en algo interactivo. Ej.: campo, botón secondary, card con enlace",
       "$extensions": { "group": "interaction" }
     },

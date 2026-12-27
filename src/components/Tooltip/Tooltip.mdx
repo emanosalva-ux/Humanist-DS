@@ -1,0 +1,101 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { RelatedComponents } from "../../docs/Catalog";
+import { DoDont } from "../../docs/DoDont";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { InputField } from "../InputField/InputField";
+import * as TooltipStories from "./Tooltip.stories";
+
+<Meta of={TooltipStories} />
+
+<PageHeader title="Tooltip">
+
+Explica un elemento con un texto breve que aparece al pasar el mouse, al llegar con el teclado o al tocarlo. Para reunir acciones, usa
+[ContextualMenu](?path=/docs/components-actions-and-navigation-contextualmenu--docs).
+
+</PageHeader>
+
+<Canvas of={TooltipStories.Default} />
+
+## Props
+
+<Controls of={TooltipStories.Default} />
+
+## Usage
+
+- **Solo para ampliar.** Está oculto hasta que alguien lo abre: lo que hace falta para completar una tarea va siempre a la vista.
+- **No repitas un texto que ya se ve.** Quien lo abre espera saber algo más.
+- **Solo texto, breve.** No lleva botones ni enlaces, porque el teclado no llega a ellos.
+- **`trigger` tiene que poder recibir el foco:** un botón o un enlace. En un texto o un icono suelto, el teclado no lo abre.
+- **En un campo de formulario, usa su prop `info`:** pone el icono junto a la etiqueta y el tooltip.
+- **No lo pongas para el nombre de un `IconButton` ni para un texto cortado.** `IconButton`, `Text`, `Heading`, `TextMono` y `Badge` ya muestran el
+  suyo. Si pones uno, sale solo el tuyo.
+- El texto sigue las reglas de [UX writing](?path=/docs/guides-ux-writing--docs).
+
+## Variants
+
+### Title
+
+`title` añade un título corto. Va bien si el texto define un término.
+
+<Canvas of={TooltipStories.Title} />
+
+### Placements
+
+`placement` dice de qué lado aparece. Usa `top`, y cámbialo si tapa algo que se necesita ver.
+
+<Canvas of={TooltipStories.Placements} />
+
+## Layout
+
+- **Partes:** título, texto y una flecha hacia el elemento, que queda a 8 px.
+- **Ancho:** el del texto, hasta 280 px. A partir de ahí salta de línea.
+
+## States and interactions
+
+| Estado | Qué pasa |
+|---|---|
+| Hover | Se abre tras 200 ms, para que no salte al pasar de largo. Se cierra al salir, y se puede llevar el mouse hasta el texto |
+| Focus | Se abre al llegar con el teclado y se cierra al salir |
+| Clic o toque | Se abre. En móvil, otro toque lo cierra, y tocar fuera también |
+| `Esc` | Lo cierra sin mover el foco. Si está en un modal, el modal sigue abierto |
+| Disabled | Un botón deshabilitado no lo abre. Explica al lado, a la vista, por qué no se puede usar |
+
+## Responsive behavior
+
+En móvil no hay hover: se abre al tocar el elemento. Si a los lados no hay sitio, va encima o debajo.
+
+## Edge cases
+
+- **No cabe del lado pedido:** pasa al contrario, y si tampoco cabe, a otro.
+- **Cerca del borde de la ventana:** se mueve para verse entero, y la flecha sigue apuntando al elemento.
+- **Texto largo:** salta de línea; no se corta. Si pasa de dos frases, va en la pantalla.
+
+## Motion
+
+Aparece con un fundido de 150 ms y se cierra al momento. Con movimiento reducido, también aparece al momento.
+
+## Accessibility
+
+- **Lector de pantalla:** lee el título y el texto después del nombre del elemento, sin esperar a que se abra.
+- **Nombre:** el tooltip no lo sustituye. Un `IconButton` lleva también su `aria-label`.
+
+Lo que vale para toda la app está en [Accessibility](?path=/docs/foundations-accessibility--docs).
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: <InputField label="Régimen" info="Es la forma en que la persona está afiliada al sistema de salud." />,
+    text: "Úsalo para explicar: el campo se entiende también sin abrirlo.",
+  }}
+  bad={{
+    example: <InputField label="Dato" info="El correo del paciente." />,
+    text: "No pongas en el tooltip lo que va en la etiqueta: el campo no se entiende sin abrirlo.",
+  }}
+/>
+
+## Related components
+
+<RelatedComponents names="ContextualMenu, IconButton, InputField" />
+
+<PageFooter related={["Foundations/Accessibility", "Foundations/Effects/Layers", "Guides/UX writing"]} />

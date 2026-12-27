@@ -1,0 +1,132 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { RelatedComponents } from "../../docs/Catalog";
+import { DoDont } from "../../docs/DoDont";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { InputField } from "./InputField";
+import * as InputFieldStories from "./InputField.stories";
+
+<Meta of={InputFieldStories} />
+
+<PageHeader title="InputField">
+
+Recoge un dato corto, de una línea: un nombre, un correo o un peso. Para un texto largo, usa
+[TextArea](?path=/docs/components-form-fields-textarea--docs); si la unidad o el tipo se eligen,
+[InputFieldOptions](?path=/docs/components-form-fields-inputfieldoptions--docs), y para un código de verificación,
+[InputOtp](?path=/docs/components-form-fields-inputotp--docs).
+
+</PageHeader>
+
+<Canvas of={InputFieldStories.Default} />
+
+## Props
+
+Acepta también los atributos HTML de un `input` y `ref`, que van al control. `className` va al conjunto: úsala solo para colocarlo
+(márgenes, ancho), no para cambiar su color o su tamaño.
+
+<Controls of={InputFieldStories.Default} />
+
+## Usage
+
+- **`info` explica el campo:** qué se espera o para qué se pide. Pone un icono junto a la etiqueta, y el texto aparece en un
+  [Tooltip](?path=/docs/components-status-and-feedback-tooltip--docs) al pasar el mouse, al llegar con el teclado o al tocarlo.
+- **`showInfo={false}` oculta el icono** sin borrar el texto. Sin `info` no hay icono, porque el tooltip saldría vacío.
+- **`helper` es solo el mensaje de error:** qué pasó y cómo corregirlo. Sin `validation="error"` no se ve.
+- **El campo se entiende sin abrir el tooltip:** la etiqueta dice qué es y el placeholder da un ejemplo.
+- **Si la respuesta sale de una lista conocida, no la pidas como texto libre:** se cuelan errores y el mismo dato queda escrito de varias formas.
+  Por definir: el componente para elegir de una lista aún no existe.
+- **La validación la hace la app.** `required` pone el asterisco y lo avisa a los lectores de pantalla, pero no impide enviar el formulario.
+- **Muestra el error al salir del campo o al enviar,** no mientras se escribe: el dato aún no está completo.
+- **Para un número, usa `inputMode`:** `numeric` para enteros y `decimal` si lleva coma. No hay `type="number"`, porque la rueda del
+  mouse puede cambiar el valor sin querer.
+- **`type` ajusta el teclado del móvil** y lo que ofrece el navegador: `email`, `tel`, `url` o `password`.
+- El texto de la etiqueta, el placeholder y el mensaje sigue las reglas 4 y 5 de [UX writing](?path=/docs/guides-ux-writing--docs). Los
+  mensajes comunes están en [Copy](?path=/docs/foundations-copy--docs).
+
+## Variants
+
+### Unit
+
+`unit` muestra la unidad al final cuando es siempre la misma. Los lectores de pantalla también la leen.
+
+<Canvas of={InputFieldStories.Unit} />
+
+## Layout
+
+- Etiqueta, asterisco e icono de información arriba, en ese orden; debajo el campo y, con error, el mensaje de `helper`. Hay 8 px entre cada uno.
+- **Dentro del campo:** el texto y, al final, la unidad.
+- **Alto:** 36 px, y crece si se amplía el texto.
+- **Ancho:** todo el disponible. Limítalo en quien lo contiene o con `className`.
+
+## States and interactions
+
+| Estado | Qué pasa |
+|---|---|
+| Hover | El borde se marca un poco más. Con error sigue rojo |
+| Focus | Muestra el anillo de foco, también al pulsar con el mouse, para ver dónde se está escribiendo. Ocupa el sitio del borde, también con error |
+| Icono de información | No cambia al pasar el mouse: abre el tooltip. Con el teclado muestra el anillo de foco |
+| Error | Con `validation="error"`, el borde pasa a rojo y aparece el mensaje de `helper`. Ponlo siempre: el color solo no dice qué pasa |
+| Disabled | Cambia el fondo y el color del texto. No se puede escribir ni enfocar |
+| Solo lectura | Con `readOnly`, se ve como deshabilitado, con el texto en su color normal para que se lea bien. No se puede poner el cursor dentro, ni con el mouse ni con el teclado. El dato se envía con el formulario |
+| Carga | No tiene. Mientras llegan los datos del formulario, se muestra su [skeleton](?path=/docs/patterns-skeleton-loading--docs) |
+
+<Canvas of={InputFieldStories.Error} />
+
+<Canvas of={InputFieldStories.Disabled} />
+
+<Canvas of={InputFieldStories.ReadOnly} />
+
+## Responsive behavior
+
+Ocupa el ancho disponible en cualquier pantalla y mide lo mismo de alto. En móvil, `type` e `inputMode` eligen el teclado.
+
+## Edge cases
+
+- **Dato más largo que el campo:** se desplaza dentro al escribir. Si suele pasar, dale más ancho o usa `TextArea`.
+- **Etiqueta o mensaje largos:** saltan de línea; no se cortan.
+- **Vacío y obligatorio:** el campo no lo comprueba. La app pone el error al salir del campo o al enviar.
+
+## Motion
+
+El borde cambia con una transición de color de 150 ms y `ease-out`. Con movimiento reducido, es inmediato.
+
+## Accessibility
+
+- **Nombre:** la etiqueta, unida al campo. Pulsarla lleva el foco a él.
+- **Icono de información:** es un botón aparte, con un área de 24 px. Se llama «Más información sobre» y la etiqueta, y al llegar a él se lee
+  `info`.
+- **Mensaje de error:** `helper` se anuncia al aparecer o cambiar, sin mover el foco, y se lee después del nombre.
+- **Estado:** los lectores de pantalla dicen si es obligatorio y si tiene un error. El asterisco no se lee.
+- **Unidad:** se lee con el campo.
+- **Contraste del borde:** 1,5:1 en light y 2,3:1 en dark. No llega al 3:1 que pide WCAG: es una decisión de diseño y vale para todos los campos.
+
+Lo que vale para toda la app está en [Accessibility](?path=/docs/foundations-accessibility--docs).
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: <InputField label="Correo" placeholder="ana@correo.com" />,
+    text: "La etiqueta sigue a la vista al escribir.",
+  }}
+  bad={{
+    example: <InputField label="Dato" placeholder="Correo" />,
+    text: "No pongas en el placeholder lo que va en la etiqueta: desaparece al escribir.",
+  }}
+/>
+
+<DoDont
+  good={{
+    example: <InputField label="Correo" defaultValue="ana@correo" validation="error" helper="Escribe el correo completo, como ana@correo.com" />,
+    text: "Di qué se espera.",
+  }}
+  bad={{
+    example: <InputField label="Correo" defaultValue="ana@correo" validation="error" helper="Dato inválido" />,
+    text: "No digas solo que está mal: no ayuda a corregirlo.",
+  }}
+/>
+
+## Related components
+
+<RelatedComponents names="InputFieldOptions, TextArea, InputOtp, Tooltip" />
+
+<PageFooter related={["Guides/UX writing", "Foundations/Copy", "Foundations/Accessibility"]} />

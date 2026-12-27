@@ -13,6 +13,7 @@ export const TYPE_USAGE: Record<string, string> = descriptions(typography.text);
  * tamaño (el peso solo cambia el énfasis).
  */
 export const TYPE_VARIANT_USAGE: Record<string, string> = {
-  "sm/semibold": "Solo el texto de los botones. Siempre con tracking-wide",
-  "sm/bold": "Énfasis, estados y etiqueta que nombra un campo. Ej.: badge",
+  "sm/semibold": "Solo el texto de botones y badges. Siempre con tracking-wide",
+  "xs/semibold": "Solo el texto de los badges. Siempre con tracking-wide",
+  "sm/bold": "Énfasis y etiqueta que nombra un campo",
 };

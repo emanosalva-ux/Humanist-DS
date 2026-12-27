@@ -167,10 +167,10 @@ describe("medidas en JSON", () => {
     });
   });
 
-  // radius, shadow y duration se documentan al construir los componentes (ver PENDIENTES.md).
-  it("tienen descripción, salvo radius, shadow y duration; spacing y sizing, también grupo", () => {
+  // radius y duration se documentan al construir los componentes (ver PENDIENTES.md).
+  it("tienen descripción, salvo radius y duration; spacing y sizing, también grupo", () => {
     const sinDatos = Object.entries(semantic).filter(
-      ([n, t]) => (!/^(radius|shadow|duration)\./.test(n) && !t.$description) || (/^(spacing|sizing)\./.test(n) && !t.$extensions?.group),
+      ([n, t]) => (!/^(radius|duration)\./.test(n) && !t.$description) || (/^(spacing|sizing)\./.test(n) && !t.$extensions?.group),
     );
     expect(sinDatos.map(([n]) => n)).toEqual([]);
   });

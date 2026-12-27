@@ -1,0 +1,39 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+
+<Meta title="Guides/Introduction" />
+
+<PageHeader title="Guides">
+
+Una **guía** reúne reglas que valen para toda la interfaz, sin depender de un componente: cómo se escribe, qué término se usa y qué atajos
+de teclado hay.
+
+</PageHeader>
+
+## Cuándo leerlas
+
+- **Antes de escribir cualquier texto** que vea una persona: títulos, botones, etiquetas, mensajes y también los nombres para el lector de
+  pantalla.
+- **Antes de añadir o mostrar un atajo** de teclado.
+
+## Reglas de uso
+
+- **Busca cada texto en este orden:**
+  1. Si está en [Copy](?path=/docs/foundations-copy--docs), impórtalo. No lo escribas a mano.
+  2. Si nombra algo del producto, usa el término de [Terminology](?path=/docs/guides-terminology--docs).
+  3. Lo demás, escríbelo con las reglas de [UX writing](?path=/docs/guides-ux-writing--docs).
+- **No inventes términos ni siglas.** Si uno no está en Terminology, pregunta cuál se usa.
+- **No inventes atajos.** Usa solo los del registro de [Hotkeys](?path=/docs/guides-hotkeys--docs). Si hace falta otro, propónlo.
+- **Si el texto que te piden no cumple una guía,** dilo y propón cómo quedaría. La persona decide.
+
+## Si una guía no lo resuelve
+
+Si falta una regla o dos páginas dicen cosas distintas, dilo y propón reportarlo como explica [Contributing](?path=/docs/contributing--docs).
+
+## Qué hay en cada página
+
+- **[UX writing](?path=/docs/guides-ux-writing--docs):** la personalidad, la voz y el tono de la interfaz, y las reglas para escribir cualquier texto, con ejemplos.
+- **[Terminology](?path=/docs/guides-terminology--docs):** los términos que se escriben siempre igual, agrupados por tema (personas, historia clínica, agenda, estados), los que se evitan y las siglas.
+- **[Hotkeys](?path=/docs/guides-hotkeys--docs):** la tabla de atajos que existen y dónde vale cada uno, cómo se escriben y las reglas para añadir otro.
+
+<PageFooter related={["Foundations/Copy", "Foundations/Accessibility"]} />

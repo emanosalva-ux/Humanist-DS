@@ -85,11 +85,13 @@ for (const fg of ["foreground-default", "foreground-brand"]) {
   );
 }
 add("foreground-secondary", ["background-primary-selected"], "text");
+// El texto de un campo de solo lectura.
+add("foreground-default", ["background-disabled"], "text");
 add("foreground-caption", ["background-secondary", "background-primary-hover"], "text");
 add("foreground-caption-selected", ["background-primary-selected"], "text");
 add(
   "foreground-destructive",
-  ["background-destructive", "background-destructive-hover", "background-destructive-pressed"],
+  ["background-destructive", "background-destructive-hover", "background-destructive-pressed", "background-primary-hover"],
   "text",
 );
 

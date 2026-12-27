@@ -3,27 +3,32 @@
     "$type": "shadow",
     "$description": "Niveles de elevación, de menor a mayor. md-left es md proyectada hacia la izquierda.",
     "xs": {
+      "$description": "Lo que se distingue dentro de su contenedor, sin flotar. Ej.: el segmento seleccionado de un SegmentedButton",
       "$value": { "color": "{effect.shadow-subtle}", "offsetX": "{scale.0}", "offsetY": "{scale.2}", "blur": "{scale.2}", "spread": "{scale.0}" }
     },
     "sm": {
+      "$description": "Lo que se abre pegado al elemento que lo llama. Ej.: dropdown, menú, popover",
       "$value": [
-        { "color": "{effect.shadow-subtle}", "offsetX": "{scale.0}", "offsetY": "{scale.2}", "blur": "{scale.2}", "spread": "{scale.0}" },
-        { "color": "{effect.shadow-default}", "offsetX": "{scale.0}", "offsetY": "{scale.8}", "blur": "{scale.16}", "spread": { "value": -0.25, "unit": "rem" } }
+        { "color": "{effect.shadow-subtle}", "offsetX": "{scale.0}", "offsetY": "{scale.2}", "blur": "{scale.4}", "spread": { "value": -2, "unit": "px" } },
+        { "color": "{effect.shadow-subtle}", "offsetX": "{scale.0}", "offsetY": "{scale.8}", "blur": "{scale.16}", "spread": { "value": -0.25, "unit": "rem" } }
       ]
     },
     "md": {
+      "$description": "Lo que aparece suelto sobre la página, sin bloquearla. Ej.: toast",
       "$value": [
         { "color": "{effect.shadow-subtle}", "offsetX": "{scale.0}", "offsetY": "{scale.4}", "blur": "{scale.8}", "spread": { "value": -2, "unit": "px" } },
         { "color": "{effect.shadow-default}", "offsetX": "{scale.0}", "offsetY": "{scale.12}", "blur": "{scale.16}", "spread": { "value": -0.25, "unit": "rem" } }
       ]
     },
     "md-left": {
+      "$description": "Lo que entra desde el borde derecho: la sombra cae hacia la izquierda, sobre la página. Ej.: sheet",
       "$value": [
         { "color": "{effect.shadow-subtle}", "offsetX": { "value": -0.25, "unit": "rem" }, "offsetY": "{scale.0}", "blur": "{scale.8}", "spread": "{scale.0}" },
         { "color": "{effect.shadow-default}", "offsetX": { "value": -1, "unit": "rem" }, "offsetY": "{scale.0}", "blur": "{scale.32}", "spread": { "value": -0.5, "unit": "rem" } }
       ]
     },
     "lg": {
+      "$description": "Lo que pasa por encima de todo y pide atención. Ej.: modal, diálogo",
       "$value": [
         { "color": "{effect.shadow-subtle}", "offsetX": "{scale.0}", "offsetY": "{scale.8}", "blur": "{scale.16}", "spread": { "value": -0.25, "unit": "rem" } },
         { "color": "{effect.shadow-strong}", "offsetX": "{scale.0}", "offsetY": "{scale.24}", "blur": "{scale.48}", "spread": { "value": -0.5, "unit": "rem" } }

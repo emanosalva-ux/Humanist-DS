@@ -1,0 +1,70 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+
+<Meta title="Components/Introduction" />
+
+<PageHeader title="Components">
+
+Un **componente** es una pieza de la interfaz ya construida en React, como un botón o un título. Trae resueltos su aspecto, sus
+estados y su accesibilidad, y se usa igual en todas las pantallas.
+
+</PageHeader>
+
+## Qué es un componente
+
+- **Resuelve una sola cosa.** Ej.: [Button](?path=/docs/components-actions-and-navigation-button--docs) ejecuta una acción y
+  [Link](?path=/docs/components-actions-and-navigation-link--docs) lleva a otro sitio.
+- **Se configura con props,** no con estilos. Las props dicen qué se puede cambiar; lo demás es fijo a propósito.
+- **No es un componente** una caja que solo ordena contenido, como un `div` con `flex`: eso se hace con las clases de
+  [Foundations](?path=/docs/foundations-introduction--docs). Tampoco lo es la forma de resolver una situación con varias piezas: eso es un
+  [patrón](?path=/docs/patterns-introduction--docs).
+
+## Grupos
+
+En el menú y en [Catalog](?path=/docs/catalog--docs) van agrupados según para qué sirven:
+
+| Grupo | Para qué | Ejemplos |
+|---|---|---|
+| Actions and navigation | Hacer algo o ir a otro sitio | `Button`, `ContextualMenu`, `Link` |
+| Form fields | Pedir un dato en un formulario | `InputField`, `TextArea` |
+| Layout and structure | Ordenar y separar el contenido | `Divider` |
+| Status and feedback | Decir cómo está algo, qué se aplicó o qué significa | `Badge`, `BadgeFilter`, `Tooltip` |
+| Text and icons | Mostrar contenido escrito y los iconos que lo acompañan | `Heading`, `Text`, `Icon` |
+
+## Antes de usar uno
+
+1. **Mira cuáles existen** con `list_components` o en [Catalog](?path=/docs/catalog--docs). Que exista en otra librería no quiere decir
+   que exista aquí.
+2. **Elige por lo que hace, no por cómo se ve.** Algo que lleva a otra página es `Link`, aunque el diseño lo muestre como un botón.
+3. **Lee su página entera.** Dos componentes con una prop del mismo nombre pueden aceptar valores distintos.
+
+Cada sección de la página responde a una pregunta:
+
+- **Props:** qué se puede configurar y con qué valores.
+- **Usage:** cuándo usarlo y cuándo usar otro.
+- **Variants:** qué versión va en cada caso.
+- **Layout:** qué partes tiene, en qué orden y cuánto mide.
+- **States and interactions:** cómo responde al cursor, al foco, a un error o al deshabilitarlo.
+- **Responsive behavior:** qué cambia en móvil.
+- **Edge cases:** qué pasa con un texto largo, un dato vacío o una conexión lenta.
+- **Motion:** qué se anima.
+- **Accessibility:** qué hace el teclado y qué dice el lector de pantalla.
+- **Do's and don'ts:** ejemplos correctos y errores comunes.
+
+Si una sección no aplica, la página no la lleva.
+
+## Reglas de uso
+
+- **Si existe, úsalo.** No lo rehagas con HTML y clases, aunque el resultado se vea igual.
+- **Impórtalo de `humanist/components`.** No copies su código a la app.
+- **Cambia su aspecto solo con sus props.** `className` sirve para colocarlo, por ejemplo con un margen, no para cambiar su color ni su
+  tamaño.
+- **La pantalla completa la accesibilidad.** El componente trae el foco y el teclado; la pantalla pone los nombres, el orden y los niveles
+  de título, como explica [Accessibility](?path=/docs/foundations-accessibility--docs).
+
+## Si no existe el que necesitas
+
+Para antes de escribir código. No lo construyas, no lo sustituyas por uno parecido y no uses una solución del navegador, como
+`window.confirm`. Di qué falta y propón reportarlo como explica [Contributing](?path=/docs/contributing--docs).
+
+<PageFooter related={["Catalog", "Patterns/Introduction"]} />

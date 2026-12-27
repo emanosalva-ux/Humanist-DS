@@ -9,8 +9,8 @@ import * as TextStories from "./Text.stories";
 
 <PageHeader title="Text">
 
-Muestra texto con los tamaños, pesos y colores del sistema, y lo corta si no cabe. Para títulos usa
-[Heading](?path=/docs/components-heading--docs) y para códigos, [TextMono](?path=/docs/components-textmono--docs).
+Muestra cualquier texto que no sea un título: párrafos, datos, etiquetas y ayudas. Para títulos usa
+[Heading](?path=/docs/components-text-and-icons-heading--docs) y para códigos, [TextMono](?path=/docs/components-text-and-icons-textmono--docs).
 
 </PageHeader>
 
@@ -25,11 +25,11 @@ texto (márgenes, ancho), no para cambiar su tamaño, peso o color.
 
 ## Usage
 
-- Úsalo para cualquier texto que no sea un título, de una palabra a varios párrafos.
-- Por defecto es un `span`. Para un párrafo, usa `as="p"`.
+- **Elige `as` por el significado del texto:** `p` para un párrafo, `label` con `htmlFor` para la etiqueta de un campo y `li` dentro de una
+  lista. Por defecto es `span`, que no añade significado y vale dentro de celdas y botones.
 - **El peso lo define el componente.** Dentro de un componente no se cambia, salvo que tenga una propiedad para ello.
 - **Destaca con el peso, no con otro tamaño.** No mezcles dos tamaños en la misma línea.
-- **No subrayes texto:** el subrayado es de los enlaces, que van con [Link](?path=/docs/components-link--docs).
+- **No subrayes texto:** el subrayado es de los enlaces, que van con [Link](?path=/docs/components-actions-and-navigation-link--docs).
 - **La etiqueta de un campo** va en `size="sm"` y `weight="bold"`.
 - **`xs` es solo para metadatos,** ayudas y contadores; nunca para texto principal.
 - **Corta solo lo que se puede leer completo en otro sitio.** Ej.: el nombre de un convenio en una tabla, que se lee
@@ -59,7 +59,8 @@ Para todo el texto que no es un título ni un botón. Si es un párrafo, usa `as
 ### Button text
 
 Solo `size="sm"` con `weight="semibold"`. Las letras van más separadas que en un párrafo, porque pequeñas y gruesas se ven más
-juntas. [Button](?path=/docs/components-button--docs) ya trae este estilo: no pongas un `Text` dentro.
+juntas. [Button](?path=/docs/components-actions-and-navigation-button--docs) y
+[Badge](?path=/docs/components-status-and-feedback-badge--docs) ya traen este estilo: no pongas un `Text` dentro.
 
 <Canvas of={TextStories.ButtonText} />
 
@@ -70,13 +71,27 @@ juntas. [Button](?path=/docs/components-button--docs) ya trae este estilo: no po
 
 <Canvas of={TextStories.Foregrounds} />
 
-## Content
+## Layout
 
-- **Un texto largo salta de línea.** La última no queda con una palabra suelta, si el navegador lo admite.
-- **Se corta solo si usas `maxLines`.** Termina en «…», y el texto completo se ve al pasar el cursor.
-- **Mide lo mismo en cualquier pantalla:** no cambia de tamaño en móvil.
+Ocupa lo que ocupe su etiqueta: `span` va dentro de la línea y `p`, en un bloque propio. No trae márgenes.
+
+## Edge cases
+
+- **Texto largo:** salta de línea. La última no queda con una palabra suelta, si el navegador lo admite.
+- **Sin sitio:** se corta solo si usas `maxLines`. Termina en «…», y un [tooltip](?path=/docs/components-status-and-feedback-tooltip--docs) muestra el texto
+  completo con el mouse, el teclado o el dedo. Con un `title` propio no sale.
+- **Mientras carga:** muestra su [skeleton](?path=/docs/patterns-skeleton-loading--docs).
+- **Sin dato:** no se muestra nada. No pongas un guion ni «Sin dato» en su lugar.
 
 <Canvas of={TextStories.MaxLines} />
+
+## Accessibility
+
+- **Significado:** el de la etiqueta de `as`. El tamaño y el peso no se anuncian.
+- **Cortado con `maxLines`:** el lector de pantalla lo lee entero. Para que el teclado llegue al tooltip, el texto recibe el foco; dentro de un botón o
+  un enlace, sale con el foco de ese.
+
+Lo que vale para toda la app está en [Accessibility](?path=/docs/foundations-accessibility--docs).
 
 ## Do's and don'ts
 

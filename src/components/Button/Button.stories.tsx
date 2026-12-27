@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn } from "storybook/test";
 import { Plus } from "lucide-react";
+import preview from "../../../.storybook/preview";
 import { Button } from "./Button";
 
 const TYPES = ["primary", "secondary", "tertiary", "quaternary", "destructive"] as const;
 const SIZES = ["sm", "md", "lg"] as const;
 const ICONS = { ninguno: undefined, plus: <Plus /> };
 
-const meta = {
-  title: "Components/Button",
+const meta = preview.meta({
+  title: "Components/Actions and navigation/Button",
   component: Button,
   parameters: {
     docs: { description: { component: "Ejecuta una acción: guardar, crear, cancelar o eliminar." } },
@@ -45,15 +45,12 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof Button>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Los cinco tipos, de más a menos importancia, y el de borrar. */
-export const Types: Story = {
+export const Types = meta.story({
   render: () => (
     <div className="flex flex-wrap items-center gap-4">
       <Button type="primary">Primary</Button>
@@ -63,20 +60,20 @@ export const Types: Story = {
       <Button type="destructive">Destructive</Button>
     </div>
   ),
-};
+});
 
 /** En una confirmación, con «Cancelar» al lado. */
-export const Destructive: Story = {
+export const Destructive = meta.story({
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
       <Button type="destructive">Eliminar agenda</Button>
       <Button type="tertiary">Cancelar</Button>
     </div>
   ),
-};
+});
 
 /** Los tres tamaños. */
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: () => (
     <div className="flex flex-wrap items-center gap-4">
       {SIZES.map((size) => (
@@ -84,10 +81,10 @@ export const Sizes: Story = {
       ))}
     </div>
   ),
-};
+});
 
 /** Con icono a la izquierda, a la derecha o a los dos lados. */
-export const Icons: Story = {
+export const Icons = meta.story({
   render: () => (
     <div className="flex flex-wrap items-center gap-4">
       <Button iconLeft={<Plus />}>Nuevo</Button>
@@ -95,10 +92,10 @@ export const Icons: Story = {
       <Button iconLeft={<Plus />} iconRight={<Plus />}>Nuevo</Button>
     </div>
   ),
-};
+});
 
 /** Los cinco tipos, deshabilitados. */
-export const Disabled: Story = {
+export const Disabled = meta.story({
   render: () => (
     <div className="flex flex-wrap items-center gap-4">
       {TYPES.map((type) => (
@@ -106,10 +103,10 @@ export const Disabled: Story = {
       ))}
     </div>
   ),
-};
+});
 
 /** El trazo del icono mide 1,5 px con cualquier tamaño, dentro y fuera de un componente. */
-export const TestIconStroke: Story = {
+export const TestIconStroke = meta.story({
   tags: ["!dev", "!autodocs"],
   render: () => (
     <div className="flex items-center gap-4 text-default">
@@ -125,20 +122,20 @@ export const TestIconStroke: Story = {
       await expect(getComputedStyle(path).vectorEffect).toBe("non-scaling-stroke");
     }
   },
-};
+});
 
 /** Vista previa de la página Catalog. */
-export const Catalog: Story = {
+export const Catalog = meta.story({
   render: () => (
     <div className="flex gap-3">
       <Button>Guardar</Button>
       <Button type="tertiary">Cancelar</Button>
     </div>
   ),
-};
+});
 
 /** Alto de cada tamaño, foco con teclado y clic. No sale en la barra lateral ni en la página. */
-export const TestButton: Story = {
+export const TestButton = meta.story({
   tags: ["!dev", "!autodocs"],
   args: { onClick: fn() },
   render: (args) => (
@@ -164,4 +161,4 @@ export const TestButton: Story = {
       }
     }
   },
-};
+});

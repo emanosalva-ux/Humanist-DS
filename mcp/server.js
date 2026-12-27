@@ -292,6 +292,7 @@ function findOffSystem(text, model) {
 	});
 	for (const [word] of text.matchAll(/(?<![\w-])(?:[\w-]+(?:\[[^\]\s]*\])?:)*!?(?:opacity-(?:\[[^\]\s]+\]|\([^)\s]+\)|\d+\.\d+)|[a-z]+(?:-[a-z0-9]+)+)!?(?![\w-])/g)) {
 		const base = word.slice(word.lastIndexOf(":") + 1).replaceAll("!", "");
+		if (/(?:^|:)starting:opacity-0$/.test(word)) continue;
 		for (const [pattern, suggest] of RULES) {
 			const match = base.match(pattern);
 			const use = match && suggest(match);
@@ -651,7 +652,7 @@ var border_tokens_default = { border: {
 		"$extensions": { "group": "base" }
 	},
 	"strong": {
-		"$value": "{color.neutral.300}",
+		"$value": "{color.neutral.400}",
 		"$description": "Contornos con más contraste que border-default",
 		"$extensions": { "group": "base" }
 	},
@@ -661,7 +662,7 @@ var border_tokens_default = { border: {
 		"$extensions": { "group": "brand" }
 	},
 	"default-hover": {
-		"$value": "{color.neutral.300}",
+		"$value": "{color.neutral.400}",
 		"$description": "Hover de border-default en algo interactivo. Ej.: campo, botón secondary, card con enlace",
 		"$extensions": { "group": "interaction" }
 	},
@@ -793,7 +794,7 @@ var effect_tokens_default = { effect: {
 	"$type": "color",
 	"focus": {
 		"$value": "{color.primary.500}",
-		"$description": "Anillo de foco de todo elemento interactivo: 2 px de grosor, por fuera y pegado a su borde",
+		"$description": "Anillo de foco de todo elemento interactivo: 2 px de grosor, por fuera. Si el elemento tiene borde, ocupa su sitio",
 		"$extensions": {
 			"group": "focus",
 			"alpha": "{alpha.80}"
@@ -1157,8 +1158,9 @@ var TYPE_USAGE = descriptions(typography_tokens_default.text);
 * tamaño (el peso solo cambia el énfasis).
 */
 var TYPE_VARIANT_USAGE = {
-	"sm/semibold": "Solo el texto de los botones. Siempre con tracking-wide",
-	"sm/bold": "Énfasis, estados y etiqueta que nombra un campo. Ej.: badge"
+	"sm/semibold": "Solo el texto de botones y badges. Siempre con tracking-wide",
+	"xs/semibold": "Solo el texto de los badges. Siempre con tracking-wide",
+	"sm/bold": "Énfasis y etiqueta que nombra un campo"
 };
 var breakpoint_tokens_default = { breakpoint: {
 	"$type": "dimension",
@@ -1197,6 +1199,111 @@ var breakpoint_tokens_default = { breakpoint: {
 			"unit": "px"
 		},
 		"$description": "Escritorio grande"
+	}
+} };
+var shadow_tokens_default = { shadow: {
+	"$type": "shadow",
+	"$description": "Niveles de elevación, de menor a mayor. md-left es md proyectada hacia la izquierda.",
+	"xs": {
+		"$description": "Lo que se distingue dentro de su contenedor, sin flotar. Ej.: el segmento seleccionado de un SegmentedButton",
+		"$value": {
+			"color": "{effect.shadow-subtle}",
+			"offsetX": "{scale.0}",
+			"offsetY": "{scale.2}",
+			"blur": "{scale.2}",
+			"spread": "{scale.0}"
+		}
+	},
+	"sm": {
+		"$description": "Lo que se abre pegado al elemento que lo llama. Ej.: dropdown, menú, popover",
+		"$value": [{
+			"color": "{effect.shadow-subtle}",
+			"offsetX": "{scale.0}",
+			"offsetY": "{scale.2}",
+			"blur": "{scale.4}",
+			"spread": {
+				"value": -2,
+				"unit": "px"
+			}
+		}, {
+			"color": "{effect.shadow-subtle}",
+			"offsetX": "{scale.0}",
+			"offsetY": "{scale.8}",
+			"blur": "{scale.16}",
+			"spread": {
+				"value": -.25,
+				"unit": "rem"
+			}
+		}]
+	},
+	"md": {
+		"$description": "Lo que aparece suelto sobre la página, sin bloquearla. Ej.: toast",
+		"$value": [{
+			"color": "{effect.shadow-subtle}",
+			"offsetX": "{scale.0}",
+			"offsetY": "{scale.4}",
+			"blur": "{scale.8}",
+			"spread": {
+				"value": -2,
+				"unit": "px"
+			}
+		}, {
+			"color": "{effect.shadow-default}",
+			"offsetX": "{scale.0}",
+			"offsetY": "{scale.12}",
+			"blur": "{scale.16}",
+			"spread": {
+				"value": -.25,
+				"unit": "rem"
+			}
+		}]
+	},
+	"md-left": {
+		"$description": "Lo que entra desde el borde derecho: la sombra cae hacia la izquierda, sobre la página. Ej.: sheet",
+		"$value": [{
+			"color": "{effect.shadow-subtle}",
+			"offsetX": {
+				"value": -.25,
+				"unit": "rem"
+			},
+			"offsetY": "{scale.0}",
+			"blur": "{scale.8}",
+			"spread": "{scale.0}"
+		}, {
+			"color": "{effect.shadow-default}",
+			"offsetX": {
+				"value": -1,
+				"unit": "rem"
+			},
+			"offsetY": "{scale.0}",
+			"blur": "{scale.32}",
+			"spread": {
+				"value": -.5,
+				"unit": "rem"
+			}
+		}]
+	},
+	"lg": {
+		"$description": "Lo que pasa por encima de todo y pide atención. Ej.: modal, diálogo",
+		"$value": [{
+			"color": "{effect.shadow-subtle}",
+			"offsetX": "{scale.0}",
+			"offsetY": "{scale.8}",
+			"blur": "{scale.16}",
+			"spread": {
+				"value": -.25,
+				"unit": "rem"
+			}
+		}, {
+			"color": "{effect.shadow-strong}",
+			"offsetX": "{scale.0}",
+			"offsetY": "{scale.24}",
+			"blur": "{scale.48}",
+			"spread": {
+				"value": -.5,
+				"unit": "rem"
+			}
+		}]
 	}
 } };
 // tokens/semantic/z-index.tokens.json
@@ -1300,7 +1407,11 @@ var TYPE_VARIANTS = {
 		{ weight: "semibold" },
 		{ weight: "bold" }
 	],
-	xs: [{ weight: "medium" }, { weight: "bold" }]
+	xs: [
+		{ weight: "medium" },
+		{ weight: "semibold" },
+		{ weight: "bold" }
+	]
 };
 // src/mcp/catalog.ts
 /**
@@ -1340,17 +1451,17 @@ var GROUP_DOC = {
 	effect: "foundations-colors",
 	text: "foundations-typography",
 	font: "foundations-typography",
-	spacing: "foundations-spacing",
-	sizing: "foundations-sizing",
-	container: "foundations-sizing",
-	breakpoint: "foundations-breakpoints",
-	radius: "foundations-radius",
-	"border-width": "foundations-border",
-	shadow: "foundations-shadows",
-	duration: "foundations-motion",
-	ease: "foundations-motion",
-	opacity: "foundations-opacity",
-	"z-index": "foundations-layers"
+	spacing: "foundations-scale-spacing",
+	sizing: "foundations-scale-sizing",
+	container: "foundations-scale-sizing",
+	breakpoint: "foundations-scale-breakpoints",
+	radius: "foundations-border-radius",
+	"border-width": "foundations-border-width",
+	shadow: "foundations-effects-shadows",
+	duration: "foundations-effects-motion",
+	ease: "foundations-effects-motion",
+	opacity: "foundations-effects-opacity",
+	"z-index": "foundations-effects-layers"
 };
 function buildCatalog(model) {
 	const px = (value) => {
@@ -1461,10 +1572,12 @@ function buildCatalog(model) {
 		classes: [`rounded-${r.name}`],
 		value: px(r.value)
 	}));
+	const shadowUse = descriptions(shadow_tokens_default.shadow);
 	const shadow = model.shadows.map((s) => ({
 		name: `shadow-${s.name}`,
 		group: "shadow",
-		classes: [`shadow-${s.name}`]
+		classes: [`shadow-${s.name}`],
+		usage: shadowUse[s.name]
 	}));
 	const ease = model.ease.map((e) => ({
 		name: `ease-${e.name}`,
@@ -1645,6 +1758,99 @@ function componentBlocks(source, component, all) {
 		return m ? [`**${kind === "good" ? "Do" : "Don't"}:** ${m[2]}\n\n${fence(exampleCode(m[1]))}`] : [];
 	}).join("\n\n")).replace(/<RelatedComponents\s+names="([^"]*)"\s*\/>/g, (_, names) => names.split(",").flatMap((n) => all.find((c) => c.name === n.trim()) ?? []).map((c) => `- [${c.name}](doc:${storyId(c.title)}): ${c.description}`).join("\n"));
 }
+// src/docs/accessibility-notes.ts
+var ACCESSIBILITY_NOTES = {
+	icon: {
+		good: {
+			shows: "«Influenza» con un icono verde de vacuna aplicada.",
+			why: "El icono se distingue del fondo y se sabe que está aplicada."
+		},
+		bad: {
+			shows: "El mismo icono, en un gris casi igual al fondo.",
+			why: "El icono casi no se ve, y se pierde el dato."
+		}
+	},
+	color: {
+		good: {
+			shows: "«Citología» con un badge rojo que dice «Vencida».",
+			why: "El texto dice qué pasa, también a quien no distingue el rojo."
+		},
+		bad: {
+			shows: "«Citología» con un punto rojo.",
+			why: "El punto solo cambia de color: no se sabe qué significa."
+		}
+	},
+	size: {
+		good: {
+			shows: "Tres botones de icono con un área de 28 px y separados.",
+			why: "Cada botón tiene su propia área: es fácil acertar, también con guantes."
+		},
+		bad: {
+			shows: "Los mismos iconos con un área de 16 px y pegados.",
+			why: "Las áreas son pequeñas y se tocan: es fácil pulsar Eliminar al querer editar."
+		}
+	},
+	zoom: {
+		good: {
+			shows: "Un aviso de alergias con el texto ampliado, en una caja que creció con él.",
+			why: "La caja crece con el texto y se lee la alergia completa."
+		},
+		bad: {
+			shows: "El mismo aviso en una caja de alto fijo, que corta la segunda línea.",
+			why: "El alto es fijo: al ampliar, parte de la alergia queda cortada."
+		}
+	},
+	headings: {
+		good: {
+			shows: "h1 «Agenda», h2 «Citas de hoy» y h3 «Mañana».",
+			why: "Cada nivel está dentro del anterior: se entiende qué contiene a qué."
+		},
+		bad: {
+			shows: "h1 «Agenda», h4 «Citas de hoy» y h2 «Mañana».",
+			why: "Del h1 salta al h4, y «Mañana» parece una sección aparte de las citas."
+		}
+	},
+	name: {
+		good: {
+			shows: "Un botón con el icono de una papelera. Se oye «Eliminar agenda, botón».",
+			why: "Dice qué hace el botón y sobre qué."
+		},
+		bad: {
+			shows: "El mismo botón, sin nombre. Se oye «Botón».",
+			why: "Se ve igual, pero quien lo escucha no sabe qué va a pasar."
+		}
+	},
+	alt: {
+		good: {
+			shows: "Una radiografía. Se oye «Radiografía de tórax, vista frontal».",
+			why: "Quien no ve la imagen sabe qué muestra."
+		},
+		bad: {
+			shows: "La misma imagen, sin alt. Se oye «IMG 2043 punto jpg».",
+			why: "Sin alt, algunos lectores leen el nombre del archivo."
+		}
+	},
+	decorative: {
+		good: {
+			shows: "Un icono de calendario junto a la palabra «Agenda». Se oye «Agenda, enlace».",
+			why: "El icono está oculto y el nombre se oye una sola vez."
+		},
+		bad: {
+			shows: "El mismo enlace. Se oye «Calendario, Agenda, enlace».",
+			why: "El icono también tiene nombre y añade ruido a lo que se escucha."
+		}
+	},
+	motion: {
+		good: {
+			shows: "Un skeleton de tres líneas, sin franja de brillo.",
+			why: "Con movimiento reducido, los bloques se quedan quietos."
+		},
+		bad: {
+			shows: "El mismo skeleton, con la franja de brillo que lo recorre.",
+			why: "La franja se sigue moviendo, aunque la persona pidió que no. Aquí está detenida."
+		}
+	}
+};
 // src/docs/repo-markdown.ts
 /**
 * Lo que se muestra de un archivo del repositorio: desde el primer `## ` (el título y la
@@ -1656,6 +1862,71 @@ var publicSections = (source) => {
 	const start = text.search(/^## /m);
 	return start < 0 ? text : text.slice(start);
 };
+// src/docs/pages.ts
+var page = (title, file) => ({
+	title,
+	file: `src/stories/${file}`
+});
+var PAGES = [
+	page("Welcome", "Welcome.mdx"),
+	page("Getting started", "GettingStarted.mdx"),
+	page("Catalog", "Catalog.mdx"),
+	page("AI agents", "AIAgents.mdx"),
+	page("Contributing", "Contributing.mdx"),
+	page("Changelog", "Changelog.mdx"),
+	page("Foundations/Introduction", "foundations/Introduction.mdx"),
+	page("Foundations/Accessibility", "foundations/Accessibility.mdx"),
+	page("Foundations/Colors", "foundations/Colors.mdx"),
+	page("Foundations/Typography", "foundations/Typography.mdx"),
+	page("Foundations/Scale/Spacing", "foundations/Spacing.mdx"),
+	page("Foundations/Scale/Sizing", "foundations/Sizing.mdx"),
+	page("Foundations/Scale/Breakpoints", "foundations/Breakpoints.mdx"),
+	page("Foundations/Border/Width", "foundations/Width.mdx"),
+	page("Foundations/Border/Radius", "foundations/Radius.mdx"),
+	page("Foundations/Effects/Shadows", "foundations/Shadows.mdx"),
+	page("Foundations/Effects/Layers", "foundations/Layers.mdx"),
+	page("Foundations/Effects/Motion", "foundations/Motion.mdx"),
+	page("Foundations/Effects/Opacity", "foundations/Opacity.mdx"),
+	page("Foundations/Copy", "foundations/Copy.mdx"),
+	page("Guides/Introduction", "guides/Introduction.mdx"),
+	page("Guides/UX writing", "guides/UXWriting.mdx"),
+	page("Guides/Terminology", "guides/Terminology.mdx"),
+	page("Guides/Hotkeys", "guides/Hotkeys.mdx"),
+	page("Components/Introduction", "components/Introduction.mdx"),
+	page("Patterns/Introduction", "patterns/Introduction.mdx"),
+	page("Patterns/Skeleton loading", "patterns/SkeletonLoading.mdx")
+];
+var component = (group, name) => ({
+	title: `Components/${group}/${name}`,
+	file: `src/components/${name}/${name}.mdx`
+});
+/** Las páginas de los componentes, que viven junto a cada uno, por grupos según para qué sirven. Los grupos y sus componentes van en orden alfabético. */
+var COMPONENT_PAGES = [
+	component("Actions and navigation", "Button"),
+	component("Actions and navigation", "ContextualMenu"),
+	component("Actions and navigation", "IconButton"),
+	component("Actions and navigation", "Link"),
+	component("Form fields", "InputField"),
+	component("Form fields", "InputFieldOptions"),
+	component("Form fields", "InputOtp"),
+	component("Form fields", "TextArea"),
+	component("Layout and structure", "Divider"),
+	component("Status and feedback", "Badge"),
+	component("Status and feedback", "BadgeFilter"),
+	component("Status and feedback", "Tooltip"),
+	component("Text and icons", "Heading"),
+	component("Text and icons", "Icon"),
+	component("Text and icons", "Text"),
+	component("Text and icons", "TextMono")
+];
+var isPattern = (p) => p.title.startsWith("Patterns/");
+[
+	...PAGES.filter((p) => !isPattern(p)),
+	...COMPONENT_PAGES,
+	...PAGES.filter(isPattern)
+];
+/** El nombre que se muestra: la última parte del título (`Colors`). La introducción de una sección lleva el de la sección. */
+var pageName = (title) => title.replace(/\/Introduction$/, "").split("/").at(-1);
 // src/mcp/docs.ts
 /**
 * Las páginas de la documentación (src/stories/**\/*.mdx) como Markdown legible
@@ -1694,6 +1965,10 @@ function readDoc(root, page) {
 	const raw = readFileSync(file, "utf8").replace(/\r\n/g, "\n");
 	return mdxToMarkdown(page.component ? componentBlocks(raw, page.component, listComponents(root)) : raw, (spec) => readFileSync(resolve(dirname(file), spec), "utf8"));
 }
+var accessibilityNote = (of) => {
+	const { good, bad } = ACCESSIBILITY_NOTES[of];
+	return `- **Do:** ${good.shows} ${good.why}\n- **Don't:** ${bad.shows} ${bad.why}`;
+};
 /** Qué herramienta da los datos de cada tabla generada. */
 var GENERATED = {
 	ColorList: (p) => colorsNote(p.use),
@@ -1704,6 +1979,7 @@ var GENERATED = {
 	Breakpoints: () => tokensNote("breakpoint"),
 	RadiiScale: () => tokensNote("radius"),
 	ShadowScale: () => tokensNote("shadow"),
+	ShadowUsage: () => tokensNote("shadow"),
 	EaseScale: () => tokensNote("ease"),
 	DurationScale: () => tokensNote("duration"),
 	BorderWidthScale: () => tokensNote("border-width"),
@@ -1713,8 +1989,8 @@ var GENERATED = {
 	TextStyles: () => tokensNote("text"),
 	MonoStyles: () => tokensNote("text"),
 	FontFamilies: () => tokensNote("font"),
-	FocusExample: () => "- **Do:** el botón con foco lleva un anillo pegado a su borde.\n- **Don't:** el botón con foco se ve igual que los demás.",
-	ErrorExample: () => "- **Do:** el campo con error lleva el borde rojo y un texto que dice cómo corregirlo.\n- **Don't:** el campo con error solo lleva el borde rojo.",
+	ContrastExample: () => "- **Do:** una fecha que se lee sin esfuerzo.\n- **Don't:** la misma fecha en un gris tan claro que cuesta leerla.",
+	AccessibilityExample: (p) => accessibilityNote(p.of ?? ""),
 	Catalog: () => "_[Buscador de componentes: consúltalos con `list_components`.]_"
 };
 var tokensNote = (group) => `_[Tabla generada desde \`theme.css\`: consúltala con \`list_tokens\` y \`group: "${group}"\`.]_`;
@@ -1776,7 +2052,7 @@ function relatedList(raw) {
 	return [
 		"## Relacionadas",
 		"",
-		...titles.map((t) => `- [${t.split("/").at(-1)}](doc:${docId(t)})`)
+		...titles.map((t) => `- [${pageName(t)}](doc:${docId(t)})`)
 	].join("\n");
 }
 /** HTML de prosa a Markdown: code, strong, em, a y párrafos; el resto se quita. */

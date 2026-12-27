@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Text, TextMono } from "../components";
-import { MONO_SIZES, TYPE_VARIANTS, isButtonVariant, variantClasses } from "../tokens/type-variants";
+import { MONO_SIZES, TYPE_VARIANTS, isLabelVariant, variantClasses } from "../tokens/type-variants";
 import { model, px } from "./model";
 import { Code, Table, Td } from "./ui";
 
@@ -71,12 +71,12 @@ export function HeadingStyles() {
   );
 }
 
-/** Los textos de párrafo o los de botón: cada tamaño con sus pesos, de mayor a menor. */
-export function TextStyles({ use }: { use: "paragraph" | "button" }) {
+/** Los textos de párrafo o los de botones y badges: cada tamaño con sus pesos, de mayor a menor. */
+export function TextStyles({ use }: { use: "paragraph" | "label" }) {
   return (
     <Table head={HEAD}>
       {Object.entries(TYPE_VARIANTS).flatMap(([size, variants]) =>
-        variants.filter((v) => isButtonVariant(v) === (use === "button")).map((v) => (
+        variants.filter((v) => isLabelVariant(v) === (use === "label")).map((v) => (
           <StyleRow
             key={`${size}-${v.weight}`}
             sample={
@@ -86,7 +86,7 @@ export function TextStyles({ use }: { use: "paragraph" | "button" }) {
             }
             classes={variantClasses(size, v)}
             size={size}
-            tracking={isButtonVariant(v) ? WIDE : undefined}
+            tracking={isLabelVariant(v) ? WIDE : undefined}
           />
         )),
       )}

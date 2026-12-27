@@ -13,4 +13,4 @@ export interface HeadingProps extends Omit<ComponentPropsWithRef<"h2">, "color">
     maxLines?: number;
 }
 /** Título de pantalla, sección o subsección. */
-export declare function Heading({ type, as: Tag, foreground, maxLines, ref, className, style, title, ...rest }: HeadingProps): import("react").JSX.Element;
+export declare function Heading({ type, as: Tag, foreground, maxLines, ref, className, style, title, tabIndex, ...rest }: HeadingProps): import("react").JSX.Element;

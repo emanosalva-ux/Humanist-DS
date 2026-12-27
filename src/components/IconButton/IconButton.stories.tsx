@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn } from "storybook/test";
+import { expect, fn, waitFor } from "storybook/test";
 import { Plus } from "lucide-react";
+import preview from "../../../.storybook/preview";
 import { IconButton } from "./IconButton";
 
 const TYPES = ["primary", "secondary", "tertiary", "quaternary", "destructive"] as const;
 const SIZES = ["sm", "md", "lg"] as const;
 const ICONS = { ninguno: undefined, plus: <Plus /> };
 
-const meta = {
-  title: "Components/IconButton",
+const meta = preview.meta({
+  title: "Components/Actions and navigation/IconButton",
   component: IconButton,
   parameters: {
     docs: { description: { component: "Ejecuta una acción con solo un icono, cuando no cabe un texto." } },
@@ -16,7 +16,7 @@ const meta = {
   args: { icon: <Plus />, "aria-label": "Nuevo paciente" },
   argTypes: {
     icon: { options: ["plus"], mapping: ICONS, control: false, description: "El icono, de Lucide.", table: { type: { summary: "ReactNode" } } },
-    "aria-label": { control: "text", description: "Qué hace el botón. Obligatorio: es lo único que dice el lector de pantalla.", table: { type: { summary: "string" } } },
+    "aria-label": { control: "text", description: "Qué hace el botón. Obligatorio: lo dice el lector de pantalla y se ve en un tooltip.", table: { type: { summary: "string" } } },
     type: {
       control: "select",
       options: TYPES,
@@ -44,15 +44,12 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof IconButton>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Los cinco tipos, de más a menos importancia, y el de borrar. */
-export const Types: Story = {
+export const Types = meta.story({
   render: () => (
     <div className="flex flex-wrap items-center gap-4">
       {TYPES.map((type) => (
@@ -60,10 +57,10 @@ export const Types: Story = {
       ))}
     </div>
   ),
-};
+});
 
 /** Los tres tamaños. */
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: () => (
     <div className="flex flex-wrap items-center gap-4">
       {SIZES.map((size) => (
@@ -71,10 +68,10 @@ export const Sizes: Story = {
       ))}
     </div>
   ),
-};
+});
 
 /** Los cinco tipos, deshabilitados. */
-export const Disabled: Story = {
+export const Disabled = meta.story({
   render: () => (
     <div className="flex flex-wrap items-center gap-4">
       {TYPES.map((type) => (
@@ -82,20 +79,20 @@ export const Disabled: Story = {
       ))}
     </div>
   ),
-};
+});
 
 /** Vista previa de la página Catalog. */
-export const Catalog: Story = {
+export const Catalog = meta.story({
   render: () => (
     <div className="flex gap-3">
       <IconButton icon={<Plus />} aria-label="Nuevo" />
       <IconButton type="tertiary" icon={<Plus />} aria-label="Agregar" />
     </div>
   ),
-};
+});
 
 /** Alto de cada tamaño, foco con teclado y clic. No sale en la barra lateral ni en la página. */
-export const TestButton: Story = {
+export const TestButton = meta.story({
   tags: ["!dev", "!autodocs"],
   args: { onClick: fn() },
   render: (args) => (
@@ -110,8 +107,17 @@ export const TestButton: Story = {
     await userEvent.tab();
     await expect(button).toHaveFocus();
     await expect(getComputedStyle(button!).outlineWidth).toBe("2px");
+    // Su nombre se ve al llegar con el teclado o el mouse, y se quita al pulsarlo.
+    const box = () => document.querySelector("[data-side]");
+    await expect(box()).toHaveTextContent("Nuevo paciente");
+    await expect(button).not.toHaveAttribute("aria-describedby");
     await userEvent.keyboard("{Enter}");
+    await expect(box()).toBeNull();
+    await userEvent.unhover(button!);
+    await userEvent.hover(button!);
+    await waitFor(() => expect(box()).toHaveTextContent("Nuevo paciente"));
     await userEvent.click(button!);
+    await expect(box()).toBeNull();
     await expect(args.onClick).toHaveBeenCalledTimes(2);
     await expect(canvas.getByTestId("disabled")).toBeDisabled();
     for (const type of TYPES) {
@@ -122,4 +128,4 @@ export const TestButton: Story = {
       }
     }
   },
-};
+});

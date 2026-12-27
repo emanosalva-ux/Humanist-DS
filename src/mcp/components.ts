@@ -8,7 +8,7 @@ import { storyId } from "../docs/storybook-id";
 
 export interface ComponentInfo {
   name: string;
-  /** Título de Storybook: `Components/Heading`. */
+  /** Título de Storybook: `Components/Text and icons/Heading`. */
   title: string;
   description: string;
   props: { name: string; type: string; default: string; description: string }[];

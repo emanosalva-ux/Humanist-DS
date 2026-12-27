@@ -1,0 +1,122 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { RelatedComponents } from "../../docs/Catalog";
+import { DoDont } from "../../docs/DoDont";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { InputField } from "../InputField/InputField";
+import { InputFieldOptions } from "./InputFieldOptions";
+import * as InputFieldOptionsStories from "./InputFieldOptions.stories";
+
+<Meta of={InputFieldOptionsStories} />
+
+<PageHeader title="InputFieldOptions">
+
+Recoge un dato corto junto con una opción que lo completa, como la unidad de un peso o el tipo de un documento. Si la unidad es
+siempre la misma, usa [InputField](?path=/docs/components-form-fields-inputfield--docs) con `unit`.
+
+</PageHeader>
+
+<Canvas of={InputFieldOptionsStories.Default} />
+
+## Props
+
+Acepta también los atributos HTML de un `input` y `ref`, que van al control. `className` va al conjunto: úsala solo para colocarlo
+(márgenes, ancho), no para cambiar su color o su tamaño.
+
+<Controls of={InputFieldOptionsStories.Default} />
+
+## Usage
+
+- **La app guarda la opción elegida.** Pasa su `value` en `option` y cámbialo en `onOptionChange`:
+
+```tsx
+const [unit, setUnit] = useState("kg");
+
+<InputFieldOptions
+  label="Peso"
+  inputMode="decimal"
+  options={[{ value: "kg", label: "kg" }, { value: "lb", label: "lb" }]}
+  option={unit}
+  onOptionChange={setUnit}
+  optionsLabel="Unidad"
+/>
+```
+
+- **Empieza con la opción más usada ya elegida.** Siempre hay una.
+- **Al cambiar de unidad, el número no se convierte solo.** Decide en la app si se convierte o se borra: en un dato clínico, un número con la
+  unidad equivocada es un error grave.
+- **`optionsLabel` dice qué se elige:** "Unidad", "Tipo de documento". No se ve, pero es el nombre del desplegable para los lectores de pantalla.
+- **Pocas opciones y cortas.** El desplegable es el del navegador: no tiene buscador.
+- La validación, `info` y `helper` funcionan como en [InputField](?path=/docs/components-form-fields-inputfield--docs).
+
+## Variants
+
+### Document type
+
+<Canvas of={InputFieldOptionsStories.DocumentType} />
+
+## Layout
+
+- Etiqueta, asterisco e icono de información arriba, en ese orden; debajo el campo y, con error, el mensaje de `helper`. Hay 8 px entre cada uno.
+- **Dentro del campo:** el texto y el desplegable.
+- **Desplegable:** mide lo que su opción más larga y no se corta.
+- **Alto:** 36 px, y crece si se amplía el texto.
+- **Ancho:** todo el disponible. Limítalo en quien lo contiene o con `className`.
+
+## States and interactions
+
+| Estado | Qué pasa |
+|---|---|
+| Hover | El borde se marca un poco más. Con error sigue rojo. El desplegable cambia además de fondo |
+| Focus | Muestra el anillo de foco, también al pulsar con el mouse, para ver dónde se está escribiendo. Ocupa el sitio del borde, también con error. El desplegable muestra su propio anillo, solo al llegar con el teclado |
+| Error | Con `validation="error"`, el borde pasa a rojo y aparece el mensaje de `helper`. Ponlo siempre: el color solo no dice qué pasa |
+| Disabled | Cambia el fondo y el color del texto. No se puede escribir ni enfocar. Tampoco se puede abrir el desplegable |
+| Solo lectura | Con `readOnly`, se ve como deshabilitado, con el texto en su color normal para que se lea bien. No se puede poner el cursor dentro, ni con el mouse ni con el teclado. El dato se envía con el formulario. El desplegable no se puede abrir |
+| Carga | No tiene. Mientras llegan los datos del formulario, se muestra su [skeleton](?path=/docs/patterns-skeleton-loading--docs) |
+
+<Canvas of={InputFieldOptionsStories.Error} />
+
+<Canvas of={InputFieldOptionsStories.Disabled} />
+
+## Responsive behavior
+
+Ocupa el ancho disponible en cualquier pantalla. En móvil, el desplegable abre la lista del sistema.
+
+## Edge cases
+
+- **Opciones largas:** quitan sitio al dato. Usa siglas: "CC", no "Cédula de ciudadanía".
+- **Dato más largo que el campo:** se desplaza dentro al escribir.
+- **Etiqueta o mensaje largos:** saltan de línea; no se cortan.
+- **Vacío y obligatorio:** el campo no lo comprueba. La app pone el error al salir del campo o al enviar.
+
+## Motion
+
+El borde del campo y el fondo del desplegable cambian con una transición de color de 150 ms y `ease-out`. Con movimiento reducido, es inmediato.
+
+## Accessibility
+
+- **Nombre:** la etiqueta, unida al campo. Pulsarla lleva el foco a él.
+- **Icono de información:** es un botón aparte. Se llama «Más información sobre» y la etiqueta, y al llegar a él se lee `info`.
+- **Mensaje de error:** `helper` se anuncia al aparecer o cambiar, sin mover el foco, y se lee después del nombre.
+- **Estado:** los lectores de pantalla dicen si es obligatorio y si tiene un error. El asterisco no se lee.
+- **Desplegable:** es otro control, con el nombre de `optionsLabel`. Se llega a él con `Tab` y se elige con las flechas.
+
+Lo que vale para toda la app está en [Accessibility](?path=/docs/foundations-accessibility--docs).
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: <InputField label="Saturación de oxígeno" unit="%" />,
+    text: "Si la unidad es siempre la misma, usa InputField con unit.",
+  }}
+  bad={{
+    example: <InputFieldOptions label="Saturación de oxígeno" options={[{ value: "%", label: "%" }]} option="%" onOptionChange={() => {}} optionsLabel="Unidad" />,
+    text: "No pongas un desplegable con una sola opción: no hay nada que elegir.",
+  }}
+/>
+
+## Related components
+
+<RelatedComponents names="InputField" />
+
+<PageFooter related={["Guides/UX writing", "Foundations/Accessibility"]} />

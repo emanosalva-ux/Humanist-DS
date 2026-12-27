@@ -9,15 +9,20 @@ interface Options {
     className?: string;
     style?: CSSProperties;
     title?: string;
+    tabIndex?: number;
 }
 /**
- * Lo que comparten `Text` y `Heading`: corta el texto en `maxLines` líneas y, solo si
- * de verdad se corta, pone el texto completo en `title`. Un `title` propio se respeta.
+ * Lo que comparten `Text`, `Heading` y `TextMono`: corta el texto en `maxLines` líneas y, solo si de verdad se corta, lo muestra
+ * entero en un tooltip. Entonces el texto recibe el foco, salvo dentro de algo que ya lo recibe. Con un `title` propio no hay tooltip.
  */
-export declare function useMaxLines({ tag, classes, maxLines, ref, className, style, title }: Options): {
-    ref: Ref<never>;
-    className: string;
-    style: CSSProperties | undefined;
-    title: string | undefined;
+export declare function useMaxLines({ tag, classes, maxLines, ref, className, style, title, tabIndex }: Options): {
+    props: {
+        ref: Ref<never>;
+        className: string;
+        style: CSSProperties | undefined;
+        title: string | undefined;
+        tabIndex: number | undefined;
+    };
+    tooltip: false | import("react").ReactPortal;
 };
 export {};

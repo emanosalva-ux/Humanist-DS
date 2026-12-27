@@ -3,13 +3,16 @@ import { type RefObject, useEffect, useState } from "react";
 /**
  * Hay corte si queda oculta al menos media línea. No basta con que sobre 1 px:
  * los trazos de una fuente pueden salirse del interlineado sin que falte texto.
+ * Un texto que no salta de línea (`truncate`) se corta a lo ancho.
  */
 function measure(el: HTMLElement): boolean {
-  return el.scrollHeight - el.clientHeight > parseFloat(getComputedStyle(el).lineHeight) / 2;
+  const { lineHeight, whiteSpace } = getComputedStyle(el);
+  if (whiteSpace === "nowrap") return el.scrollWidth > el.clientWidth;
+  return el.scrollHeight - el.clientHeight > parseFloat(lineHeight) / 2;
 }
 
 /**
- * Devuelve el texto completo de un elemento mientras `maxLines` lo corta, y
+ * Devuelve el texto completo de un elemento mientras `maxLines` o `truncate` lo cortan, y
  * `undefined` si cabe entero. Vuelve a medir cuando cambian el tamaño del elemento,
  * su contenido, la carga de fuentes o `styleKey` (lo que cambia el aspecto del texto).
  */

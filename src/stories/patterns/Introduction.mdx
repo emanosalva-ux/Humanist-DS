@@ -1,0 +1,40 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+
+<Meta title="Patterns/Introduction" />
+
+<PageHeader title="Patterns">
+
+Un **patrón** es la forma acordada de resolver una situación que se repite en muchas pantallas, como esperar a que carguen los datos. Son
+reglas para combinar componentes y clases, no una pieza que se importa.
+
+</PageHeader>
+
+## Qué es un patrón
+
+| | Componente | Patrón |
+|---|---|---|
+| **Qué es** | Una pieza | Las reglas para resolver una situación |
+| **Qué pregunta responde** | ¿Con qué lo hago? | ¿Cómo y cuándo lo hago? |
+| **Cómo se usa** | Se importa y se configura con props | Se siguen sus reglas con los componentes y las clases que existen |
+| **Ejemplo** | [Button](?path=/docs/components-actions-and-navigation-button--docs) | [Skeleton loading](?path=/docs/patterns-skeleton-loading--docs) |
+
+## Antes de resolver una situación
+
+1. **Piensa en lo que pasa, no solo en lo que se ve.** Una lista de pacientes también carga, puede llegar vacía y puede fallar.
+2. **Busca si hay un patrón para cada caso.** Son las páginas de `list_docs` que empiezan por `Patterns/`.
+3. **Comprueba que aplica.** Cada patrón dice cuándo usarlo y cuándo no.
+
+## Reglas de uso
+
+- **Si hay un patrón, síguelo completo:** también sus tiempos, lo que pasa si algo falla y lo que anuncia el lector de pantalla.
+- **Cambia el contenido, no el comportamiento.** La misma situación se resuelve igual en todas las pantallas.
+- **Un patrón no da permiso para construir componentes.** Si nombra uno que no está en `list_components`, ese componente falta: para y
+  dilo. Si la persona aprueba un atajo temporal, sigue las reglas del patrón.
+
+## Si no hay un patrón
+
+- **Si los componentes que existen bastan,** resuélvelo con ellos y di al entregar que no había un patrón.
+- **Si la situación se va a repetir en otras pantallas,** propón reportarla como explica [Contributing](?path=/docs/contributing--docs).
+
+<PageFooter related={["Components/Introduction", "Foundations/Accessibility"]} />

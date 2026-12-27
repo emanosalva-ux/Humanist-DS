@@ -1,0 +1,177 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { Ellipsis } from "lucide-react";
+import { RelatedComponents } from "../../docs/Catalog";
+import { DoDont } from "../../docs/DoDont";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { Button } from "../Button/Button";
+import { IconButton } from "../IconButton/IconButton";
+import { ContextualMenuItem } from "./ContextualMenuItem";
+import { ContextualMenu } from "./ContextualMenu";
+import * as ContextualMenuStories from "./ContextualMenu.stories";
+
+<Meta of={ContextualMenuStories} />
+
+<PageHeader title="ContextualMenu">
+
+Reúne acciones y enlaces secundarios en un menú que se abre desde un botón, como las opciones de una fila o de una tarjeta. Es el menú por defecto:
+úsalo siempre que un botón abra una lista de acciones. No sirve para elegir el valor de un campo.
+
+</PageHeader>
+
+<Canvas of={ContextualMenuStories.Default} />
+
+## Props
+
+<Controls of={ContextualMenuStories.Default} />
+
+Dentro van estas piezas, que también se importan de `humanist/components`, y [Divider](?path=/docs/components-layout-and-structure-divider--docs):
+
+| Pieza | Prop | Para qué | Por defecto |
+|---|---|---|---|
+| `ContextualMenuItem` | `children` | El texto de la acción. Obligatoria | — |
+| | `onSelect` | Qué hace al elegirla. El menú ya se ha cerrado | — |
+| | `type` | `option` o `destructive` | `option` |
+| | `iconLeft` | Icono de Lucide antes del texto | — |
+| | `hotkey` | Su atajo, como `Shift+E` | — |
+| | `disabled` | No se puede elegir | `false` |
+| | `as` | `a` con `href`, o el enlace del router, si lleva a otra página | `button` |
+| `ContextualMenuSubmenu` | `label` | El texto de la opción que abre el submenú. Obligatoria | — |
+| | `children` | Las opciones del submenú | — |
+| | `iconLeft`, `disabled` | Igual que en `ContextualMenuItem` | — |
+
+## Usage
+
+- **Pasa el botón en `trigger`.** El menú lo abre, lo cierra y le devuelve el foco:
+
+```tsx
+<ContextualMenu trigger={<IconButton type="tertiary" icon={<Ellipsis />} aria-label="Opciones de la agenda" />}>
+  <ContextualMenuItem hotkey="Shift+A" onSelect={toggleActive}>Activar / Desactivar</ContextualMenuItem>
+  <ContextualMenuItem hotkey="Shift+E" onSelect={exportSchedule}>Exportar</ContextualMenuItem>
+  <Divider />
+  <ContextualMenuItem as="a" href="/registro">Ir al registro de seguridad</ContextualMenuItem>
+</ContextualMenu>
+```
+
+- **En una fila, empieza por este menú:** esas opciones, en ese orden y con esos atajos. Ir al registro de seguridad no lleva atajo. Quita las que la fila no permita y añade las suyas.
+- **La acción principal no va dentro:** es un botón visible. En una tabla, editar y ver detalle son botones de la fila.
+- **Con una sola opción no hace falta menú.** Usa el botón.
+- **Las más usadas van primero.** Un [Divider](?path=/docs/components-layout-and-structure-divider--docs) aparta las de otro tipo, como ir a otro
+  registro o eliminar.
+- **Cada opción empieza por un verbo en infinitivo.** Dentro de un submenú que ya lleva el verbo basta lo que cambia:
+  "Exportar" y, dentro, "PDF".
+- **Una opción que cambia entre dos estados nombra los dos:** "Activar / Desactivar". El texto es el mismo en todas las filas.
+- **`destructive` es para lo que borra o no se puede deshacer,** no para desactivar. Pide confirmación antes de hacerlo.
+- **Sin iconos, salvo que haya uno exacto para la acción.** La regla está en [Icon](?path=/docs/components-text-and-icons-icon--docs).
+- **Un atajo se muestra solo si existe.** Los aprobados están en [Hotkeys](?path=/docs/guides-hotkeys--docs).
+
+### Cuándo usar un submenú
+
+Úsalo para las variantes de una misma acción, como los formatos al exportar: el menú sigue corto y se lee de un vistazo.
+
+Un submenú no lleva otro dentro: cuesta llegar a él con el mouse y no cabe en un móvil.
+
+## Variants
+
+### Mixed icons
+
+Si solo algunas opciones tienen un icono exacto, las demás dejan su hueco y los textos quedan alineados. No busques un icono para rellenarlo.
+
+<Canvas of={ContextualMenuStories.MixedIcons} />
+
+### Submenu
+
+<Canvas of={ContextualMenuStories.Submenu} />
+
+### Links and disabled
+
+<Canvas of={ContextualMenuStories.LinksAndDisabled} />
+
+## Layout
+
+- **Posición:** debajo del botón, a 4 px y alineado con su lado izquierdo. Con `align="end"`, con el derecho: úsalo si el botón está al
+  final de una fila.
+- **Ancho:** 240 px, y crece con su texto hasta 320.
+- **Alto:** 832 px como máximo. Con más opciones, se desplaza dentro.
+- **Opciones:** van seguidas, sin espacio entre ellas. Un `Divider` deja 4 px a cada lado y usa `border-subtle`, como el borde del menú.
+- **Cada opción:** 36 px de alto, con el icono, el texto en `text-sm` y, a la derecha, el atajo en `text-xs` o la flecha del submenú.
+- **Submenú:** al lado del menú, a 4 px, con su primera opción a la altura de la que lo abre.
+
+## States and interactions
+
+| Estado | Qué pasa |
+|---|---|
+| Hover y pressed | Cambia el fondo de la opción. En `destructive`, al pulsar sigue el de hover, para que el rojo se lea bien |
+| Focus | Muestra el anillo de foco al moverse con el teclado |
+| Disabled | Se ve atenuada. No se puede elegir y las flechas la saltan |
+| Submenú | Se abre al pasar el mouse por su opción o al pulsarla. La opción sigue marcada mientras está abierto |
+| Al elegir | El menú se cierra y después se ejecuta la acción |
+| Al cerrar sin elegir | Con `Esc`, con `Tab` o al pulsar fuera |
+
+El submenú espera 200 ms antes de abrirse o cerrarse con el mouse, para que no se cierre al pasar por otra opción de camino a él.
+
+## Responsive behavior
+
+- Si no cabe debajo del botón, se abre encima. Nunca se sale de la pantalla.
+- El submenú se abre a la izquierda si no cabe a la derecha. En un móvil, donde no cabe a ningún lado, sale debajo de su opción.
+- Con el dedo, el submenú se abre al tocar su opción.
+
+## Edge cases
+
+- **Texto largo:** salta de línea; no se corta.
+- **Dentro de una tabla con scroll:** no queda cortado, y se mueve con su botón.
+- **En una fila que se puede pulsar:** usar el menú no pulsa la fila. El clic del botón sí llega a ella: detenlo en su `onClick`.
+
+## Motion
+
+Aparece con un fundido de 150 ms y `ease-out`, y se cierra al momento. El fondo de cada opción cambia con una transición igual.
+Con movimiento reducido, todo es inmediato.
+
+## Accessibility
+
+- **Nombre:** el del botón. Si solo tiene un icono, su `aria-label` dice de qué son las opciones: "Opciones de la agenda", no "Más".
+- **Botón:** los lectores de pantalla dicen que abre un menú y si está abierto.
+- **Al cerrar,** el foco vuelve al botón. Al pulsar fuera, va a donde se pulsa.
+- **Atajos:** se anuncian con su opción y funcionan con el menú abierto. Con el foco solo en la fila, los gestiona la app.
+
+| Tecla | Qué hace |
+|---|---|
+| `Enter`, `Espacio`, `↓` en el botón | Abre el menú en la primera opción. `↑`, en la última |
+| `↓` `↑` | Se mueve por las opciones y da la vuelta al llegar al final |
+| `Inicio` `Fin` | Va a la primera o a la última |
+| Una letra | Va a la siguiente opción que empieza por ella |
+| `→` | Abre el submenú |
+| `←` | Cierra el submenú y vuelve a su opción |
+| `Esc` | Cierra el submenú si se está en él; si no, el menú |
+
+Lo que vale para toda la app está en [Accessibility](?path=/docs/foundations-accessibility--docs).
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: (
+      <div className="flex gap-2">
+        <Button type="secondary">Editar</Button>
+        <ContextualMenu trigger={<IconButton type="tertiary" icon={<Ellipsis />} aria-label="Opciones de la agenda" />}>
+          <ContextualMenuItem>Exportar</ContextualMenuItem>
+          <ContextualMenuItem>Activar / Desactivar</ContextualMenuItem>
+        </ContextualMenu>
+      </div>
+    ),
+    text: "Deja a la vista la acción principal y agrupa las demás.",
+  }}
+  bad={{
+    example: (
+      <ContextualMenu trigger={<IconButton type="tertiary" icon={<Ellipsis />} aria-label="Más" />}>
+        <ContextualMenuItem>Editar</ContextualMenuItem>
+      </ContextualMenu>
+    ),
+    text: "No escondas la acción principal ni abras un menú para una sola opción.",
+  }}
+/>
+
+## Related components
+
+<RelatedComponents names="Button, Divider, IconButton, InputFieldOptions, Link" />
+
+<PageFooter related={["Guides/Hotkeys", "Foundations/Effects/Layers", "Foundations/Accessibility"]} />

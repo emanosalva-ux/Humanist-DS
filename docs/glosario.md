@@ -116,6 +116,11 @@ El marco de la aplicación: cabecera, barra lateral y área principal.
 
 Una clase de Tailwind que aplica un solo estilo, como `text-default`.
 
+## Copy
+
+Los textos de la interfaz que se repiten, como «Guardar». Se importan por su nombre de `humanist/copy`; no son tokens. Ver
+[Copy](../src/stories/foundations/Copy.mdx).
+
 ## MCP
 
 Model Context Protocol: el estándar con el que un agente de IA consulta fuentes externas. Humanist trae un servidor MCP con

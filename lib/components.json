@@ -1,7 +1,87 @@
 [
   {
+    "name": "Badge",
+    "title": "Components/Status and feedback/Badge",
+    "description": "Marca el estado, la categoría o un dato corto de un registro.",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "default": "",
+        "description": "El texto: una o dos palabras."
+      },
+      {
+        "name": "type",
+        "type": "filled | outline",
+        "default": "filled",
+        "description": "`filled` para estados y categorías; `outline` para datos neutros, como una fecha."
+      },
+      {
+        "name": "size",
+        "type": "sm | md",
+        "default": "sm",
+        "description": "Tamaño: 24 o 28 px de alto."
+      },
+      {
+        "name": "iconLeft",
+        "type": "ReactNode",
+        "default": "",
+        "description": "Icono antes del texto, de Lucide. Es decorativo."
+      },
+      {
+        "name": "iconRight",
+        "type": "ReactNode",
+        "default": "",
+        "description": "Icono después del texto, de Lucide. Es decorativo."
+      }
+    ],
+    "examples": {
+      "Default": "<Badge color=\"green\">Confirmada</Badge>",
+      "StatusColors": "<Badge color=\"green\">Activo</Badge>\n<Badge color=\"gray\">Inactivo</Badge>",
+      "Colors": "<Badge color=\"gray\">Gris</Badge>\n<Badge color=\"blue\">Azul</Badge>\n<Badge color=\"purple\">Morado</Badge>\n<Badge color=\"green\">Verde</Badge>\n<Badge color=\"yellow\">Amarillo</Badge>\n<Badge color=\"orange\">Naranja</Badge>\n<Badge color=\"red\">Rojo</Badge>",
+      "Outline": "<Badge type=\"outline\" iconLeft={<Calendar />}>06/11/2026</Badge>",
+      "Sizes": "<Badge color=\"blue\" size=\"sm\">En progreso</Badge>\n<Badge color=\"blue\" size=\"md\">En progreso</Badge>",
+      "LongText": "<Badge color=\"purple\">Promoción y mantenimiento de la salud</Badge>"
+    }
+  },
+  {
+    "name": "BadgeFilter",
+    "title": "Components/Status and feedback/BadgeFilter",
+    "description": "Muestra un filtro o un orden aplicado a una lista, con una × para quitarlo.",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "default": "",
+        "description": "El filtro o el orden, con su valor."
+      },
+      {
+        "name": "onRemove",
+        "type": "() => void",
+        "default": "",
+        "description": "Qué hace la ×. La app quita el filtro o el orden y actualiza los resultados."
+      },
+      {
+        "name": "type",
+        "type": "filter | sort",
+        "default": "filter",
+        "description": "Si es un filtro o un orden. Cambia el icono."
+      },
+      {
+        "name": "removeLabel",
+        "type": "string",
+        "default": "Quitar",
+        "description": "El nombre de la × para los lectores de pantalla. Detrás se lee el texto."
+      }
+    ],
+    "examples": {
+      "Default": "<BadgeFilter onRemove={() => {}}>Estado: Vencida</BadgeFilter>",
+      "Types": "<BadgeFilter onRemove={() => {}} type=\"filter\">Estado: Vencida</BadgeFilter>\n<BadgeFilter onRemove={() => {}} type=\"sort\">Orden: más recientes</BadgeFilter>"
+    }
+  },
+  {
     "name": "Button",
-    "title": "Components/Button",
+    "title": "Components/Actions and navigation/Button",
     "description": "Ejecuta una acción: guardar, crear, cancelar o eliminar.",
     "props": [
       {
@@ -57,8 +137,63 @@
     }
   },
   {
+    "name": "ContextualMenu",
+    "title": "Components/Actions and navigation/ContextualMenu",
+    "description": "Reúne acciones y enlaces secundarios en un menú que se abre desde un botón, como las opciones de una fila.",
+    "props": [
+      {
+        "name": "trigger",
+        "type": "ReactElement",
+        "default": "",
+        "description": "El `Button` o `IconButton` que lo abre. Obligatoria."
+      },
+      {
+        "name": "align",
+        "type": "start | end",
+        "default": "start",
+        "description": "Con qué lado del botón se alinea."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "default": "",
+        "description": "Las opciones: `ContextualMenuItem`, `ContextualMenuSubmenu` y `Divider`."
+      }
+    ],
+    "examples": {
+      "Default": "<ContextualMenu trigger={<IconButton type=\"tertiary\" icon={<Ellipsis />} aria-label=\"Opciones de la agenda\" />}>\n  <ContextualMenuItem hotkey=\"Shift+A\">Activar / Desactivar</ContextualMenuItem>\n  <ContextualMenuItem hotkey=\"Shift+E\">Exportar</ContextualMenuItem>\n  <Divider />\n  <ContextualMenuItem as=\"a\" href=\"#registro\">Ir al registro de seguridad</ContextualMenuItem>\n</ContextualMenu>",
+      "MixedIcons": "<ContextualMenu trigger={<IconButton type=\"tertiary\" icon={<Ellipsis />} aria-label=\"Opciones de la agenda\" />}>\n  <ContextualMenuItem iconLeft={<Pencil />}>Editar nombre</ContextualMenuItem>\n  <ContextualMenuItem hotkey=\"Shift+A\">Activar / Desactivar</ContextualMenuItem>\n  <Divider />\n  <ContextualMenuItem type=\"destructive\" iconLeft={<Trash />}>Eliminar agenda</ContextualMenuItem>\n</ContextualMenu>",
+      "Submenu": "<ContextualMenu trigger={<Button type=\"secondary\">Opciones</Button>}>\n  <ContextualMenuItem>Editar nombre</ContextualMenuItem>\n  <ContextualMenuSubmenu label=\"Exportar\">\n    <ContextualMenuItem>PDF</ContextualMenuItem>\n    <ContextualMenuItem>Excel</ContextualMenuItem>\n    <ContextualMenuItem>CSV</ContextualMenuItem>\n    <ContextualMenuItem>Texto plano</ContextualMenuItem>\n  </ContextualMenuSubmenu>\n  <ContextualMenuItem>Activar / Desactivar</ContextualMenuItem>\n</ContextualMenu>",
+      "LinksAndDisabled": "<ContextualMenu trigger={<Button type=\"secondary\">Opciones</Button>}>\n  <ContextualMenuItem as=\"a\" href=\"#registro\">Ir al registro de seguridad</ContextualMenuItem>\n  <ContextualMenuItem disabled>Exportar</ContextualMenuItem>\n</ContextualMenu>"
+    }
+  },
+  {
+    "name": "Divider",
+    "title": "Components/Layout and structure/Divider",
+    "description": "Separa con una línea grupos de contenido cuando el espacio no basta.",
+    "props": [
+      {
+        "name": "orientation",
+        "type": "horizontal | vertical",
+        "default": "horizontal",
+        "description": "Hacia dónde va la línea. `vertical` toma el alto de la fila en la que está."
+      },
+      {
+        "name": "size",
+        "type": "sm | md | lg",
+        "default": "sm",
+        "description": "Grosor: 1, 2 o 4 px."
+      }
+    ],
+    "examples": {
+      "Default": "<Text>Datos del paciente</Text>\n<Divider orientation=\"horizontal\" />\n<Text>Datos del acompañante</Text>",
+      "Vertical": "<Text>Medicina general</Text>\n<Divider orientation=\"vertical\" />\n<Text>Sede norte</Text>",
+      "Sizes": "<Divider size=\"sm\" />\n<Divider size=\"md\" />\n<Divider size=\"lg\" />"
+    }
+  },
+  {
     "name": "Heading",
-    "title": "Components/Heading",
+    "title": "Components/Text and icons/Heading",
     "description": "Titula una pantalla, una sección o una subsección.",
     "props": [
       {
@@ -100,8 +235,46 @@
     }
   },
   {
+    "name": "Icon",
+    "title": "Components/Text and icons/Icon",
+    "description": "Ayuda a reconocer un dato o un estado con un icono de Lucide, en los tamaños y colores del sistema.",
+    "props": [
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "default": "",
+        "description": "El icono, de Lucide."
+      },
+      {
+        "name": "size",
+        "type": "sm | md | lg",
+        "default": "md",
+        "description": "Tamaño: 16, 20 o 24 px de lado."
+      },
+      {
+        "name": "foreground",
+        "type": "inherit | default | secondary | caption | brand | error | success | warning | info | green | orange | gray | red | purple | blue | yellow",
+        "default": "inherit",
+        "description": "Color del icono. `inherit` toma el del texto que lo rodea."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "default": "",
+        "description": "Qué significa el icono, solo si informa sin un texto al lado. Sin él, los lectores de pantalla lo ignoran."
+      }
+    ],
+    "examples": {
+      "Default": "<Icon icon={<Info />} />",
+      "Sizes": "<Icon size=\"sm\" icon={<Stethoscope />} />\n<Icon size=\"md\" icon={<Stethoscope />} />\n<Icon size=\"lg\" icon={<Stethoscope />} />",
+      "Foregrounds": "<Text as=\"div\" size=\"sm\" className=\"flex items-center gap-2\"><Icon size=\"sm\" foreground=\"inherit\" icon={<Info />} />inherit</Text>\n<Text as=\"div\" size=\"sm\" className=\"flex items-center gap-2\"><Icon size=\"sm\" foreground=\"default\" icon={<Info />} />default</Text>\n<Text as=\"div\" size=\"sm\" className=\"flex items-center gap-2\"><Icon size=\"sm\" foreground=\"secondary\" icon={<Info />} />secondary</Text>\n<Text as=\"div\" size=\"sm\" className=\"flex items-center gap-2\"><Icon size=\"sm\" foreground=\"caption\" icon={<Info />} />caption</Text>\n<Text as=\"div\" size=\"sm\" className=\"flex items-center gap-2\"><Icon size=\"sm\" foreground=\"brand\" icon={<Info />} />brand</Text>\n<Text as=\"div\" size=\"sm\" className=\"flex items-center gap-2\"><Icon size=\"sm\" foreground=\"error\" icon={<Info />} />error</Text>\n<Text as=\"div\" size=\"sm\" className=\"flex items-center gap-2\"><Icon size=\"sm\" foreground=\"success\" icon={<Info />} />success</Text>\n<Text as=\"div\" size=\"sm\" className=\"flex items-center gap-2\"><Icon size=\"sm\" foreground=\"warning\" icon={<Info />} />warning</Text>\n<Text as=\"div\" size=\"sm\" className=\"flex items-center gap-2\"><Icon size=\"sm\" foreground=\"info\" icon={<Info />} />info</Text>\n<Text as=\"div\" size=\"sm\" className=\"flex items-center gap-2\"><Icon size=\"sm\" foreground=\"green\" icon={<Info />} />green</Text>\n<Text as=\"div\" size=\"sm\" className=\"flex items-center gap-2\"><Icon size=\"sm\" foreground=\"orange\" icon={<Info />} />orange</Text>\n<Text as=\"div\" size=\"sm\" className=\"flex items-center gap-2\"><Icon size=\"sm\" foreground=\"gray\" icon={<Info />} />gray</Text>\n<Text as=\"div\" size=\"sm\" className=\"flex items-center gap-2\"><Icon size=\"sm\" foreground=\"red\" icon={<Info />} />red</Text>\n<Text as=\"div\" size=\"sm\" className=\"flex items-center gap-2\"><Icon size=\"sm\" foreground=\"purple\" icon={<Info />} />purple</Text>\n<Text as=\"div\" size=\"sm\" className=\"flex items-center gap-2\"><Icon size=\"sm\" foreground=\"blue\" icon={<Info />} />blue</Text>\n<Text as=\"div\" size=\"sm\" className=\"flex items-center gap-2\"><Icon size=\"sm\" foreground=\"yellow\" icon={<Info />} />yellow</Text>",
+      "WithText": "<Text as=\"div\" className=\"flex items-center gap-2\"><Icon icon={<CalendarClock />} />Próxima cita: 06/11/2026, 8:30</Text>\n<Text as=\"div\" size=\"sm\" foreground=\"error\" className=\"flex items-center gap-2\"><Icon size=\"sm\" icon={<CircleExclamationPoint />} />Este campo es obligatorio</Text>",
+      "Standalone": "<Icon icon={<CircleCheck />} foreground=\"success\" aria-label=\"Vacuna aplicada\" />"
+    }
+  },
+  {
     "name": "IconButton",
-    "title": "Components/IconButton",
+    "title": "Components/Actions and navigation/IconButton",
     "description": "Ejecuta una acción con solo un icono, cuando no cabe un texto.",
     "props": [
       {
@@ -114,7 +287,7 @@
         "name": "aria-label",
         "type": "string",
         "default": "",
-        "description": "Qué hace el botón. Obligatorio: es lo único que dice el lector de pantalla."
+        "description": "Qué hace el botón. Obligatorio: lo dice el lector de pantalla y se ve en un tooltip."
       },
       {
         "name": "type",
@@ -149,8 +322,264 @@
     }
   },
   {
+    "name": "InputField",
+    "title": "Components/Form fields/InputField",
+    "description": "Recoge un dato corto, de una línea: un nombre, un correo o un peso.",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "",
+        "description": "Qué es el campo. Siempre visible. Obligatoria."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Obligatorio: añade el asterisco y lo avisa a los lectores de pantalla. La app comprueba si está vacío."
+      },
+      {
+        "name": "info",
+        "type": "string",
+        "default": "",
+        "description": "Explica el campo en un tooltip, desde un icono junto a la etiqueta."
+      },
+      {
+        "name": "showInfo",
+        "type": "boolean",
+        "default": "true",
+        "description": "Muestra el icono de información. Necesita `info`."
+      },
+      {
+        "name": "helper",
+        "type": "string",
+        "default": "",
+        "description": "El mensaje de error, bajo el campo: qué pasó y cómo corregirlo. Solo se ve con `validation=\"error\"`."
+      },
+      {
+        "name": "validation",
+        "type": "none | error",
+        "default": "none",
+        "description": "Resultado de la validación."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Deshabilitado: no se puede escribir ni enfocar."
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Solo lectura: se ve deshabilitado y no se puede enfocar, pero el dato se envía con el formulario."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "",
+        "description": "Ejemplo o instrucción corta. No sustituye a la etiqueta."
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "default": "",
+        "description": "Unidad de medida, al final del campo."
+      },
+      {
+        "name": "type",
+        "type": "text | email | tel | url | password",
+        "default": "text",
+        "description": "Tipo de contenido: cambia el teclado del móvil y lo que ofrece el navegador. Para números, `inputMode`."
+      }
+    ],
+    "examples": {
+      "Default": "<InputField label=\"Nombre\" info=\"Como aparece en el documento de identidad.\" placeholder=\"Escribe aquí\" />",
+      "Unit": "<InputField label=\"Peso\" info=\"Se usa para calcular la dosis de los medicamentos.\" placeholder=\"70,5\" unit=\"kg\" inputMode=\"decimal\" />",
+      "Error": "<InputField label=\"Nombre\" info=\"Como aparece en el documento de identidad.\" required validation=\"error\" helper=\"Este campo es obligatorio\" placeholder=\"Escribe aquí\" />\n<InputField label=\"Correo\" info=\"Ahí enviamos los resultados.\" type=\"email\" defaultValue=\"ana@correo\" validation=\"error\" helper=\"Escribe el correo completo, como ana@correo.com\" />",
+      "Disabled": "<InputField label=\"Nombre\" info=\"Como aparece en el documento de identidad.\" disabled placeholder=\"Escribe aquí\" />\n<InputField label=\"Peso\" info=\"Se usa para calcular la dosis de los medicamentos.\" disabled unit=\"kg\" defaultValue=\"70,5\" />",
+      "ReadOnly": "<InputField label=\"Número de historia\" placeholder=\"Escribe aquí\" readOnly defaultValue=\"1032456789\" />"
+    }
+  },
+  {
+    "name": "InputFieldOptions",
+    "title": "Components/Form fields/InputFieldOptions",
+    "description": "Recoge un dato corto junto con una opción que lo completa, como su unidad o el tipo de documento.",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "",
+        "description": "Qué es el campo. Siempre visible. Obligatoria."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Obligatorio: añade el asterisco y lo avisa a los lectores de pantalla. La app comprueba si está vacío."
+      },
+      {
+        "name": "info",
+        "type": "string",
+        "default": "",
+        "description": "Explica el campo en un tooltip, desde un icono junto a la etiqueta."
+      },
+      {
+        "name": "showInfo",
+        "type": "boolean",
+        "default": "true",
+        "description": "Muestra el icono de información. Necesita `info`."
+      },
+      {
+        "name": "helper",
+        "type": "string",
+        "default": "",
+        "description": "El mensaje de error, bajo el campo: qué pasó y cómo corregirlo. Solo se ve con `validation=\"error\"`."
+      },
+      {
+        "name": "validation",
+        "type": "none | error",
+        "default": "none",
+        "description": "Resultado de la validación."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Deshabilitado: no se puede escribir ni enfocar."
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Solo lectura: se ve deshabilitado y no se puede enfocar, pero el dato se envía con el formulario."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "",
+        "description": "Ejemplo o instrucción corta. No sustituye a la etiqueta."
+      },
+      {
+        "name": "options",
+        "type": "{ value: string; label: string }[]",
+        "default": "",
+        "description": "Las opciones: `value` es lo que recibe la app y `label`, lo que se ve. Obligatoria."
+      },
+      {
+        "name": "option",
+        "type": "string",
+        "default": "",
+        "description": "El `value` de la opción elegida. Obligatoria."
+      },
+      {
+        "name": "onOptionChange",
+        "type": "(option: string) => void",
+        "default": "",
+        "description": "Recibe el `value` de la opción que se elige. Obligatoria."
+      },
+      {
+        "name": "optionsLabel",
+        "type": "string",
+        "default": "",
+        "description": "Qué se elige en el desplegable, para los lectores de pantalla. Obligatoria."
+      }
+    ],
+    "examples": {
+      "Default": "<InputFieldOptions label=\"Peso\" info=\"Se usa para calcular la dosis de los medicamentos.\" placeholder=\"70,5\" inputMode=\"decimal\" options={[{\"value\":\"kg\",\"label\":\"kg\"},{\"value\":\"lb\",\"label\":\"lb\"}]} option=\"kg\" onOptionChange={() => {}} optionsLabel=\"Unidad\" />",
+      "DocumentType": "<InputFieldOptions label=\"Documento\" info=\"El que la persona usa hoy para identificarse.\" placeholder=\"1.032.568.998\" inputMode=\"numeric\" options={[{\"value\":\"CC\",\"label\":\"CC\"},{\"value\":\"TI\",\"label\":\"TI\"},{\"value\":\"CE\",\"label\":\"CE\"}]} option=\"CC\" onOptionChange={() => {}} optionsLabel=\"Tipo de documento\" required />",
+      "Error": "<InputFieldOptions label=\"Peso\" info=\"Se usa para calcular la dosis de los medicamentos.\" placeholder=\"70,5\" inputMode=\"decimal\" options={[{\"value\":\"kg\",\"label\":\"kg\"},{\"value\":\"lb\",\"label\":\"lb\"}]} option=\"kg\" onOptionChange={() => {}} optionsLabel=\"Unidad\" required validation=\"error\" helper=\"Este campo es obligatorio\" />",
+      "Disabled": "<InputFieldOptions label=\"Peso\" info=\"Se usa para calcular la dosis de los medicamentos.\" placeholder=\"70,5\" inputMode=\"decimal\" options={[{\"value\":\"kg\",\"label\":\"kg\"},{\"value\":\"lb\",\"label\":\"lb\"}]} option=\"kg\" onOptionChange={() => {}} optionsLabel=\"Unidad\" disabled />"
+    }
+  },
+  {
+    "name": "InputOtp",
+    "title": "Components/Form fields/InputOtp",
+    "description": "Recoge un código de verificación de seis dígitos, como el que llega por mensaje para entrar.",
+    "props": [
+      {
+        "name": "layout",
+        "type": "6 | 3-3 | 2-2-2",
+        "default": "6",
+        "description": "Cómo se agrupan los dígitos, igual que en el mensaje que recibe la persona."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "",
+        "description": "Qué es el campo. Siempre visible. Obligatoria."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Obligatorio: añade el asterisco y lo avisa a los lectores de pantalla. La app comprueba si está vacío."
+      },
+      {
+        "name": "info",
+        "type": "string",
+        "default": "",
+        "description": "Explica el campo en un tooltip, desde un icono junto a la etiqueta."
+      },
+      {
+        "name": "showInfo",
+        "type": "boolean",
+        "default": "true",
+        "description": "Muestra el icono de información. Necesita `info`."
+      },
+      {
+        "name": "helper",
+        "type": "string",
+        "default": "",
+        "description": "El mensaje de error, bajo el campo: qué pasó y cómo corregirlo. Solo se ve con `validation=\"error\"`."
+      },
+      {
+        "name": "validation",
+        "type": "none | error",
+        "default": "none",
+        "description": "Resultado de la validación."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Deshabilitado: no se puede escribir ni enfocar."
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Solo lectura: se ve deshabilitado y no se puede enfocar, pero el dato se envía con el formulario."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "",
+        "description": "El código, solo con dígitos, si lo guarda la app."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "default": "",
+        "description": "El código inicial, si la app no usa `value`."
+      },
+      {
+        "name": "onChange",
+        "type": "(event: ChangeEvent) => void",
+        "default": "",
+        "description": "Se llama con cada cambio. `event.target.value` trae solo los dígitos."
+      }
+    ],
+    "examples": {
+      "Default": "<InputOtp label=\"Código de 6 dígitos\" info=\"Lo enviamos a tu correo. Vence en 10 minutos.\" />",
+      "Layouts": "<InputOtp layout=\"6\" label=\"Código de 6 dígitos\" info=\"Lo enviamos a tu correo. Vence en 10 minutos.\" />\n<InputOtp layout=\"3-3\" label=\"Código de 6 dígitos\" info=\"Lo enviamos a tu correo. Vence en 10 minutos.\" />\n<InputOtp layout=\"2-2-2\" label=\"Código de 6 dígitos\" info=\"Lo enviamos a tu correo. Vence en 10 minutos.\" />",
+      "Error": "<InputOtp label=\"Código de 6 dígitos\" info=\"Lo enviamos a tu correo. Vence en 10 minutos.\" layout=\"3-3\" defaultValue=\"428615\" validation=\"error\" helper=\"Código inválido. Revisa el último mensaje que recibiste\" />",
+      "Disabled": "<InputOtp label=\"Código de 6 dígitos\" info=\"Lo enviamos a tu correo. Vence en 10 minutos.\" layout=\"3-3\" defaultValue=\"428615\" disabled />"
+    }
+  },
+  {
     "name": "Link",
-    "title": "Components/Link",
+    "title": "Components/Actions and navigation/Link",
     "description": "Lleva a otra página, a otra parte de la misma o a un sitio externo.",
     "props": [
       {
@@ -194,8 +623,8 @@
   },
   {
     "name": "Text",
-    "title": "Components/Text",
-    "description": "Muestra texto con los tamaños, pesos y colores del sistema, y lo corta si no cabe.",
+    "title": "Components/Text and icons/Text",
+    "description": "Muestra cualquier texto que no sea un título: párrafos, datos, etiquetas y ayudas.",
     "props": [
       {
         "name": "children",
@@ -213,7 +642,7 @@
         "name": "weight",
         "type": "normal | medium | semibold | bold",
         "default": "normal; en xs, medium",
-        "description": "Peso. Solo existen estos: en base, normal, bold; en sm, normal, semibold, bold; en xs, medium, bold. semibold es solo para el texto de los botones."
+        "description": "Peso. Solo existen estos: en base, normal, bold; en sm, normal, semibold, bold; en xs, medium, semibold, bold. semibold es solo para el texto de los botones."
       },
       {
         "name": "foreground",
@@ -243,8 +672,124 @@
     }
   },
   {
+    "name": "TextArea",
+    "title": "Components/Form fields/TextArea",
+    "description": "Recoge un texto largo, de varias líneas: una nota, un motivo de consulta o una observación.",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "",
+        "description": "Qué es el campo. Siempre visible. Obligatoria."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Obligatorio: añade el asterisco y lo avisa a los lectores de pantalla. La app comprueba si está vacío."
+      },
+      {
+        "name": "info",
+        "type": "string",
+        "default": "",
+        "description": "Explica el campo en un tooltip, desde un icono junto a la etiqueta."
+      },
+      {
+        "name": "showInfo",
+        "type": "boolean",
+        "default": "true",
+        "description": "Muestra el icono de información. Necesita `info`."
+      },
+      {
+        "name": "helper",
+        "type": "string",
+        "default": "",
+        "description": "El mensaje de error, bajo el campo: qué pasó y cómo corregirlo. Solo se ve con `validation=\"error\"`."
+      },
+      {
+        "name": "validation",
+        "type": "none | error",
+        "default": "none",
+        "description": "Resultado de la validación."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Deshabilitado: no se puede escribir ni enfocar."
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Solo lectura: se ve deshabilitado y no se puede enfocar, pero el dato se envía con el formulario."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "",
+        "description": "Ejemplo o instrucción corta. No sustituye a la etiqueta."
+      },
+      {
+        "name": "maxLength",
+        "type": "number",
+        "default": "",
+        "description": "Máximo de caracteres. No corta el texto: al pasarse, el campo queda con error."
+      },
+      {
+        "name": "showCounter",
+        "type": "boolean",
+        "default": "true",
+        "description": "Muestra cuántos caracteres van, si hay `maxLength`."
+      },
+      {
+        "name": "maxLengthMessage",
+        "type": "string",
+        "default": "Escribe máximo {maxLength} caracteres",
+        "description": "El mensaje al pasarse de `maxLength`."
+      },
+      {
+        "name": "showMicrophone",
+        "type": "boolean",
+        "default": "false",
+        "description": "Muestra el botón de dictar. El dictado lo hace la app."
+      },
+      {
+        "name": "dictating",
+        "type": "boolean",
+        "default": "false",
+        "description": "Si se está dictando."
+      },
+      {
+        "name": "onDictatingChange",
+        "type": "(dictating: boolean) => void",
+        "default": "",
+        "description": "Recibe si se empieza o se deja de dictar."
+      },
+      {
+        "name": "microphoneLabel",
+        "type": "string",
+        "default": "Dictar",
+        "description": "Nombre del botón de dictar, para los lectores de pantalla."
+      },
+      {
+        "name": "rows",
+        "type": "number",
+        "default": "2",
+        "description": "Líneas que se ven al principio."
+      }
+    ],
+    "examples": {
+      "Default": "<TextArea label=\"Motivo de consulta\" info=\"Lo que cuenta el paciente, con sus propias palabras.\" placeholder=\"Escribe aquí\" />",
+      "Counter": "<TextArea label=\"Motivo de consulta\" info=\"Lo que cuenta el paciente, con sus propias palabras.\" placeholder=\"Escribe aquí\" maxLength={500} defaultValue=\"Dolor de cabeza desde hace tres días.\" />",
+      "Microphone": "<TextArea label=\"Motivo de consulta\" info=\"Lo que cuenta el paciente, con sus propias palabras.\" placeholder=\"Escribe aquí\" maxLength={500} showMicrophone />",
+      "Error": "<TextArea label=\"Motivo de consulta\" info=\"Lo que cuenta el paciente, con sus propias palabras.\" required validation=\"error\" helper=\"Este campo es obligatorio\" placeholder=\"Escribe aquí\" />\n<TextArea label=\"Observación\" info=\"Lo que deba saber quien atienda después.\" maxLength={20} defaultValue=\"Dolor de cabeza desde hace tres días.\" />",
+      "Disabled": "<TextArea label=\"Motivo de consulta\" info=\"Lo que cuenta el paciente, con sus propias palabras.\" placeholder=\"Escribe aquí\" disabled maxLength={500} showMicrophone defaultValue=\"Dolor de cabeza desde hace tres días.\" />"
+    }
+  },
+  {
     "name": "TextMono",
-    "title": "Components/TextMono",
+    "title": "Components/Text and icons/TextMono",
     "description": "Muestra identificadores y códigos en la fuente mono, para copiarlos, dictarlos o compararlos sin errores.",
     "props": [
       {
@@ -282,6 +827,42 @@
       "Default": "<TextMono>HC-004518</TextMono>",
       "Sizes": "<TextMono as=\"p\" size=\"base\">base · HC-004518</TextMono>\n<TextMono as=\"p\" size=\"sm\">sm · HC-004518</TextMono>",
       "InText": "<Text as=\"p\">Historia clínica <TextMono>HC-004518</TextMono></Text>\n<Text as=\"p\" size=\"sm\" foreground=\"caption\">Lote <TextMono size=\"sm\" foreground=\"inherit\">L1O0-8821</TextMono></Text>"
+    }
+  },
+  {
+    "name": "Tooltip",
+    "title": "Components/Status and feedback/Tooltip",
+    "description": "Explica un elemento con un texto breve que aparece al pasar el mouse, al llegar con el teclado o al tocarlo.",
+    "props": [
+      {
+        "name": "text",
+        "type": "string",
+        "default": "",
+        "description": "La explicación. Obligatoria."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "default": "",
+        "description": "Un título corto encima del texto."
+      },
+      {
+        "name": "trigger",
+        "type": "ReactElement",
+        "default": "",
+        "description": "El elemento que lo abre. Tiene que poder recibir el foco, como un `IconButton`. Obligatorio."
+      },
+      {
+        "name": "placement",
+        "type": "top | bottom | left | right",
+        "default": "top",
+        "description": "De qué lado aparece. Si no cabe, pasa al contrario."
+      }
+    ],
+    "examples": {
+      "Default": "<Tooltip text=\"Ordena la atención según la urgencia de cada paciente.\" trigger={<button type=\"button\" aria-label=\"Más información sobre el triage\" className=\"flex cursor-pointer rounded-sm p-1 text-caption focus-visible:outline-2 focus-visible:outline-focus\">\n  <Icon icon={<Info />} size=\"sm\" />\n</button>} />",
+      "Title": "<Tooltip text=\"Ordena la atención según la urgencia de cada paciente.\" trigger={<button type=\"button\" aria-label=\"Más información sobre el triage\" className=\"flex cursor-pointer rounded-sm p-1 text-caption focus-visible:outline-2 focus-visible:outline-focus\">\n  <Icon icon={<Info />} size=\"sm\" />\n</button>} title=\"Triage\" />",
+      "Placements": "<Tooltip placement=\"top\" text=\"Se imprime en tamaño carta.\" trigger={<Button type=\"tertiary\">top</Button>} />\n<Tooltip placement=\"bottom\" text=\"Se imprime en tamaño carta.\" trigger={<Button type=\"tertiary\">bottom</Button>} />\n<Tooltip placement=\"left\" text=\"Se imprime en tamaño carta.\" trigger={<Button type=\"tertiary\">left</Button>} />\n<Tooltip placement=\"right\" text=\"Se imprime en tamaño carta.\" trigger={<Button type=\"tertiary\">right</Button>} />"
     }
   }
 ]

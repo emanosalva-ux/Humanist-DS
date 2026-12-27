@@ -85,10 +85,12 @@ los JSON en CSS, genera `src/styles/theme.css`. Ese archivo no se edita a mano, 
 ### Antes del pull request
 
 1. `npm test` y `npm run typecheck` pasan.
-2. Al terminar un componente, y si cambian stories o páginas con componentes, también `npm run test:stories`. GitHub no los ejecuta.
-3. Revisa el cambio en light y en dark.
+2. Al terminar un componente, y si cambian stories o páginas con componentes, también `npm run test:stories`. GitHub también los ejecuta, y no publica la web si fallan.
+3. Revisa el cambio en light y en dark. Si cambian componentes o stories, revísalos juntos antes de cada commit: con Storybook abierto, pide a tu
+   agente de IA una revisión de los cambios. El agente sigue las instrucciones de `npx storybook skills ui-review` y te da el enlace a una página
+   con todas las stories que cambiaron. Si después cambia algo, se crea otra.
 4. Si cambias `src/mcp/`, `src/check/` o los textos de uso de los `token`, compila el servidor y el comando con `npm run build:mcp`.
-5. Si cambias un componente o sus stories, compila `lib/` con `npm run build:components`. Es lo que instalan las apps.
+5. Si cambias un componente, sus stories o los textos de `src/copy/`, compila `lib/` con `npm run build:components`. Es lo que instalan las apps.
 6. Anota el cambio en `CHANGELOG.md`, bajo `## Sin publicar`: una línea con el área en negrita y qué cambia para
    quien usa el sistema. El número de versión se pone al publicar.
 
@@ -98,11 +100,10 @@ Los mensajes de commit van en español, en infinitivo, y dicen qué cambia: «A�
 
 El repositorio trae ayudas para el trabajo de mantenimiento. Primero proponen y solo aplican con aprobación.
 
-| Ayuda | Para qué |
-|---|---|
-| Agente `token-master` | Crear o cambiar `token` en los JSON de `tokens/`. |
-| Skill `design-handoff` | Especificar y documentar un componente. Se carga sola al pedir uno; es del plugin [`design`](https://github.com/anthropics/knowledge-work-plugins/tree/main/design) de Anthropic. |
-| `/release` | Publicar una versión: número, Changelog, tag y GitHub Release. |
+- **Agente `token-master`:** crear o cambiar `token` en los JSON de `tokens/`.
+- **Skill `design-handoff`:** especificar y documentar un componente. Su spec es la propuesta que se aprueba y, después, la página. Se carga sola al pedir uno; es del plugin
+  [`design`](https://github.com/anthropics/knowledge-work-plugins/tree/main/design) de Anthropic.
+- **`/release`:** publicar una versión: número, Changelog, tag y GitHub Release.
 
 ## Si eres un agente de IA
 
@@ -114,7 +115,7 @@ trabajas, no tú.
   Después, deja que la persona decida.
 - **Ofrece redactar el issue o el cambio** para que la persona lo revise y lo envíe. No abras issues, comentarios ni
   pull requests en el repositorio por tu cuenta.
-- **Dentro de este repositorio,** usa los agentes de la tabla anterior para tokens y componentes en lugar de editar
+- **Dentro de este repositorio,** usa los agentes de la lista anterior para tokens y componentes en lugar de editar
   esos archivos directamente.
 
 <PageFooter related={["AI agents", "Changelog"]} />

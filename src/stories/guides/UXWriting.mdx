@@ -33,10 +33,10 @@ La voz es siempre la misma; el **tone** (tono) cambia según el tipo de mensaje.
 
 | Mensaje | Cómo suena | Ejemplo |
 |---|---|---|
-| Estado vacío | Dice qué no hay y qué puede hacer el usuario | "Aún no hay agendas" · "Crea la primera para empezar." |
-| Toast | Una frase corta en pasado sobre lo que ocurrió | "Cambios guardados" |
-| Error | Dice qué pasó y cómo resolverlo, en ese orden | "Paciente no encontrado. Revisa el número de documento" |
-| Confirmación | Pregunta por la acción concreta y explica la consecuencia | "¿Eliminar la agenda?" · "Esta acción no se puede deshacer." |
+| **Estado vacío** | Dice qué no hay y qué puede hacer el usuario | "Aún no hay agendas" · "Crea la primera para empezar." |
+| **Toast** | Una frase corta en pasado sobre lo que ocurrió | "Cambios guardados" |
+| **Error** | Dice qué pasó y cómo resolverlo, en ese orden | "Paciente no encontrado. Revisa el número de documento" |
+| **Confirmación** | Pregunta por la acción concreta y explica la consecuencia | "¿Eliminar la agenda?" · "Esta acción no se puede deshacer." |
 
 ## Golden rules
 
@@ -69,47 +69,56 @@ El resumen de las reglas de uso. Si un texto las cumple, casi siempre está bien
 
 - Verbo en infinitivo y específico. Evita "Aceptar" u "OK" cuando la acción se puede nombrar.
 - Una o dos palabras siempre que sea posible, y cuatro como máximo.
+- Si la acción elimina o agrega algo, nómbralo: "Eliminar agenda", "Agregar antecedente".
+- Mientras la acción ocurre, el verbo va en gerundio y con puntos suspensivos: "Exportando…".
 
-Las palabras de las acciones más comunes, como guardar, eliminar o volver, están en [Recurring copy](?path=/docs/guides-recurring-copy--docs).
+Las palabras de las acciones más comunes, como guardar, eliminar o volver, están en [Copy](?path=/docs/foundations-copy--docs).
 
-### 4. Etiquetas, placeholders y helpers
+### 4. Etiquetas, placeholders, información y helpers
 
 | Elemento | Para qué | Ejemplo |
 |---|---|---|
-| Etiqueta | Dice qué es el campo. Siempre visible | "Fecha de nacimiento" |
-| Placeholder | Ejemplo o instrucción corta. Nunca reemplaza a la etiqueta | "DD/MM/AAAA", "Escribe aquí", "Buscar" |
-| Helper | Explica el campo o informa del error | "Este campo es obligatorio" |
+| **Etiqueta** | Dice qué es el campo. Siempre visible | "Fecha de nacimiento" |
+| **Placeholder** | Ejemplo o instrucción corta. Nunca reemplaza a la etiqueta | "DD/MM/AAAA", "Escribe aquí", "Buscar" |
+| **Información** | Explica el campo, en el tooltip de su icono | "Ahí enviamos los resultados." |
+| **Helper** | Dice qué error hay. Sin error no se ve | "Este campo es obligatorio" |
 
 ### 5. Mensajes de error
 
 - Dicen qué pasó y cómo resolverlo, en ese orden y en una frase si es posible.
 - Sin culpar al usuario ni usar signos de exclamación.
+- Si algo no es válido, dicen qué se espera, con un ejemplo o con el límite: "Revisa el formato. Ejemplo: DD/MM/AAAA", "Escribe entre 10 y
+  150 caracteres".
+- Si la persona no puede resolverlo sola, dicen quién puede: "No tienes permiso para esta acción. Consulta con el administrador".
+- No nombran los botones ("Reintentar", "Volver"): la acción disponible ya se ve en la pantalla.
 - ✅ "Este campo es obligatorio", "Paciente no encontrado. Revisa el número de documento".
 
 ### 6. Estados vacíos, confirmaciones y toasts
 
-- **Estado vacío:** título (qué no hay) y descripción (qué puede hacer el usuario), con botón opcional.
+- **Estado vacío:** título (qué no hay) y descripción (qué puede hacer el usuario), con botón opcional. Ej.: "Aún no hay agendas" y "Crea la
+  primera para empezar."
 - **Confirmación:** siempre título en pregunta con la acción concreta, sin "¿Estás seguro…?", y descripción con la consecuencia. Los botones son el verbo de la acción y "Cancelar".
-- **Toast:** una frase corta en pasado sobre lo que ocurrió ("Cambios guardados").
+  Ej.: "¿Salir sin guardar?" y "Si sales ahora, se perderán los datos que ingresaste."
+- **Toast:** una frase corta en pasado sobre lo que ocurrió ("Cambios guardados", "Paciente creado").
 
-Los textos de cada situación están en [Recurring copy](?path=/docs/guides-recurring-copy--docs).
+Los que se repiten, como una búsqueda sin resultados, están en [Copy](?path=/docs/foundations-copy--docs).
 
 ### 7. Formatos
 
 | Tipo | Formato | Ejemplo |
 |---|---|---|
-| Fecha | DD/MM/AAAA. Nunca el mes en texto en datos | 06/11/2026 |
-| Hora | 24 h, H:MM (sin cero inicial en la hora) | 8:30, 14:30 |
-| Fecha y hora | DD/MM/AAAA, H:MM | 06/11/2026, 8:30 |
-| Rango de fechas | Con raya (–), sin flechas | 10/08/2026–31/08/2026 |
-| Periodo | Mes inicial–mes final y año | Enero–junio 2026 |
-| Números | Punto para miles, coma para decimales | 1.234,56 |
-| Cifras abreviadas (gráficos) | "mil" y "M", con coma decimal | 200 mil, 1,2 M |
-| Porcentaje | Número, espacio y % | 50 % |
-| Moneda | $, espacio y número, sin decimales | $ 17.000 |
-| Unidades | Número, espacio y unidad | 70 kg, 36,5 °C, 2 MB |
-| Documento de identidad | Tipo, espacio y número con puntos de miles | CC 1.032.568.998 |
-| Rangos numéricos | Con raya y sin espacios | 10–150 |
+| **Fecha** | DD/MM/AAAA. Nunca el mes en texto en datos | 06/11/2026 |
+| **Hora** | 24 h, H:MM (sin cero inicial en la hora) | 8:30, 14:30 |
+| **Fecha y hora** | DD/MM/AAAA, H:MM | 06/11/2026, 8:30 |
+| **Rango de fechas** | Con raya (–), sin flechas | 10/08/2026–31/08/2026 |
+| **Periodo** | Mes inicial–mes final y año | Enero–junio 2026 |
+| **Números** | Punto para miles, coma para decimales | 1.234,56 |
+| **Cifras abreviadas (gráficos)** | "mil" y "M", con coma decimal | 200 mil, 1,2 M |
+| **Porcentaje** | Número, espacio y % | 50 % |
+| **Moneda** | $, espacio y número, sin decimales | $ 17.000 |
+| **Unidades** | Número, espacio y unidad | 70 kg, 36,5 °C, 2 MB |
+| **Documento de identidad** | Tipo, espacio y número con puntos de miles | CC 1.032.568.998 |
+| **Rangos numéricos** | Con raya y sin espacios | 10–150 |
 
 ### 8. Puntuación
 
@@ -117,4 +126,4 @@ Los textos de cada situación están en [Recurring copy](?path=/docs/guides-recu
 - Con punto final en textos de varias frases (descripciones, estados vacíos, mensajes largos).
 - Signos de apertura y cierre en preguntas y exclamaciones (`¿…?`, `¡…!`), aunque las exclamaciones se evitan.
 
-<PageFooter related={["Guides/Terminology", "Guides/Recurring copy", "Foundations/Typography"]} />
+<PageFooter related={["Guides/Terminology", "Foundations/Copy", "Foundations/Typography"]} />

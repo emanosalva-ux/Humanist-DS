@@ -12,6 +12,7 @@ import { CONTENT_SIZES } from "../tokens/sizing-usage";
 import { TYPE_USAGE, TYPE_VARIANT_USAGE } from "../tokens/type-usage";
 import typographyTokens from "../../tokens/semantic/typography.tokens.json";
 import breakpointTokens from "../../tokens/semantic/breakpoint.tokens.json";
+import shadowTokens from "../../tokens/semantic/shadow.tokens.json";
 import zIndexTokens from "../../tokens/semantic/z-index.tokens.json";
 import { descriptions } from "../tokens/descriptions";
 import { resolveColor, toCss } from "../tokens/resolve-color";
@@ -59,17 +60,17 @@ export const GROUP_DOC: Record<Group, string> = {
   effect: "foundations-colors",
   text: "foundations-typography",
   font: "foundations-typography",
-  spacing: "foundations-spacing",
-  sizing: "foundations-sizing",
-  container: "foundations-sizing",
-  breakpoint: "foundations-breakpoints",
-  radius: "foundations-radius",
-  "border-width": "foundations-border",
-  shadow: "foundations-shadows",
-  duration: "foundations-motion",
-  ease: "foundations-motion",
-  opacity: "foundations-opacity",
-  "z-index": "foundations-layers",
+  spacing: "foundations-scale-spacing",
+  sizing: "foundations-scale-sizing",
+  container: "foundations-scale-sizing",
+  breakpoint: "foundations-scale-breakpoints",
+  radius: "foundations-border-radius",
+  "border-width": "foundations-border-width",
+  shadow: "foundations-effects-shadows",
+  duration: "foundations-effects-motion",
+  ease: "foundations-effects-motion",
+  opacity: "foundations-effects-opacity",
+  "z-index": "foundations-effects-layers",
 };
 
 export function buildCatalog(model: ThemeModel): CatalogEntry[] {
@@ -180,10 +181,12 @@ export function buildCatalog(model: ThemeModel): CatalogEntry[] {
     value: px(r.value),
   }));
 
+  const shadowUse = descriptions(shadowTokens.shadow);
   const shadow: CatalogEntry[] = model.shadows.map((s) => ({
     name: `shadow-${s.name}`,
     group: "shadow",
     classes: [`shadow-${s.name}`],
+    usage: shadowUse[s.name],
   }));
 
   const ease: CatalogEntry[] = model.ease.map((e) => ({

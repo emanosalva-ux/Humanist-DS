@@ -23,11 +23,13 @@ declare const VARIANTS: {
     readonly xs: readonly [{
         readonly weight: "medium";
     }, {
+        readonly weight: "semibold";
+    }, {
         readonly weight: "bold";
     }];
 };
-/** `semibold` es solo para el texto de los botones; el resto son de párrafo. */
-export declare const isButtonVariant: (v: TypeVariant) => boolean;
+/** `semibold` es solo para el texto de botones y badges; el resto son de párrafo. */
+export declare const isLabelVariant: (v: TypeVariant) => boolean;
 export declare const TYPE_VARIANTS: Record<string, readonly TypeVariant[]>;
 /** Tamaños de texto y, para cada uno, sus pesos: los tipos que usa el componente `Text`. */
 export type TextSize = keyof typeof VARIANTS;

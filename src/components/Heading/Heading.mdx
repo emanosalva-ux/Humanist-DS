@@ -9,7 +9,7 @@ import * as HeadingStories from "./Heading.stories";
 
 <PageHeader title="Heading">
 
-Titula una pantalla, una sección o una subsección. Para el resto del texto usa [Text](?path=/docs/components-text--docs).
+Titula una pantalla, una sección o una subsección. Para el resto del texto usa [Text](?path=/docs/components-text-and-icons-text--docs).
 
 </PageHeader>
 
@@ -42,13 +42,26 @@ el aspecto y el nivel no coincidan.
 
 <Canvas of={HeadingStories.As} />
 
-## Content
+## Layout
 
-- **Un título largo salta de línea,** y las líneas quedan de un largo parecido.
-- **Si no hay sitio, córtalo con `maxLines`.** Termina en «…», y el texto completo se ve al pasar el cursor.
-- **Mide lo mismo en cualquier pantalla:** no cambia de tamaño en móvil.
+Ocupa el ancho disponible y no trae márgenes: la separación la pone quien lo contiene.
+
+## Edge cases
+
+- **Título largo:** salta de línea, y las líneas quedan de un largo parecido.
+- **Sin sitio para varias líneas:** córtalo con `maxLines`. Termina en «…», y un [tooltip](?path=/docs/components-status-and-feedback-tooltip--docs) muestra el texto
+  completo con el mouse, el teclado o el dedo. Con un `title` propio no sale.
+- **Mientras carga:** muestra su [skeleton](?path=/docs/patterns-skeleton-loading--docs), no un título vacío.
 
 <Canvas of={HeadingStories.MaxLines} />
+
+## Accessibility
+
+- **Nivel:** el de `as`, no el de `type`. Los niveles van en orden, sin saltos.
+- **Cortado con `maxLines`:** el lector de pantalla lo lee entero. Para que el teclado llegue al tooltip, el texto recibe el foco; dentro de un botón o
+  un enlace, sale con el foco de ese.
+
+Lo que vale para toda la app está en [Accessibility](?path=/docs/foundations-accessibility--docs).
 
 ## Do's and don'ts
 

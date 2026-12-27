@@ -19,7 +19,7 @@ Las apps instalan desde GitHub, sin compilar nada. Por eso estos archivos se sub
 | Archivo | Sale de | Comando |
 |---|---|---|
 | `src/styles/theme.css` | `tokens/` | `npm run build:tokens` |
-| `lib/` | `src/components/` | `npm run build:components` |
+| `lib/` | `src/components/` y `src/copy/` | `npm run build:components` |
 | `mcp/server.js` y `check/cli.js` | `src/mcp/` y `src/check/` | `npm run build:mcp` |
 
 No se editan a mano y van en el mismo commit que su origen. Un test falla si no coinciden.

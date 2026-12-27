@@ -22,7 +22,7 @@ npm install lucide-react
 El `#v0.5.3` es la versión. Sin él se instala lo último de `main`, que puede cambiar sin aviso: fija siempre un tag.
 
 - **Iconos:** son de [Lucide](https://lucide.dev), en el paquete `lucide-react`. La app los importa directamente, y los componentes de Humanist también los usan.
-  Hace falta la versión 1. Cómo se usan está en [Iconography](?path=/docs/foundations-iconography--docs).
+  Hace falta la versión 1. Cómo se usan está en [Icon](?path=/docs/components-text-and-icons-icon--docs).
 - **Fuente:** Manrope llega con Humanist; no hace falta instalarla aparte.
 
 Con Vite, añade el plugin de Tailwind en `vite.config.ts`, junto a los que ya tenga la app. Sin él, las clases no generan ningún estilo:
@@ -114,7 +114,7 @@ import { Button, Heading, Text } from "humanist/components";
 
 export function Tarjeta() {
   return (
-    <div className="flex w-112 flex-col items-start gap-4 rounded-md border border-default bg-surface p-4 shadow-sm">
+    <div className="flex w-112 flex-col items-start gap-4 rounded-md border border-default bg-surface p-4">
       <Heading>Título</Heading>
       <Text as="p">Texto de la tarjeta.</Text>
       <Button>Guardar</Button>

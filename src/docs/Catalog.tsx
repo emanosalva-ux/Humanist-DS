@@ -1,6 +1,7 @@
 import { Component, type ReactNode, useId, useMemo, useState } from "react";
 import { composeStory } from "@storybook/react-vite";
-import { type CatalogItem, type CsfModule, catalogItems, searchCatalog } from "./component-catalog";
+import { Heading } from "../components/Heading/Heading";
+import { type CatalogItem, type CsfModule, catalogItems, groupCatalog, searchCatalog } from "./component-catalog";
 
 // Todas las stories del proyecto; catalogItems se queda con las de Components/.
 const modules = import.meta.glob<CsfModule>("../**/*.stories.tsx", { eager: true });
@@ -23,18 +24,23 @@ export function Catalog() {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Buscar por nombre"
-        className="w-full rounded-sm border border-default bg-surface px-4 py-2 text-base text-default placeholder:text-placeholder focus:outline-2 focus:outline-focus"
+        className="w-full rounded-sm border border-default bg-surface px-4 py-2 text-base text-default placeholder:text-placeholder -outline-offset-1 focus:outline-2 focus:outline-focus"
       />
       <p role="status" className="mt-2 text-xs text-caption">
         {results.length === 1 ? "1 componente" : `${results.length} componentes`}
       </p>
 
       {results.length ? (
-        <ul className="mt-6 grid list-none gap-6 p-0 md:grid-cols-2 lg:grid-cols-3">
-          {results.map((item) => (
-            <CatalogCard key={item.title} item={item} />
-          ))}
-        </ul>
+        groupCatalog(results).map(([group, items]) => (
+          <section key={group} aria-label={group} className="mt-12">
+            <Heading type="h2">{group}</Heading>
+            <ul className="mt-6 grid list-none gap-6 p-0 md:grid-cols-2 lg:grid-cols-3">
+              {items.map((item) => (
+                <CatalogCard key={item.title} item={item} />
+              ))}
+            </ul>
+          </section>
+        ))
       ) : (
         <Empty title="No hay resultados" text="Prueba con otra búsqueda." />
       )}
@@ -49,13 +55,13 @@ export function RelatedComponents({ names }: { names: string }) {
   return (
     <ul className="sb-unstyled my-6 grid list-none gap-6 p-0 md:grid-cols-2 lg:grid-cols-3">
       {related.map((item) => (
-        <CatalogCard key={item.title} item={item} as="h3" />
+        <CatalogCard key={item.title} item={item} />
       ))}
     </ul>
   );
 }
 
-function CatalogCard({ item, as: Title = "h2" }: { item: CatalogItem; as?: "h2" | "h3" }) {
+function CatalogCard({ item }: { item: CatalogItem }) {
   return (
     <li className="m-0">
       {/* La vista previa es solo para mirar: inert la saca del orden de Tab y del lector de pantalla. */}
@@ -65,7 +71,7 @@ function CatalogCard({ item, as: Title = "h2" }: { item: CatalogItem; as?: "h2" 
       >
         <Preview item={item} />
       </div>
-      <Title className="mt-3 text-base font-bold">
+      <h3 className="mt-3 text-base font-bold">
         <a
           href={item.href}
           // La página vive en un iframe: se navega en la ventana de Storybook, como los enlaces del MDX.
@@ -77,7 +83,7 @@ function CatalogCard({ item, as: Title = "h2" }: { item: CatalogItem; as?: "h2" 
         >
           {item.name}
         </a>
-      </Title>
+      </h3>
       {item.description && <p className="mt-1 text-sm text-secondary">{item.description}</p>}
     </li>
   );
@@ -85,8 +91,8 @@ function CatalogCard({ item, as: Title = "h2" }: { item: CatalogItem; as?: "h2" 
 
 function Preview({ item }: { item: CatalogItem }) {
   const story = item.previewExport ? item.module[item.previewExport] : undefined;
-  if (!story || !item.module.default) return null;
-  const Story = composeStory(story as Parameters<typeof composeStory>[0], item.module.default as Parameters<typeof composeStory>[1]);
+  if (!story) return null;
+  const Story = composeStory(story.input as Parameters<typeof composeStory>[0], story.meta.input as Parameters<typeof composeStory>[1]);
   return (
     <PreviewBoundary>
       <Story />

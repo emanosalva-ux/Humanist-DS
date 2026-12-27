@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { MONO_SIZES, TYPE_VARIANTS, variantClasses } from "../tokens/type-variants";
 import { model } from "../tokens/load-theme.node";
 import { FOREGROUND_CLASSES } from "./internal/foreground";
-import { Button, Heading, IconButton, Link, Text, TextMono } from "./index";
+import { Badge, BadgeFilter, Button, Heading, Icon, IconButton, InputField, InputFieldOptions, InputOtp, Link, Text, TextArea, TextMono, Tooltip } from "./index";
 
 const html = (component: unknown, props: object = {}) =>
   renderToStaticMarkup(createElement(component as React.FC, props, "Texto"));
@@ -53,13 +53,13 @@ describe("Text", () => {
 
 describe("TextMono", () => {
   it("por defecto es un span en base", () => {
-    expect(html(TextMono)).toBe('<span class="text-base font-normal font-mono text-default">Texto</span>');
+    expect(html(TextMono)).toBe('<span class="text-base font-normal font-mono text-pretty text-default">Texto</span>');
   });
 
   it("va siempre en normal y cambia de tamaño, color y etiqueta", () => {
     for (const size of MONO_SIZES) {
       expect(html(TextMono, { size, as: "dd", foreground: "inherit" })).toBe(
-        `<dd class="text-${size} font-normal font-mono text-inherit">Texto</dd>`,
+        `<dd class="text-${size} font-normal font-mono text-pretty text-inherit">Texto</dd>`,
       );
     }
   });
@@ -93,7 +93,69 @@ describe("Button e IconButton", () => {
   });
 });
 
+describe("Icon", () => {
+  it("por defecto mide 20 px, toma el color del texto y no se anuncia", () => {
+    const out = html(Icon, { icon: "+" });
+    expect(out).toMatch(/^<span aria-hidden="true" class="[^"]+">\+<\/span>$/);
+    expect(classesOf(out)).toEqual(expect.arrayContaining(["size-5", "text-inherit"]));
+  });
+
+  it("con aria-label se anuncia como imagen; vacío, no", () => {
+    expect(html(Icon, { icon: "+", "aria-label": "Vacuna aplicada" })).toMatch(/^<span role="img" aria-label="Vacuna aplicada" class/);
+    expect(html(Icon, { icon: "+", "aria-label": "" })).toContain('aria-hidden="true"');
+  });
+});
+
+describe("Badge y BadgeFilter", () => {
+  it("Badge es un texto: gris por defecto, con el color que se pida y sin nada que pulsar", () => {
+    const out = html(Badge);
+    expect(out).not.toMatch(/<button|tabindex|role=/);
+    expect(classesOf(out)).toEqual(expect.arrayContaining(["bg-gray-subtle", "text-gray"]));
+    for (const color of ["gray", "blue", "purple", "green", "yellow", "orange", "red"]) {
+      expect(classesOf(html(Badge, { color }))).toEqual(expect.arrayContaining([`bg-${color}-subtle`, `text-${color}`]));
+    }
+  });
+
+  it("Badge outline va sin color de fondo", () => {
+    expect(html(Badge, { type: "outline" })).not.toContain("bg-");
+  });
+
+  it("los iconos no se anuncian", () => {
+    expect(html(Badge, { iconLeft: "+", iconRight: "-" }).match(/<span aria-hidden="true"/g)).toHaveLength(2);
+  });
+
+  it("BadgeFilter trae el icono de filtro, o el de orden con type", () => {
+    expect(html(BadgeFilter, { onRemove: () => {} })).toContain("lucide-list-filter");
+    expect(html(BadgeFilter, { onRemove: () => {}, type: "sort" })).toContain("lucide-arrow-up-down");
+  });
+
+  it("la × de BadgeFilter se llama «Quitar» y el texto del filtro; removeLabel lo cambia", () => {
+    const out = html(BadgeFilter, { onRemove: () => {} });
+    const [, button, label] = out.match(/<button[^>]*aria-labelledby="(\S+) (\S+)"/)!;
+    expect(out).toMatch(/<button type="button"[^>]*aria-label="Quitar"/);
+    expect(out).toContain(`id="${button}"`);
+    expect(out).toContain(`id="${label}"`);
+    expect(html(BadgeFilter, { onRemove: () => {}, removeLabel: "Borrar" })).toContain('aria-label="Borrar"');
+  });
+});
+
+describe("Tooltip", () => {
+  it("describe al elemento aunque esté cerrado, sin quitar lo que ya lo describía", () => {
+    const trigger = createElement("button", { "aria-describedby": "otro" }, "Orden");
+    const out = renderToStaticMarkup(createElement(Tooltip, { trigger, title: "Imprimir", text: "Tamaño carta" }));
+    const [, id] = out.match(/<button aria-describedby="otro ([^"]+)"/)!;
+    expect(out).toBe(`<button aria-describedby="otro ${id}">Orden</button><span id="${id}" hidden="">Imprimir. Tamaño carta</span>`);
+  });
+});
+
 describe("contraste alto de Windows", () => {
+  it("los badges tienen borde cuando el sistema quita los fondos", () => {
+    expect(classesOf(html(Badge))).toContain("forced-colors:border");
+    expect(classesOf(html(Badge, { type: "outline" }))).toContain("after:border");
+    expect(classesOf(html(BadgeFilter, { onRemove: () => {} }))).toContain("after:border");
+  });
+
+
   it("todos los tipos de botón tienen borde cuando el sistema quita los fondos", () => {
     for (const type of ["primary", "secondary", "tertiary", "quaternary", "destructive"]) {
       expect(classesOf(html(Button, { type })).some((c) => ["forced-colors:border", "after:border"].includes(c)), type).toBe(true);
@@ -117,6 +179,98 @@ describe("Link", () => {
   });
 });
 
+describe("campos de formulario", () => {
+  const render = (component: unknown, props: object = {}) =>
+    renderToStaticMarkup(createElement(component as React.FC, { id: "campo", label: "Dato", ...props } as object));
+  const optionProps = { options: [{ value: "kg", label: "kg" }], option: "kg", onOptionChange: () => {}, optionsLabel: "Unidad" };
+  const FIELDS: [string, unknown, object][] = [
+    ["InputField", InputField, {}],
+    ["InputFieldOptions", InputFieldOptions, optionProps],
+    ["InputOtp", InputOtp, {}],
+    ["TextArea", TextArea, {}],
+  ];
+  const control = (markup: string) => markup.match(/<(?:input|textarea)[^>]*>/)![0];
+
+  it.each(FIELDS)("%s une la etiqueta, el mensaje y lo obligatorio al control", (_name, component, props) => {
+    const plain = render(component, props);
+    expect(plain).toContain('<label for="campo"');
+    expect(control(plain)).toContain('id="campo"');
+    expect(control(plain)).not.toMatch(/aria-(required|invalid|describedby)/);
+    expect(plain).toContain('<div aria-live="polite"></div>');
+
+    const full = render(component, { ...props, required: true, helper: "Revisa el dato", validation: "error", "aria-describedby": "otro" });
+    expect(control(full)).toContain('aria-required="true" aria-invalid="true" aria-describedby="campo-helper otro"');
+    expect(full).toMatch(/<p id="campo-helper"[^>]*text-error[^>]*>Revisa el dato<\/p>/);
+    expect(full).toMatch(/aria-hidden="true"[^>]*>\*<\/span>/);
+  });
+
+  it.each(FIELDS)("%s: sin error, helper no se ve ni describe al campo", (_name, component, props) => {
+    const out = render(component, { ...props, helper: "Revisa el dato" });
+    expect(out).not.toContain("Revisa el dato");
+    expect(control(out)).not.toContain("aria-describedby");
+  });
+
+  it.each(FIELDS)("%s: info pone un botón con nombre junto a la etiqueta, y sin info no hay", (_name, component, props) => {
+    expect(render(component, props)).not.toContain("Más información");
+    expect(render(component, { ...props, info: "Para qué se pide", showInfo: false })).not.toContain("Más información");
+    const out = render(component, { ...props, info: "Para qué se pide" });
+    const [, id] = out.match(/<button type="button" aria-label="Más información sobre Dato"[^>]*aria-describedby="([^"]+)"/)!;
+    expect(out).toContain(`<span id="${id}" hidden="">Para qué se pide</span>`);
+  });
+
+  it.each(FIELDS)("%s deshabilitado no se puede usar", (_name, component, props) => {
+    const out = render(component, { ...props, disabled: true });
+    for (const tag of out.match(/<(?:input|textarea|select|button)[^>]*>/g)!) expect(tag).toContain('disabled=""');
+    expect(out).toContain("bg-disabled");
+  });
+
+  it.each(FIELDS)("%s de solo lectura se ve deshabilitado, no recibe el foco y no está disabled", (_name, component, props) => {
+    const out = render(component, { ...props, readOnly: true });
+    expect(control(out)).toContain('readOnly=""');
+    expect(control(out)).toContain('tabindex="-1"');
+    expect(control(out)).not.toContain('disabled=""');
+    expect(out).toContain("bg-disabled");
+    expect(out).not.toContain("border-default-hover");
+    expect(out).not.toContain("aria-disabled");
+    for (const tag of out.match(/<(?:select|button)[^>]*>/g) ?? []) expect(tag).toContain('disabled=""');
+  });
+
+  it.each(FIELDS)("%s marca el borde al pasar el mouse, salvo con error o deshabilitado", (_name, component, props) => {
+    expect(render(component, props)).toContain("border-default-hover");
+    expect(render(component, { ...props, validation: "error" })).not.toContain("border-default-hover");
+    expect(render(component, { ...props, disabled: true })).not.toContain("border-default-hover");
+  });
+
+  it.each(FIELDS)("%s anima el cambio de color, salvo con movimiento reducido", (_name, component, props) => {
+    const out = render(component, props);
+    expect(out).toContain("transition-colors");
+    expect(out).toMatch(/motion-reduce:(after:)?transition-none/);
+  });
+
+  it.each(FIELDS)("%s: el anillo de foco tapa el borde", (_name, component, props) => {
+    expect(render(component, props)).toContain(" -outline-offset-1 ");
+  });
+
+  it("TextArea se pasa del límite sin cortar el texto, y lo dice", () => {
+    const at = (length: number, props: object = {}) => render(TextArea, { maxLength: 1500, helper: "Breve", defaultValue: "a".repeat(length), ...props });
+    expect(control(at(1500))).not.toContain("aria-invalid");
+    expect(at(1500)).not.toContain(">Breve</p>");
+    expect(control(at(1501))).toContain('aria-invalid="true"');
+    expect(control(at(1501))).not.toContain("maxlength");
+    expect(at(1501)).toContain(">Escribe máximo 1.500 caracteres</p>");
+    expect(at(1501, { maxLengthMessage: "Acorta la nota", showCounter: false })).toContain(">Acorta la nota</p>");
+  });
+
+  it("InputOtp agrupa seis casillas y se queda solo con los dígitos", () => {
+    for (const [layout, separators] of [["6", 0], ["3-3", 1], ["2-2-2", 2]] as const) {
+      const out = render(InputOtp, { layout, value: "12-34567", onChange: () => {} });
+      expect(out.match(/data-digit/g)).toHaveLength(6);
+      expect(out.match(/>–</g) ?? []).toHaveLength(separators);
+      expect(control(out)).toContain('value="123456"');
+    }
+  });
+});
+
 describe("clases compartidas", () => {
   it("el reparto de líneas es el `textWrap` de cada estilo en los JSON", () => {
     const { text } = JSON.parse(readFileSync(new URL("../../tokens/semantic/typography.tokens.json", import.meta.url), "utf8")) as {
@@ -125,6 +279,7 @@ describe("clases compartidas", () => {
     const wrap = (name: string) => `text-${text[name]!.$extensions.textWrap}`;
     for (const type of ["h1", "h2", "h3"]) expect(classesOf(html(Heading, { type }))).toContain(wrap(type));
     for (const size of Object.keys(TYPE_VARIANTS)) expect(classesOf(html(Text, { size }))).toContain(wrap(size));
+    for (const size of MONO_SIZES) expect(classesOf(html(TextMono, { size }))).toContain(wrap(size));
   });
 
   it("foreground: los tokens de theme.css, sin placeholder, interacción ni los que van sobre un fondo de color", () => {
@@ -141,6 +296,7 @@ describe("clases compartidas", () => {
       ...Object.values(FOREGROUND_CLASSES),
       ...Object.entries(TYPE_VARIANTS).flatMap(([size, l]) => l.flatMap(({ weight }) => classesOf(html(Text, { size, weight })))),
       ...["h1", "h2", "h3"].flatMap((type) => classesOf(html(Heading, { type }))),
+      ...["sm", "md", "lg"].flatMap((size) => classesOf(html(Icon, { size })).filter((c) => !c.includes(":"))),
       ...classesOf(html(Link, { href: "/a" })).filter((c) => !c.includes(":")),
       ...[1, 2].flatMap((maxLines) => classesOf(html(TextMono, { maxLines }))),
     ]);

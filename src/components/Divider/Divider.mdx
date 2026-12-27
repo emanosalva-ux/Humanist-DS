@@ -1,0 +1,86 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { DoDont } from "../../docs/DoDont";
+import { RelatedComponents } from "../../docs/Catalog";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { Text } from "../Text/Text";
+import { Divider } from "./Divider";
+import * as DividerStories from "./Divider.stories";
+
+<Meta of={DividerStories} />
+
+<PageHeader title="Divider">
+
+Separa con una línea grupos de contenido cuando el espacio no basta para que se entienda.
+
+</PageHeader>
+
+<Canvas of={DividerStories.Default} />
+
+## Props
+
+Acepta también los atributos HTML de un `hr` y `ref`. `className` sirve para colocarlo, no para cambiar su color ni su grosor.
+
+<Controls of={DividerStories.Default} />
+
+## Usage
+
+- **Prueba primero con espacio.** La línea va solo si no basta.
+- **No va entre cada elemento de una lista:** llena la pantalla de líneas y ninguna separa de verdad.
+- **No da énfasis.** Un grosor mayor no hace más importante una sección: para eso está su título.
+- **El borde de un elemento no es un `Divider`.** Una tarjeta, una cabecera o una fila de tabla llevan su propio borde (`border-t`,
+  `border-b`).
+
+## Variants
+
+### Vertical
+
+Separa elementos de una misma fila.
+
+<Canvas of={DividerStories.Vertical} />
+
+### Sizes
+
+`sm` mide 1 px; `md`, 2 px, y `lg`, 4 px. Usa `sm`. Cuándo van `md` y `lg` está por definir.
+
+<Canvas of={DividerStories.Sizes} />
+
+## Layout
+
+- **Largo:** todo el de su contenedor.
+- **Margen:** el espacio alrededor lo pone quien lo contiene, por ejemplo con `gap-4`. En
+  [ContextualMenu](?path=/docs/components-actions-and-navigation-contextualmenu--docs) ya vienen puestos el margen y un color más suave.
+- **En vertical,** ponlo dentro de una fila con `flex`: toma el alto de ella.
+
+## Accessibility
+
+Los lectores de pantalla lo reconocen como un separador. No recibe el foco. Si cada grupo tiene un tema propio, ponle también un título: la
+línea sola no dice de qué trata.
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: (
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-2"><Text>Documento</Text><Text>Teléfono</Text></div>
+        <Divider />
+        <div className="flex flex-col gap-2"><Text>Aseguradora</Text><Text>Régimen</Text></div>
+      </div>
+    ),
+    text: "Separa grupos distintos.",
+  }}
+  bad={{
+    example: (
+      <div className="flex flex-col gap-2">
+        <Text>Documento</Text><Divider /><Text>Teléfono</Text><Divider /><Text>Aseguradora</Text><Divider /><Text>Régimen</Text>
+      </div>
+    ),
+    text: "No separes cada elemento: ahí basta el espacio.",
+  }}
+/>
+
+## Related components
+
+<RelatedComponents names="ContextualMenu" />
+
+<PageFooter related={["Foundations/Border/Width", "Foundations/Scale/Spacing"]} />

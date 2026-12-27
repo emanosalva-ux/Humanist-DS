@@ -32,7 +32,7 @@ npm run build:components # compila los componentes para las apps en lib/
 npm run build:mcp        # compila el servidor MCP y el comando humanist-check
 npm test                 # tokens, contraste WCAG y documentación (sin navegador)
 npm run typecheck        # TypeScript
-npm run test:stories     # stories y accesibilidad (requiere: npx playwright install chromium)
+npm run test:stories     # stories y accesibilidad (usa Chrome; si no lo tienes: npx playwright install chromium)
 npm run build-storybook  # genera storybook-static/
 ```
 

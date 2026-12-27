@@ -31,7 +31,7 @@ Para los títulos. Cada uno es una sola clase, que ya trae su peso: extrabold en
 
 ### Text
 
-Para el resto de la interfaz. Hay dos variantes: párrafo y botón.
+Para el resto de la interfaz. Hay dos variantes: párrafo, y botones y badges.
 
 #### Paragraph
 
@@ -39,14 +39,12 @@ El tamaño trae un peso por defecto: normal en `base` y `sm`, medium en `xs`. Pa
 
 <TextStyles use="paragraph" />
 
-#### Button
+#### Button and badge
 
-El texto de los botones es siempre `sm` en `font-semibold`, y ese peso no se usa en nada más.
+En `font-semibold`, un peso que no se usa en nada más, y con más espacio entre letras: `tracking-wide`. Los botones van siempre en `sm`; los
+badges, en `xs` o `sm`.
 
-Va siempre con `tracking-wide`, que sube el espacio entre letras al 3 %: la letra pequeña y gruesa se ve más junta que la de
-un párrafo. `Button` y `Text` ya lo ponen; si escribes el texto sin ellos, añade tú la clase.
-
-<TextStyles use="button" />
+<TextStyles use="label" />
 
 ### Mono
 

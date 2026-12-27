@@ -34,12 +34,18 @@ export function TextMono<E extends TextElement = "span">(props: TextMonoProps<E>
     className,
     style,
     title,
+    tabIndex,
     ...rest
   } = props as TextMonoProps;
 
   const Tag: ElementType = as;
-  const classes = `${SIZE_CLASSES[size]} font-normal font-mono ${FOREGROUND_CLASSES[foreground]}`;
-  const shared = useMaxLines({ tag: as, classes, maxLines, ref: ref as Ref<HTMLElement>, className, style, title });
+  const classes = `${SIZE_CLASSES[size]} font-normal font-mono text-pretty ${FOREGROUND_CLASSES[foreground]}`;
+  const { props: shared, tooltip } = useMaxLines({ tag: as, classes, maxLines, ref: ref as Ref<HTMLElement>, className, style, title, tabIndex });
 
-  return <Tag {...rest} {...shared} />;
+  return (
+    <>
+      <Tag {...rest} {...shared} />
+      {tooltip}
+    </>
+  );
 }

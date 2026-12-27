@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
+import preview from "../../../.storybook/preview";
 import { Text } from "../Text/Text";
 import { Link } from "./Link";
 
 const WCAG = "https://www.w3.org/WAI/WCAG22/quickref/";
 
-const meta = {
-  title: "Components/Link",
+const meta = preview.meta({
+  title: "Components/Actions and navigation/Link",
   component: Link,
   parameters: {
     docs: { description: { component: "Lleva a otra página, a otra parte de la misma o a un sitio externo." } },
@@ -39,15 +39,12 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof Link>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Dentro de una frase toma el tamaño y el peso del texto. */
-export const InText: Story = {
+export const InText = meta.story({
   render: () => (
     <div className="flex flex-col gap-3">
       <Text as="p">
@@ -61,28 +58,28 @@ export const InText: Story = {
       </Text>
     </div>
   ),
-};
+});
 
 /** Fuera de una frase, `Text` le da el tamaño. */
-export const Standalone: Story = {
+export const Standalone = meta.story({
   render: () => (
     <Text size="sm">
       <Link href="#citas">Ver todas las citas</Link>
     </Text>
   ),
-};
+});
 
 /** Lleva a otro sitio y abre otra pestaña. */
-export const External: Story = {
+export const External = meta.story({
   render: () => (
     <Link href={WCAG} external>
       Guía rápida de WCAG
     </Link>
   ),
-};
+});
 
 /** Sobre un fondo de color, toma el color del texto. */
-export const OnColor: Story = {
+export const OnColor = meta.story({
   render: () => (
     <div>
       <div className="rounded-md bg-brand p-4 text-on-brand">
@@ -92,12 +89,12 @@ export const OnColor: Story = {
       </div>
     </div>
   ),
-};
+});
 
 /** Vista previa de la página Catalog. */
-export const Catalog: Story = {
+export const Catalog = meta.story({
   render: () => <Link href="#historia">Ver historia clínica</Link>,
-};
+});
 
 /** Hace de enlace de un router: recibe `to` en lugar de `href`. */
 function RouterLink({ to, ...rest }: { to: string; className?: string; children?: React.ReactNode }) {
@@ -105,7 +102,7 @@ function RouterLink({ to, ...rest }: { to: string; className?: string; children?
 }
 
 /** Nombre accesible, foco con teclado, estilo heredado y enlace de un router. No sale en la barra lateral ni en la página. */
-export const TestLink: Story = {
+export const TestLink = meta.story({
   tags: ["!dev", "!autodocs"],
   render: () => (
     <div className="flex flex-col gap-6 bg-brand text-on-brand">
@@ -140,4 +137,4 @@ export const TestLink: Story = {
     const inherited = canvas.getByRole("link", { name: "Novedades" });
     await expect(getComputedStyle(inherited).color).toBe(getComputedStyle(inherited.parentElement!).color);
   },
-};
+});

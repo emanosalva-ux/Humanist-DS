@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 import { MONO_SIZES } from "../../tokens/type-variants";
 import { FOREGROUND_CLASSES, type Foreground } from "../internal/foreground";
 import { Text } from "../Text/Text";
@@ -6,8 +6,8 @@ import { TextMono } from "./TextMono";
 
 const FOREGROUNDS = Object.keys(FOREGROUND_CLASSES) as Foreground[];
 
-const meta = {
-  title: "Components/TextMono",
+const meta = preview.meta({
+  title: "Components/Text and icons/TextMono",
   component: TextMono,
   parameters: {
     docs: { description: { component: "Muestra identificadores y códigos en la fuente mono, para copiarlos, dictarlos o compararlos sin errores." } },
@@ -46,15 +46,12 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof TextMono>;
+});
 
-export default meta;
-type Story = StoryObj;
-
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Los dos tamaños. */
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: () => (
     <div className="flex flex-col gap-3">
       {MONO_SIZES.map((size) => (
@@ -64,10 +61,10 @@ export const Sizes: Story = {
       ))}
     </div>
   ),
-};
+});
 
 /** Dentro de una frase, con el mismo tamaño que el texto que lo rodea. */
-export const InText: Story = {
+export const InText = meta.story({
   render: () => (
     <div className="flex flex-col gap-2">
       <Text as="p">
@@ -78,4 +75,4 @@ export const InText: Story = {
       </Text>
     </div>
   ),
-};
+});

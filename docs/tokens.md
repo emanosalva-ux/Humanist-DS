@@ -48,7 +48,7 @@ En `$extensions` usamos:
 |---|---|
 | `group` | En qué grupo sale el token en la documentación |
 | `alpha` | La transparencia de un color: un paso de `alpha` |
-| `textWrap` | Cómo se reparten las líneas de un estilo de texto. Lo aplican `Heading` (`text-balance`) y `Text` (`text-pretty`) |
+| `textWrap` | Cómo se reparten las líneas de un estilo de texto. Lo aplican `Heading` (`text-balance`), y `Text` y `TextMono` (`text-pretty`) |
 | `paragraphSpacing`, `listSpacing` | Separación de párrafos y listas de un estilo de texto. Todavía no se aplican |
 
 ## Tipos
@@ -162,7 +162,7 @@ Las rutas son dentro de `tokens/`, salvo las de `src/`.
 | Ancho y alto | [Sizing](../src/stories/foundations/Sizing.mdx) | `semantic/sizing` |
 | Ancho del contenido de la página | [Sizing](../src/stories/foundations/Sizing.mdx) | `semantic/container` |
 | Breakpoint | [Breakpoints](../src/stories/foundations/Breakpoints.mdx) | `semantic/breakpoint`, con su valor en px: no usa la escala |
-| Radio, grosor de borde | [Radius](../src/stories/foundations/Radius.mdx), [Border](../src/stories/foundations/Border.mdx) | `semantic/radius`, `semantic/border-width` |
+| Radio, grosor de borde | [Radius](../src/stories/foundations/Radius.mdx), [Width](../src/stories/foundations/Width.mdx) | `semantic/radius`, `semantic/border-width` |
 | Texto | [Typography](../src/stories/foundations/Typography.mdx) | `semantic/typography` · familia y peso en `primitive/typography` |
 | Opacidad | [Opacity](../src/stories/foundations/Opacity.mdx) | `semantic/opacity` |
 | Capa | [Layers](../src/stories/foundations/Layers.mdx) | `semantic/z-index`, con su número: no usa la escala |

@@ -1,0 +1,72 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+
+<Meta title="Foundations/Introduction" />
+
+<PageHeader title="Foundations">
+
+**Foundations** es la base de la interfaz: los colores, la tipografía, las medidas, los bordes, los efectos y los textos que se repiten.
+Los componentes ya la aplican; en una pantalla se usa para lo que va alrededor de ellos.
+
+</PageHeader>
+
+## Qué es un token
+
+Casi todo en Foundations son **tokens**: valores con un nombre que dice para qué sirven. En el código se usa su clase, como `bg-surface`
+para el fondo de un panel, y nunca el valor.
+
+## Antes de usar una clase
+
+1. **Mira si un componente ya lo resuelve.** Si es así, no hacen falta clases (ver [Components](?path=/docs/components-introduction--docs)).
+2. **Busca la clase por su función** con `list_tokens`: «fondo de un panel», no «gris claro».
+3. **Lee la página de su grupo.** `list_tokens` dice qué clases hay; la página, cuándo va cada una.
+
+## Reglas de uso
+
+- **Elige por la función, no por el aspecto.** Dos tokens pueden verse iguales hoy y cambiar por separado mañana.
+- **Usa solo clases de Humanist.** Ni valores entre corchetes, ni números de Tailwind que no estén en el sistema, ni la paleta. El detalle
+  está en [Getting started](?path=/docs/getting-started--docs).
+- **No escribas nada para el modo dark.** Cada color cambia solo.
+- **Comprueba las clases al terminar** con `check_classes`. Una clase que no existe no da error: no hace nada.
+
+## Si ninguna clase sirve
+
+No uses un valor suelto ni la clase que más se parezca. Para, di qué falta y propón reportarlo como explica [Contributing](?path=/docs/contributing--docs).
+
+## Qué hay en cada página
+
+### En todas las pantallas
+
+Se leen siempre, antes de diseñar.
+
+- **[Accessibility](?path=/docs/foundations-accessibility--docs):** cómo hacer que cualquier persona pueda usar una pantalla: teclado, foco, contraste, zoom, lector de pantalla y movimiento reducido.
+  Termina con una lista para revisar antes de entregar.
+- **[Colors](?path=/docs/foundations-colors--docs):** cómo se lee la clase de un color y las tablas con todos ellos, según dónde van: fondos, textos, bordes, interacción, foco y gráficos.
+- **[Typography](?path=/docs/foundations-typography--docs):** las fuentes, los estilos de títulos y textos con su tamaño y su peso, y cómo se escriben los números.
+- **[Copy](?path=/docs/foundations-copy--docs):** los textos que se repiten en la interfaz, como «Guardar» o «Este campo es obligatorio», cuándo va cada uno y cómo se importan.
+
+### Scale
+
+Las medidas: cuánto espacio hay, cuánto mide cada elemento y cuándo cambia el diseño.
+
+- **[Spacing](?path=/docs/foundations-scale-spacing--docs):** los pasos para el padding, el margin y la separación entre elementos, y cuáles usar dentro de un grupo o entre bloques.
+- **[Sizing](?path=/docs/foundations-scale-sizing--docs):** las clases para el ancho y el alto de un elemento, y el ancho máximo del contenido de una página.
+- **[Breakpoints](?path=/docs/foundations-scale-breakpoints--docs):** los anchos de pantalla desde los que cambia el diseño, y cómo adaptarlo a cada uno partiendo de 1440 px.
+
+### Border
+
+El contorno de los elementos. Su color está en [Colors](?path=/docs/foundations-colors--docs).
+
+- **[Width](?path=/docs/foundations-border-width--docs):** los grosores de borde y cuál se usa por defecto.
+- **[Radius](?path=/docs/foundations-border-radius--docs):** cuánto se redondean las esquinas de cada tipo de elemento: etiquetas, controles, contenedores y formas circulares.
+
+### Effects
+
+Lo que da profundidad y movimiento a la interfaz.
+
+- **[Shadows](?path=/docs/foundations-effects-shadows--docs):** las sombras, para qué sirve cada una y qué fondo lleva lo que flota.
+- **[Layers](?path=/docs/foundations-effects-layers--docs):** el orden en que se superponen los elementos que flotan, como menús, modales y avisos, y qué hacer si uno queda tapado.
+- **[Motion](?path=/docs/foundations-effects-motion--docs):** las curvas y las duraciones de las animaciones, y cuál va con lo que aparece, sale o se mueve.
+- **[Opacity](?path=/docs/foundations-effects-opacity--docs):** la lista de niveles de transparencia, con la clase de cada uno.
+
+<PageFooter related={["Getting started", "Components/Introduction"]} />

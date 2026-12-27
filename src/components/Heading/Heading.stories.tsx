@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
+import preview from "../../../.storybook/preview";
 import { FOREGROUND_CLASSES, type Foreground } from "../internal/foreground";
 import { Heading } from "./Heading";
 
 const LONG = "Seguimiento de pacientes con riesgo cardiovascular en la sede El Rosario durante el primer semestre";
 const FOREGROUNDS = Object.keys(FOREGROUND_CLASSES) as Foreground[];
 
-const meta = {
-  title: "Components/Heading",
+const meta = preview.meta({
+  title: "Components/Text and icons/Heading",
   component: Heading,
   parameters: {
     docs: { description: { component: "Titula una pantalla, una sección o una subsección." } },
@@ -46,15 +46,12 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof Heading>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Los tres estilos. */
-export const Types: Story = {
+export const Types = meta.story({
   render: () => (
     <div className="flex flex-col gap-4">
       <Heading type="h1">Título de pantalla</Heading>
@@ -62,26 +59,26 @@ export const Types: Story = {
       <Heading type="h3">Título de subsección</Heading>
     </div>
   ),
-};
+});
 
 /** Vista previa de la página Catalog. */
-export const Catalog: Story = { ...Types };
+export const Catalog = Types.extend({});
 
 /** Se ve como un `h3`, pero en la página es un título de segundo nivel. */
-export const As: Story = { args: { type: "h3", as: "h2", children: "Datos personales" } };
+export const As = meta.story({ args: { type: "h3", as: "h2", children: "Datos personales" } });
 
 /** El mismo título, sin cortar y cortado en una línea. */
-export const MaxLines: Story = {
+export const MaxLines = meta.story({
   render: () => (
     <div className="flex w-72 flex-col gap-4">
       <Heading>{LONG}</Heading>
       <Heading maxLines={1}>{LONG}</Heading>
     </div>
   ),
-};
+});
 
-/** `title` solo cuando se corta, en los tres estilos. No sale en la barra lateral ni en la página. */
-export const TestTitle: Story = {
+/** El tooltip y el foco, solo cuando se corta, en los tres estilos. No sale en la barra lateral ni en la página. */
+export const TestTooltip = meta.story({
   tags: ["!dev", "!autodocs"],
   render: () => (
     <div className="w-72">
@@ -96,10 +93,10 @@ export const TestTitle: Story = {
   play: async ({ canvas }) => {
     for (const type of ["h1", "h2", "h3"]) {
       const cut = canvas.getByTestId(`${type}-cortado`);
-      await waitFor(() => expect(cut).toHaveAttribute("title", LONG));
+      await waitFor(() => expect(cut).toHaveAttribute("tabindex", "0"));
       expect(cut.clientHeight).toBe(parseFloat(getComputedStyle(cut).lineHeight));
       expect(getComputedStyle(cut).fontWeight).toBe(type === "h1" ? "800" : "700");
-      expect(canvas.getByTestId(`${type}-cabe`)).not.toHaveAttribute("title");
+      expect(canvas.getByTestId(`${type}-cabe`)).not.toHaveAttribute("tabindex");
     }
   },
-};
+});

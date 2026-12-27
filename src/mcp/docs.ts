@@ -5,7 +5,9 @@
  */
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { ACCESSIBILITY_NOTES, type AccessibilityTopic } from "../docs/accessibility-notes";
 import { publicSections } from "../docs/repo-markdown";
+import { pageName } from "../docs/pages";
 import { storyId } from "../docs/storybook-id";
 import { type ComponentInfo, componentBlocks, componentFile, listComponents } from "./components";
 
@@ -47,6 +49,11 @@ export function readDoc(root: string, page: DocPage): string {
   return mdxToMarkdown(source, (spec) => readFileSync(resolve(dirname(file), spec), "utf8"));
 }
 
+const accessibilityNote = (of: string) => {
+  const { good, bad } = ACCESSIBILITY_NOTES[of as AccessibilityTopic];
+  return `- **Do:** ${good.shows} ${good.why}\n- **Don't:** ${bad.shows} ${bad.why}`;
+};
+
 /** Qué herramienta da los datos de cada tabla generada. */
 const GENERATED: Record<string, (props: Record<string, string>) => string> = {
   ColorList: (p) => colorsNote(p.use),
@@ -57,6 +64,7 @@ const GENERATED: Record<string, (props: Record<string, string>) => string> = {
   Breakpoints: () => tokensNote("breakpoint"),
   RadiiScale: () => tokensNote("radius"),
   ShadowScale: () => tokensNote("shadow"),
+  ShadowUsage: () => tokensNote("shadow"),
   EaseScale: () => tokensNote("ease"),
   DurationScale: () => tokensNote("duration"),
   BorderWidthScale: () => tokensNote("border-width"),
@@ -66,8 +74,8 @@ const GENERATED: Record<string, (props: Record<string, string>) => string> = {
   TextStyles: () => tokensNote("text"),
   MonoStyles: () => tokensNote("text"),
   FontFamilies: () => tokensNote("font"),
-  FocusExample: () => "- **Do:** el botón con foco lleva un anillo pegado a su borde.\n- **Don't:** el botón con foco se ve igual que los demás.",
-  ErrorExample: () => "- **Do:** el campo con error lleva el borde rojo y un texto que dice cómo corregirlo.\n- **Don't:** el campo con error solo lleva el borde rojo.",
+  ContrastExample: () => "- **Do:** una fecha que se lee sin esfuerzo.\n- **Don't:** la misma fecha en un gris tan claro que cuesta leerla.",
+  AccessibilityExample: (p) => accessibilityNote(p.of ?? ""),
   Catalog: () => "_[Buscador de componentes: consúltalos con `list_components`.]_",
 };
 
@@ -169,7 +177,7 @@ function convertProse(input: string, pageTitle: string): string {
 function relatedList(raw: string): string {
   const titles = [...(raw.match(/related=\{\[([^\]]*)\]\}/)?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((m) => m[1]!);
   if (!titles.length) return "";
-  return ["## Relacionadas", "", ...titles.map((t) => `- [${t.split("/").at(-1)}](doc:${docId(t)})`)].join("\n");
+  return ["## Relacionadas", "", ...titles.map((t) => `- [${pageName(t)}](doc:${docId(t)})`)].join("\n");
 }
 
 /** HTML de prosa a Markdown: code, strong, em, a y párrafos; el resto se quita. */

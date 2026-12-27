@@ -1,7 +1,7 @@
 import { type ComponentProps, useState } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor } from "storybook/test";
-import { TYPE_VARIANTS, isButtonVariant } from "../../tokens/type-variants";
+import preview from "../../../.storybook/preview";
+import { TYPE_VARIANTS, isLabelVariant } from "../../tokens/type-variants";
 import { FOREGROUND_CLASSES, type Foreground } from "../internal/foreground";
 import { Button } from "../Button/Button";
 import { Text } from "./Text";
@@ -11,7 +11,7 @@ const FOREGROUNDS = Object.keys(FOREGROUND_CLASSES) as Foreground[];
 
 /** Los tamaños y pesos de párrafo salen de type-variants.ts: aquí el tipo no los conoce uno a uno. */
 const paragraphs = Object.entries(TYPE_VARIANTS).flatMap(([size, list]) =>
-  list.filter((v) => !isButtonVariant(v)).map(({ weight }) => ({ size, weight }) as Pick<ComponentProps<typeof Text>, "size" | "weight">),
+  list.filter((v) => !isLabelVariant(v)).map(({ weight }) => ({ size, weight }) as Pick<ComponentProps<typeof Text>, "size" | "weight">),
 );
 
 /**
@@ -26,17 +26,17 @@ const weightControls = Object.fromEntries(
       if: { arg: "size", eq: size },
       control: "select" as const,
       options: list.map((v) => v.weight),
-      description: list.some(isButtonVariant) ? "Peso. `semibold` es solo para el texto de los botones." : "Peso.",
+      description: list.some(isLabelVariant) ? "Peso. `semibold` es solo para el texto de botones y badges." : "Peso.",
       table: { type: { summary: list.map((v) => v.weight).join(" | ") }, defaultValue: { summary: list[0]!.weight } },
     },
   ]),
 );
 
-const meta = {
-  title: "Components/Text",
+const meta = preview.meta({
+  title: "Components/Text and icons/Text",
   component: Text,
   parameters: {
-    docs: { description: { component: "Muestra texto con los tamaños, pesos y colores del sistema, y lo corta si no cabe." } },
+    docs: { description: { component: "Muestra cualquier texto que no sea un título: párrafos, datos, etiquetas y ayudas." } },
   },
   args: { children: "Próxima cita: 06/11/2026, 8:30" },
   argTypes: {
@@ -78,20 +78,17 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof Text>;
+});
 
-export default meta;
-type Story = StoryObj;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: { size: "base" },
   render: (args: Record<string, unknown>) => {
     const props = Object.fromEntries(Object.entries(args).filter(([name]) => !(name in weightControls)));
     return <Text {...props} {...({ weight: args[`weight-${args.size}`] } as object)} />;
   },
-};
+});
 
-export const Catalog: Story = {
+export const Catalog = meta.story({
   render: () => (
     <div className="flex flex-col gap-2">
       <Text weight="bold">Texto destacado</Text>
@@ -99,10 +96,10 @@ export const Catalog: Story = {
       <Text size="xs" foreground="caption">Metadatos</Text>
     </div>
   ),
-};
+});
 
 /** Los tamaños de párrafo, cada uno con sus pesos. */
-export const Paragraph: Story = {
+export const Paragraph = meta.story({
   render: () => (
     <div className="flex max-w-sm flex-col gap-4">
       {paragraphs.map((v) => (
@@ -112,19 +109,19 @@ export const Paragraph: Story = {
       ))}
     </div>
   ),
-};
+});
 
 /** El texto de un botón: pequeño, semibold y con las letras más separadas. */
-export const ButtonText: Story = {
+export const ButtonText = meta.story({
   render: () => (
     <Text size="sm" weight="semibold">
       Guardar cambios
     </Text>
   ),
-};
+});
 
 /** Los colores disponibles. `inherit` toma el del contenedor: así va el texto sobre un fondo sólido. */
-export const Foregrounds: Story = {
+export const Foregrounds = meta.story({
   render: () => (
     <div className="flex flex-col gap-2">
       {FOREGROUNDS.filter((f) => f !== "inherit").map((f) => (
@@ -137,10 +134,10 @@ export const Foregrounds: Story = {
       </div>
     </div>
   ),
-};
+});
 
 /** El mismo texto cortado en una y en dos líneas, y sin cortar. */
-export const MaxLines: Story = {
+export const MaxLines = meta.story({
   render: () => (
     <div className="flex w-72 flex-col gap-4">
       <Text maxLines={1}>{LONG}</Text>
@@ -148,7 +145,7 @@ export const MaxLines: Story = {
       <Text>{LONG}</Text>
     </div>
   ),
-};
+});
 
 // ── Pruebas en navegador: no salen en la barra lateral ni en la página ─────────
 const testOnly = ["!dev", "!autodocs"];
@@ -159,7 +156,7 @@ const settle = () => new Promise<void>((done) => requestAnimationFrame(() => req
 const ELEMENTS = ["span", "p", "div", "label", "small", "strong", "em", "li", "dt", "dd"] as const;
 
 /** Corta igual con cualquier etiqueta, y la etiqueta no cambia ni el tamaño ni el peso. */
-export const TestElements: Story = {
+export const TestElements = meta.story({
   tags: testOnly,
   parameters: { a11y: { test: "off" } }, // li, dt y dd sueltos: solo se mide el corte.
   render: () => (
@@ -174,16 +171,17 @@ export const TestElements: Story = {
   play: async ({ canvas }) => {
     for (const as of ELEMENTS) {
       const el = canvas.getByTestId(as);
-      await waitFor(() => expect(el).toHaveAttribute("title", LONG));
+      // Una etiqueta no recibe el foco: pulsarla lleva a su campo.
+      if (as !== "label") await waitFor(() => expect(el).toHaveAttribute("tabindex", "0"));
       expect(el.clientHeight, as).toBe(2 * lineHeight(el));
       expect(getComputedStyle(el).fontSize, as).toBe("14px");
       expect(getComputedStyle(el).fontWeight, as).toBe("400");
     }
   },
-};
+});
 
-/** `title` solo aparece cuando el texto se corta, y un `title` propio se respeta. */
-export const TestTitle: Story = {
+/** El tooltip y el foco, solo cuando el texto se corta. Con un `title` propio no hay tooltip, y dentro de un enlace el foco es el del enlace. */
+export const TestTooltip = meta.story({
   tags: testOnly,
   render: () => (
     <div className="w-72">
@@ -195,23 +193,37 @@ export const TestTitle: Story = {
       <Text as="p" maxLines={1} data-testid="anidado">
         Historia <Text weight="bold">{"0".repeat(80)}</Text>
       </Text>
+      <a href="#paciente" className="block"><Text maxLines={1} data-testid="enlace">{LONG}</Text></a>
     </div>
   ),
   play: async ({ canvas }) => {
-    await waitFor(() => expect(canvas.getByTestId("cortado")).toHaveAttribute("title", LONG));
+    const box = () => document.querySelector<HTMLElement>("[data-side]");
+    await waitFor(() => expect(canvas.getByTestId("cortado")).toHaveAttribute("tabindex", "0"));
     await settle();
-    expect(canvas.getByTestId("cabe")).not.toHaveAttribute("title");
-    expect(canvas.getByTestId("sin-corte")).not.toHaveAttribute("title");
+    for (const id of ["cabe", "sin-corte", "propio", "enlace"]) expect(canvas.getByTestId(id), id).not.toHaveAttribute("tabindex");
     expect(canvas.getByTestId("propio")).toHaveAttribute("title", "Propio");
-    expect(canvas.getByTestId("palabra")).toHaveAttribute("title", "HC".repeat(80));
-    expect(canvas.getByTestId("anidado")).toHaveAttribute("title", `Historia ${"0".repeat(80)}`);
+
+    // Con el teclado se abre al llegar a cada texto cortado, y al del enlace con el foco del enlace.
+    for (const text of [LONG, "HC".repeat(80), `Historia ${"0".repeat(80)}`, LONG]) {
+      await userEvent.tab();
+      expect(box()).toHaveTextContent(text);
+    }
+    expect(canvas.getByRole("link")).toHaveFocus();
+    await userEvent.tab();
+    expect(box()).toBeNull();
+
+    // Con el mouse, tras una espera corta.
+    await userEvent.hover(canvas.getByTestId("cortado"));
+    await waitFor(() => expect(box()).toHaveTextContent(LONG));
+    await userEvent.unhover(canvas.getByTestId("cortado"));
+    await waitFor(() => expect(box()).toBeNull());
     const cut = canvas.getByTestId("cortado");
     expect(cut.clientHeight).toBe(lineHeight(cut));
   },
-};
+});
 
 /** El texto de botón separa más las letras que el párrafo, y mide lo mismo que en `Button`. */
-export const TestLetterSpacing: Story = {
+export const TestLetterSpacing = meta.story({
   tags: testOnly,
   render: () => (
     <div>
@@ -226,7 +238,7 @@ export const TestLetterSpacing: Story = {
     expect(spacing(text)).toBeGreaterThan(spacing(canvas.getByTestId("parrafo")));
     expect(spacing(text)).toBe(spacing(canvas.getByRole("button")));
   },
-};
+});
 
 function Changing() {
   const [wide, setWide] = useState(false);
@@ -245,29 +257,37 @@ function Changing() {
   );
 }
 
-/** `title` se actualiza al cambiar el ancho, el contenido y el número de líneas. */
-export const TestChanges: Story = {
+/** El tooltip se actualiza al cambiar el ancho, el contenido y el número de líneas. */
+export const TestChanges = meta.story({
   tags: testOnly,
   render: () => <Changing />,
   play: async ({ canvas }) => {
     const el = canvas.getByTestId("texto");
     const click = (name: string) => userEvent.click(canvas.getByRole("button", { name }));
-    const titleIs = (title: string) => waitFor(() => expect(el).toHaveAttribute("title", title));
-    const noTitle = () => waitFor(() => expect(el).not.toHaveAttribute("title"));
+    const tooltipIs = (title: string) => waitFor(async () => {
+      expect(el).toHaveAttribute("tabindex", "0");
+      el.blur();
+      el.focus();
+      expect(document.querySelector("[data-side]")).toHaveTextContent(title);
+    });
+    const noTooltip = () => waitFor(() => {
+      expect(el).not.toHaveAttribute("tabindex");
+      expect(document.querySelector("[data-side]")).toBeNull();
+    });
 
-    await titleIs(LONG);
+    await tooltipIs(LONG);
     await click("Ancho");
-    await noTitle();
+    await noTooltip();
     await click("Ancho");
-    await titleIs(LONG);
+    await tooltipIs(LONG);
     await click("Texto largo");
-    await titleIs(`Otra ${LONG}`);
+    await tooltipIs(`Otra ${LONG}`);
     await click("Más líneas");
-    await noTitle();
+    await noTooltip();
     await click("Texto corto");
-    await noTitle();
+    await noTooltip();
   },
-};
+});
 
 function WithRef() {
   const [tag, setTag] = useState("");
@@ -283,7 +303,7 @@ function WithRef() {
 }
 
 /** `ref` da el elemento real y `htmlFor` enlaza la etiqueta con su campo. */
-export const TestLabelAndRef: Story = {
+export const TestLabelAndRef = meta.story({
   tags: testOnly,
   render: () => <WithRef />,
   play: async ({ canvas }) => {
@@ -291,4 +311,4 @@ export const TestLabelAndRef: Story = {
     await userEvent.click(canvas.getByText("Nombre"));
     expect(canvas.getByRole("textbox", { name: "Nombre" })).toHaveFocus();
   },
-};
+});

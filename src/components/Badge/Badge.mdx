@@ -1,0 +1,118 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { Calendar } from "lucide-react";
+import { DoDont } from "../../docs/DoDont";
+import { RelatedComponents } from "../../docs/Catalog";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { Badge } from "./Badge";
+import * as BadgeStories from "./Badge.stories";
+
+<Meta of={BadgeStories} />
+
+<PageHeader title="Badge">
+
+Marca el estado, la categoría o un dato corto de un registro. No responde al clic: para una acción, usa
+[Button](?path=/docs/components-actions-and-navigation-button--docs), y para un filtro que se puede quitar,
+[BadgeFilter](?path=/docs/components-status-and-feedback-badgefilter--docs).
+
+</PageHeader>
+
+<Canvas of={BadgeStories.Default} />
+
+## Props
+
+Acepta también los atributos HTML de un `span` y `ref`. `className` sirve para colocarlo, no para cambiar su color ni su tamaño.
+
+<Controls of={BadgeStories.Default} />
+
+## Usage
+
+- **Una o dos palabras.** Los nombres de los estados están en [Terminology](?path=/docs/guides-terminology--docs).
+- **Nombra un estado, no una acción:** «Vencida», no «Vencer». Un verbo parece un botón.
+- **El mismo estado o categoría lleva el mismo color en todo el producto.** Así se reconoce al pasar de una pantalla a otra.
+- **Un icono, solo si hay uno exacto,** como explica [Icon](?path=/docs/components-text-and-icons-icon--docs). No pongas una ×: parecería que se
+  puede pulsar.
+
+### Status colors
+
+El color de cada estado es siempre este:
+
+| Contexto | Estado | `color` |
+|---|---|---|
+| **Registro** | Activo | `green` |
+| **Registro** | Inactivo | `gray` |
+
+Los de los demás contextos de Terminology están por definir.
+
+<Canvas of={BadgeStories.StatusColors} />
+
+## Variants
+
+### Filled
+
+Para estados y categorías. `color` elige entre siete colores.
+
+<Canvas of={BadgeStories.Colors} />
+
+### Outline
+
+Para un dato neutro, como una fecha. No lleva color y no se usa para estados.
+
+<Canvas of={BadgeStories.Outline} />
+
+### Sizes
+
+`sm` mide 24 px de alto y `md`, 28 px.
+
+<Canvas of={BadgeStories.Sizes} />
+
+## Layout
+
+- **Orden:** icono izquierdo, texto e icono derecho, con 4 px entre ellos. Los iconos miden 16 px.
+- **Espacio interior:** 8 px a los lados y 4 px arriba y abajo.
+- **Ancho:** el de su texto, sin pasar del de su contenedor.
+- **Forma:** `filled` es una píldora y `outline` tiene las esquinas menos redondas, para no confundir un dato con un estado.
+
+## Edge cases
+
+Si el texto no cabe, se corta con «…» y no salta de línea. Un
+[tooltip](?path=/docs/components-status-and-feedback-tooltip--docs) muestra el texto completo con el mouse, el teclado o el dedo.
+
+<Canvas of={BadgeStories.LongText} />
+
+## Accessibility
+
+- **Se lee como un texto normal,** sin decir que es un estado. Si suelto no se entiende, añade contexto cerca: una columna «Estado», por ejemplo.
+- **Cortado con «…»:** el lector de pantalla lo lee entero. Para que el teclado llegue al tooltip, el badge recibe el foco; dentro de un botón o un
+  enlace, sale con el foco de ese.
+- **Los iconos no se leen.** Lo que digan tiene que estar también en el texto.
+- **Si cambia solo,** la pantalla anuncia el cambio, como explica [Accessibility](?path=/docs/foundations-accessibility--docs).
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: <Badge color="red">Vencida</Badge>,
+    text: "Di el estado con palabras.",
+  }}
+  bad={{
+    example: <Badge color="red">!</Badge>,
+    text: "No lo dejes solo en el color o en un signo: no se sabe qué pasa.",
+  }}
+/>
+
+<DoDont
+  good={{
+    example: <Badge type="outline" iconLeft={<Calendar />}>06/11/2026</Badge>,
+    text: "Usa outline para un dato neutro.",
+  }}
+  bad={{
+    example: <Badge color="green" iconLeft={<Calendar />}>06/11/2026</Badge>,
+    text: "No le pongas color a una fecha: parece un estado.",
+  }}
+/>
+
+## Related components
+
+<RelatedComponents names="BadgeFilter, Icon, Tooltip" />
+
+<PageFooter related={["Guides/Terminology", "Foundations/Accessibility"]} />

@@ -11,7 +11,7 @@ import * as IconButtonStories from "./IconButton.stories";
 <PageHeader title="IconButton">
 
 Ejecuta una acción con solo un icono, cuando no cabe un texto. Si cabe, usa
-[Button](?path=/docs/components-button--docs).
+[Button](?path=/docs/components-actions-and-navigation-button--docs).
 
 </PageHeader>
 
@@ -27,16 +27,16 @@ Acepta también los atributos HTML de un botón, `ref` y `className`. Usa `class
 ## Usage
 
 - **Solo con iconos que se entiendan sin texto,** como editar, borrar o cerrar. Si hay duda, usa
-  [Button](?path=/docs/components-button--docs) con texto.
+  [Button](?path=/docs/components-actions-and-navigation-button--docs) con texto.
 - Va bien para acciones que se repiten en filas, cabeceras y barras de herramientas.
-- `aria-label` es obligatorio y dice qué hace el botón, no qué icono es: «Nuevo paciente», no «Más».
-- El icono es de Lucide (ver [Iconography](?path=/docs/foundations-iconography--docs)).
+- `aria-label` es obligatorio y dice qué hace el botón, no qué icono es: «Nuevo paciente», no «Más». Se ve en un tooltip, así que va corto.
+- El icono es de Lucide (ver [Icon](?path=/docs/components-text-and-icons-icon--docs)).
 
 ## Variants
 
 ### Types
 
-Los mismos que en [Button](?path=/docs/components-button--docs), con las mismas reglas: al lado de un `primary` va siempre un `tertiary`.
+Los mismos que en [Button](?path=/docs/components-actions-and-navigation-button--docs), con las mismas reglas: al lado de un `primary` va siempre un `tertiary`.
 
 <Canvas of={IconButtonStories.Types} />
 
@@ -46,11 +46,46 @@ Los mismos que en [Button](?path=/docs/components-button--docs), con las mismas 
 
 <Canvas of={IconButtonStories.Sizes} />
 
-## States
+## Layout
 
-Los mismos que en [Button](?path=/docs/components-button--docs): hover, pressed, focus y disabled. No hay estado de carga.
+- Un cuadrado con el icono centrado.
+- **Lado:** 28 px en `sm`, 36 en `md` y 44 en `lg`. El icono mide siempre 20 px.
+
+## States and interactions
+
+| Estado | Qué pasa |
+|---|---|
+| Hover | Cambia el fondo y, tras 200 ms, muestra el nombre en un tooltip |
+| Pressed | El fondo cambia un paso más mientras se pulsa |
+| Focus | Muestra el anillo de foco, y el nombre en un tooltip, solo al llegar con el teclado |
+| Disabled | Se atenúa y no se puede pulsar ni enfocar |
+| Carga | No tiene. La carga se muestra en la pantalla, como en [Button](?path=/docs/components-actions-and-navigation-button--docs) |
 
 <Canvas of={IconButtonStories.Disabled} />
+
+## Responsive behavior
+
+Mide lo mismo en cualquier pantalla. Donde se use con el dedo, `lg` es más fácil de acertar.
+
+## Edge cases
+
+- **Necesita una explicación:** ponlo como `trigger` de un [Tooltip](?path=/docs/components-status-and-feedback-tooltip--docs). Sale solo ese, así que
+  pon el nombre en su `title`.
+- **Conexión lenta:** sin un estado de carga, parece que no pasó nada y se vuelve a pulsar.
+- **Sin `aria-label`:** TypeScript da error, porque el botón no tendría nombre.
+
+## Motion
+
+El cambio de fondo es una transición de color de 150 ms con `ease-out`. Con movimiento reducido, es inmediato.
+
+## Accessibility
+
+- **Nombre:** `aria-label`. El icono no se lee.
+- **Teclado:** `Enter` y `Espacio` lo pulsan.
+- **Tooltip:** muestra el mismo `aria-label`, y el lector de pantalla lo dice una sola vez. Con el dedo no sale, porque el toque ejecuta la acción:
+  el icono tiene que entenderse solo.
+
+Lo que vale para toda la app está en [Accessibility](?path=/docs/foundations-accessibility--docs).
 
 ## Do's and don'ts
 
@@ -67,6 +102,6 @@ Los mismos que en [Button](?path=/docs/components-button--docs): hover, pressed,
 
 ## Related components
 
-<RelatedComponents names="Button" />
+<RelatedComponents names="Button, Icon, Tooltip" />
 
-<PageFooter related={["Foundations/Iconography", "Foundations/Accessibility"]} />
+<PageFooter related={["Foundations/Accessibility"]} />
