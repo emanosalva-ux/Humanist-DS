@@ -2,56 +2,14 @@
 
 Los cambios relevantes de Humanist, de lo más reciente a lo más antiguo. Cada versión enlaza a sus notas en GitHub Releases; el detalle completo está en el historial de git.
 
-## Sin publicar
+## [0.6.0](https://github.com/emanosalva-ux/Humanist-DS/releases/tag/v0.6.0) · 27 de diciembre de 2026
 
-- **Skill `humanist`:** el agente cumple lo que cada componente deja en manos de la app, como mover el foco, usa los términos del sistema y ya no
-  copia los textos de los ejemplos.
-- **Ejemplos de los componentes:** el código de «Show code» importa de `humanist/components`. Antes decía `humanist`, que no funciona al
-  copiarlo en una app.
-- **Hotkeys:** los atajos `Shift+A` y `Shift+E` quedan aprobados. Ir al registro de seguridad ya no tiene atajo.
-- **Copy:** los textos que más se repiten, como «Guardar» o «Este campo es obligatorio», se importan de `humanist/copy`. La lista y cómo
-  usarlos están en la página nueva Foundations/Copy, que sustituye a Guides/Recurring copy. Los demás textos se escriben con
-  las reglas de Guides/UX writing.
-- **Foundations:** las páginas se agrupan en las carpetas Scale, Border y Effects. Las clases no cambian.
-- **Páginas de los componentes:** siguen el mismo orden, con medidas, móvil, casos extremos, movimiento y
-  accesibilidad.
-- **Tablas de la documentación:** las filas son más altas y se leen mejor.
-- **Motion:** los cambios de color por hover son una transición corta también en los campos de formulario, como en los botones.
-- **Foco:** en los componentes con borde, el anillo lo tapa y ya no se ven dos líneas juntas.
-- **Campos de formulario:** cuatro componentes nuevos con etiqueta, información, hover, error y deshabilitado: `InputField`, para un dato corto, con unidad
-  opcional; `TextArea`, con contador debajo, botón de dictar y alto que se estira desde la esquina; `InputFieldOptions`, con un desplegable para la unidad o el tipo, e `InputOtp`, para
-  códigos de verificación. El borde no llega al contraste mínimo de WCAG, ni en light ni en dark, por decisión de diseño.
-- **Components:** las páginas se agrupan según para qué sirven, en el menú y en Catalog: Actions and navigation, Form fields,
-  Layout and structure, Status and feedback, y Text and icons.
-  Cambian los enlaces a sus páginas; los nombres y cómo se importan, no.
-- **Badge:** componente nuevo para el estado, la categoría o un dato corto de un registro, con siete colores, una versión sin color y dos
-  tamaños.
-- **BadgeFilter:** componente nuevo para un filtro o un orden aplicado, cada uno con su icono y una × para quitarlo.
-- **Tooltip:** componente nuevo para explicar un elemento. Se abre con el mouse, el teclado o al tocarlo.
-- **IconButton:** muestra su nombre en un tooltip, con el mouse o el teclado.
-- **Text, Heading, TextMono y Badge:** el texto cortado se ve entero en un tooltip, también con teclado y en pantallas táctiles. Sustituye al
-  `title` del navegador, y el texto cortado recibe el foco.
-- **Campos de formulario:** con `readOnly` se ven deshabilitados y no se pueden enfocar, pero el dato se envía con el formulario.
-- **Campos de formulario:** `info` explica el campo, en un tooltip desde un icono junto a la etiqueta, y `showInfo` lo muestra u oculta. `helper` es solo el mensaje de error.
-- **Copy:** texto nuevo, `copy.action.remove` («Quitar»).
-- **Radius y Typography:** los badges usan `rounded-lg` y `font-semibold`.
-- **Button:** su página dice cuándo usar `secondary` (los filtros) y `quaternary` (acciones poco importantes o que no deben distraer).
-- **Button e IconButton:** si la acción tarda, se muestra un estado de carga en la pantalla, mejor que deshabilitar el botón.
-- **Descripciones:** las de Tooltip, ContextualMenu, Icon y Text dicen mejor para qué sirven. Badge, Link, InputField y Tooltip tienen reglas de uso nuevas.
-- **Radius:** cómo elegir el radio de un contenedor según su padding y lo que lleva dentro, y para qué sirve `rounded-xl`.
-- **Divider:** componente nuevo para separar grupos de contenido con una línea, horizontal o vertical, con tres grosores.
-- **ContextualMenu:** componente nuevo para las acciones secundarias de una fila o una tarjeta, con submenús, atajos, enlaces y una
-  opción de peligro. El paquete pide ahora también `react-dom` 19, que las apps web de React ya tienen.
-- **Accessibility:** qué debe hacer una pantalla con un formulario.
-- **Colors:** `border-strong` y `border-default-hover` contrastan más con el fondo, en light y en dark.
-- **Icon:** componente nuevo para los iconos sueltos, con tres tamaños y los colores de `Text`. Su página sustituye a Foundations/Iconography.
-- **Iconos:** se usan solo si hay uno exacto para la acción. Si no, va el texto solo. También lo sabe la skill `humanist`.
-- **Foundations y Guides:** lo que es propio de un componente está solo en su página. Los ejemplos son más sencillos.
-- **`shadow-sm`:** es más suave, en light y en dark.
-- **Shadows:** explica para qué sirve cada sombra, también en el servidor MCP.
-- **Introducciones:** Foundations, Components, Patterns y Guides empiezan con una página que explica qué es cada cosa y las reglas para usarla, también para agentes de IA. Las tarjetas de Welcome llevan a ellas, con un icono y un color por sección que se repite sobre el título de cada página.
-- **Accessibility:** la página es más corta. Lo del skeleton, los atajos y la prop `as` de `Text` está ahora en sus páginas. Las reglas se ven con ejemplos de lo que cumple y lo que no, con su explicación en texto para los agentes.
-- **TextMono:** reparte mejor las líneas (`text-pretty`), como `Text`.
+Diez componentes nuevos, con los primeros campos de formulario, y los textos más comunes listos para importar.
+
+- **Componentes nuevos:** Badge, BadgeFilter, ContextualMenu, Divider, Icon, InputField, InputFieldOptions, InputOtp, TextArea y Tooltip. El paquete pide ahora también `react-dom` 19.
+- **Textos:** los que más se repiten, como «Guardar», se importan de `humanist/copy`.
+- **Cambia el aspecto:** `shadow-sm` es más suave, y `border-strong` y `border-default-hover` contrastan más. El texto cortado y el nombre de un IconButton se ven en un tooltip.
+- **Documentación:** una introducción en cada sección, los componentes agrupados por su función y ejemplos que se pueden copiar en una app.
 
 ## [0.5.3](https://github.com/emanosalva-ux/Humanist-DS/releases/tag/v0.5.3) · 25 de diciembre de 2026
 
