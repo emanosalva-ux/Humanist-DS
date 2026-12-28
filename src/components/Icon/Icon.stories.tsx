@@ -1,13 +1,13 @@
 import { expect } from "storybook/test";
 import { CalendarClock, CircleAlert, CircleCheck, Info, Stethoscope } from "lucide-react";
 import preview from "../../../.storybook/preview";
+import { iconControl } from "../../docs/icon-control";
 import { FOREGROUND_CLASSES, type Foreground } from "../internal/foreground";
 import { Text } from "../Text/Text";
 import { Icon } from "./Icon";
 
 const SIZES = ["sm", "md", "lg"] as const;
 const FOREGROUNDS = Object.keys(FOREGROUND_CLASSES) as Foreground[];
-const ICONS = { info: <Info />, stethoscope: <Stethoscope />, "calendar-clock": <CalendarClock /> };
 
 const meta = preview.meta({
   title: "Components/Text and icons/Icon",
@@ -17,7 +17,7 @@ const meta = preview.meta({
   },
   args: { icon: <Info /> },
   argTypes: {
-    icon: { control: "select", options: Object.keys(ICONS), mapping: ICONS, description: "El icono, de Lucide.", table: { type: { summary: "ReactNode" } } },
+    icon: iconControl("El icono, de Lucide."),
     size: {
       control: "select",
       options: SIZES,

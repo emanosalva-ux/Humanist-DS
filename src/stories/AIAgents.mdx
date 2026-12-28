@@ -100,15 +100,23 @@ lista de grupos.
 El paquete incluye también una **skill**: el proceso que sigue el agente al diseñar una pantalla con Humanist. Comprueba que
 el servidor está conectado, mira qué existe, y si falta algo para y lo dice antes de escribir código.
 
-Copia la carpeta `node_modules/humanist/skills/humanist` en la de tu herramienta y súbela al repositorio. Al actualizar Humanist, cópiala
-de nuevo.
+Copia la carpeta `node_modules/humanist/skills/humanist` en la de tu herramienta y súbela al repositorio:
 
 - **Claude Code:** `.claude/skills/`
 - **Codex:** `.agents/skills/`
 - **Otras:** si no admite skills, basta con el servidor y con la línea de [En las reglas de tu proyecto](#en-las-reglas-de-tu-proyecto).
 
-Funciona igual con cualquier herramienta. Si además usas **Paper**, con su servidor MCP conectado, el agente dibuja con los valores y las
-piezas de Humanist y pasa el diseño a código con sus clases. Esas instrucciones van en un archivo aparte, `paper.md`, que solo lee en ese caso.
+Este comando la copia para Claude Code. Para otra herramienta, cambia la segunda ruta:
+
+```bash
+node -e "require('fs').cpSync('node_modules/humanist/skills/humanist', '.claude/skills/humanist', { recursive: true })"
+```
+
+La copia no cambia sola: al actualizar Humanist, ejecuta el comando de nuevo y reinicia la sesión del agente. El servidor MCP no necesita
+este paso, porque se actualiza con el paquete.
+
+Funciona igual con cualquier herramienta. Si además usas **Paper**, con su servidor MCP conectado, el agente diseña con los valores y
+los componentes de Humanist y pasa el diseño a código con sus clases. Esas instrucciones van en un archivo aparte, `paper.md`, que solo lee en ese caso.
 
 El agente la usa solo cuando le pides algo de interfaz. En Claude Code también puedes llamarla con `/humanist`.
 

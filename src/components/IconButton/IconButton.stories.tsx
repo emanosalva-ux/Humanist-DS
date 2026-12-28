@@ -1,11 +1,11 @@
 import { expect, fn, waitFor } from "storybook/test";
 import { Plus } from "lucide-react";
 import preview from "../../../.storybook/preview";
+import { iconControl } from "../../docs/icon-control";
 import { IconButton } from "./IconButton";
 
 const TYPES = ["primary", "secondary", "tertiary", "quaternary", "destructive"] as const;
 const SIZES = ["sm", "md", "lg"] as const;
-const ICONS = { ninguno: undefined, plus: <Plus /> };
 
 const meta = preview.meta({
   title: "Components/Actions and navigation/IconButton",
@@ -15,7 +15,7 @@ const meta = preview.meta({
   },
   args: { icon: <Plus />, "aria-label": "Nuevo paciente" },
   argTypes: {
-    icon: { options: ["plus"], mapping: ICONS, control: false, description: "El icono, de Lucide.", table: { type: { summary: "ReactNode" } } },
+    icon: iconControl("El icono, de Lucide."),
     "aria-label": { control: "text", description: "Qué hace el botón. Obligatorio: lo dice el lector de pantalla y se ve en un tooltip.", table: { type: { summary: "string" } } },
     type: {
       control: "select",

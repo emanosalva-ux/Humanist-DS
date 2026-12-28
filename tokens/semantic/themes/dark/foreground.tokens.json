@@ -2,7 +2,7 @@
   "foreground": {
     "$type": "color",
     "default": { "$value": "{color.neutral.100}" },
-    "secondary": { "$value": "{color.neutral.300}" },
+    "secondary": { "$value": "{color.neutral.200}" },
     "caption": { "$value": "{color.neutral.400}" },
     "placeholder": { "$value": "{color.neutral.400}" },
     "brand": { "$value": "{color.primary.200}" },

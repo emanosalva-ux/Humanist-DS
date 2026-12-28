@@ -12,8 +12,6 @@ export interface Page {
   file: string;
 }
 
-export const REPO_URL = "https://github.com/emanosalva-ux/Humanist-DS";
-
 const page = (title: string, file: string): Page => ({ title, file: `src/stories/${file}` });
 
 export const PAGES: Page[] = [
@@ -96,12 +94,6 @@ export const findPage = (title: string) => ALL.find((p) => p.title === title);
 
 /** La página de un id de Storybook (`foundations-colors--docs` o `foundations-colors`). */
 export const pageById = (id: string) => ALL.find((p) => storyId(p.title) === id.replace(/--docs$/, ""));
-
-/** La página que sigue en la barra lateral; la última no tiene. */
-export function nextPage(title: string): Page | undefined {
-  const i = ALL.findIndex((p) => p.title === title);
-  return i >= 0 ? ALL[i + 1] : undefined;
-}
 
 /** El nombre que se muestra: la última parte del título (`Colors`). La introducción de una sección lleva el de la sección. */
 export const pageName = (title: string) => title.replace(/\/Introduction$/, "").split("/").at(-1)!;

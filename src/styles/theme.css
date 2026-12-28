@@ -353,6 +353,7 @@
   --background-primary-selected: var(--palette-primary-200);
   --background-secondary-hover: var(--palette-neutral-100);
   --background-secondary-pressed: var(--palette-neutral-200);
+  --background-surface-hover: var(--palette-neutral-100);
   --background-destructive: var(--palette-red-50);
   --background-destructive-hover: var(--palette-red-100);
   --background-destructive-pressed: var(--palette-red-200);
@@ -476,6 +477,7 @@
     --background-primary-selected: var(--palette-primary-800);
     --background-secondary-hover: var(--palette-neutral-700);
     --background-secondary-pressed: var(--palette-neutral-600);
+    --background-surface-hover: var(--palette-neutral-800);
     --background-destructive: var(--palette-red-950);
     --background-destructive-hover: var(--palette-red-900);
     --background-destructive-pressed: var(--palette-red-800);
@@ -504,7 +506,7 @@
 
     /* foreground */
     --foreground-default: var(--palette-neutral-100);
-    --foreground-secondary: var(--palette-neutral-300);
+    --foreground-secondary: var(--palette-neutral-200);
     --foreground-caption: var(--palette-neutral-400);
     --foreground-placeholder: var(--palette-neutral-400);
     --foreground-brand: var(--palette-primary-200);
@@ -599,6 +601,7 @@
   --background-primary-selected: var(--palette-primary-800);
   --background-secondary-hover: var(--palette-neutral-700);
   --background-secondary-pressed: var(--palette-neutral-600);
+  --background-surface-hover: var(--palette-neutral-800);
   --background-destructive: var(--palette-red-950);
   --background-destructive-hover: var(--palette-red-900);
   --background-destructive-pressed: var(--palette-red-800);
@@ -627,7 +630,7 @@
 
   /* foreground */
   --foreground-default: var(--palette-neutral-100);
-  --foreground-secondary: var(--palette-neutral-300);
+  --foreground-secondary: var(--palette-neutral-200);
   --foreground-caption: var(--palette-neutral-400);
   --foreground-placeholder: var(--palette-neutral-400);
   --foreground-brand: var(--palette-primary-200);
@@ -739,6 +742,7 @@
   --background-color-primary-selected: var(--background-primary-selected);
   --background-color-secondary-hover: var(--background-secondary-hover);
   --background-color-secondary-pressed: var(--background-secondary-pressed);
+  --background-color-surface-hover: var(--background-surface-hover);
   --background-color-destructive: var(--background-destructive);
   --background-color-destructive-hover: var(--background-destructive-hover);
   --background-color-destructive-pressed: var(--background-destructive-pressed);

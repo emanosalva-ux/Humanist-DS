@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { listDocs } from "../mcp/docs";
-import { COMPONENT_PAGES, PAGES, findPage, nextPage, pageById, pageName, pageSection, sidebarOrder } from "./pages";
+import { COMPONENT_PAGES, PAGES, findPage, pageById, pageName, pageSection, sidebarOrder } from "./pages";
 import { docsHref } from "./storybook-id";
 
 const root = join(__dirname, "..", "..");
@@ -79,11 +79,7 @@ describe("pages", () => {
     expect(order.filter((o) => typeof o === "string").slice(6)).toEqual(["Foundations", "Guides", "Components", "Patterns"]);
   });
 
-  it("da la página siguiente y la página de un id", () => {
-    expect(nextPage("Changelog")?.title).toBe("Foundations/Introduction");
-    expect(nextPage("Guides/Hotkeys")?.title).toBe("Components/Introduction");
-    expect(nextPage(COMPONENT_PAGES.at(-1)!.title)?.title).toBe("Patterns/Introduction");
-    expect(nextPage("Patterns/Skeleton loading")).toBeUndefined();
+  it("da la página de un id", () => {
     expect(pageById("patterns-skeleton-loading--docs")?.title).toBe("Patterns/Skeleton loading");
   });
 });

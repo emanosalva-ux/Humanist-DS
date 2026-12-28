@@ -135,7 +135,7 @@ El nombre del grupo no va en el token: es `background-success`, no `background-e
 | `on-<x>` | Contenido que va encima del fondo `<x>` | `foreground-on-green` |
 | `-1`, `-2`… | Niveles jerárquicos dentro de un rol | `chart-scale-3` |
 
-`primary` y `secondary` nombran niveles, no la marca (eso es `brand`). En `background` cada uno lleva sus propios estados: lo que va sobre `background-primary` usa `background-primary-hover`, y lo que va sobre `background-secondary` o lo tiene de fondo (como los controles de 24 px o menos), `background-secondary-hover`, un paso más visible.
+`primary` y `secondary` nombran niveles, no la marca (eso es `brand`). En `background` cada fondo lleva sus propios estados: lo que va sobre `background-primary` usa `background-primary-hover`, y lo que va sobre `background-secondary` o lo tiene de fondo (como los controles de 24 px o menos), `background-secondary-hover`, un paso más visible. Lo que tiene `background-surface` en reposo, como una card pulsable, usa `background-surface-hover`; no tiene `-pressed`.
 
 ## Cómo se nombran
 

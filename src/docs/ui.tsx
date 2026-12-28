@@ -45,7 +45,7 @@ export function SectionCard({ title, href, children }: { title: string; href?: s
         e.preventDefault();
         window.top!.location.search = href.replace(/^\?/, "");
       }}
-      className={`${base} transition-colors hover:border-default-hover motion-reduce:transition-none`}
+      className={`${base} transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none`}
     >
       {body}
     </a>
@@ -63,7 +63,7 @@ export function TeamMember({ name, role }: { name: string; role: string }) {
   return (
     <div>
       <p className="font-bold text-base text-default">{name}</p>
-      <p className="mt-1 text-sm text-secondary">{role}</p>
+      <p className="mt-1 text-sm text-caption">{role}</p>
     </div>
   );
 }

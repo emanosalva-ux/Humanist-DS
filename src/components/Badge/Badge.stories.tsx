@@ -1,13 +1,11 @@
 import { expect, waitFor } from "storybook/test";
 import { Calendar } from "lucide-react";
 import preview from "../../../.storybook/preview";
+import { optionalIconControl } from "../../docs/icon-control";
 import { Badge } from "./Badge";
 
 const COLORS = ["gray", "blue", "purple", "green", "yellow", "orange", "red"] as const;
 const SIZES = ["sm", "md"] as const;
-const ICONS = { ninguno: undefined, calendar: <Calendar /> };
-const icon = (description: string) =>
-  ({ control: "select", options: Object.keys(ICONS), mapping: ICONS, description, table: { type: { summary: "ReactNode" } } }) as const;
 
 const meta = preview.meta({
   title: "Components/Status and feedback/Badge",
@@ -21,8 +19,8 @@ const meta = preview.meta({
     type: { control: "select", options: ["filled", "outline"], description: "`filled` para estados y categorías; `outline` para datos neutros, como una fecha.", table: { type: { summary: "filled | outline" }, defaultValue: { summary: "filled" } } },
     color: { control: "select", options: COLORS, if: { arg: "type", neq: "outline" }, description: "Color de acento, solo con `filled`. El mismo estado o categoría lleva siempre el mismo.", table: { type: { summary: COLORS.join(" | ") }, defaultValue: { summary: "gray" } } },
     size: { control: "select", options: SIZES, description: "Tamaño: 24 o 28 px de alto.", table: { type: { summary: SIZES.join(" | ") }, defaultValue: { summary: "sm" } } },
-    iconLeft: icon("Icono antes del texto, de Lucide. Es decorativo."),
-    iconRight: icon("Icono después del texto, de Lucide. Es decorativo."),
+    iconLeft: optionalIconControl("Icono antes del texto, de Lucide. Es decorativo."),
+    iconRight: optionalIconControl("Icono después del texto, de Lucide. Es decorativo."),
   },
   decorators: [
     (Story) => (

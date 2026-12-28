@@ -85,6 +85,10 @@ for (const fg of ["foreground-default", "foreground-brand"]) {
   );
 }
 add("foreground-secondary", ["background-primary-selected"], "text");
+// Lo que va sobre una card o un panel pulsable en hover.
+for (const fg of ["foreground-default", "foreground-secondary", "foreground-brand", "foreground-link"]) {
+  add(fg, ["background-surface-hover"], "text");
+}
 // El texto de un campo de solo lectura.
 add("foreground-default", ["background-disabled"], "text");
 add("foreground-caption", ["background-secondary", "background-primary-hover"], "text");

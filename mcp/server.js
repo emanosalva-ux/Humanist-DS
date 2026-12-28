@@ -513,6 +513,11 @@ var background_tokens_default = { background: {
 		"$description": "Esos mismos elementos mientras se presionan. El texto encima es text-default o text-brand",
 		"$extensions": { "group": "interaction" }
 	},
+	"surface-hover": {
+		"$value": "{color.neutral.100}",
+		"$description": "Hover de lo interactivo que tiene bg-surface en reposo. Ej.: card o panel pulsable. El texto encima es text-default, text-secondary, text-brand o text-link",
+		"$extensions": { "group": "interaction" }
+	},
 	"destructive": {
 		"$value": "{color.red.50}",
 		"$description": "Fondo de una acción que borra o no se puede deshacer. El texto encima es text-destructive",

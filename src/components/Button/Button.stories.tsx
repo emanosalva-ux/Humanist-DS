@@ -1,11 +1,11 @@
 import { expect, fn } from "storybook/test";
 import { Plus } from "lucide-react";
 import preview from "../../../.storybook/preview";
+import { optionalIconControl } from "../../docs/icon-control";
 import { Button } from "./Button";
 
 const TYPES = ["primary", "secondary", "tertiary", "quaternary", "destructive"] as const;
 const SIZES = ["sm", "md", "lg"] as const;
-const ICONS = { ninguno: undefined, plus: <Plus /> };
 
 const meta = preview.meta({
   title: "Components/Actions and navigation/Button",
@@ -28,8 +28,8 @@ const meta = preview.meta({
       description: "Tamaño: 28, 36 o 44 px de alto.",
       table: { type: { summary: SIZES.join(" | ") }, defaultValue: { summary: "md" } },
     },
-    iconLeft: { control: "select", options: Object.keys(ICONS), mapping: ICONS, description: "Icono antes del texto.", table: { type: { summary: "ReactNode" } } },
-    iconRight: { control: "select", options: Object.keys(ICONS), mapping: ICONS, description: "Icono después del texto.", table: { type: { summary: "ReactNode" } } },
+    iconLeft: optionalIconControl("Icono antes del texto."),
+    iconRight: optionalIconControl("Icono después del texto."),
     disabled: { control: "boolean", description: "Deshabilitado: no se puede pulsar ni enfocar.", table: { type: { summary: "boolean" }, defaultValue: { summary: "false" } } },
     htmlType: {
       control: "select",

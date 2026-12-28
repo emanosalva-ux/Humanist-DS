@@ -17,6 +17,7 @@
     "primary-selected": { "$value": "{color.primary.800}" },
     "secondary-hover": { "$value": "{color.neutral.700}" },
     "secondary-pressed": { "$value": "{color.neutral.600}" },
+    "surface-hover": { "$value": "{color.neutral.800}" },
     "destructive": { "$value": "{color.red.950}" },
     "destructive-hover": { "$value": "{color.red.900}" },
     "destructive-pressed": { "$value": "{color.red.800}" },

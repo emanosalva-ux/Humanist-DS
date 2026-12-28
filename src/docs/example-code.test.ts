@@ -25,4 +25,16 @@ describe("exampleCode", () => {
   it("quita el meta.story que envuelve el ejemplo", () => {
     expect(exampleCode("meta.story({\n  args: { size: \"sm\" },\n})")).toBe("{\n  args: { size: \"sm\" },\n}");
   });
+
+  it("escribe como componente el icono elegido en los controles, con su import", () => {
+    const code = "import { Button } from 'humanist';\n\nconst Default = () => <Button iconLeft=\"Rocket\" iconRight=\"ninguno\">Guardar</Button>;";
+    expect(exampleCode(code)).toBe(
+      "import { Button } from 'humanist/components';\nimport { Rocket } from 'lucide-react';\n\nconst Default = () => <Button iconLeft={<Rocket />}>Guardar</Button>;",
+    );
+  });
+
+  it("no repite el import de lucide-react si el ejemplo ya lo tiene", () => {
+    const code = "import { Icon } from 'humanist';\nimport { Info } from 'lucide-react';\n\nconst Default = () => <><Icon icon=\"Bell\" /><Icon icon={<Info />} /></>;";
+    expect(exampleCode(code)).toContain("import { Info, Bell } from 'lucide-react';");
+  });
 });

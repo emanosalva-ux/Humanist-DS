@@ -1,13 +1,13 @@
 /**
  * Cabecera y footer comunes de las páginas de la documentación.
- * Cabecera: título y descripción de una o dos frases. Footer: Siguiente,
- * Relacionadas, ¿Falta algo? y Ver el código en GitHub.
+ * Cabecera: título y descripción de una o dos frases. Footer: una invitación a
+ * aportar y una card que lleva a Contributing.
  */
 import { type ReactNode, useLayoutEffect, useRef } from "react";
 import { Text } from "../components/Text/Text";
 import { SECTIONS } from "./sections";
 import { docsHref } from "./storybook-id";
-import { REPO_URL, findPage, nextPage, pageById, pageName, pageSection } from "./pages";
+import { pageById, pageName, pageSection } from "./pages";
 
 /** La página que se está viendo, por el id de la URL del iframe de Storybook. */
 function currentPage() {
@@ -71,62 +71,30 @@ export function PageHeader({ title, toc = true, children }: { title?: string; to
   );
 }
 
-/** `related`: títulos de otras páginas sobre lo mismo (`Foundations/Colors`). */
-export function PageFooter({ related = [] }: { related?: string[] }) {
+/**
+ * `related`: títulos de otras páginas sobre lo mismo (`Foundations/Colors`). No se ven en el footer: el servidor MCP
+ * se los da a los agentes de IA al leer la página (`src/mcp/docs.ts`).
+ */
+export function PageFooter(_props: { related?: string[] }) {
   const ref = usePublishedHeight<HTMLElement>("--docs-footer-height");
-  const page = currentPage();
-  if (!page) return null;
-  const next = nextPage(page.title);
-  const links = related.filter((t) => findPage(t));
-  const link = "text-link underline";
-  const card =
-    "flex flex-col rounded-lg border border-default bg-primary p-6 no-underline transition-colors hover:border-default-hover motion-reduce:transition-none";
+  // En Contributing, la card llevaría a la misma página.
+  if (currentPage()?.title === "Contributing") return null;
   return (
     // page-footer (docs.css): banda de borde a borde, pegada al final de la página.
     <footer ref={ref} className="sb-unstyled page-footer mt-16 bg-surface py-12 text-base text-default">
       <div className="grid gap-8 md:grid-cols-3">
-        <div className="space-y-6">
-          {page.title !== "Contributing" && (
-            <div>
-              <p className="text-h2 text-default">¿Falta algo?</p>
-              <p className="mt-2 text-secondary">
-                Cuéntalo como explica{" "}
-                <PageLink title="Contributing" className={link}>
-                  Contributing
-                </PageLink>
-                .
-              </p>
-            </div>
-          )}
-          {links.length > 0 && (
-            <nav aria-label="Páginas relacionadas">
-              <p className="font-bold text-default">Relacionadas</p>
-              <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
-                {links.map((t) => (
-                  <li key={t}>
-                    <PageLink title={t} className={link}>
-                      {pageName(t)}
-                    </PageLink>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )}
+        <div>
+          <p className="text-h2 text-default">¿Algo que aportar a Humanist?</p>
+          <p className="mt-2 text-secondary">Cuéntanos lo que tienes en mente</p>
         </div>
-        <div className="grid gap-4 md:col-span-2 md:grid-cols-2">
-          {next && (
-            <PageLink title={next.title} className={card}>
-              <span className="font-bold text-default">Siguiente</span>
-              <span className="mt-2 text-secondary">{pageName(next.title)}</span>
-              <span className="mt-6 self-end text-default">Abrir →</span>
-            </PageLink>
-          )}
-          <a href={`${REPO_URL}/blob/main/${page.file}`} target="_blank" rel="noopener noreferrer" className={card}>
-            <span className="font-bold text-default">GitHub</span>
-            <span className="mt-2 text-secondary">El código de esta página</span>
-            <span className="mt-6 self-end text-default">Ver el código ↗</span>
-          </a>
-        </div>
+        <PageLink
+          title="Contributing"
+          className="flex flex-col rounded-lg border border-default bg-surface p-6 no-underline transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none md:col-span-2"
+        >
+          <span className="font-bold text-default">Contributing</span>
+          <span className="mt-2 text-secondary">Cómo reportar lo que falta o proponer un cambio</span>
+          <span className="mt-6 self-end text-default">Abrir →</span>
+        </PageLink>
       </div>
     </footer>
   );
