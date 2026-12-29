@@ -49,9 +49,10 @@ function PageLink({ title, className, children }: { title: string; className?: s
 
 /**
  * Carpeta principal, con su color de `SECTIONS`, título y descripción. El título es el de la página; `title` lo cambia (Welcome
- * muestra «Humanist»). `toc={false}` quita el índice «En esta página» (docs.css).
+ * muestra «Humanist»). `toc={false}` quita el índice «En esta página» y `toc="sections"` lo deja solo
+ * con las secciones (h2), para páginas con muchas subsecciones (docs.css).
  */
-export function PageHeader({ title, toc = true, children }: { title?: string; toc?: boolean; children: ReactNode }) {
+export function PageHeader({ title, toc = true, children }: { title?: string; toc?: boolean | "sections"; children: ReactNode }) {
   const ref = usePublishedHeight<HTMLElement>("--docs-header-height");
   const pageTitle = currentPage()?.title ?? "";
   const heading = title ?? pageName(pageTitle);

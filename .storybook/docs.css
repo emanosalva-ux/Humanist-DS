@@ -236,8 +236,12 @@ html:has(.sbdocs-wrapper) { overflow-y: scroll; }
 .sbdocs.sbdocs-toc--custom > nav .toc-list .toc-list a { padding-left: calc(var(--spacing-4) + var(--spacing-3)); }
 .sbdocs.sbdocs-toc--custom > nav .toc-list-item > a:focus-visible { outline-offset: -2px; }
 .sbdocs.sbdocs-toc--custom > nav .toc-list-item > a:hover { color: var(--foreground-default); }
+/* `toc="sections"` en PageHeader: solo las secciones. Al leer una subsección, se marca la sección que la contiene. */
+.sbdocs-wrapper:has(.page-header[data-toc="sections"]) > .sbdocs.sbdocs-toc--custom > nav .toc-list .toc-list { display: none; }
 /* La sección que se está leyendo: en bold y con una marca sobre la línea. */
+.sbdocs-wrapper:has(.page-header[data-toc="sections"]) > .sbdocs.sbdocs-toc--custom > nav .toc-list-item:has(.is-active-link) > a,
 .sbdocs.sbdocs-toc--custom > nav .toc-list-item > a.is-active-link { font-weight: var(--font-weight-bold); color: var(--foreground-default); }
+.sbdocs-wrapper:has(.page-header[data-toc="sections"]) > .sbdocs.sbdocs-toc--custom > nav .toc-list-item:has(.is-active-link) > a::before,
 .sbdocs.sbdocs-toc--custom > nav .toc-list-item > a.is-active-link::before {
   content: "";
   position: absolute;
