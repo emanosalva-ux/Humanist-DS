@@ -28,6 +28,8 @@ cambio en el mensaje del commit: el historial queda en git.
 - [ ] **CheckboxGroup, máximo de opciones:** decidirlo al construir Select. En su página está «por definir».
 - [ ] **Tabs, máximo de pestañas:** decidirlo con una pantalla real. En su página está «por definir».
 - [ ] **Periodo del dashboard** (Semestral, Anual, Bienal, Trienal, Cuatrienal): si son pestañas o un filtro. Se decide al llegar a esa pantalla.
+- [ ] **Pantallas de referencia para la IA:** decirle a los agentes dónde ver pantallas ya construidas con Humanist, para que sigan su composición. Falta
+      elegir cuáles (por ejemplo, un formulario y un detalle) y dónde se enlazan: una página de la documentación, las skills o las dos.
 - [ ] **Avatar con foto:** falta saber de dónde salen las fotos y si se pueden mostrar las de pacientes. Se añadiría con `src`.
 
 ## Por probar
@@ -58,6 +60,8 @@ cambio en el mensaje del commit: el historial queda en git.
 
 - [ ] **Medidas,** en la página de cada uno: columna lateral `w-72` (`w-80` si el contenido no cabe), popover `w-80`, sheet
       `w-88`, toast `w-112`, modal `w-128`, y alto máximo `max-h-208` en todos los overlays.
+- [ ] **Composición:** qué padding lleva una card y qué separación hay entre campos y entre secciones. Se define al construir los componentes que lo
+      necesiten. Lo que ninguno resuelva se decide aparte y va en Foundations/Spacing, que hoy solo dice «entre bloques».
 - [ ] **Entrada de sidebar y sheet:** se desplazan en horizontal todo su ancho, sin fundido. Entran con `duration-300` y `ease-out`, y
       salen igual pero con `ease-in`.
 - [ ] **Estilos de texto:** aplicar `paragraphSpacing` y `listSpacing`, que Tailwind no admite en `text-*`, en quien agrupa párrafos y

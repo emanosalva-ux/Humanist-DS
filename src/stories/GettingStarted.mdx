@@ -87,7 +87,9 @@ Una clase que no es de Humanist no da error. Este comando las busca en `src`, o 
 npx humanist-check
 ```
 
-Si encuentra alguna, falla: ponlo en las comprobaciones de cada pull request. Las clases propias de tu app no dan aviso. Para que no
+Si encuentra alguna, falla: ponlo en las comprobaciones de cada pull request. También avisa de las que no existen, como `bg-card`.
+
+Las clases propias de tu app no dan aviso, salvo que empiecen como un token (`bg-…`, `text-…`) y no estén en el CSS que revisa. Para que no
 revise una línea, escribe `humanist-ignore` en un comentario en ella o en la anterior, con el motivo.
 
 Si ninguna clase sirve, pide un token nuevo como explica [Contributing](?path=/docs/contributing--docs).

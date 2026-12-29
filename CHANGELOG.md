@@ -11,6 +11,8 @@ Los cambios relevantes de Humanist, de lo más reciente a lo más antiguo. Cada 
 - **Skills:** la skill `humanist` se divide en siete: la base común y seis por tarea, para definir flujos, diseñar en Paper, programar y revisar código. Usan los patrones que existen para los estados de una pantalla y, si no hay uno, paran y piden reportarlo. No hacen las conexiones con backend. Se copian todas juntas; AI agents explica cuándo se usa cada una y trae el comando, y Getting started recuerda ejecutarlo al actualizar.
 - **Skills de Paper:** se diseña con instancias de los componentes. Si uno no está en el archivo, el agente lo trae del código en vez de dibujarlo a mano. Los iconos se eligen por su nombre de Lucide.
 - **Controles de icono:** en Badge, Button, Icon e IconButton se puede elegir cualquier icono de Lucide, y «Show code» lo escribe con su import.
+- **Revisión de clases:** `npx humanist-check` y `check_classes` avisan también de las clases que no existen, inventadas o mal escritas, como `bg-card`. Una app que ya pasaba la comprobación puede tener avisos nuevos.
+- **Servidor MCP:** la búsqueda de tokens entiende más formas de pedir lo mismo, como «tarjeta» o «texto secundario», y enseña los más cercanos si ninguno coincide del todo. Los ejemplos de los componentes llevan todos sus imports, y los de Tabs ya se pueden copiar.
 
 ## [0.6.0](https://github.com/emanosalva-ux/Humanist-DS/releases/tag/v0.6.0) · 27 de diciembre de 2026
 

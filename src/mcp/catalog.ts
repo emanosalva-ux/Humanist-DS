@@ -256,33 +256,96 @@ const GROUP_WORDS: Partial<Record<Group, string>> = {
   "z-index": "capa",
 };
 
-const STOP_WORDS = new Set("a al con de del el en entre la las lo los para por que se sobre su un una unos unas var y".split(" "));
+const STOP_WORDS = new Set("a al con de del el en entre la las lo los para por que se sobre su un una unos unas var y the of for in on with".split(" "));
+
+/** Otras formas de pedir lo mismo, con la palabra que llevan los tokens en su nombre o en su uso. */
+const SYNONYMS: Record<string, string> = {
+  pagina: "pantalla",
+  tarjeta: "card",
+  secundario: "secondary",
+  // El botón primario lleva el color de marca: `bg-primary` es el fondo de la pantalla.
+  primario: "principal brand",
+  pequeno: "text-xs text-sm",
+  seleccionado: "selected",
+  deshabilitado: "disabled",
+  presionado: "pressed",
+  enlace: "link",
+  vinculo: "link",
+  borrar: "borra destructive",
+  eliminar: "borra destructive",
+  delete: "borra destructive",
+  peligro: "error destructive",
+  danger: "error destructive",
+  aviso: "alerta toast",
+  notificacion: "alerta toast",
+  dialogo: "modal",
+  dialog: "modal",
+  desplegable: "menu",
+  dropdown: "menu",
+  etiqueta: "badge tag",
+  chip: "badge tag",
+  gris: "caption secondary gray",
+  muted: "caption secondary",
+  cargando: "carga loading",
+  row: "fila",
+  table: "tabla",
+  input: "campo",
+  button: "boton",
+  page: "pantalla",
+};
 
 /** Sin mayúsculas ni tildes, y con la medida pegada a su unidad: «16 px» → «16px». */
 const normalize = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/(\d)\s+px\b/g, "$1px");
 
-/** Las palabras que cuentan de una búsqueda, en singular. `var(--spacing-4)` cuenta como `spacing-4`. */
+/** En singular y sin género, para que «seleccionada» encuentre «seleccionado». Un nombre de token se deja igual. */
+const stem = (w: string) => {
+  const one = w.length > 4 ? w.replace(/(?<=[^aeiou])es$|s$/, "") : w;
+  return /^\p{L}{6,}$/u.test(one) ? one.replace(/[ao]$/, "") : one;
+};
+const SYNONYM_STEMS = new Map(Object.entries(SYNONYMS).map(([word, same]) => [stem(word), same.split(" ")]));
+
+/** Las palabras que cuentan de una búsqueda, sin plural ni género. `var(--spacing-4)` cuenta como `spacing-4`. */
 function searchWords(query = ""): string[] {
   const all = normalize(query).split(/[^\p{L}\p{N}./-]+/u).map((w) => w.replace(/^-+/, "")).filter(Boolean);
   const kept = all.filter((w) => !STOP_WORDS.has(w));
-  return (kept.length ? kept : all).map((w) => (w.length > 4 ? w.replace(/(?<=[^aeiou])es$|s$/, "") : w));
+  return (kept.length ? kept : all).map(stem);
 }
 
 /** Los grupos que nombra una búsqueda: «ancho de un modal» → sizing y container. */
 export function groupsFor(query?: string): Group[] {
   const words = searchWords(query);
-  return GROUPS.filter((g) => normalize(GROUP_WORDS[g] ?? "").split(" ").some((name) => words.includes(name)));
+  return GROUPS.filter((g) => normalize(GROUP_WORDS[g] ?? "").split(" ").some((name) => words.includes(stem(name))));
 }
+
+const searchText = (e: CatalogEntry) => normalize([e.name, ...e.classes, e.value ?? "", e.usage ?? "", GROUP_WORDS[e.group] ?? ""].join(" "));
+
+/** Un número va entero: «16px» no es «116px», ni `spacing-4` es `spacing-40`. */
+const matcher = (word: string) => {
+  const patterns = [word, ...(SYNONYM_STEMS.get(word) ?? [])].map(
+    (w) => new RegExp(`${/^\d/.test(w) ? "(?<![\\d.])" : ""}${w.replaceAll(".", "\\.")}${/\d$/.test(w) ? "(?!\\d)" : ""}`, "u"),
+  );
+  return (text: string) => patterns.some((p) => p.test(text));
+};
 
 /** Filtra por grupo y por texto: deja los tokens que tienen todas las palabras en su nombre, clases, valor, uso o grupo. */
 export function filterCatalog(catalog: CatalogEntry[], group?: string, query?: string): CatalogEntry[] {
-  const words = searchWords(query);
-  return catalog.filter((e) => {
-    if (group && e.group !== group) return false;
-    const text = normalize([e.name, ...e.classes, e.value ?? "", e.usage ?? "", GROUP_WORDS[e.group] ?? ""].join(" "));
-    // Un número va entero: «16px» no es «116px», ni `spacing-4` es `spacing-40`.
-    return words.every((w) => new RegExp(`${/^\d/.test(w) ? "(?<![\\d.])" : ""}${w.replaceAll(".", "\\.")}${/\d$/.test(w) ? "(?!\\d)" : ""}`, "u").test(text));
-  });
+  const words = searchWords(query).map(matcher);
+  return catalog.filter((e) => (!group || e.group === group) && words.every((matches) => matches(searchText(e))));
+}
+
+/**
+ * Cuando ninguno tiene todas las palabras: los que más tienen, dentro de los grupos que nombra la búsqueda. Las palabras que
+ * solo nombran un grupo («fondo») no bastan: traerían el grupo entero.
+ */
+export function nearestTokens(catalog: CatalogEntry[], group?: string, query?: string, limit = 10): CatalogEntry[] {
+  const groups = group ? [group] : groupsFor(query);
+  const names = new Set(Object.values(GROUP_WORDS).flatMap((w) => normalize(w).split(" ").map(stem)));
+  const words = searchWords(query).filter((w) => !names.has(w)).map(matcher);
+  const scored = catalog
+    .filter((e) => !groups.length || groups.includes(e.group))
+    .map((e) => ({ e, hits: words.filter((matches) => matches(searchText(e))).length }));
+  const best = Math.max(0, ...scored.map((s) => s.hits));
+  return best ? scored.filter((s) => s.hits === best).slice(0, limit).map((s) => s.e) : [];
 }
 
 /** Grupos cuyos tokens valen una sola cosa: se pueden crear con su nombre en una herramienta de diseño. */

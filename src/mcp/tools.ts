@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseTheme } from "../tokens/parse-theme";
 import { checkClasses } from "../check/check";
-import { GROUPS, GROUP_DOC, buildCatalog, filterCatalog, groupsFor, formatEntry, withValues } from "./catalog";
+import { GROUPS, GROUP_DOC, buildCatalog, filterCatalog, formatEntry, groupsFor, nearestTokens, withValues } from "./catalog";
 import { formatComponent, listComponents } from "./components";
 import { listDocs, readDoc } from "./docs";
 
@@ -130,8 +130,20 @@ function listTokens(root: string, group?: string, query?: string, values = false
   }
 
   const found = filterCatalog(catalog, group, query);
+  // Primero los grupos que nombra la búsqueda: en «texto de error», los de texto antes que los de fondo.
+  const named = groupsFor(query);
+  const order = [...named, ...GROUPS.filter((g) => !named.includes(g))];
+  const sections = (entries: typeof catalog) =>
+    order
+      .filter((g) => entries.some((e) => e.group === g))
+      .map((g) => `## ${g}\n\nReglas: get_doc \`${GROUP_DOC[g]}\`\n\n${entries.filter((e) => e.group === g).map((e) => formatEntry(e, values)).join("\n")}`)
+      .join("\n\n");
   if (!found.length) {
-    const groups = group ? [] : groupsFor(query);
+    const near = nearestTokens(catalog, group, query);
+    if (near.length) {
+      return text(`Ningún token coincide con todo «${query}». Estos coinciden en parte: comprueba en su uso si alguno sirve.\n\n${sections(near)}`);
+    }
+    const groups = group ? [] : named;
     if (groups.length) {
       return text(
         `Ningún token nombra «${query}», pero puede haber uno que sirva. Mira estos grupos y sus reglas antes de decir que falta:\n\n` +
@@ -143,9 +155,5 @@ function listTokens(root: string, group?: string, query?: string, values = false
         "Si ninguno sirve, no inventes una clase ni uses un valor suelto: para y pregúntale a la persona (ver get_doc «contributing»).",
     );
   }
-  const sections = GROUPS.filter((g) => found.some((e) => e.group === g)).map((g) => {
-    const lines = found.filter((e) => e.group === g).map((e) => formatEntry(e, values));
-    return `## ${g}\n\nReglas: get_doc \`${GROUP_DOC[g]}\`\n\n${lines.join("\n")}`;
-  });
-  return text(sections.join("\n\n"));
+  return text(sections(found));
 }

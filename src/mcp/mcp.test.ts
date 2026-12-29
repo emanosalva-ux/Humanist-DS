@@ -113,11 +113,32 @@ describe("herramientas", () => {
     ["capa de un menú", "`z-popover`"],
     ["var(--background-surface)", "`bg-surface`"],
     ["--spacing-4", "`p-4`"],
+    ["fondo de página", "`bg-primary`"],
+    ["texto secundario", "`text-secondary`"],
+    ["fila seleccionada", "`bg-primary-selected`"],
+    ["fondo de una tarjeta", "`bg-surface`"],
+    ["enlace", "`text-link`"],
+    ["botón eliminar", "`bg-destructive`"],
+    ["peligro", "`text-error`"],
+    ["muted text", "`text-caption`"],
+    ["botón primario", "`bg-brand`"],
+    ["texto pequeño", "`text-xs`"],
     // Ningún token lo nombra: dice en qué grupos mirar.
     ["ancho de un modal", "`sizing`"],
     ["borde de una tabla", "`border`"],
   ])("list_tokens entiende varias palabras: %s", (query, expected) => {
     expect(textOf(call("list_tokens", { query }))).toContain(expected);
+  });
+
+  it("list_tokens pone primero el grupo que se nombra", () => {
+    expect(textOf(call("list_tokens", { query: "texto de error" }))).toMatch(/^## foreground/);
+  });
+
+  it("list_tokens avisa si solo coincide una parte de la búsqueda, y si no hay nada, lo dice", () => {
+    const near = textOf(call("list_tokens", { query: "fondo de una fila con zigzag" }));
+    expect(near).toMatch(/^Ningún token coincide con todo/);
+    expect(near).toContain("`bg-primary-hover`");
+    expect(textOf(call("list_tokens", { query: "zigzag" }))).toMatch(/^Ningún token coincide con «zigzag»/);
   });
 
   it("list_tokens no confunde 16px con 160px, y con values nombra tokens que existen", () => {

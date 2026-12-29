@@ -20,7 +20,8 @@ export function describeStories(name, module, known) {
     } catch {
       continue; // Usa estado de React: solo se puede ver en Storybook.
     }
-    if ([...code.matchAll(/<([A-Z]\w*)/g)].every(([, tag]) => known.includes(tag) || tag in icons)) examples[key] = code;
+    const tags = [...new Set([...code.matchAll(/<([A-Z]\w*)/g)].map(([, tag]) => tag))];
+    if (tags.every((tag) => known.includes(tag) || tag in icons)) examples[key] = importsFor(tags, name, known) + code;
   }
   return {
     name,
@@ -37,6 +38,14 @@ export function describeStories(name, module, known) {
   };
 }
 
+/** Los imports de un ejemplo. Si solo usa el propio componente no lleva: ese import ya está al principio de su página. */
+function importsFor(tags, name, known) {
+  if (tags.every((tag) => tag === name)) return "";
+  const line = (names, from) => (names.length ? `import { ${names.join(", ")} } from "${from}";\n` : "");
+  const own = tags.filter((tag) => known.includes(tag));
+  return `${line(own, "humanist/components")}${line(tags.filter((tag) => !own.includes(tag)), "lucide-react")}\n`;
+}
+
 /** Quita la caja que solo coloca los ejemplos, para que no parezca parte del uso. */
 function unwrap(element) {
   return isValidElement(element) && element.type === "div" ? { ...element, type: Fragment } : element;
@@ -47,7 +56,8 @@ const typeName = (type) => (typeof type === "string" ? type : (type.displayName 
 const attribute = ([key, value]) => {
   if (value === true) return ` ${key}`;
   if (typeof value === "string" && !value.includes('"')) return ` ${key}="${value}"`;
-  if (isValidElement(value)) return ` ${key}={${toJsx(value)}}`;
+  // Varias piezas en una prop necesitan su fragmento: sin él, el JSX no es válido.
+  if (isValidElement(value)) return ` ${key}={${value.type === Fragment ? `<>\n${toJsx(value)}\n</>` : toJsx(value)}}`;
   return ` ${key}={${typeof value === "function" ? "() => {}" : JSON.stringify(value)}}`;
 };
 

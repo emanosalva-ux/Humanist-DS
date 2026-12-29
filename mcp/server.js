@@ -313,8 +313,11 @@ function findOffSystem(text, model) {
 *
 *  1. Lo que Tailwind acepta y Humanist no: números y valores a mano (`findOffSystem`).
 *  2. Lo que existe en Tailwind y no en Humanist, que falla sin avisar: `bg-red-500`, `p-7`. Se pregunta a Tailwind
-*     con y sin theme.css; así una clase propia de la app, que no conoce ninguno de los dos, no da aviso.
+*     con y sin theme.css.
+*  3. Lo que no existe en ninguno de los dos, pero empieza como un token: `bg-card`, `bg-surfce`. Suele ser inventado o estar
+*     mal escrito. Solo se busca donde se escriben clases, y no cuenta lo que define el CSS de la app.
 */
+var CSS = /\.(?:css|scss)$/;
 /** Una línea con esta palabra, y la que le sigue, no se comprueban. */
 var IGNORE = "humanist-ignore";
 /** Un posible nombre de clase con guiones, con sus variantes: `md:hover:bg-red-500`. Si le sigue un paréntesis, es una función de CSS. */
@@ -322,6 +325,30 @@ var CANDIDATE = /(?<![\w@/.$-])(?:@?[\w-]+(?:\[[^\]\s]*\])?:)*!?-?[a-z]+(?:-[a-z
 /** Clases de una sola palabra. Fuera de `class` son palabras corrientes (`shadow` como nombre de una prop). */
 var BARE = /(?<![\w-])(?:[\w-]+:)*(?:shadow|rounded|blur|ring)(?![\w:-])/g;
 var CLASS_ATTRIBUTE = /\bclass(?:Name)?=(?:"[^"]*"|'[^']*'|\{\s*(?:"[^"]*"|'[^']*'|`[^`]*`)\s*\})/g;
+/** Las propiedades que en Humanist van con un token. Una clase de la app con otro nombre (`btn-primary`) no da aviso. */
+var TOKEN_LIKE = /^-?(?:bg|text|font|fill|stroke|shadow|outline|z|ease|opacity|border(?:-[xytrblse])?|divide(?:-[xy])?|rounded(?:-(?:[trblse]|[trbl][trbl]|[se][se]))?|[pm][xytrblse]?|gap(?:-[xy])?|space-[xy]|(?:(?:min|max)-)?[wh]|size)-/;
+/** Dónde empieza una expresión con clases: `className={` o una función que las junta. */
+var CLASS_EXPRESSION = /\bclass(?:Name)?=\{|\b(?:clsx|cn|cx|cva|classNames|twMerge|twJoin)\(/g;
+/** Un texto entre comillas. Si se compara (`kind === "text-area"`) o es una clave (`styles["bg-card"]`), no es una clase. */
+var STRING = /(?<![=!]==?\s*|\[\s*)(?:"[^"\n]*"|'[^'\n]*'|`[^`]*`)/g;
+/** Deja solo lo que se escribe como clase, sin mover las líneas. */
+function onlyClasses(text) {
+	const kept = text.split("").map((c) => c === "\n" ? c : " ");
+	const keep = (from, to) => {
+		for (let i = from; i < to; i++) kept[i] = text[i];
+	};
+	for (const m of text.matchAll(/\bclass(?:Name)?=(?:"[^"]*"|'[^']*')/g)) keep(m.index + m[0].search(/["']/), m.index + m[0].length);
+	for (const m of text.matchAll(CLASS_EXPRESSION)) {
+		const start = m.index + m[0].length;
+		let end = start;
+		for (let depth = 1; end < text.length; end++) if (/[({]/.test(text[end])) depth++;
+		else if (/[)}]/.test(text[end]) && --depth === 0) break;
+		for (const s of text.slice(start, end).matchAll(STRING)) keep(start + s.index, start + s.index + s[0].length);
+	}
+	return kept.join("");
+}
+/** Las clases que define el CSS de la app: `.bg-pattern` y `@utility bg-pattern`. */
+var definedIn = (css) => [...css.matchAll(/(?:\.|@utility\s+)(-?[a-z][\w-]*)/g)].map((m) => m[1]);
 /** Borra los comentarios sin mover las líneas. */
 var withoutComments = (text) => text.replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|(?<=^|\s)\/\/[^\n]*/g, (c) => c.replace(/[^\n]/g, " "));
 /** En CSS solo hay clases en `@apply`; lo demás son propiedades (`text-shadow`). */
@@ -350,9 +377,11 @@ async function existing(css, names) {
 		return false;
 	}));
 }
+/** La clase sin sus variantes ni signos: `md:!-mt-7` → `mt-7`. */
+var baseOf = (name) => name.slice(name.lastIndexOf(":") + 1).replace(/^!|!$/g, "").replace(/^-/, "");
 /** Qué usar en lugar de una clase de Tailwind que no existe en Humanist. */
 function suggest(name, model) {
-	const base = name.slice(name.lastIndexOf(":") + 1).replace(/^!|!$/g, "").replace(/^-/, "");
+	const base = baseOf(name);
 	const list = (prefix, tokens) => tokens.map((t) => `${prefix}-${t.name}`).join(", ");
 	const color = base.match(/^(bg|text|border(?:-[xytrblse])?|divide|outline|fill|stroke|from|via|to|accent|caret|decoration)-(?:[a-z]+-\d+|black|white)$/)?.[1];
 	if (color) return `Usa un color de Humanist (${color}-*)`;
@@ -375,17 +404,47 @@ function suggest(name, model) {
 	if (/^max-w-/.test(base)) return `Usa ${list("max-w", model.containers)}`;
 	return "Es de Tailwind y no existe en Humanist";
 }
+/** Cuántas letras hay que cambiar para pasar de una palabra a otra. */
+function distance(a, b) {
+	let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+	for (let i = 1; i <= a.length; i++) {
+		const next = [i];
+		for (let j = 1; j <= b.length; j++) next.push(Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)));
+		row = next;
+	}
+	return row[b.length];
+}
+/** Una clase inventada: propone la más parecida si parece mal escrita. Si no, no adivina. */
+function suggestReal(name, model) {
+	const base = baseOf(name);
+	const real = [
+		...model.tokens.flatMap((t) => t.classes),
+		...model.text.map((t) => `text-${t.name}`),
+		...model.radii.map((t) => `rounded-${t.name}`),
+		...model.shadows.map((t) => `shadow-${t.name}`),
+		...[...model.fonts, ...model.weights].map((t) => `font-${t.name}`),
+		...model.zIndex.map((t) => `z-${t.name}`)
+	];
+	const prefix = base.slice(0, base.indexOf("-") + 1);
+	const [best] = real.filter((c) => c.startsWith(prefix)).map((c) => ({
+		c,
+		d: distance(base, c)
+	})).sort((a, b) => a.d - b.d);
+	return best && best.d <= Math.min(2, Math.floor((base.length - prefix.length) / 4)) ? `No existe. ¿Querías ${best.c}?` : "No existe. Busca por su función la que sirve, con list_tokens o en Foundations";
+}
 /** Comprueba varios archivos. `root` es la raíz del paquete de Humanist. */
 async function checkClasses(root, sources) {
 	const theme = readFileSync(join(root, "src", "styles", "theme.css"), "utf8");
 	const model = parseTheme(theme);
 	const findings = [];
 	const seen = [];
+	const own = new Set(sources.filter((s) => CSS.test(s.name)).flatMap((s) => definedIn(withoutComments(s.text))));
 	for (const { name: file, text } of sources) {
 		const original = text.replace(/\r\n/g, "\n");
 		const ignored = original.split("\n").map((l) => l.includes(IGNORE));
 		const clean = withoutComments(original);
-		const code = /\.(?:css|scss)$/.test(file) ? onlyApply(clean) : clean;
+		const code = CSS.test(file) ? onlyApply(clean) : clean;
+		const classes = (CSS.test(file) ? code : onlyClasses(code)).split("\n");
 		const skip = (line) => ignored[line] || ignored[line - 1];
 		code.split("\n").forEach((content, line) => {
 			if (skip(line)) return;
@@ -399,6 +458,12 @@ async function checkClasses(root, sources) {
 				file,
 				line: line + 1,
 				className
+			});
+			for (const [className] of classes[line].matchAll(CANDIDATE)) seen.push({
+				file,
+				line: line + 1,
+				className,
+				inClass: true
 			});
 		});
 		for (const attribute of code.matchAll(CLASS_ATTRIBUTE)) for (const word of attribute[0].matchAll(BARE)) {
@@ -420,11 +485,23 @@ async function checkClasses(root, sources) {
 	const names = [...new Set(seen.map((s) => s.className))];
 	if (names.length) {
 		const defaults = readFileSync(tailwindTheme(), "utf8");
-		const [tailwind, humanist] = await Promise.all([existing(`${defaults}\n@tailwind utilities;`, names), existing(`${defaults}\n${theme}\n@tailwind utilities;`, names)]);
-		for (const s of seen) if (tailwind.has(s.className) && !humanist.has(s.className)) findings.push({
-			...s,
-			use: suggest(s.className, model)
-		});
+		const [tailwind, humanist, bases] = await Promise.all([
+			existing(`${defaults}\n@tailwind utilities;`, names),
+			existing(`${defaults}\n${theme}\n@tailwind utilities;`, names),
+			existing(`${defaults}\n${theme}\n@tailwind utilities;`, [...new Set(names.map(baseOf))])
+		]);
+		for (const { inClass, ...s } of seen) {
+			if (humanist.has(s.className)) continue;
+			const base = baseOf(s.className);
+			if (tailwind.has(s.className)) findings.push({
+				...s,
+				use: suggest(s.className, model)
+			});
+			else if (inClass && TOKEN_LIKE.test(base) && !own.has(base) && !bases.has(base)) findings.push({
+				...s,
+				use: suggestReal(s.className, model)
+			});
+		}
 	}
 	return [...new Map(findings.map((f) => [`${f.file}:${f.line}:${f.className}`, f])).values()].sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line);
 }
@@ -1668,34 +1745,91 @@ var GROUP_WORDS = {
 	opacity: "opacidad",
 	"z-index": "capa"
 };
-var STOP_WORDS = new Set("a al con de del el en entre la las lo los para por que se sobre su un una unos unas var y".split(" "));
+var STOP_WORDS = new Set("a al con de del el en entre la las lo los para por que se sobre su un una unos unas var y the of for in on with".split(" "));
+/** Otras formas de pedir lo mismo, con la palabra que llevan los tokens en su nombre o en su uso. */
+var SYNONYMS = {
+	pagina: "pantalla",
+	tarjeta: "card",
+	secundario: "secondary",
+	primario: "principal brand",
+	pequeno: "text-xs text-sm",
+	seleccionado: "selected",
+	deshabilitado: "disabled",
+	presionado: "pressed",
+	enlace: "link",
+	vinculo: "link",
+	borrar: "borra destructive",
+	eliminar: "borra destructive",
+	delete: "borra destructive",
+	peligro: "error destructive",
+	danger: "error destructive",
+	aviso: "alerta toast",
+	notificacion: "alerta toast",
+	dialogo: "modal",
+	dialog: "modal",
+	desplegable: "menu",
+	dropdown: "menu",
+	etiqueta: "badge tag",
+	chip: "badge tag",
+	gris: "caption secondary gray",
+	muted: "caption secondary",
+	cargando: "carga loading",
+	row: "fila",
+	table: "tabla",
+	input: "campo",
+	button: "boton",
+	page: "pantalla"
+};
 /** Sin mayúsculas ni tildes, y con la medida pegada a su unidad: «16 px» → «16px». */
 var normalize = (s) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/(\d)\s+px\b/g, "$1px");
-/** Las palabras que cuentan de una búsqueda, en singular. `var(--spacing-4)` cuenta como `spacing-4`. */
+/** En singular y sin género, para que «seleccionada» encuentre «seleccionado». Un nombre de token se deja igual. */
+var stem = (w) => {
+	const one = w.length > 4 ? w.replace(/(?<=[^aeiou])es$|s$/, "") : w;
+	return /^\p{L}{6,}$/u.test(one) ? one.replace(/[ao]$/, "") : one;
+};
+var SYNONYM_STEMS = new Map(Object.entries(SYNONYMS).map(([word, same]) => [stem(word), same.split(" ")]));
+/** Las palabras que cuentan de una búsqueda, sin plural ni género. `var(--spacing-4)` cuenta como `spacing-4`. */
 function searchWords(query = "") {
 	const all = normalize(query).split(/[^\p{L}\p{N}./-]+/u).map((w) => w.replace(/^-+/, "")).filter(Boolean);
 	const kept = all.filter((w) => !STOP_WORDS.has(w));
-	return (kept.length ? kept : all).map((w) => w.length > 4 ? w.replace(/(?<=[^aeiou])es$|s$/, "") : w);
+	return (kept.length ? kept : all).map(stem);
 }
 /** Los grupos que nombra una búsqueda: «ancho de un modal» → sizing y container. */
 function groupsFor(query) {
 	const words = searchWords(query);
-	return GROUPS.filter((g) => normalize(GROUP_WORDS[g] ?? "").split(" ").some((name) => words.includes(name)));
+	return GROUPS.filter((g) => normalize(GROUP_WORDS[g] ?? "").split(" ").some((name) => words.includes(stem(name))));
 }
+var searchText = (e) => normalize([
+	e.name,
+	...e.classes,
+	e.value ?? "",
+	e.usage ?? "",
+	GROUP_WORDS[e.group] ?? ""
+].join(" "));
+/** Un número va entero: «16px» no es «116px», ni `spacing-4` es `spacing-40`. */
+var matcher = (word) => {
+	const patterns = [word, ...SYNONYM_STEMS.get(word) ?? []].map((w) => new RegExp(`${/^\d/.test(w) ? "(?<![\\d.])" : ""}${w.replaceAll(".", "\\.")}${/\d$/.test(w) ? "(?!\\d)" : ""}`, "u"));
+	return (text) => patterns.some((p) => p.test(text));
+};
 /** Filtra por grupo y por texto: deja los tokens que tienen todas las palabras en su nombre, clases, valor, uso o grupo. */
 function filterCatalog(catalog, group, query) {
-	const words = searchWords(query);
-	return catalog.filter((e) => {
-		if (group && e.group !== group) return false;
-		const text = normalize([
-			e.name,
-			...e.classes,
-			e.value ?? "",
-			e.usage ?? "",
-			GROUP_WORDS[e.group] ?? ""
-		].join(" "));
-		return words.every((w) => new RegExp(`${/^\d/.test(w) ? "(?<![\\d.])" : ""}${w.replaceAll(".", "\\.")}${/\d$/.test(w) ? "(?!\\d)" : ""}`, "u").test(text));
-	});
+	const words = searchWords(query).map(matcher);
+	return catalog.filter((e) => (!group || e.group === group) && words.every((matches) => matches(searchText(e))));
+}
+/**
+* Cuando ninguno tiene todas las palabras: los que más tienen, dentro de los grupos que nombra la búsqueda. Las palabras que
+* solo nombran un grupo («fondo») no bastan: traerían el grupo entero.
+*/
+function nearestTokens(catalog, group, query, limit = 10) {
+	const groups = group ? [group] : groupsFor(query);
+	const names = new Set(Object.values(GROUP_WORDS).flatMap((w) => normalize(w).split(" ").map(stem)));
+	const words = searchWords(query).filter((w) => !names.has(w)).map(matcher);
+	const scored = catalog.filter((e) => !groups.length || groups.includes(e.group)).map((e) => ({
+		e,
+		hits: words.filter((matches) => matches(searchText(e))).length
+	}));
+	const best = Math.max(0, ...scored.map((s) => s.hits));
+	return best ? scored.filter((s) => s.hits === best).slice(0, limit).map((s) => s.e) : [];
 }
 /** Grupos cuyos tokens valen una sola cosa: se pueden crear con su nombre en una herramienta de diseño. */
 var NAMED_GROUPS = [
@@ -2182,15 +2316,17 @@ function listTokens(root, group, query, values = false) {
 	const catalog = values ? withValues(buildCatalog(model), model) : buildCatalog(model);
 	if (!group && !query) return text(`Grupos de tokens (pasa uno en \`group\`):\n\n${GROUPS.map((g) => `- \`${g}\` · ${catalog.filter((e) => e.group === g).length} tokens · reglas: \`${GROUP_DOC[g]}\``).join("\n")}`);
 	const found = filterCatalog(catalog, group, query);
+	const named = groupsFor(query);
+	const order = [...named, ...GROUPS.filter((g) => !named.includes(g))];
+	const sections = (entries) => order.filter((g) => entries.some((e) => e.group === g)).map((g) => `## ${g}\n\nReglas: get_doc \`${GROUP_DOC[g]}\`\n\n${entries.filter((e) => e.group === g).map((e) => formatEntry(e, values)).join("\n")}`).join("\n\n");
 	if (!found.length) {
-		const groups = group ? [] : groupsFor(query);
+		const near = nearestTokens(catalog, group, query);
+		if (near.length) return text(`Ningún token coincide con todo «${query}». Estos coinciden en parte: comprueba en su uso si alguno sirve.\n\n${sections(near)}`);
+		const groups = group ? [] : named;
 		if (groups.length) return text(`Ningún token nombra «${query}», pero puede haber uno que sirva. Mira estos grupos y sus reglas antes de decir que falta:\n\n` + groups.map((g) => `- \`${g}\` · reglas: \`${GROUP_DOC[g]}\``).join("\n"));
 		return text(`Ningún token coincide${group ? ` en \`${group}\`` : ""}${query ? ` con «${query}»` : ""}. Si ninguno sirve, no inventes una clase ni uses un valor suelto: para y pregúntale a la persona (ver get_doc «contributing»).`);
 	}
-	return text(GROUPS.filter((g) => found.some((e) => e.group === g)).map((g) => {
-		const lines = found.filter((e) => e.group === g).map((e) => formatEntry(e, values));
-		return `## ${g}\n\nReglas: get_doc \`${GROUP_DOC[g]}\`\n\n${lines.join("\n")}`;
-	}).join("\n\n"));
+	return text(sections(found));
 }
 // src/mcp/protocol.ts
 /**

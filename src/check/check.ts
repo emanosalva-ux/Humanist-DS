@@ -4,7 +4,9 @@
  *
  *  1. Lo que Tailwind acepta y Humanist no: números y valores a mano (`findOffSystem`).
  *  2. Lo que existe en Tailwind y no en Humanist, que falla sin avisar: `bg-red-500`, `p-7`. Se pregunta a Tailwind
- *     con y sin theme.css; así una clase propia de la app, que no conoce ninguno de los dos, no da aviso.
+ *     con y sin theme.css.
+ *  3. Lo que no existe en ninguno de los dos, pero empieza como un token: `bg-card`, `bg-surfce`. Suele ser inventado o estar
+ *     mal escrito. Solo se busca donde se escriben clases, y no cuenta lo que define el CSS de la app.
  */
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -25,6 +27,8 @@ export interface Finding {
   use: string;
 }
 
+const CSS = /\.(?:css|scss)$/;
+
 /** Una línea con esta palabra, y la que le sigue, no se comprueban. */
 const IGNORE = "humanist-ignore";
 
@@ -33,6 +37,35 @@ const CANDIDATE = /(?<![\w@/.$-])(?:@?[\w-]+(?:\[[^\]\s]*\])?:)*!?-?[a-z]+(?:-[a
 /** Clases de una sola palabra. Fuera de `class` son palabras corrientes (`shadow` como nombre de una prop). */
 const BARE = /(?<![\w-])(?:[\w-]+:)*(?:shadow|rounded|blur|ring)(?![\w:-])/g;
 const CLASS_ATTRIBUTE = /\bclass(?:Name)?=(?:"[^"]*"|'[^']*'|\{\s*(?:"[^"]*"|'[^']*'|`[^`]*`)\s*\})/g;
+
+/** Las propiedades que en Humanist van con un token. Una clase de la app con otro nombre (`btn-primary`) no da aviso. */
+const TOKEN_LIKE = /^-?(?:bg|text|font|fill|stroke|shadow|outline|z|ease|opacity|border(?:-[xytrblse])?|divide(?:-[xy])?|rounded(?:-(?:[trblse]|[trbl][trbl]|[se][se]))?|[pm][xytrblse]?|gap(?:-[xy])?|space-[xy]|(?:(?:min|max)-)?[wh]|size)-/;
+/** Dónde empieza una expresión con clases: `className={` o una función que las junta. */
+const CLASS_EXPRESSION = /\bclass(?:Name)?=\{|\b(?:clsx|cn|cx|cva|classNames|twMerge|twJoin)\(/g;
+/** Un texto entre comillas. Si se compara (`kind === "text-area"`) o es una clave (`styles["bg-card"]`), no es una clase. */
+const STRING = /(?<![=!]==?\s*|\[\s*)(?:"[^"\n]*"|'[^'\n]*'|`[^`]*`)/g;
+
+/** Deja solo lo que se escribe como clase, sin mover las líneas. */
+function onlyClasses(text: string): string {
+  const kept: string[] = text.split("").map((c) => (c === "\n" ? c : " "));
+  const keep = (from: number, to: number) => {
+    for (let i = from; i < to; i++) kept[i] = text[i]!;
+  };
+  for (const m of text.matchAll(/\bclass(?:Name)?=(?:"[^"]*"|'[^']*')/g)) keep(m.index + m[0].search(/["']/), m.index + m[0].length);
+  for (const m of text.matchAll(CLASS_EXPRESSION)) {
+    const start = m.index + m[0].length;
+    let end = start;
+    for (let depth = 1; end < text.length; end++) {
+      if (/[({]/.test(text[end]!)) depth++;
+      else if (/[)}]/.test(text[end]!) && --depth === 0) break;
+    }
+    for (const s of text.slice(start, end).matchAll(STRING)) keep(start + s.index, start + s.index + s[0].length);
+  }
+  return kept.join("");
+}
+
+/** Las clases que define el CSS de la app: `.bg-pattern` y `@utility bg-pattern`. */
+const definedIn = (css: string) => [...css.matchAll(/(?:\.|@utility\s+)(-?[a-z][\w-]*)/g)].map((m) => m[1]!);
 
 /** Borra los comentarios sin mover las líneas. */
 const withoutComments = (text: string) =>
@@ -72,9 +105,12 @@ async function existing(css: string, names: string[]): Promise<Set<string>> {
   );
 }
 
+/** La clase sin sus variantes ni signos: `md:!-mt-7` → `mt-7`. */
+const baseOf = (name: string) => name.slice(name.lastIndexOf(":") + 1).replace(/^!|!$/g, "").replace(/^-/, "");
+
 /** Qué usar en lugar de una clase de Tailwind que no existe en Humanist. */
 function suggest(name: string, model: ThemeModel): string {
-  const base = name.slice(name.lastIndexOf(":") + 1).replace(/^!|!$/g, "").replace(/^-/, "");
+  const base = baseOf(name);
   const list = (prefix: string, tokens: Array<{ name: string }>) => tokens.map((t) => `${prefix}-${t.name}`).join(", ");
   const color = base.match(/^(bg|text|border(?:-[xytrblse])?|divide|outline|fill|stroke|from|via|to|accent|caret|decoration)-(?:[a-z]+-\d+|black|white)$/)?.[1];
   if (color) return `Usa un color de Humanist (${color}-*)`;
@@ -100,18 +136,52 @@ function suggest(name: string, model: ThemeModel): string {
   return "Es de Tailwind y no existe en Humanist";
 }
 
+/** Cuántas letras hay que cambiar para pasar de una palabra a otra. */
+function distance(a: string, b: string): number {
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) next.push(Math.min(row[j]! + 1, next[j - 1]! + 1, row[j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1)));
+    row = next;
+  }
+  return row[b.length]!;
+}
+
+/** Una clase inventada: propone la más parecida si parece mal escrita. Si no, no adivina. */
+function suggestReal(name: string, model: ThemeModel): string {
+  const base = baseOf(name);
+  const real = [
+    ...model.tokens.flatMap((t) => t.classes),
+    ...model.text.map((t) => `text-${t.name}`),
+    ...model.radii.map((t) => `rounded-${t.name}`),
+    ...model.shadows.map((t) => `shadow-${t.name}`),
+    ...[...model.fonts, ...model.weights].map((t) => `font-${t.name}`),
+    ...model.zIndex.map((t) => `z-${t.name}`),
+  ];
+  const prefix = base.slice(0, base.indexOf("-") + 1);
+  const [best] = real
+    .filter((c) => c.startsWith(prefix))
+    .map((c) => ({ c, d: distance(base, c) }))
+    .sort((a, b) => a.d - b.d);
+  // Una letra de cada cuatro, y dos como mucho: `bg-card` no es un `bg-gray` mal escrito.
+  const typo = best && best.d <= Math.min(2, Math.floor((base.length - prefix.length) / 4));
+  return typo ? `No existe. ¿Querías ${best.c}?` : "No existe. Busca por su función la que sirve, con list_tokens o en Foundations";
+}
+
 /** Comprueba varios archivos. `root` es la raíz del paquete de Humanist. */
 export async function checkClasses(root: string, sources: Source[]): Promise<Finding[]> {
   const theme = readFileSync(join(root, "src", "styles", "theme.css"), "utf8");
   const model = parseTheme(theme);
   const findings: Finding[] = [];
-  const seen: Array<{ file: string; line: number; className: string }> = [];
+  const seen: Array<{ file: string; line: number; className: string; inClass?: boolean }> = [];
+  const own = new Set(sources.filter((s) => CSS.test(s.name)).flatMap((s) => definedIn(withoutComments(s.text))));
 
   for (const { name: file, text } of sources) {
     const original = text.replace(/\r\n/g, "\n");
     const ignored = original.split("\n").map((l) => l.includes(IGNORE));
     const clean = withoutComments(original);
-    const code = /\.(?:css|scss)$/.test(file) ? onlyApply(clean) : clean;
+    const code = CSS.test(file) ? onlyApply(clean) : clean;
+    const classes = (CSS.test(file) ? code : onlyClasses(code)).split("\n");
     const skip = (line: number) => ignored[line] || ignored[line - 1];
 
     code.split("\n").forEach((content, line) => {
@@ -120,6 +190,7 @@ export async function checkClasses(root: string, sources: Source[]): Promise<Fin
         findings.push({ file, line: line + 1, className, use: message.slice(message.indexOf("Usa ")) });
       }
       for (const [className] of content.matchAll(CANDIDATE)) seen.push({ file, line: line + 1, className });
+      for (const [className] of classes[line]!.matchAll(CANDIDATE)) seen.push({ file, line: line + 1, className, inClass: true });
     });
     for (const attribute of code.matchAll(CLASS_ATTRIBUTE)) {
       for (const word of attribute[0].matchAll(BARE)) {
@@ -134,8 +205,18 @@ export async function checkClasses(root: string, sources: Source[]): Promise<Fin
   const names = [...new Set(seen.map((s) => s.className))];
   if (names.length) {
     const defaults = readFileSync(tailwindTheme(), "utf8");
-    const [tailwind, humanist] = await Promise.all([existing(`${defaults}\n@tailwind utilities;`, names), existing(`${defaults}\n${theme}\n@tailwind utilities;`, names)]);
-    for (const s of seen) if (tailwind.has(s.className) && !humanist.has(s.className)) findings.push({ ...s, use: suggest(s.className, model) });
+    const [tailwind, humanist, bases] = await Promise.all([
+      existing(`${defaults}\n@tailwind utilities;`, names),
+      existing(`${defaults}\n${theme}\n@tailwind utilities;`, names),
+      existing(`${defaults}\n${theme}\n@tailwind utilities;`, [...new Set(names.map(baseOf))]),
+    ]);
+    for (const { inClass, ...s } of seen) {
+      if (humanist.has(s.className)) continue;
+      const base = baseOf(s.className);
+      if (tailwind.has(s.className)) findings.push({ ...s, use: suggest(s.className, model) });
+      // Con una variante propia de la app (`tablet:p-4`), la clase sí existe.
+      else if (inClass && TOKEN_LIKE.test(base) && !own.has(base) && !bases.has(base)) findings.push({ ...s, use: suggestReal(s.className, model) });
+    }
   }
 
   const unique = new Map(findings.map((f) => [`${f.file}:${f.line}:${f.className}`, f]));
