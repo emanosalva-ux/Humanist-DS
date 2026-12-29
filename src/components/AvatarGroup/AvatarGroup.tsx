@@ -1,5 +1,6 @@
 import { type ComponentPropsWithRef, type ReactNode, useImperativeHandle, useRef } from "react";
-import { AVATAR_CIRCLE_CLASSES, avatarColorClasses, type AvatarPerson, personInitials, personName } from "../internal/avatar";
+import { Avatar } from "../Avatar/Avatar";
+import { AVATAR_CIRCLE_CLASSES, AVATAR_SIZE_CLASSES, type AvatarPerson, personInitial, personName } from "../internal/avatar";
 import { useAutoTooltip } from "../internal/tooltip";
 
 export type { AvatarPerson };
@@ -18,7 +19,7 @@ export interface AvatarGroupProps extends Omit<ComponentPropsWithRef<"span">, "c
 
 /** Muestra quiénes participan en algo cuando no caben sus nombres. */
 export function AvatarGroup({ avatars, "aria-label": label, className, ref, ...rest }: AvatarGroupProps) {
-  const people = avatars.filter((person) => personInitials(person).length > 0);
+  const people = avatars.filter((person) => personInitial(person) !== undefined);
   const visible = people.length > 0;
   const shown = people.length > MAX_CIRCLES ? people.slice(0, MAX_CIRCLES - 1) : people;
   const list = names.format(people.map(personName));
@@ -42,22 +43,24 @@ export function AvatarGroup({ avatars, "aria-label": label, className, ref, ...r
         tabIndex={focusable ? 0 : undefined}
         className={classes.filter(Boolean).join(" ")}
       >
-        {shown.map((person, index) => (
-          // Una sola letra: el siguiente círculo tapa parte de este.
-          <Circle key={index} color={avatarColorClasses(person.personId)}>{personInitials(person)[0]}</Circle>
+        {/* Campo a campo: una persona de la app puede traer más datos, y acabarían en el HTML. */}
+        {shown.map(({ personId, firstName, lastName }, index) => (
+          <Ring key={index}><Avatar personId={personId} firstName={firstName} lastName={lastName} size="sm" /></Ring>
         ))}
-        {people.length > shown.length && <Circle color="bg-gray text-on-gray tabular-nums">+{people.length - shown.length}</Circle>}
+        {people.length > shown.length && (
+          <Ring><span className={`${AVATAR_CIRCLE_CLASSES} ${AVATAR_SIZE_CLASSES.sm} bg-gray text-on-gray tabular-nums`}>+{people.length - shown.length}</span></Ring>
+        )}
       </span>
       {tooltip}
     </>
   );
 }
 
-/** Un círculo de 32 px sobre un fondo de 36, que lo separa del anterior. */
-function Circle({ color, children }: { color: string; children: ReactNode }) {
+/** El fondo de 36 px que separa cada círculo, de 32, del anterior. */
+function Ring({ children }: { children: ReactNode }) {
   return (
     <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary">
-      <span className={`${AVATAR_CIRCLE_CLASSES} size-8 text-xs font-bold ${color}`}>{children}</span>
+      {children}
     </span>
   );
 }

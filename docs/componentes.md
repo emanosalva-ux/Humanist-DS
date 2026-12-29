@@ -51,6 +51,28 @@ Lee en la rama en la que trabajas (`git branch --show-current`), nunca de memori
 5. `PENDIENTES.md`, sección Componentes: puede haber decisiones ya tomadas sobre el componente. Si es nuevo, también su sección de `docs/componentes-por-construir.md`: al construirlo, sus reglas pasan a su página y la sección se borra.
 6. `src/styles/theme.css` para confirmar que las clases que vas a usar existen.
 
+## Atomic design
+
+El sistema se construye por piezas, de la más pequeña a la más grande. Cada una se hace con las anteriores, como en el diseño.
+
+| Nivel | Qué es | Ejemplos |
+|---|---|---|
+| Token | Un color, una medida o un estilo de texto | `bg-surface` |
+| Atom | La pieza más pequeña que sirve por sí sola | `Icon`, `Text`, `Button`, `Avatar`, `Divider` |
+| Molecule | Unas pocas piezas con una sola función | `AvatarGroup`, `InputField`, `RadioButtonGroup` |
+| Organism | Una sección completa de la pantalla | Una tabla, un modal, una barra lateral |
+| Template | Cómo se colocan los organisms. Va en Patterns | El UI Shell |
+
+- **Si una pieza ya existe, se importa.** No se vuelve a dibujar ni se copian sus clases: al cambiar la pieza, cambia en todos los sitios.
+- **Si no encaja, se amplía la pieza** o se saca lo común a `src/components/internal/`. Lo segundo vale cuando el HTML o la accesibilidad
+  tienen que ser distintos, como en `Button` e `IconButton`. Se explica en la propuesta.
+- **Se construye de abajo arriba.** Un componente espera a que estén las piezas que contiene. El orden sale del diseño: qué componentes
+  lleva dentro cada uno.
+- **Una pieza no conoce a quien la usa:** `Button` no importa nada de un modal. La excepción es la opción que lee el valor de su grupo, como
+  `RadioButtonItem`.
+- **No hace falta un componente por cada pieza del diseño.** Dos se pueden unir en uno si nunca se usan por separado. Se dice en la propuesta.
+- **El nivel solo sirve para ordenar el trabajo.** No va en el nombre, en las carpetas ni en Storybook, que agrupa por función.
+
 ## Reglas
 
 ### Estilos
@@ -81,6 +103,9 @@ Lee en la rama en la que trabajas (`git branch --show-current`), nunca de memori
 - Se importan de `lucide-react`, también en las stories. Nunca se copia el SVG. Las reglas de uso están en `src/components/Icon/Icon.mdx`.
 - **Propios del componente** (la flecha de un Select): el componente los importa. No se exponen como prop.
 - **Los que elige quien lo usa:** una prop `ReactNode`, como `iconLeft` en `Button`. El componente pone el tamaño y hereda el color.
+- **Dentro de un componente van siempre en `Icon`,** que les da el tamaño y los oculta a los lectores de pantalla. Solo se libra la marca de
+  `Checkbox`, de 12 px. Un test avisa si un icono de Lucide lleva
+  su propio tamaño.
 - El trazo sale de `src/styles/icons.css`: el componente no lo cambia.
 
 ### Textos
@@ -254,7 +279,8 @@ aprueba.
 
 1. **Carga la skill** antes de proponer. Si hay un diseño, saca de él las medidas y los estados.
 2. **Consulta [Component Gallery](#component-gallery)** y di en la propuesta qué aportó.
-3. **Mira qué piezas necesita.** Si le falta alguna que otros componentes también usarán, como un divisor, se propone primero esa. Si una
+3. **Mira qué piezas necesita,** según [Atomic design](#atomic-design). Lista las que lleva dentro en el diseño y con qué componente de Humanist
+   se hace cada una. Si le falta alguna que otros componentes también usarán, como un divisor, se propone primero esa. Si una
    regla de la documentación choca con el diseño, se dice en la propuesta.
 4. **Escribe el spec** con el título `## Handoff spec: <Nombre>` y las [secciones de la página](#secciones-de-la-página), en ese orden, hasta
    Accessibility. En Props van sus valores y cuál es el de por defecto. Las que no aplican se nombran juntas en una línea, para poder
@@ -286,6 +312,7 @@ Después, la lista «Antes del pull request» de [Contributing](../src/stories/C
 Los tests ya comprueban primitivos, escala, contraste y las clases de los ejemplos. Queda por mirar lo que un test no ve:
 
 - Si la clase elegida es la adecuada para su función, no solo si existe.
+- Si usa las piezas que ya existen o ha vuelto a dibujar alguna.
 - Si los textos siguen UX writing, Terminology y Copy.
 - Si el resultado coincide con el spec aprobado, y si se avisó de lo que cambió.
 - Si la documentación copia una regla de otra página en vez de enlazarla.

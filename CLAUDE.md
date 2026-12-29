@@ -21,6 +21,7 @@ Sistema de diseño: tokens para Tailwind v4, componentes de React (`src/componen
 - En código se usa la **clase** del token (`bg-surface`), elegida por su función y no por su aspecto. Nada para el modo dark: el color cambia solo.
 - Nunca primitivos (`--palette-*`, `--scale-*`, `--alpha-*`) ni valores sueltos fuera de los JSON.
 - Crear o renombrar un token requiere aprobación. Los tokens se renombran, no se eliminan. Sin tokens para un solo componente.
+- El sistema sigue **atomic design**: cada componente se construye con las piezas que ya existen, y estas van primero. Antes de proponer uno, lee «Atomic design» en `docs/componentes.md`.
 - Componentes en PascalCase, sin espacios, barras ni prefijos.
 - La documentación es para personas y para agentes de IA: frases claras y completas, sin depender de imágenes.
 

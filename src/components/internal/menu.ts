@@ -17,8 +17,5 @@ export const MENU_ITEM_TYPE_CLASSES = {
   destructive: "text-destructive",
 };
 
-/** Hueco de 20 px para el icono. */
-export const MENU_ICON_CLASSES = "inline-flex size-5 shrink-0 [&>svg]:size-full";
-
-/** El hueco de una opción sin icono: solo ocupa sitio si otra del mismo menú tiene uno. */
+/** El hueco de una opción sin icono, del tamaño de uno: solo ocupa sitio si otra del mismo menú tiene uno. */
 export const MENU_INDENT_CLASSES = "hidden size-5 shrink-0 group-has-[[data-icon]]/menu:block";

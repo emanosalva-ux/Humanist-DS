@@ -35,22 +35,20 @@ export type SwitchProps = SwitchName &
     | "aria-label" | "aria-labelledby" | "aria-checked" | "aria-invalid" | "aria-required" | "aria-readonly"
   >;
 
-// Pasar el mouse por la etiqueta o pulsarla también activa `hover` y `active` en su control: lo hace el navegador.
+// Sin hover: solo cambia al pulsar, y encendido. Pulsar la etiqueta también activa `active` en su control: lo hace el navegador.
 const TRACK_CLASSES = [
-  "peer block h-6 w-11 appearance-none rounded-lg border border-strong bg-secondary checked:border-brand checked:bg-brand",
-  "enabled:cursor-pointer enabled:not-checked:hover:bg-secondary-hover enabled:not-checked:active:bg-secondary-hover",
-  "enabled:checked:hover:bg-brand-hover enabled:checked:active:bg-brand-pressed disabled:cursor-not-allowed",
+  "peer block h-6 w-11 appearance-none rounded-lg bg-track checked:bg-brand",
+  "enabled:cursor-pointer enabled:checked:active:bg-brand-pressed disabled:cursor-not-allowed",
   // `outline-focus` va siempre: así el color del anillo no se anima y aparece al momento.
   "outline-focus transition-colors motion-reduce:transition-none focus-visible:outline-2",
-  // Apagado, el anillo ocupa el sitio del borde. Encendido va por fuera: sobre el color de marca no se vería.
-  "-outline-offset-1 not-checked:focus-visible:border-transparent checked:outline-offset-0",
+  // El contraste alto de Windows quita los fondos: el borde deja ver la pista.
+  "forced-colors:border",
 ].join(" ");
 
-// El hueco mide 24 px y deja 2 alrededor del círculo. Su color es el del círculo.
+// El hueco mide 24 px y deja 2 alrededor del círculo, que toma su color: `on-brand` es blanco en light y en dark.
 const THUMB_CLASSES = [
-  "pointer-events-none absolute top-0 left-0 flex size-6 items-center justify-center text-caption",
-  "transition ease-in-out motion-reduce:transition-none peer-checked:translate-x-5 peer-checked:text-on-brand",
-  "peer-enabled:peer-not-checked:peer-hover:text-default peer-enabled:peer-not-checked:peer-active:text-default",
+  "pointer-events-none absolute top-0 left-0 flex size-6 items-center justify-center text-on-brand",
+  "transition-transform ease-in-out motion-reduce:transition-none peer-checked:translate-x-5",
 ].join(" ");
 
 /** Activa o desactiva una sola cosa, con efecto inmediato. */
@@ -88,7 +86,7 @@ export function Switch({
       />
       <span aria-hidden="true" className={THUMB_CLASSES}>
         {/* El contraste alto de Windows quita los fondos: el borde deja ver el círculo. */}
-        <span className="size-5 rounded-full bg-current shadow-xs forced-colors:border" />
+        <span className="size-5 rounded-full bg-current forced-colors:border" />
       </span>
     </span>
   );
@@ -98,7 +96,7 @@ export function Switch({
   return (
     <div className={["w-full", className].filter(Boolean).join(" ")} style={style}>
       <div className="group/switch flex w-full items-start gap-2">
-        <div className="flex min-w-0 flex-1 flex-col gap-1 text-default group-has-disabled/switch:text-disabled">
+        <div className="flex min-w-0 flex-1 flex-col gap-1 text-default">
           <Text
             as="label"
             htmlFor={id}

@@ -1,5 +1,6 @@
 import type { ComponentPropsWithRef, ReactNode } from "react";
-import { BUTTON_BASE_CLASSES, BUTTON_ICON_CLASSES, BUTTON_TYPE_CLASSES, type ButtonSize, type ButtonType } from "../internal/button";
+import { BUTTON_BASE_CLASSES, BUTTON_TYPE_CLASSES, type ButtonSize, type ButtonType } from "../internal/button";
+import { Icon } from "../Icon/Icon";
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
   sm: "gap-1 px-2 py-1",
@@ -25,9 +26,9 @@ export function Button({ type = "primary", size = "md", htmlType = "button", ico
   const classes = [BUTTON_BASE_CLASSES, SIZE_CLASSES[size], "text-sm font-semibold tracking-wide whitespace-nowrap", BUTTON_TYPE_CLASSES[type], className];
   return (
     <button {...rest} type={htmlType} className={classes.filter(Boolean).join(" ")}>
-      {iconLeft && <span aria-hidden="true" className={BUTTON_ICON_CLASSES}>{iconLeft}</span>}
+      {iconLeft && <Icon icon={iconLeft} />}
       {children}
-      {iconRight && <span aria-hidden="true" className={BUTTON_ICON_CLASSES}>{iconRight}</span>}
+      {iconRight && <Icon icon={iconRight} />}
     </button>
   );
 }

@@ -15,7 +15,7 @@ export const rejected = [
   <Avatar personId="1042" />,
   // @ts-expect-error el color no se elige: sale de personId
   <Avatar personId="1042" firstName="Claudia" color="green" />,
-  // @ts-expect-error las iniciales salen del nombre
+  // @ts-expect-error la inicial sale del nombre
   <Avatar personId="1042" firstName="Claudia">CR</Avatar>,
   // @ts-expect-error solo hay cuatro tamaños
   <Avatar personId="1042" firstName="Claudia" size="xl" />,

@@ -1,41 +1,44 @@
 import { describe, expect, it } from "vitest";
-import { avatarColorClasses, personInitials, personName } from "./avatar";
+import { avatarColorClasses, personInitial, personName } from "./avatar";
 
-const initials = (firstName: string, lastName?: string) => personInitials({ firstName, lastName }).join("");
+const initial = (firstName: string, lastName?: string) => personInitial({ firstName, lastName });
 
-describe("iniciales", () => {
-  it("son la de los nombres y la de los apellidos, en mayúscula", () => {
-    expect(initials("Claudia Patricia", "Rodríguez Gómez")).toBe("CR");
-    expect(initials("claudia", "rodríguez")).toBe("CR");
-    expect(initials("  Claudia ", "  Rodríguez")).toBe("CR");
+describe("inicial", () => {
+  it("es una sola letra, la de los nombres, en mayúscula", () => {
+    expect(initial("Claudia Patricia", "Rodríguez Gómez")).toBe("C");
+    expect(initial("claudia", "rodríguez")).toBe("C");
+    expect(initial("  Claudia ", "  Rodríguez")).toBe("C");
+    expect(initial("Claudia")).toBe("C");
   });
 
-  it("sin apellidos es una sola letra, y al revés también", () => {
-    expect(initials("Claudia")).toBe("C");
-    expect(initials("Claudia", "")).toBe("C");
-    expect(initials("", "Rodríguez")).toBe("R");
+  it("sin nombres, es la de los apellidos", () => {
+    expect(initial("", "Rodríguez")).toBe("R");
+    expect(initial("1234", "Rodríguez")).toBe("R");
   });
 
   it("no cuentan las partículas, estén en mayúscula o no", () => {
-    expect(initials("Juan", "de la Cruz")).toBe("JC");
-    expect(initials("María de los Ángeles", "Del Río y Peña")).toBe("MR");
-    expect(initials("José", "DE LAS CASAS")).toBe("JC");
+    expect(initial("de la Cruz")).toBe("C");
+    expect(initial("", "Del Río y Peña")).toBe("R");
+    expect(initial("DE LAS CASAS")).toBe("C");
     // Una palabra que solo empieza como una partícula sí cuenta.
-    expect(initials("Delia", "Lascano")).toBe("DL");
+    expect(initial("Delia")).toBe("D");
   });
 
   it("si solo hay partículas, cuentan", () => {
-    expect(initials("Y", "La")).toBe("YL");
+    expect(initial("Y", "La")).toBe("Y");
   });
 
-  it("conservan tildes y Ñ, también si llegan separadas de su letra", () => {
-    expect(initials("Álvaro", "ñáñez")).toBe("ÁÑ");
-    expect(initials("Álvaro".normalize("NFD"), "Ñáñez".normalize("NFD"))).toBe("ÁÑ");
+  it("conserva la tilde y la Ñ, también si llegan separadas de su letra", () => {
+    expect(initial("Álvaro")).toBe("Á");
+    expect(initial("ñáñez")).toBe("Ñ");
+    expect(initial("Álvaro".normalize("NFD"))).toBe("Á");
+    expect(initial("Ñáñez".normalize("NFD"))).toBe("Ñ");
   });
 
-  it("se saltan números y signos, y sin letras no hay iniciales", () => {
-    expect(initials("(Ana)", "2 Ruiz")).toBe("AR");
-    for (const text of ["", "   ", "1234", "—"]) expect(personInitials({ firstName: text, lastName: text })).toEqual([]);
+  it("se salta números y signos, y sin letras no hay inicial", () => {
+    expect(initial("(Ana)")).toBe("A");
+    expect(initial("2 Ruiz")).toBe("R");
+    for (const text of ["", "   ", "1234", "—"]) expect(initial(text, text)).toBeUndefined();
   });
 });
 

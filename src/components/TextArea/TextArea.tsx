@@ -1,7 +1,8 @@
 import { useId, useState, type MouseEvent } from "react";
 import { Mic } from "lucide-react";
+import { Icon } from "../Icon/Icon";
 import { Text } from "../Text/Text";
-import { BUTTON_BASE_CLASSES, BUTTON_ICON_CLASSES } from "../internal/button";
+import { BUTTON_BASE_CLASSES } from "../internal/button";
 import { CONTROL_CLASSES, FormField, boxClasses, focusControl, keepFocusOut, useField, type ControlProps, type FieldProps } from "../internal/FormField";
 
 export interface TextAreaProps extends FieldProps, ControlProps<"textarea"> {
@@ -88,7 +89,7 @@ export function TextArea({
               onClick={() => onDictatingChange?.(!dictating)}
               className={`${BUTTON_BASE_CLASSES} self-start p-1 ${dictating ? "bg-primary-selected text-brand forced-colors:border-2" : "text-caption forced-colors:border enabled:hover:bg-secondary-hover enabled:hover:text-default enabled:active:bg-secondary-pressed"}`}
             >
-              <span aria-hidden="true" className={BUTTON_ICON_CLASSES}><Mic /></span>
+              <Icon icon={<Mic />} />
             </button>
           )}
         </div>

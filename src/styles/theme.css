@@ -32,6 +32,7 @@
   --palette-neutral-40: #f3f4f5;
   --palette-neutral-50: #f0f1f2;
   --palette-neutral-100: #e2e3e6;
+  --palette-neutral-150: #d3d5d9;
   --palette-neutral-200: #c4c7cd;
   --palette-neutral-300: #a7abb4;
   --palette-neutral-400: #898e9a;
@@ -344,6 +345,7 @@
   --background-overlay: color-mix(in srgb, var(--palette-neutral-950) var(--alpha-30), transparent);
   --background-loading: var(--palette-neutral-100);
   --background-loading-highlight: var(--palette-neutral-50);
+  --background-track: var(--palette-neutral-150);
   --background-brand: var(--palette-primary-600);
   --background-brand-hover: var(--palette-primary-700);
   --background-brand-pressed: var(--palette-primary-800);
@@ -366,7 +368,7 @@
   --background-error-subtle: var(--palette-red-100);
   --background-info-subtle: var(--palette-blue-100);
   --background-green: var(--palette-green-600);
-  --background-orange: var(--palette-orange-400);
+  --background-orange: var(--palette-orange-500);
   --background-gray: var(--palette-neutral-600);
   --background-red: var(--palette-red-600);
   --background-purple: var(--palette-purple-700);
@@ -403,7 +405,7 @@
   --foreground-yellow: var(--palette-yellow-700);
   --foreground-on-brand: var(--palette-neutral-10);
   --foreground-on-green: var(--palette-green-50);
-  --foreground-on-orange: var(--palette-orange-950);
+  --foreground-on-orange: var(--palette-orange-50);
   --foreground-on-gray: var(--palette-neutral-50);
   --foreground-on-red: var(--palette-red-50);
   --foreground-on-purple: var(--palette-purple-50);
@@ -468,6 +470,7 @@
     --background-overlay: color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-60), transparent);
     --background-loading: var(--palette-neutral-800);
     --background-loading-highlight: var(--palette-neutral-700);
+    --background-track: var(--palette-neutral-700);
     --background-brand: var(--palette-primary-600);
     --background-brand-hover: var(--palette-primary-700);
     --background-brand-pressed: var(--palette-primary-800);
@@ -592,6 +595,7 @@
   --background-overlay: color-mix(in srgb, var(--palette-neutral-1000) var(--alpha-60), transparent);
   --background-loading: var(--palette-neutral-800);
   --background-loading-highlight: var(--palette-neutral-700);
+  --background-track: var(--palette-neutral-700);
   --background-brand: var(--palette-primary-600);
   --background-brand-hover: var(--palette-primary-700);
   --background-brand-pressed: var(--palette-primary-800);
@@ -733,6 +737,7 @@
   --background-color-overlay: var(--background-overlay);
   --background-color-loading: var(--background-loading);
   --background-color-loading-highlight: var(--background-loading-highlight);
+  --background-color-track: var(--background-track);
   --background-color-brand: var(--background-brand);
   --background-color-brand-hover: var(--background-brand-hover);
   --background-color-brand-pressed: var(--background-brand-pressed);

@@ -112,7 +112,7 @@
       "$extensions": { "group": "on" }
     },
     "on-orange": {
-      "$value": "{color.orange.950}",
+      "$value": "{color.orange.50}",
       "$description": "Texto o icono sobre bg-orange",
       "$extensions": { "group": "on" }
     },

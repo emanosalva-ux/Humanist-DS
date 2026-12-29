@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { compile } from "@tailwindcss/node";
-import { readFileSync } from "node:fs";
+import { globSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { MONO_SIZES, TYPE_VARIANTS, variantClasses } from "../tokens/type-variants";
 import { model } from "../tokens/load-theme.node";
@@ -103,6 +103,20 @@ describe("Icon", () => {
   it("con aria-label se anuncia como imagen; vacío, no", () => {
     expect(html(Icon, { icon: "+", "aria-label": "Vacuna aplicada" })).toMatch(/^<span role="img" aria-label="Vacuna aplicada" class/);
     expect(html(Icon, { icon: "+", "aria-label": "" })).toContain('aria-hidden="true"');
+  });
+
+  it("es quien da el tamaño a los iconos de los demás componentes", () => {
+    const own = [];
+    for (const file of globSync("**/*.{ts,tsx}", { cwd: import.meta.dirname }).map((path) => path.replaceAll("\\", "/"))) {
+      if (/\.(stories|test|typecheck)\./.test(file) || file === "Icon/Icon.tsx") continue;
+      const source = readFileSync(`${import.meta.dirname}/${file}`, "utf8");
+      const imported = source.match(/import \{([^}]+)\} from "lucide-react"/)?.[1]!.split(",").map((name) => name.trim()) ?? [];
+      // Un icono de Lucide va sin props y en un archivo que usa `Icon`.
+      const byHand = imported.some((name) => new RegExp(`<${name}\\b(?! />)`).test(source)) || (imported.length > 0 && !source.includes("<Icon "));
+      if (byHand || source.includes("&>svg")) own.push(file);
+    }
+    // La marca de la casilla mide 12 px, que no es un tamaño de `Icon`.
+    expect(own).toEqual(["Checkbox/Checkbox.tsx"]);
   });
 });
 
@@ -286,6 +300,13 @@ describe("grupo 1: HTML inicial", () => {
     const out = render(createElement(AvatarGroup, { "aria-label": "Responsables", avatars }));
     expect(out).toContain("+3");
     expect(out).toContain('aria-label="Responsables: Ana, Marco, Julia, Luis, Eva y Sol"');
+  });
+
+  it("AvatarGroup usa Avatar y no pasa al HTML los demás datos de la persona", () => {
+    const person = { personId: 7, firstName: "Ana", lastName: "Ruiz" };
+    const out = render(createElement(AvatarGroup, { "aria-label": "Responsables", avatars: [{ ...person, title: "Pediatra" } as typeof person] }));
+    expect(out).toContain(render(createElement(Avatar, { ...person, size: "sm" })));
+    expect(out).not.toContain("Pediatra");
   });
 
   it("CheckboxGroup y RadioButtonGroup son un fieldset con su etiqueta; lo elegido sale marcado", () => {

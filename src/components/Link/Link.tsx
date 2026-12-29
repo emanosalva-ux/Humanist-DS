@@ -1,5 +1,6 @@
 import type { ComponentPropsWithRef, ElementType, JSXElementConstructor, ReactNode } from "react";
 import { ExternalLink } from "lucide-react";
+import { Icon } from "../Icon/Icon";
 
 /** `a`, o el componente de enlace del router de la app. */
 export type LinkElement = "a" | JSXElementConstructor<any>;
@@ -41,7 +42,7 @@ export function Link<E extends LinkElement = "a">(props: LinkProps<E>) {
       {children}
       {external && (
         <>
-          <ExternalLink aria-hidden="true" className="ml-1 inline size-4 align-middle" />
+          <Icon icon={<ExternalLink />} size="sm" className="ml-1" />
           <span className="sr-only"> (se abre en otra pestaña)</span>
         </>
       )}

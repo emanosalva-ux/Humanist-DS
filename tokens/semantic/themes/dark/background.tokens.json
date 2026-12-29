@@ -8,6 +8,7 @@
     "overlay": { "$value": "{color.neutral.1000}", "$extensions": { "alpha": "{alpha.60}" } },
     "loading": { "$value": "{color.neutral.800}" },
     "loading-highlight": { "$value": "{color.neutral.700}" },
+    "track": { "$value": "{color.neutral.700}" },
     "brand": { "$value": "{color.primary.600}" },
     "brand-hover": { "$value": "{color.primary.700}" },
     "brand-pressed": { "$value": "{color.primary.800}" },

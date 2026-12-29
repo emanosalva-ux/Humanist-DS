@@ -9,12 +9,12 @@ const meta = preview.meta({
   title: "Components/People/Avatar",
   component: Avatar,
   parameters: {
-    docs: { description: { component: "Identifica a una persona en poco espacio con sus iniciales y un color. Acompaña a su nombre, no lo sustituye." } },
+    docs: { description: { component: "Identifica a una persona en poco espacio con su inicial y un color. Acompaña a su nombre, no lo sustituye." } },
   },
   args: { personId: "1042", firstName: "Claudia Patricia", lastName: "Rodríguez Gómez" },
   argTypes: {
-    firstName: { control: "text", description: "Los nombres de la persona. Obligatoria.", table: { type: { summary: "string" } } },
-    lastName: { control: "text", description: "Los apellidos. Con `firstName` salen las iniciales, el tooltip y lo que dice el lector de pantalla.", table: { type: { summary: "string" } } },
+    firstName: { control: "text", description: "Los nombres de la persona. De aquí sale la inicial. Obligatoria.", table: { type: { summary: "string" } } },
+    lastName: { control: "text", description: "Los apellidos. Con `firstName` forman el nombre del tooltip y del lector de pantalla.", table: { type: { summary: "string" } } },
     personId: { control: "text", description: "Identificador de la persona en el sistema. De él sale el color. Obligatoria.", table: { type: { summary: "string | number" } } },
     size: { control: "select", options: SIZES, description: "Tamaño: 24, 32, 40 o 48 px.", table: { type: { summary: SIZES.join(" | ") }, defaultValue: { summary: "md" } } },
     showTooltip: { control: "boolean", description: "Muestra el nombre en un tooltip. Solo si no está escrito al lado.", table: { type: { summary: "boolean" }, defaultValue: { summary: "false" } } },
@@ -108,7 +108,7 @@ export const TestAvatar = meta.story({
       const avatar = canvas.getByTestId(size);
       // Un nombre largo al lado no lo aplasta.
       await expect([avatar.offsetWidth, avatar.offsetHeight]).toEqual([px[size], px[size]]);
-      await expect(avatar).toHaveTextContent(size === "xs" ? /^W$/ : /^WM$/);
+      await expect(avatar).toHaveTextContent(/^W$/);
       await expect(textWidth(avatar)).toBeLessThan(px[size] - 4);
       await expect(getComputedStyle(avatar).fontSize).toBe(size === "lg" ? "14px" : "12px");
       // Decorativo: ni se lee ni recibe el foco.

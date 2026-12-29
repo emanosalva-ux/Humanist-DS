@@ -126,15 +126,14 @@ export const TestSwitch = meta.story({
     await expect(input).toHaveAccessibleDescription("Recibirás un correo por cada cita nueva Se aplica a tu usuario");
     await expect(input).not.toHaveAttribute("aria-invalid");
 
-    // Teclado. El anillo ocupa el sitio del borde si está apagado, y va por fuera si está encendido.
+    // Teclado. El anillo va por fuera de la pista.
     await userEvent.tab();
     await expect(input).toHaveFocus();
     await expect(getComputedStyle(input).outlineWidth).toBe("2px");
-    await expect(getComputedStyle(input).outlineOffset).toBe("-1px");
+    await expect(getComputedStyle(input).outlineOffset).toBe("2px");
     await userEvent.keyboard(" ");
     await expect(input).toBeChecked();
     await expect(args.onChange).toHaveBeenCalledTimes(1);
-    await expect(getComputedStyle(input).outlineOffset).toBe("0px");
     await waitFor(() => expect(track.right - thumbOf(input).right).toBe(2));
     await userEvent.keyboard("{Enter}");
     await expect(input).toBeChecked();
@@ -156,7 +155,8 @@ export const TestSwitch = meta.story({
     await userEvent.click(canvas.getByText("Teleconsulta"));
     await expect(disabled).not.toBeChecked();
     await expect(disabled.parentElement!).not.toHaveStyle({ opacity: "1" });
-    await expect(getComputedStyle(canvas.getByText("Teleconsulta")).color).not.toBe(getComputedStyle(label).color);
+    // Solo se atenúa el control: el texto se tiene que poder leer.
+    await expect(getComputedStyle(canvas.getByText("Teleconsulta")).color).toBe(getComputedStyle(label).color);
     await expect(getComputedStyle(canvas.getByText("Teleconsulta")).cursor).toBe("not-allowed");
     input.focus();
     await userEvent.tab();
@@ -253,7 +253,7 @@ export const TestForm = meta.story({
     await expect(sms).not.toBeChecked();
     await waitFor(() => expect(sms.getBoundingClientRect().left - thumbOf(sms).left).toBe(-2));
     // Dentro de un `fieldset` deshabilitado también se ve deshabilitado.
-    await expect(getComputedStyle(canvas.getByText("Llamada")).color).not.toBe(getComputedStyle(canvas.getByText("Correo")).color);
+    await expect(canvas.getByRole("switch", { name: "Llamada" }).parentElement!).not.toHaveStyle({ opacity: "1" });
   },
 });
 

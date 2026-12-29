@@ -1,6 +1,7 @@
 import type { ComponentPropsWithRef, CSSProperties, MouseEvent, ReactNode } from "react";
 import { useId } from "react";
 import { Info } from "lucide-react";
+import { Icon } from "../Icon/Icon";
 import { Text } from "../Text/Text";
 import { Tooltip } from "../Tooltip/Tooltip";
 import { BUTTON_BASE_CLASSES } from "./button";
@@ -72,7 +73,7 @@ export function FieldHeader({ as: Tag = "div", label, required, info, showInfo =
             trigger={
               // Sin hover propio: lo que responde es el tooltip. El icono mide 16 px y el área, 24: el margen negativo hace que ocupe lo que el icono.
               <button type="button" aria-label={`Más información sobre ${label}`} className={`${BUTTON_BASE_CLASSES} -m-1 size-6 text-caption`}>
-                <Info aria-hidden="true" className="size-4" />
+                <Icon icon={<Info />} size="sm" />
               </button>
             }
           />

@@ -1,6 +1,7 @@
 import { type ComponentPropsWithRef, type ReactNode, useImperativeHandle, useRef } from "react";
-import { BUTTON_BASE_CLASSES, BUTTON_ICON_CLASSES, BUTTON_TYPE_CLASSES, type ButtonSize, type ButtonType } from "../internal/button";
+import { BUTTON_BASE_CLASSES, BUTTON_TYPE_CLASSES, type ButtonSize, type ButtonType } from "../internal/button";
 import { useAutoTooltip } from "../internal/tooltip";
+import { Icon } from "../Icon/Icon";
 
 const SIZE_CLASSES: Record<ButtonSize, string> = { sm: "p-1", md: "p-2", lg: "p-3" };
 
@@ -27,7 +28,7 @@ export function IconButton({ icon, type = "primary", size = "md", htmlType = "bu
   return (
     <>
       <button {...rest} ref={button} type={htmlType} className={classes.filter(Boolean).join(" ")}>
-        <span aria-hidden="true" className={BUTTON_ICON_CLASSES}>{icon}</span>
+        <Icon icon={icon} />
       </button>
       {tooltip}
     </>

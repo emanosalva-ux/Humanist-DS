@@ -78,13 +78,13 @@ Con `aria-labelledby`, si lo de al lado ya dice qué activa, o con `aria-label`,
 
 | Estado | Qué pasa |
 |---|---|
-| Apagado | El círculo, gris, a la izquierda |
+| Apagado | El círculo, a la izquierda. Es siempre blanco, también en dark |
 | Encendido | La pista toma el color de marca y el círculo pasa a la derecha |
-| Hover | Cambia el fondo de la pista, también al pasar por la etiqueta. Apagado, el círculo se oscurece en light y se aclara en dark |
-| Pressed | Encendido, el fondo cambia un poco más. Apagado se ve como en hover |
-| Focus | Muestra el anillo solo con el teclado. Apagado ocupa el sitio del borde; encendido va por fuera, porque sobre el color de marca no se vería |
+| Hover | No cambia. Solo el cursor indica que se puede pulsar |
+| Pressed | Encendido, la pista se oscurece un poco mientras se pulsa, también desde la etiqueta. Apagado no cambia |
+| Focus | Muestra el anillo solo con el teclado, por fuera de la pista |
 | Error | Con `validation="error"`, aparece el mensaje de `helper`. La pista no cambia de color: su valor sí es válido |
-| Disabled | El control se atenúa y la etiqueta cambia de color. `caption` no cambia, porque puede decir por qué está deshabilitado |
+| Disabled | Solo se atenúa el control. La etiqueta y `caption` no cambian: se tienen que poder leer, y `caption` puede decir por qué está deshabilitado |
 | Carga | No tiene. Mientras se desconoce el valor, se muestra el [skeleton](?path=/docs/patterns-skeleton-loading--docs) de su formulario o panel: apagado sería un dato falso |
 
 Se puede pulsar el control y la etiqueta. El hueco entre los dos y `caption` no hacen nada, para no cambiar algo sin querer.
@@ -105,7 +105,7 @@ Mide lo mismo en cualquier pantalla. El texto ocupa el ancho que queda y el cont
 
 ## Motion
 
-- **Círculo:** se desplaza en 150 ms con `ease-in-out`, y su color cambia a la vez.
+- **Círculo:** se desplaza en 150 ms con `ease-in-out`.
 - **Pista:** cambia de color en 150 ms con `ease-out`. El anillo de foco aparece al momento.
 - **Movimiento reducido:** todo es inmediato.
 
@@ -117,8 +117,8 @@ Mide lo mismo en cualquier pantalla. El texto ocupa el ancho que queda y el cont
 - **Teclado:** `Espacio` lo cambia. `Enter` no hace nada, para que no envíe el formulario que lo contiene. Deshabilitado, no recibe el foco.
 - **Error:** se anuncia al aparecer, sin mover el foco.
 - **El color no es la única señal:** también cambia la posición del círculo, y en el contraste alto de Windows se ven los dos contornos.
-- **Contraste del borde, apagado:** en light queda en 2,9:1 sobre `bg-surface`, un poco por debajo del 3:1 que pide WCAG. El círculo sí contrasta y deja
-  reconocer el control.
+- **Contraste, apagado:** la pista no llega al 3:1 que pide WCAG sobre la página. En light, el círculo tampoco sobre la pista.
+  Por eso el `Switch` va siempre junto al texto que dice qué activa.
 
 Lo que vale para toda la app está en [Accessibility](?path=/docs/foundations-accessibility--docs).
 

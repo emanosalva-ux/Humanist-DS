@@ -1,15 +1,8 @@
 import { type ComponentPropsWithRef, useImperativeHandle, useRef } from "react";
-import { AVATAR_CIRCLE_CLASSES, avatarColorClasses, type AvatarPerson, personInitials, personName } from "../internal/avatar";
+import { AVATAR_CIRCLE_CLASSES, AVATAR_SIZE_CLASSES, avatarColorClasses, type AvatarPerson, type AvatarSize, personInitial, personName } from "../internal/avatar";
 import { useAutoTooltip } from "../internal/tooltip";
 
-export type AvatarSize = "xs" | "sm" | "md" | "lg";
-
-const SIZE_CLASSES: Record<AvatarSize, string> = {
-  xs: "size-6 text-xs font-bold",
-  sm: "size-8 text-xs font-bold",
-  md: "size-10 text-xs font-bold",
-  lg: "size-12 text-sm font-bold",
-};
+export type { AvatarSize };
 
 export interface AvatarProps extends AvatarPerson, Omit<ComponentPropsWithRef<"span">, "children" | "color"> {
   /** Tamaño: 24, 32, 40 o 48 px. */
@@ -18,11 +11,11 @@ export interface AvatarProps extends AvatarPerson, Omit<ComponentPropsWithRef<"s
   showTooltip?: boolean;
 }
 
-/** Identifica a una persona en poco espacio con sus iniciales y un color. */
+/** Identifica a una persona en poco espacio con su inicial y un color. */
 export function Avatar({ personId, firstName, lastName, size = "md", showTooltip = false, className, ref, ...rest }: AvatarProps) {
-  const initials = personInitials({ firstName, lastName });
+  const initial = personInitial({ firstName, lastName });
   const name = personName({ firstName, lastName });
-  const visible = initials.length > 0;
+  const visible = initial !== undefined;
 
   const element = useRef<HTMLSpanElement>(null);
   useImperativeHandle(ref, () => element.current!, [visible]);
@@ -31,7 +24,7 @@ export function Avatar({ personId, firstName, lastName, size = "md", showTooltip
 
   const classes = [
     AVATAR_CIRCLE_CLASSES,
-    SIZE_CLASSES[size],
+    AVATAR_SIZE_CLASSES[size],
     avatarColorClasses(personId),
     showTooltip && "focus-visible:outline-2 focus-visible:outline-focus",
     className,
@@ -46,8 +39,7 @@ export function Avatar({ personId, firstName, lastName, size = "md", showTooltip
         tabIndex={focusable ? 0 : undefined}
         className={classes.filter(Boolean).join(" ")}
       >
-        {/* En 24 px no caben dos letras. */}
-        {size === "xs" ? initials[0] : initials.join("")}
+        {initial}
       </span>
       {tooltip}
     </>

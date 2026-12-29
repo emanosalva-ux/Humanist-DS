@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { BUTTON_ICON_CLASSES } from "../internal/button";
+import { Icon } from "../Icon/Icon";
 import { useSegmentedButton } from "./SegmentedButton";
 
 const BASE_CLASSES =
@@ -34,7 +34,7 @@ export function SegmentedButtonItem({ value, iconLeft, children }: SegmentedButt
         form=""
         className="sr-only"
       />
-      {iconLeft && <span aria-hidden="true" className={BUTTON_ICON_CLASSES}>{iconLeft}</span>}
+      {iconLeft && <Icon icon={iconLeft} />}
       <span className="min-w-0">{children}</span>
     </label>
   );

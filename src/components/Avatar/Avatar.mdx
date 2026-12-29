@@ -11,7 +11,7 @@ import * as AvatarStories from "./Avatar.stories";
 
 <PageHeader title="Avatar">
 
-Identifica a una persona en poco espacio con sus iniciales y un color. Acompaña a su nombre, no lo sustituye. Para varias personas, usa
+Identifica a una persona en poco espacio con su inicial y un color. Acompaña a su nombre, no lo sustituye. Para varias personas, usa
 [AvatarGroup](?path=/docs/components-people-avatargroup--docs), y para un estado o una categoría,
 [Badge](?path=/docs/components-status-and-feedback-badge--docs).
 
@@ -27,7 +27,7 @@ Acepta también los atributos HTML de un `span` y `ref`. `className` sirve para 
 
 ## Usage
 
-- **El nombre va al lado.** Dos personas pueden tener las mismas iniciales y el mismo color.
+- **El nombre va al lado.** Dos personas pueden tener la misma inicial y el mismo color.
 - **Si el nombre no cabe, usa `showTooltip`.** Con el nombre a la vista no lo pongas: se repetiría.
 - **No indica estado, rol ni si es paciente o médico.** Eso va en texto o en un `Badge`.
 - **No responde al clic.** Si abre algo, va dentro de un botón o un enlace.
@@ -46,27 +46,24 @@ El color sale de `personId` y es uno de seis. La misma persona tiene siempre el 
 
 <Canvas of={AvatarStories.Colors} />
 
-### Initials
+### Initial
 
-Son la primera letra de `firstName` y la primera de `lastName`: «Claudia Patricia» y «Rodríguez Gómez» dan «CR».
+Es una sola letra en todos los tamaños: la primera de `firstName`. «Claudia Patricia» da «C».
 
-- **Pasa los nombres y los apellidos por separado.** Juntos en `firstName`, sale una sola letra.
-- **Sin apellidos,** es una sola letra.
-- **Van en mayúscula y sin puntos,** y conservan las tildes y la Ñ.
+- **Sin nombres,** sale la primera de `lastName`.
+- **Va en mayúscula y sin punto,** y conserva la tilde y la Ñ.
 - **Las partículas no cuentan** (de, del, la, las, los, y): «de la Cruz» da «C».
 
 ## Variants
 
 ### Sizes
 
-| `size` | Mide | Letras | Dónde |
-|---|---|---|---|
-| `xs` | 24 px | 1 | Fila de una lista, línea de tiempo |
-| `sm` | 32 px | 2 | Barra superior |
-| `md` | 40 px | 2 | Card, panel, ajustes |
-| `lg` | 48 px | 2 | Card de paciente, cabecera de un perfil |
-
-En `xs` va una sola letra, porque dos se saldrían del círculo.
+| `size` | Mide | Dónde |
+|---|---|---|
+| `xs` | 24 px | Fila de una lista, línea de tiempo |
+| `sm` | 32 px | Barra superior |
+| `md` | 40 px | Card, panel, ajustes |
+| `lg` | 48 px | Card de paciente, cabecera de un perfil |
 
 <Canvas of={AvatarStories.Sizes} />
 
@@ -78,7 +75,7 @@ En `xs` va una sola letra, porque dos se saldrían del círculo.
 
 ## Layout
 
-- **Es un círculo con las iniciales centradas.** No se encoge aunque el nombre de al lado sea largo.
+- **Es un círculo con la inicial centrada.** No se encoge aunque el nombre de al lado sea largo.
 - **La separación con el nombre la pone la pantalla:** 8 px (`gap-2`).
 
 ## States and interactions
@@ -93,14 +90,14 @@ En `xs` va una sola letra, porque dos se saldrían del círculo.
 ## Edge cases
 
 - **Sin nombre, o sin ninguna letra en él:** no se muestra nada. Si la columna debe quedar alineada, la pantalla reserva el espacio.
-- **Dos personas con el mismo color o las mismas iniciales:** es normal con seis colores. Por eso el nombre va siempre cerca.
-- **Texto ampliado:** el círculo y las letras crecen juntos.
+- **Dos personas con el mismo color o la misma inicial:** es normal. Por eso el nombre va siempre cerca.
+- **Texto ampliado:** el círculo y la letra crecen juntos.
 - **Foto:** no tiene. Por definir.
 
 ## Accessibility
 
 - **Por defecto no se lee:** el nombre ya está escrito al lado y se oiría dos veces.
-- **Con `showTooltip`:** el lector de pantalla dice el nombre completo, no las iniciales, y el teclado llega al avatar para ver el tooltip.
+- **Con `showTooltip`:** el lector de pantalla dice el nombre completo, no la inicial, y el teclado llega al avatar para ver el tooltip.
 - **Dentro de un botón o un enlace:** el tooltip sale con el foco de este, y con `showTooltip` el nombre de la persona es también el suyo. Si la
   acción no se entiende solo con el nombre, añade un texto que solo lee el lector de pantalla. Aquí dice «Ver el perfil de Ana Ruiz»:
 
@@ -125,7 +122,7 @@ En `xs` va una sola letra, porque dos se saldrían del círculo.
   }}
   bad={{
     example: <Avatar personId="1040" firstName="Ana" lastName="Ruiz" />,
-    text: "No lo dejes solo: «AR» puede ser Ana Ruiz o Andrés Rojas.",
+    text: "No lo dejes solo: «A» puede ser Ana Ruiz o Andrés Rojas.",
   }}
 />
 

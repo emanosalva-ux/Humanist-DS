@@ -105,7 +105,7 @@ En los JSON, la paleta se llama `color` (`{color.neutral.50}`); en el CSS, `--pa
 
 ## Primitivos
 
-- **Paleta:** cada tono es `tono-paso` (`neutral-850`). Número más bajo = más claro. `neutral` añade 850 y 1000, sobre todo para superficies del modo dark.
+- **Paleta:** cada tono es `tono-paso` (`neutral-850`). Número más bajo = más claro. `neutral` añade 150, para la pista de un control apagado en light, y 850 y 1000, sobre todo para superficies del modo dark.
 - **Escala:** medidas nombradas por su valor en px (`scale-16` = 16 px). Valor en rem, salvo 1 y 2 px, que son líneas finas y no crecen con la fuente. Pasos: 1, 2, 4, 6, 8, 12, 16, 20, 24, 32, 36, 40, 44 y 48; de 56 a 1440 de 8 en 8; `scale-0` y `scale-full` (9999 px, hoy sin uso: `rounded-full` es `100%`). Hay un paso por cada medida que podría hacer falta, aunque no todos se usen.
 - **Opacidad:** el primitivo dice cuánto se transparenta y se nombra con su porcentaje (`alpha-0` a `alpha-100`, en pasos de 5); el semántico dice para qué y se nombra con su función (`opacity-disabled`, `opacity-dimmed`). Los pasos alimentan también el velo (`bg-overlay`), el foco y las sombras. Solo los semánticos son para las apps: por eso los pasos no se llaman `opacity`, como las clases de Tailwind que no se usan (`opacity-50`).
 

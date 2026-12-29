@@ -1,6 +1,7 @@
 import { useId, useRef, useState, type ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
-import { MENU_ICON_CLASSES, MENU_ITEM_CLASSES, MENU_ITEM_TYPE_CLASSES } from "../internal/menu";
+import { Icon } from "../Icon/Icon";
+import { MENU_ITEM_CLASSES, MENU_ITEM_TYPE_CLASSES } from "../internal/menu";
 import { MenuItemContent } from "../internal/MenuItemContent";
 import { MenuList, useMenu, type StartAt } from "../internal/MenuList";
 
@@ -54,7 +55,7 @@ export function ContextualMenuSubmenu({ label, iconLeft, disabled, children }: C
         className={`${MENU_ITEM_CLASSES} ${MENU_ITEM_TYPE_CLASSES.option}`}
       >
         <MenuItemContent iconLeft={iconLeft}>{label}</MenuItemContent>
-        <span aria-hidden="true" className={MENU_ICON_CLASSES}><ChevronRight /></span>
+        <Icon icon={<ChevronRight />} />
       </button>
       {open && (
         <MenuList

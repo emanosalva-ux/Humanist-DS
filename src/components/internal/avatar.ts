@@ -8,10 +8,19 @@ export interface AvatarPerson {
   lastName?: string;
 }
 
-/** El círculo de `Avatar` y de `AvatarGroup`, sin tamaño ni color. */
+/** El círculo de `Avatar` y del «+N» de `AvatarGroup`, sin tamaño ni color. */
 export const AVATAR_CIRCLE_CLASSES =
   // El contraste alto de Windows quita los fondos: sin borde parecería una letra suelta.
   "inline-flex shrink-0 items-center justify-center rounded-full align-middle select-none forced-colors:border";
+
+export type AvatarSize = "xs" | "sm" | "md" | "lg";
+
+export const AVATAR_SIZE_CLASSES: Record<AvatarSize, string> = {
+  xs: "size-6 text-xs font-bold",
+  sm: "size-8 text-xs font-bold",
+  md: "size-10 text-xs font-bold",
+  lg: "size-12 text-sm font-bold",
+};
 
 /** No cambies el orden ni la cantidad: cambiaría el color de casi todas las personas. Falta el gris, que es el del «+N». */
 const COLOR_CLASSES = [
@@ -37,10 +46,10 @@ export function avatarColorClasses(personId: string | number): string {
   return COLOR_CLASSES[hash(String(personId)) % COLOR_CLASSES.length]!;
 }
 
-/** Las que no cuentan para las iniciales: «de la Cruz» da «C». */
+/** Las que no cuentan para la inicial: «de la Cruz» da «C». */
 const PARTICLES = new Set(["de", "del", "la", "las", "los", "y"]);
 
-function initial(text = ""): string | undefined {
+function firstLetter(text = ""): string | undefined {
   // NFC junta la letra con su tilde si llegan por separado.
   const words = text.normalize("NFC").split(/\s+/);
   const main = words.filter((word) => !PARTICLES.has(word.toLowerCase())).join(" ");
@@ -49,9 +58,9 @@ function initial(text = ""): string | undefined {
   return letter?.[0].toLocaleUpperCase("es");
 }
 
-/** La inicial de los nombres y la de los apellidos. Vacía si no hay ninguna letra. */
-export function personInitials({ firstName, lastName }: Pick<AvatarPerson, "firstName" | "lastName">): string[] {
-  return [initial(firstName), initial(lastName)].filter((letter) => letter !== undefined);
+/** La inicial de los nombres o, si no hay, la de los apellidos. Sin ninguna letra, `undefined`. */
+export function personInitial({ firstName, lastName }: Pick<AvatarPerson, "firstName" | "lastName">): string | undefined {
+  return firstLetter(firstName) ?? firstLetter(lastName);
 }
 
 export function personName({ firstName, lastName = "" }: Pick<AvatarPerson, "firstName" | "lastName">): string {

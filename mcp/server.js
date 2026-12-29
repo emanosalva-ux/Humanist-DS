@@ -545,6 +545,11 @@ var background_tokens_default = { background: {
 		"$description": "Franja que recorre bg-loading mientras carga. Siempre junto a ella y más clara que ella",
 		"$extensions": { "group": "base" }
 	},
+	"track": {
+		"$value": "{color.neutral.150}",
+		"$description": "Pista de un control apagado. Encendido, usa bg-brand. Sin texto encima. Ej.: switch",
+		"$extensions": { "group": "base" }
+	},
 	"brand": {
 		"$value": "{color.primary.600}",
 		"$description": "Fondo de la acción principal (CTA) y de lo que lleva el color de marca. El texto encima es text-on-brand",
@@ -656,7 +661,7 @@ var background_tokens_default = { background: {
 		"$extensions": { "group": "category" }
 	},
 	"orange": {
-		"$value": "{color.orange.400}",
+		"$value": "{color.orange.500}",
 		"$description": "Fondo fuerte de la categoría orange, sin significado de estado. El texto encima es text-on-orange. Ej.: avatar",
 		"$extensions": { "group": "category" }
 	},
@@ -1020,7 +1025,7 @@ var foreground_tokens_default = { foreground: {
 		"$extensions": { "group": "on" }
 	},
 	"on-orange": {
-		"$value": "{color.orange.950}",
+		"$value": "{color.orange.50}",
 		"$description": "Texto o icono sobre bg-orange",
 		"$extensions": { "group": "on" }
 	},

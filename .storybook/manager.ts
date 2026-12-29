@@ -45,4 +45,22 @@ addons.register("humanist/manager-theme", (api) => {
     e.preventDefault();
     api.navigateUrl(href, {});
   });
+
+  // Al abrir la carpeta de un componente se va a su primera página. Al cerrarla no, y las carpetas que agrupan componentes solo se abren.
+  const closedComponent = (e: Event) =>
+    (e.target as Element).closest<HTMLElement>('[data-nodetype="component"][data-item-id^="components-"][aria-expanded="false"]')?.dataset.itemId;
+  // Después de que Storybook la abra.
+  const openFirstPage = (id: string) => setTimeout(() => api.selectStory(id));
+  // Storybook la abre antes del `click`: si estaba cerrada se mira al empezar a pulsar.
+  let pressed: string | undefined;
+  document.addEventListener("pointerdown", (e) => (pressed = e.button === 0 ? closedComponent(e) : undefined), true);
+  document.addEventListener("click", (e) => {
+    const id = (e.target as Element).closest<HTMLElement>("[data-item-id]")?.dataset.itemId;
+    if (id && id === pressed) openFirstPage(id);
+    pressed = undefined;
+  }, true);
+  document.addEventListener("keydown", (e) => {
+    const id = e.key === "Enter" && closedComponent(e);
+    if (id) openFirstPage(id);
+  }, true);
 });

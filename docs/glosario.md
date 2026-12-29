@@ -5,6 +5,11 @@ mantiene, personas y agentes de IA: usa estas palabras, con este sentido, en el 
 
 Las palabras que ve el usuario en la aplicación son otra cosa: están en [Terminology](../src/stories/guides/Terminology.mdx).
 
+## Atomic design
+
+La forma de construir el sistema por piezas: con los tokens se hacen los `atoms`, con ellos las `molecules`, después los `organisms` y al
+final los `templates`. Ver [Atomic design](componentes.md#atomic-design).
+
 ## Token
 
 Una decisión de diseño guardada como variable: un color, un tamaño, una sombra. Ver [Tokens](tokens.md).

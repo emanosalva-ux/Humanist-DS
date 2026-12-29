@@ -1,4 +1,5 @@
 import { ChevronsUpDown } from "lucide-react";
+import { Icon } from "../Icon/Icon";
 import { CONTROL_CLASSES, FormField, boxClasses, focusControl, keepFocusOut, useField, type ControlProps, type FieldProps } from "../internal/FormField";
 
 export interface InputFieldOption {
@@ -40,7 +41,7 @@ export function InputFieldOptions({
           >
             {options.map(({ value, label: text }) => <option key={value} value={value}>{text}</option>)}
           </select>
-          <ChevronsUpDown aria-hidden="true" className="pointer-events-none absolute right-2 size-5" />
+          <Icon icon={<ChevronsUpDown />} className="pointer-events-none absolute right-2" />
         </span>
       </div>
     </FormField>

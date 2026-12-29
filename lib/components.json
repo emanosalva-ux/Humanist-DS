@@ -2,19 +2,19 @@
   {
     "name": "Avatar",
     "title": "Components/People/Avatar",
-    "description": "Identifica a una persona en poco espacio con sus iniciales y un color. Acompaña a su nombre, no lo sustituye.",
+    "description": "Identifica a una persona en poco espacio con su inicial y un color. Acompaña a su nombre, no lo sustituye.",
     "props": [
       {
         "name": "firstName",
         "type": "string",
         "default": "",
-        "description": "Los nombres de la persona. Obligatoria."
+        "description": "Los nombres de la persona. De aquí sale la inicial. Obligatoria."
       },
       {
         "name": "lastName",
         "type": "string",
         "default": "",
-        "description": "Los apellidos. Con `firstName` salen las iniciales, el tooltip y lo que dice el lector de pantalla."
+        "description": "Los apellidos. Con `firstName` forman el nombre del tooltip y del lector de pantalla."
       },
       {
         "name": "personId",
