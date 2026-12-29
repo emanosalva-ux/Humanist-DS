@@ -22,6 +22,9 @@ export declare const copy: {
         readonly saving: "Guardando…";
         readonly saved: "Guardado";
     };
+    readonly field: {
+        readonly required: "obligatorio";
+    };
     readonly error: {
         readonly required: "Este campo es obligatorio";
         readonly loadFailed: "No se pudo cargar la información. Intenta de nuevo";

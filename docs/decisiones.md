@@ -12,6 +12,18 @@ nueva que diga cuál sustituye; la anterior no se borra.
 
 | Fecha | Decisión | Por qué | Dónde está la regla |
 |---|---|---|---|
+| 28/12/2026 | El color de `Avatar` sale del identificador de la persona, entre seis colores. El gris queda para el «+N» de `AvatarGroup` | La misma persona se reconoce en todas las pantallas. Quitar un color después cambiaría el de casi todas | [Avatar](../src/components/Avatar/Avatar.mdx) |
+| 28/12/2026 | Hay un grupo de componentes más, People. Amplía la lista del 27/12 | `Avatar` no es un estado, un texto ni un icono | [Componentes](componentes.md#documentación-del-componente) |
+| 28/12/2026 | `AvatarGroup` recibe una lista de datos, no elementos `Avatar` | El tamaño, las iniciales, el «+N» y los nombres salen siempre bien | [AvatarGroup](../src/components/AvatarGroup/AvatarGroup.mdx) |
+| 28/12/2026 | Una casilla suelta no tiene error ni obligatorio: va en un `CheckboxGroup` de una opción | Hay una sola forma de mostrar el error, y no se repiten props | [Checkbox](../src/components/Checkbox/Checkbox.mdx) |
+| 28/12/2026 | «Ninguna» la resuelve `CheckboxGroup`, con `exclusive` | Si cada app lo programa, alguna dejará guardar «Diabetes» y «Ninguna» a la vez | [CheckboxGroup](../src/components/CheckboxGroup/CheckboxGroup.mdx) |
+| 28/12/2026 | Un grupo de opciones no trae nada marcado al abrir un registro nuevo | La respuesta tiene que ser de la persona, no del formulario | [RadioButtonGroup](../src/components/RadioButtonGroup/RadioButtonGroup.mdx) |
+| 28/12/2026 | `Switch` muestra su explicación (`caption`) a la vista, a diferencia de los campos, que la llevan en `info` | Su efecto es inmediato: hay que leer la consecuencia antes de pulsar | [Switch](../src/components/Switch/Switch.mdx) |
+| 28/12/2026 | Apagado, el círculo de `Switch` es gris y su borde, `border-strong`, aunque sobre `surface` en light queda en 2,9:1 | Un círculo blanco casi no se distingue de su pista. No hay un borde neutro que llegue a 3:1 en todos los fondos | [Switch](../src/components/Switch/Switch.mdx) |
+| 28/12/2026 | La opción elegida de `SegmentedButton` lleva `border-brand` | El fondo y la sombra solos no llegan a 3:1, y en dark parece hundida | [SegmentedButton](../src/components/SegmentedButton/SegmentedButton.mdx) |
+| 28/12/2026 | `SegmentedButton` es un grupo de radios, no un `tablist`: las flechas eligen | Cambia la vista del mismo contenido, sin un panel por opción | [SegmentedButton](../src/components/SegmentedButton/SegmentedButton.mdx) |
+| 28/12/2026 | En `Tabs`, las flechas solo mueven el foco; se elige con `Enter` o `Espacio` | Cada panel suele pedir datos: pasar por encima no debe cargarlos | [Tabs](../src/components/Tabs/Tabs.mdx) |
+| 28/12/2026 | Las pestañas que no caben pasan a otra línea, sin scroll horizontal | El scroll esconde pestañas, y solo se admite en tablas y gráficos | [Tabs](../src/components/Tabs/Tabs.mdx) |
 | 27/12/2026 | Las stories usan el formato CSF 4 | El editor avisa mejor de los errores en props y ejemplos. `npm run build:components` las lee sin abrir un navegador, con un `preview` reducido | [Componentes](componentes.md#documentación-del-componente) |
 | 27/12/2026 | Las skills y el servidor MCP de Storybook no se instalan; de ellas solo se usa la revisión de stories | Las skills contradicen reglas nuestras, como el `title` obligatorio, y el servidor repite parte del nuestro | [Contributing](../src/stories/Contributing.mdx) |
 | 27/12/2026 | Si una acción tarda, se muestra un estado de carga en la pantalla en vez de deshabilitar el botón. El campo de `InputOtp` sí se deshabilita mientras se comprueba el código | Un botón apagado no dice qué está pasando | [Button](../src/components/Button/Button.mdx) |

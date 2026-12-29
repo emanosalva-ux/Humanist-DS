@@ -16,8 +16,14 @@ cambio en el mensaje del commit: el historial queda en git.
 - [ ] **Badge, color de cada estado:** de Registro están definidos Activo e Inactivo. Falta «Por vencer», que tampoco está en Terminology, y los demás contextos de Guides/Terminology: flujo de trabajo, cita, actividad
       o brecha, meta, nota clínica y resultado de una acción. Van en la tabla de su página.
 - [ ] **Estado de carga de una acción** (guardar, enviar): se muestra en la pantalla y no en el botón. Falta diseñar cómo es y dónde va.
-- [ ] **InputField, elegir de una lista:** al construir Select, enlazarlo en su Usage, donde está «por definir».
+- [ ] **InputField, elegir de una lista larga:** al construir Select, enlazarlo donde está «por definir»: InputField, RadioButtonGroup y
+      SegmentedButton.
 - [ ] **Divider, `md` y `lg`:** cuándo se usa cada uno. En su página están «por definir».
+- [ ] **Casilla parcial dentro de un CheckboxGroup:** en la página de Checkbox está «por definir». Por ahora va fuera.
+- [ ] **CheckboxGroup, máximo de opciones:** decidirlo al construir Select. En su página está «por definir».
+- [ ] **Tabs, máximo de pestañas:** decidirlo con una pantalla real. En su página está «por definir».
+- [ ] **Periodo del dashboard** (Semestral, Anual, Bienal, Trienal, Cuatrienal): si son pestañas o un filtro. Se decide al llegar a esa pantalla.
+- [ ] **Avatar con foto:** falta saber de dónde salen las fotos y si se pueden mostrar las de pacientes. Se añadiría con `src`.
 
 ## Componentes por construir
 
@@ -30,10 +36,13 @@ cambio en el mensaje del commit: el historial queda en git.
       los usa.
 - [ ] **Chart:** implementar los patrones de la escala `chart-scale-1…6`. Los gráficos van en `Components/Charts/`: al crear el
       primero, admitir esa carpeta en `src/docs/pages.ts` y enlazar sus páginas desde Foundations/Colors, sección Charts.
-- [ ] **AvatarGroup:** superponer los avatares del slot `avatars` con −12 px (`-space-x-3`), la única excepción a la escala de
-      espaciado, y explicarla en su página.
 - [ ] **Estado `loading`** en Card, List, Table y Chart: se compone con las piezas del Skeleton sobre el layout del propio componente.
       Sin `CardSkeleton` ni similares.
+
+## Antes de pasar a `stable`
+
+- [ ] **Lector de pantalla:** probar Avatar, Checkbox, CheckboxGroup, RadioButtonGroup, SegmentedButton, Switch y Tabs. En CheckboxGroup, que se entienda que
+      «Ninguna» desmarca las demás.
 
 ## Al construir cada componente
 

@@ -56,8 +56,39 @@ export function useField({ id: ownId, required, helper, invalid, readOnly, descr
   };
 }
 
+/** La fila de la etiqueta: el texto (`children`), el asterisco y el icono de información. `as="span"` dentro de un `legend`, que no admite un `div`. */
+export function FieldHeader({ as: Tag = "div", label, required, info, showInfo = true, children }: Pick<FieldProps, "label" | "required" | "info" | "showInfo"> & {
+  as?: "div" | "span";
+  children: ReactNode;
+}) {
+  return (
+    <Tag className="mb-2 flex gap-1">
+      {children}
+      {required && <Text aria-hidden="true" size="sm" weight="bold" foreground="red">*</Text>}
+      {showInfo && info && (
+        <span className="flex h-5 shrink-0 items-center">
+          <Tooltip
+            text={info}
+            trigger={
+              // Sin hover propio: lo que responde es el tooltip. El icono mide 16 px y el área, 24: el margen negativo hace que ocupe lo que el icono.
+              <button type="button" aria-label={`Más información sobre ${label}`} className={`${BUTTON_BASE_CLASSES} -m-1 size-6 text-caption`}>
+                <Info aria-hidden="true" className="size-4" />
+              </button>
+            }
+          />
+        </span>
+      )}
+    </Tag>
+  );
+}
+
+/** El mensaje de error. El contenedor siempre está en la página: así se anuncia el mensaje que aparece después. */
+export function FieldMessage({ id, children }: { id: string; children?: ReactNode }) {
+  return <div aria-live="polite">{children && <Text as="p" id={id} size="xs" foreground="error" className="mt-2">{children}</Text>}</div>;
+}
+
 /** La etiqueta arriba, el control y el mensaje debajo. `aside`: lo que va a la derecha del mensaje, como un contador. */
-export function FormField({ controlId, helperId, label, required, info, showInfo = true, helper, aside, invalid, readOnly, className, style, children }: {
+export function FormField({ controlId, helperId, label, required, info, showInfo, helper, aside, invalid, readOnly, className, style, children }: {
   controlId: string;
   helperId: string;
   label: string;
@@ -74,30 +105,13 @@ export function FormField({ controlId, helperId, label, required, info, showInfo
 }) {
   return (
     <div className={["w-full", className].filter(Boolean).join(" ")} style={style}>
-      <div className="mb-2 flex gap-1">
+      <FieldHeader {...{ label, required, info, showInfo }}>
         {/* Pulsar la etiqueta lleva al campo, salvo en solo lectura. */}
         <Text as="label" htmlFor={controlId} size="sm" weight="bold" onClick={readOnly ? (event) => event.preventDefault() : undefined}>{label}</Text>
-        {required && <Text aria-hidden="true" size="sm" weight="bold" foreground="red">*</Text>}
-        {showInfo && info && (
-          <span className="flex h-5 shrink-0 items-center">
-            <Tooltip
-              text={info}
-              trigger={
-                // Sin hover propio: lo que responde es el tooltip. El icono mide 16 px y el área, 24: el margen negativo hace que ocupe lo que el icono.
-                <button type="button" aria-label={`Más información sobre ${label}`} className={`${BUTTON_BASE_CLASSES} -m-1 size-6 text-caption`}>
-                  <Info aria-hidden="true" className="size-4" />
-                </button>
-              }
-            />
-          </span>
-        )}
-      </div>
+      </FieldHeader>
       {children}
       <div className="flex justify-between gap-3">
-        {/* Siempre está en la página: así se anuncia el mensaje que aparece después. */}
-        <div aria-live="polite">
-          {invalid && helper && <Text as="p" id={helperId} size="xs" foreground="error" className="mt-2">{helper}</Text>}
-        </div>
+        <FieldMessage id={helperId}>{invalid && helper}</FieldMessage>
         {aside}
       </div>
     </div>

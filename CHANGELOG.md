@@ -4,6 +4,8 @@ Los cambios relevantes de Humanist, de lo más reciente a lo más antiguo. Cada 
 
 ## Sin publicar
 
+- **Componentes nuevos:** Avatar, AvatarGroup, Checkbox, CheckboxGroup, RadioButtonGroup, SegmentedButton, Switch y Tabs.
+- **Textos:** `copy.field.required`, para que el lector de pantalla diga que un grupo de casillas es obligatorio.
 - **`text-secondary`:** es más claro en dark, para que se lea mejor.
 - **`bg-surface-hover`:** color nuevo para el hover de lo que tiene `bg-surface` en reposo, como una card pulsable.
 - **Documentación:** AI agents incluye el comando para copiar la skill `humanist`, y Getting started recuerda ejecutarlo al actualizar.

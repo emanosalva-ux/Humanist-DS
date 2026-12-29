@@ -1,0 +1,158 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { RelatedComponents } from "../../docs/Catalog";
+import { DoDont } from "../../docs/DoDont";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { Badge } from "../Badge/Badge";
+import { Text } from "../Text/Text";
+import { Avatar } from "./Avatar";
+import * as AvatarStories from "./Avatar.stories";
+
+<Meta of={AvatarStories} />
+
+<PageHeader title="Avatar">
+
+Identifica a una persona en poco espacio con sus iniciales y un color. Acompaña a su nombre, no lo sustituye. Para varias personas, usa
+[AvatarGroup](?path=/docs/components-people-avatargroup--docs), y para un estado o una categoría,
+[Badge](?path=/docs/components-status-and-feedback-badge--docs).
+
+</PageHeader>
+
+<Canvas of={AvatarStories.Default} />
+
+## Props
+
+Acepta también los atributos HTML de un `span` y `ref`. `className` sirve para colocarlo, no para cambiar su color ni su tamaño.
+
+<Controls of={AvatarStories.Default} />
+
+## Usage
+
+- **El nombre va al lado.** Dos personas pueden tener las mismas iniciales y el mismo color.
+- **Si el nombre no cabe, usa `showTooltip`.** Con el nombre a la vista no lo pongas: se repetiría.
+- **No indica estado, rol ni si es paciente o médico.** Eso va en texto o en un `Badge`.
+- **No responde al clic.** Si abre algo, va dentro de un botón o un enlace.
+
+<Canvas of={AvatarStories.WithName} />
+
+### Color
+
+El color sale de `personId` y es uno de seis. La misma persona tiene siempre el mismo, en todas las pantallas y sesiones.
+
+- **Usa siempre el mismo `personId` para la misma persona:** el interno del sistema, no el de la cita ni la posición en la lista. Si cambia,
+  cambia el color.
+- **No se puede elegir a mano:** la misma persona acabaría con colores distintos.
+- **No significa nada,** tampoco el rojo. No lo uses para agrupar ni para avisar.
+- **El gris no se asigna a personas:** es el del «+N» de `AvatarGroup`.
+
+<Canvas of={AvatarStories.Colors} />
+
+### Initials
+
+Son la primera letra de `firstName` y la primera de `lastName`: «Claudia Patricia» y «Rodríguez Gómez» dan «CR».
+
+- **Pasa los nombres y los apellidos por separado.** Juntos en `firstName`, sale una sola letra.
+- **Sin apellidos,** es una sola letra.
+- **Van en mayúscula y sin puntos,** y conservan las tildes y la Ñ.
+- **Las partículas no cuentan** (de, del, la, las, los, y): «de la Cruz» da «C».
+
+## Variants
+
+### Sizes
+
+| `size` | Mide | Letras | Dónde |
+|---|---|---|---|
+| `xs` | 24 px | 1 | Fila de una lista, línea de tiempo |
+| `sm` | 32 px | 2 | Barra superior |
+| `md` | 40 px | 2 | Card, panel, ajustes |
+| `lg` | 48 px | 2 | Card de paciente, cabecera de un perfil |
+
+En `xs` va una sola letra, porque dos se saldrían del círculo.
+
+<Canvas of={AvatarStories.Sizes} />
+
+### Tooltip
+
+`showTooltip` muestra el nombre completo donde no cabe escrito.
+
+<Canvas of={AvatarStories.WithTooltip} />
+
+## Layout
+
+- **Es un círculo con las iniciales centradas.** No se encoge aunque el nombre de al lado sea largo.
+- **La separación con el nombre la pone la pantalla:** 8 px (`gap-2`).
+
+## States and interactions
+
+| Estado | Qué pasa |
+|---|---|
+| Normal | No cambia al pasar el mouse ni se deshabilita. Dentro de un botón, eso lo hace el botón |
+| Con `showTooltip` | El nombre sale al pasar el mouse, al llegar con el teclado o al tocarlo, como en [Tooltip](?path=/docs/components-status-and-feedback-tooltip--docs). Dentro de un botón o un enlace, el toque hace su acción |
+| Focus | Solo lo recibe con `showTooltip` y fuera de un botón o un enlace. Muestra el anillo de foco |
+| Carga | No tiene. La lista o la card pone en su lugar un círculo del mismo tamaño, como explica [Skeleton loading](?path=/docs/patterns-skeleton-loading--docs) |
+
+## Edge cases
+
+- **Sin nombre, o sin ninguna letra en él:** no se muestra nada. Si la columna debe quedar alineada, la pantalla reserva el espacio.
+- **Dos personas con el mismo color o las mismas iniciales:** es normal con seis colores. Por eso el nombre va siempre cerca.
+- **Texto ampliado:** el círculo y las letras crecen juntos.
+- **Foto:** no tiene. Por definir.
+
+## Accessibility
+
+- **Por defecto no se lee:** el nombre ya está escrito al lado y se oiría dos veces.
+- **Con `showTooltip`:** el lector de pantalla dice el nombre completo, no las iniciales, y el teclado llega al avatar para ver el tooltip.
+- **Dentro de un botón o un enlace:** el tooltip sale con el foco de este, y con `showTooltip` el nombre de la persona es también el suyo. Si la
+  acción no se entiende solo con el nombre, añade un texto que solo lee el lector de pantalla. Aquí dice «Ver el perfil de Ana Ruiz»:
+
+```tsx
+<button type="button" onClick={openProfile}>
+  <span className="sr-only">Ver el perfil de</span>
+  <Avatar personId="1040" firstName="Ana" lastName="Ruiz" showTooltip />
+</button>
+```
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: (
+      <div className="flex items-center gap-2">
+        <Avatar personId="1040" firstName="Ana" lastName="Ruiz" />
+        <Text>Ana Ruiz</Text>
+      </div>
+    ),
+    text: "Pon el nombre al lado.",
+  }}
+  bad={{
+    example: <Avatar personId="1040" firstName="Ana" lastName="Ruiz" />,
+    text: "No lo dejes solo: «AR» puede ser Ana Ruiz o Andrés Rojas.",
+  }}
+/>
+
+<DoDont
+  good={{
+    example: (
+      <div className="flex items-center gap-2">
+        <Avatar personId="1047" firstName="Marco" lastName="Díaz" />
+        <Text>Marco Díaz</Text>
+        <Badge color="green">Activo</Badge>
+      </div>
+    ),
+    text: "Di el estado con un Badge.",
+  }}
+  bad={{
+    example: (
+      <div className="flex items-center gap-2">
+        <Avatar personId="1047" firstName="Activo" />
+        <Text>Marco Díaz</Text>
+      </div>
+    ),
+    text: "No uses el círculo para un estado: su letra y su color son los de una persona.",
+  }}
+/>
+
+## Related components
+
+<RelatedComponents names="AvatarGroup, Badge, Tooltip" />
+
+<PageFooter related={["Patterns/Skeleton loading", "Foundations/Accessibility"]} />

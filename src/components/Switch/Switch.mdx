@@ -1,0 +1,153 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { RelatedComponents } from "../../docs/Catalog";
+import { DoDont } from "../../docs/DoDont";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { Switch } from "./Switch";
+import * as SwitchStories from "./Switch.stories";
+
+<Meta of={SwitchStories} />
+
+<PageHeader title="Switch">
+
+Activa o desactiva una sola cosa, con efecto inmediato: no hace falta pulsar «Guardar». Si el cambio se aplica al guardar un formulario, o se
+marcan varias opciones, usa [Checkbox](?path=/docs/components-form-fields-checkbox--docs). Para elegir una entre varias,
+[RadioButtonGroup](?path=/docs/components-form-fields-radiobuttongroup--docs), y para cambiar de vista,
+[SegmentedButton](?path=/docs/components-actions-and-navigation-segmentedbutton--docs).
+
+</PageHeader>
+
+<Canvas of={SwitchStories.Default} />
+
+## Props
+
+Acepta también los atributos HTML de un `input` (`name`, `value`, `onBlur`…) y `ref`, que van al control. `className` va al conjunto: úsala
+solo para colocarlo (márgenes, ancho), no para cambiar su color o su tamaño.
+
+<Controls of={SwitchStories.Default} />
+
+No tiene `required`, porque siempre tiene un valor, ni `readOnly`: un dato que solo se consulta se muestra como texto.
+
+## Usage
+
+- **El efecto es inmediato.** Si la pantalla tiene «Guardar» y el cambio espera a ese botón, va un `Checkbox`: un switch haría creer que ya
+  se aplicó.
+- **La etiqueta nombra lo que se activa** y no cambia con el estado: «Notificaciones por correo», no «Notificaciones activadas» ni una pregunta.
+- **`caption` dice la consecuencia** si la etiqueta no basta. Está a la vista, y no en un tooltip, porque se lee antes de pulsar.
+- **No lo uses si el cambio no se puede deshacer** o afecta a la atención de un paciente: va un botón con confirmación.
+- **Cambia al momento, sin esperar al servidor,** y no se deshabilita mientras guarda. Si se pulsa varias veces seguidas, la app ordena los
+  cambios: vale el último.
+- **Si falla el guardado,** la app lo devuelve a su valor anterior y muestra el error. Se quita en el siguiente intento. Por eso `helper`
+  necesita `checked`:
+
+```tsx
+<Switch
+  label="Recordatorios por mensaje de texto"
+  checked={reminders}
+  onChange={(event) => saveReminders(event.target.checked)}
+  validation={saveFailed ? "error" : "none"}
+  helper={copy.error.saveFailed}
+/>
+```
+
+- **`defaultChecked` es solo para lo que no puede fallar al guardarse,** como una preferencia que se queda en el navegador.
+
+## Variants
+
+### With label
+
+Con `label`, y `caption` si hace falta. Es la de siempre. Si van varios seguidos, sepáralos con `gap-4` y ponles un título que los agrupe.
+
+<Canvas of={SwitchStories.Several} />
+
+### Without label
+
+Con `aria-labelledby`, si lo de al lado ya dice qué activa, o con `aria-label`, si ese texto no basta como nombre. Un texto que no es su
+`label` no se puede pulsar.
+
+<Canvas of={SwitchStories.WithoutLabel} />
+
+## Layout
+
+- **El texto a la izquierda y el control a la derecha,** con 8 px entre los dos, alineados arriba. `caption` va 4 px por debajo de la etiqueta
+  y el error, 8 px por debajo de todo.
+- **Control:** 44 × 24 px, en un solo tamaño.
+- **Ancho:** todo el disponible. Sin texto, solo el del control. Limítalo en quien lo contiene o con `className`: en una fila muy ancha, el
+  control se aleja de su texto.
+
+## States and interactions
+
+| Estado | Qué pasa |
+|---|---|
+| Apagado | El círculo, gris, a la izquierda |
+| Encendido | La pista toma el color de marca y el círculo pasa a la derecha |
+| Hover | Cambia el fondo de la pista, también al pasar por la etiqueta. Apagado, el círculo se oscurece en light y se aclara en dark |
+| Pressed | Encendido, el fondo cambia un poco más. Apagado se ve como en hover |
+| Focus | Muestra el anillo solo con el teclado. Apagado ocupa el sitio del borde; encendido va por fuera, porque sobre el color de marca no se vería |
+| Error | Con `validation="error"`, aparece el mensaje de `helper`. La pista no cambia de color: su valor sí es válido |
+| Disabled | El control se atenúa y la etiqueta cambia de color. `caption` no cambia, porque puede decir por qué está deshabilitado |
+| Carga | No tiene. Mientras se desconoce el valor, se muestra el [skeleton](?path=/docs/patterns-skeleton-loading--docs) de su formulario o panel: apagado sería un dato falso |
+
+Se puede pulsar el control y la etiqueta. El hueco entre los dos y `caption` no hacen nada, para no cambiar algo sin querer.
+
+<Canvas of={SwitchStories.Error} />
+
+<Canvas of={SwitchStories.Disabled} />
+
+## Responsive behavior
+
+Mide lo mismo en cualquier pantalla. El texto ocupa el ancho que queda y el control no encoge.
+
+## Edge cases
+
+- **Etiqueta o `caption` largos:** saltan de línea, no se cortan. El control sigue arriba, junto a la primera línea.
+- **Conexión lenta:** si el guardado falla más tarde, el valor vuelve atrás y se anuncia el motivo.
+- **Texto ampliado:** el control crece con él.
+
+## Motion
+
+- **Círculo:** se desplaza en 150 ms con `ease-in-out`, y su color cambia a la vez.
+- **Pista:** cambia de color en 150 ms con `ease-out`. El anillo de foco aparece al momento.
+- **Movimiento reducido:** todo es inmediato.
+
+## Accessibility
+
+- **Nombre:** `label`, `aria-labelledby` o `aria-label`. Los tipos piden uno.
+- **Descripción:** `caption` y el error se leen después del nombre.
+- **Estado:** los lectores de pantalla lo anuncian como interruptor, activado o desactivado.
+- **Teclado:** `Espacio` lo cambia. `Enter` no hace nada, para que no envíe el formulario que lo contiene. Deshabilitado, no recibe el foco.
+- **Error:** se anuncia al aparecer, sin mover el foco.
+- **El color no es la única señal:** también cambia la posición del círculo, y en el contraste alto de Windows se ven los dos contornos.
+- **Contraste del borde, apagado:** en light queda en 2,9:1 sobre `bg-surface`, un poco por debajo del 3:1 que pide WCAG. El círculo sí contrasta y deja
+  reconocer el control.
+
+Lo que vale para toda la app está en [Accessibility](?path=/docs/foundations-accessibility--docs).
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: <Switch label="Notificaciones por correo" defaultChecked />,
+    text: "Nombra lo que se activa.",
+  }}
+  bad={{
+    example: <Switch label="Notificaciones desactivadas" defaultChecked />,
+    text: "No digas el estado en la etiqueta: al cambiar, el texto y el control se contradicen.",
+  }}
+/>
+
+<DoDont
+  good={{
+    example: <Switch label="Teleconsulta" caption="Los pacientes podrán agendarla desde hoy" defaultChecked />,
+    text: "Di la consecuencia si la etiqueta no basta.",
+  }}
+  bad={{
+    example: <Switch label="Teleconsulta" caption="Pulsa aquí para activar o desactivar" defaultChecked />,
+    text: "No expliques cómo se usa: ya se ve.",
+  }}
+/>
+
+## Related components
+
+<RelatedComponents names="Checkbox, RadioButtonGroup, SegmentedButton" />
+
+<PageFooter related={["Guides/UX writing", "Foundations/Copy", "Foundations/Accessibility"]} />

@@ -66,9 +66,10 @@ describe("pages", () => {
     expect(order.slice(0, 6)).toEqual(["Welcome", "Getting started", "Catalog", "AI agents", "Contributing", "Changelog"]);
     expect(order[order.indexOf("Components") + 1]).toEqual([
       "Introduction",
-      "Actions and navigation", ["Button", "ContextualMenu", "IconButton", "Link"],
-      "Form fields", ["InputField", "InputFieldOptions", "InputOtp", "TextArea"],
+      "Actions and navigation", ["Button", "ContextualMenu", "IconButton", "Link", "SegmentedButton", "Tabs"],
+      "Form fields", ["Checkbox", "CheckboxGroup", "InputField", "InputFieldOptions", "InputOtp", "RadioButtonGroup", "Switch", "TextArea"],
       "Layout and structure", ["Divider"],
+      "People", ["Avatar", "AvatarGroup"],
       "Status and feedback", ["Badge", "BadgeFilter", "Tooltip"],
       "Text and icons", ["Heading", "Icon", "Text", "TextMono"],
     ]);

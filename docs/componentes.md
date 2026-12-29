@@ -65,6 +65,8 @@ Lee en la rama en la que trabajas (`git branch --show-current`), nunca de memori
   `focus-visible:outline-focus`. No se dibuja con `ring` ni con sombras: no se ven en el contraste alto de Windows.
 - **Si el elemento tiene borde, el anillo ocupa su sitio:** `-outline-offset-1` lo mete 1 px hacia dentro, y con el foco el borde pasa a
   `border-transparent`, porque el anillo deja ver lo que tiene debajo. Donde no hay borde no se pone, para que se vea entero por fuera.
+- **Excepción, sobre el fondo de marca:** en un `Checkbox` o un `Switch` marcados, el anillo va por fuera y el borde se conserva. Encima de ese
+  fondo el anillo no se vería.
 - **Los controles donde se escribe** lo muestran también al pulsarlos con el mouse: `focus:` en lugar de `focus-visible:`.
 - **Nada tapa el foco:** ni barras fijas ni menús.
 - **Al cerrar un `overlay`,** el foco vuelve al elemento que lo abrió. Si ya no existe, va al más cercano que tenga sentido.
@@ -97,8 +99,8 @@ PascalCase, sin espacios, barras ni prefijos.
 | Tipo | Ejemplo | Se exporta |
 |---|---|---|
 | Componente | `Button`, `IconButton` | Sí |
-| Familia relacionada | `CardFeedback`, `CardPatient` | Sí |
-| Pieza para un slot | `ContextualMenuItem`, `PaginationItem`, `RadioButtonItem`, `SegmentedButtonItem` | Sí |
+| Familia relacionada | `CardFeedback`, `CardPatient`, `AvatarGroup`, `CheckboxGroup` | Sí |
+| Pieza para un slot | `ContextualMenuItem`, `PaginationItem`, `RadioButtonItem`, `SegmentedButtonItem`, `TabsItem`, `TabsPanel` | Sí |
 | Pieza interna (sub-componente) | `TableCell`, `FilterField` | No |
 
 - **Una pieza que solo funciona dentro de otro componente** (`ContextualMenuItem`) va en la carpeta y en la página de ese componente. No
@@ -121,23 +123,31 @@ Cada prop describe **una sola cosa** y se llama igual en todos los componentes.
 | `type` | `ContextualMenuItem`: si borra o no se puede deshacer | `option`, `destructive` |
 | `type` | `Badge`: con fondo de color o con borde | `filled`, `outline` |
 | `type` | `BadgeFilter`: qué se aplicó. Cambia el icono | `filter`, `sort` |
+| `type` | `Tabs`: si cada pestaña cambia el contenido o abre su propia ruta | `panels`, `links` |
 | `type` | Resto de componentes: tipo de contenido o forma | `text`, `number`, `badge`, `initials`… |
 | `size` | Tamaño | `sm`, `md`, `lg` |
 | `size` | `Text`: tamaño del texto, con los nombres de la escala | `xs`, `sm`, `base` |
 | `size` | `TextMono`: tamaño del texto | `sm`, `base` |
 | `size` | `Icon`: tamaño del icono: 16, 20 o 24 px | `sm`, `md`, `lg` |
+| `size` | `Avatar`: 24, 32, 40 o 48 px | `xs`, `sm`, `md`, `lg` |
 | `weight` | Peso del texto | Los que Typography permite para cada `size` |
 | `foreground` | Color del texto | Los `foreground` de `src/components/internal/foreground.ts` e `inherit` |
 | `maxLines` | Líneas antes de cortar con «…» | `1`, `2`… |
 | `foreground` | `Link`: color del enlace | `link`, `inherit` |
 | `as` | Etiqueta HTML. No cambia el aspecto | `span`, `p`, `h2`… |
-| `as` | `Link` y `ContextualMenuItem`: la etiqueta, o el componente de enlace del router de la app | `a`, un componente |
+| `as` | `Link`, `ContextualMenuItem` y `TabsItem` con enlaces: la etiqueta, o el componente de enlace del router de la app | `a`, un componente |
 | `external` | `Link`: abre otra pestaña | `true`, `false` |
 | `state` | **Solo interacción** | `default`, `hover`, `focus`, `pressed`, `disabled` |
-| `selected` | Si está seleccionado | `true`, `false` |
+| `selected` | Si está seleccionado, cuando lo decide la app: `TabsItem` con enlaces | `true`, `false` |
+| `checked`, `defaultChecked` | `Checkbox` y `Switch`: si está marcado. Con `onChange`, como en HTML | `true`, `false` |
+| `indeterminate` | `Checkbox`: selección parcial | `true`, `false` |
+| `exclusive` | `Checkbox`: al marcarla se desmarcan las demás de su grupo | `true`, `false` |
+| `value`, `defaultValue` | En un grupo, lo elegido: `CheckboxGroup`, `RadioButtonGroup`, `SegmentedButton`, `Tabs`. En cada opción, `value` es lo que la identifica | Texto, o una lista en `CheckboxGroup` |
+| `onValueChange` | En un grupo: recibe el valor nuevo | Función |
 | `filled` | Si tiene contenido | `true`, `false` |
 | `validation` | Resultado de validación | `none`, `error` (y `warning`, `success` si existen) |
-| `label` | Campos: la etiqueta, siempre visible | Texto |
+| `label` | Campos: la etiqueta, siempre visible. `Checkbox`, `RadioButtonItem` y `Switch`: el texto de la opción | Texto |
+| `caption` | `Switch`: qué pasa al activarlo, debajo de la etiqueta | Texto |
 | `required` | Campos: obligatorio | `true`, `false` |
 | `readOnly` | Campos: se ve deshabilitado y no se puede enfocar, pero se envía | `true`, `false` |
 | `helper` | Campos: el mensaje de error, debajo. Sin error no se ve | Texto |
@@ -147,6 +157,11 @@ Cada prop describe **una sola cosa** y se llama igual en todos los componentes.
 | `placement` | `Tooltip`: de qué lado aparece | `top`, `bottom`, `left`, `right` |
 | `text`, `title` | `Tooltip`: la explicación y su título | Texto |
 | `align` | Elementos flotantes: con qué lado del botón se alinean | `start`, `end` |
+| `firstName`, `lastName` | `Avatar`: los nombres y los apellidos | Texto |
+| `personId` | `Avatar`: el identificador de la persona. De él sale el color | Texto o número |
+| `showTooltip` | `Avatar`: muestra el nombre en un tooltip | `true`, `false` |
+| `avatars` | `AvatarGroup`: las personas | Lista de datos |
+| `items` | `Tabs`: las pestañas | `TabsItem` |
 | `hotkey` | El atajo de una acción | `Shift+E`… |
 | `onSelect` | `ContextualMenuItem`: qué hace al elegirla | Función |
 | `iconLeft`, `iconRight` | Un icono antes o después del texto | Un icono de Lucide |
@@ -168,7 +183,10 @@ Si un estado combina dos cosas, se separa en dos props: `state=selected-hover` �
 - Valores en minúscula con guiones: `skeleton-loading`, `no-results`.
 - Sí/no siempre `true` / `false` (no `on` / `off`).
 - Las booleanas que muestran u ocultan algo empiezan por `show`: `showIcon`, `showNote`.
-- Los slots se nombran en plural según lo que contienen: `items`, `steps`, `pages`, `options`.
+- Los slots se nombran en plural según lo que contienen: `items`, `steps`, `pages`, `options`. Si el componente solo tiene una colección, va en
+  `children`, como en `ContextualMenu`.
+- El texto de una opción es `label` en los controles de formulario y `children` en lo que navega o cambia de vista (`TabsItem`, `SegmentedButtonItem`).
+- En un grupo no hay `selected` en cada opción: lo dice el `value` del grupo, y así nunca hay dos elegidas.
 - Los iconos intercambiables se exponen como una prop de intercambio, normalmente junto a un booleano `show…`.
 
 ### Documentación del componente

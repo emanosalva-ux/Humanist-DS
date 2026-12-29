@@ -575,72 +575,72 @@ var background_tokens_default = { background: {
 	},
 	"green": {
 		"$value": "{color.green.600}",
-		"$description": "Fondo fuerte de la categoría green, sin significado de estado. El texto encima es text-on-green",
+		"$description": "Fondo fuerte de la categoría green, sin significado de estado. El texto encima es text-on-green. Ej.: avatar",
 		"$extensions": { "group": "category" }
 	},
 	"orange": {
 		"$value": "{color.orange.400}",
-		"$description": "Fondo fuerte de la categoría orange, sin significado de estado. El texto encima es text-on-orange",
+		"$description": "Fondo fuerte de la categoría orange, sin significado de estado. El texto encima es text-on-orange. Ej.: avatar",
 		"$extensions": { "group": "category" }
 	},
 	"gray": {
 		"$value": "{color.neutral.600}",
-		"$description": "Fondo fuerte de la categoría gray, sin significado de estado. El texto encima es text-on-gray",
+		"$description": "Fondo fuerte de la categoría gray, sin significado de estado. El texto encima es text-on-gray. Ej.: avatar",
 		"$extensions": { "group": "category" }
 	},
 	"red": {
 		"$value": "{color.red.600}",
-		"$description": "Fondo fuerte de la categoría red, sin significado de estado. El texto encima es text-on-red",
+		"$description": "Fondo fuerte de la categoría red, sin significado de estado. El texto encima es text-on-red. Ej.: avatar",
 		"$extensions": { "group": "category" }
 	},
 	"purple": {
 		"$value": "{color.purple.700}",
-		"$description": "Fondo fuerte de la categoría purple, sin significado de estado. El texto encima es text-on-purple",
+		"$description": "Fondo fuerte de la categoría purple, sin significado de estado. El texto encima es text-on-purple. Ej.: avatar",
 		"$extensions": { "group": "category" }
 	},
 	"blue": {
 		"$value": "{color.blue.600}",
-		"$description": "Fondo fuerte de la categoría blue, sin significado de estado. El texto encima es text-on-blue",
+		"$description": "Fondo fuerte de la categoría blue, sin significado de estado. El texto encima es text-on-blue. Ej.: avatar",
 		"$extensions": { "group": "category" }
 	},
 	"yellow": {
 		"$value": "{color.yellow.700}",
-		"$description": "Fondo fuerte de la categoría yellow, sin significado de estado. El texto encima es text-on-yellow",
+		"$description": "Fondo fuerte de la categoría yellow, sin significado de estado. El texto encima es text-on-yellow. Ej.: avatar",
 		"$extensions": { "group": "category" }
 	},
 	"green-subtle": {
 		"$value": "{color.green.100}",
-		"$description": "Fondo suave de la categoría green, sin significado de estado. Ej.: badge, tag, avatar",
+		"$description": "Fondo suave de la categoría green, sin significado de estado. Ej.: badge, tag",
 		"$extensions": { "group": "category" }
 	},
 	"orange-subtle": {
 		"$value": "{color.orange.100}",
-		"$description": "Fondo suave de la categoría orange, sin significado de estado. Ej.: badge, tag, avatar",
+		"$description": "Fondo suave de la categoría orange, sin significado de estado. Ej.: badge, tag",
 		"$extensions": { "group": "category" }
 	},
 	"gray-subtle": {
 		"$value": "{color.neutral.100}",
-		"$description": "Fondo suave de la categoría gray, sin significado de estado. Ej.: badge, tag, avatar",
+		"$description": "Fondo suave de la categoría gray, sin significado de estado. Ej.: badge, tag",
 		"$extensions": { "group": "category" }
 	},
 	"red-subtle": {
 		"$value": "{color.red.100}",
-		"$description": "Fondo suave de la categoría red, sin significado de estado. Ej.: badge, tag, avatar",
+		"$description": "Fondo suave de la categoría red, sin significado de estado. Ej.: badge, tag",
 		"$extensions": { "group": "category" }
 	},
 	"purple-subtle": {
 		"$value": "{color.purple.100}",
-		"$description": "Fondo suave de la categoría purple, sin significado de estado. Ej.: badge, tag, avatar",
+		"$description": "Fondo suave de la categoría purple, sin significado de estado. Ej.: badge, tag",
 		"$extensions": { "group": "category" }
 	},
 	"blue-subtle": {
 		"$value": "{color.blue.100}",
-		"$description": "Fondo suave de la categoría blue, sin significado de estado. Ej.: badge, tag, avatar",
+		"$description": "Fondo suave de la categoría blue, sin significado de estado. Ej.: badge, tag",
 		"$extensions": { "group": "category" }
 	},
 	"yellow-subtle": {
 		"$value": "{color.yellow.50}",
-		"$description": "Fondo suave de la categoría yellow, sin significado de estado. Ej.: badge, tag, avatar",
+		"$description": "Fondo suave de la categoría yellow, sin significado de estado. Ej.: badge, tag",
 		"$extensions": { "group": "category" }
 	}
 } };
@@ -653,7 +653,7 @@ var border_tokens_default = { border: {
 	},
 	"default": {
 		"$value": "{color.neutral.200}",
-		"$description": "Borde por defecto: divisores, contornos y controles en reposo. Ej.: card, campo, checkbox, botón secondary",
+		"$description": "Borde por defecto: divisores, contornos y controles en reposo. Ej.: card, campo, botón secondary",
 		"$extensions": { "group": "base" }
 	},
 	"strong": {
@@ -663,7 +663,7 @@ var border_tokens_default = { border: {
 	},
 	"brand": {
 		"$value": "{color.primary.600}",
-		"$description": "Contorno con el color de marca. También el hover de un control de marca",
+		"$description": "Contorno con el color de marca. También el hover de un control de marca. Ej.: checkbox, radio button, opción elegida de un segmented button",
 		"$extensions": { "group": "brand" }
 	},
 	"default-hover": {
@@ -1911,11 +1911,19 @@ var COMPONENT_PAGES = [
 	component("Actions and navigation", "ContextualMenu"),
 	component("Actions and navigation", "IconButton"),
 	component("Actions and navigation", "Link"),
+	component("Actions and navigation", "SegmentedButton"),
+	component("Actions and navigation", "Tabs"),
+	component("Form fields", "Checkbox"),
+	component("Form fields", "CheckboxGroup"),
 	component("Form fields", "InputField"),
 	component("Form fields", "InputFieldOptions"),
 	component("Form fields", "InputOtp"),
+	component("Form fields", "RadioButtonGroup"),
+	component("Form fields", "Switch"),
 	component("Form fields", "TextArea"),
 	component("Layout and structure", "Divider"),
+	component("People", "Avatar"),
+	component("People", "AvatarGroup"),
 	component("Status and feedback", "Badge"),
 	component("Status and feedback", "BadgeFilter"),
 	component("Status and feedback", "Tooltip"),

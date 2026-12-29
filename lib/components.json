@@ -1,5 +1,72 @@
 [
   {
+    "name": "Avatar",
+    "title": "Components/People/Avatar",
+    "description": "Identifica a una persona en poco espacio con sus iniciales y un color. Acompaña a su nombre, no lo sustituye.",
+    "props": [
+      {
+        "name": "firstName",
+        "type": "string",
+        "default": "",
+        "description": "Los nombres de la persona. Obligatoria."
+      },
+      {
+        "name": "lastName",
+        "type": "string",
+        "default": "",
+        "description": "Los apellidos. Con `firstName` salen las iniciales, el tooltip y lo que dice el lector de pantalla."
+      },
+      {
+        "name": "personId",
+        "type": "string | number",
+        "default": "",
+        "description": "Identificador de la persona en el sistema. De él sale el color. Obligatoria."
+      },
+      {
+        "name": "size",
+        "type": "xs | sm | md | lg",
+        "default": "md",
+        "description": "Tamaño: 24, 32, 40 o 48 px."
+      },
+      {
+        "name": "showTooltip",
+        "type": "boolean",
+        "default": "false",
+        "description": "Muestra el nombre en un tooltip. Solo si no está escrito al lado."
+      }
+    ],
+    "examples": {
+      "Default": "<Avatar personId=\"1042\" firstName=\"Claudia Patricia\" lastName=\"Rodríguez Gómez\" />",
+      "WithName": "<Avatar personId=\"1042\" firstName=\"Claudia Patricia\" lastName=\"Rodríguez Gómez\" />\n<Text>Claudia Patricia Rodríguez Gómez</Text>",
+      "WithTooltip": "<Avatar personId=\"1042\" firstName=\"Claudia Patricia\" lastName=\"Rodríguez Gómez\" showTooltip />",
+      "Colors": "<Avatar personId=\"1040\" firstName=\"Ana\" lastName=\"Ruiz\" showTooltip />\n<Avatar personId=\"1047\" firstName=\"Marco\" lastName=\"Díaz\" showTooltip />\n<Avatar personId=\"1054\" firstName=\"Julia\" lastName=\"Peña\" showTooltip />\n<Avatar personId=\"1050\" firstName=\"Óscar\" lastName=\"Ñáñez\" showTooltip />\n<Avatar personId=\"1042\" firstName=\"Claudia\" lastName=\"Rodríguez\" showTooltip />\n<Avatar personId=\"1045\" firstName=\"Juan\" lastName=\"de la Cruz\" showTooltip />",
+      "Sizes": "<Avatar size=\"xs\" personId=\"1047\" firstName=\"Marco\" lastName=\"Díaz\" showTooltip />\n<Avatar size=\"sm\" personId=\"1047\" firstName=\"Marco\" lastName=\"Díaz\" showTooltip />\n<Avatar size=\"md\" personId=\"1047\" firstName=\"Marco\" lastName=\"Díaz\" showTooltip />\n<Avatar size=\"lg\" personId=\"1047\" firstName=\"Marco\" lastName=\"Díaz\" showTooltip />"
+    }
+  },
+  {
+    "name": "AvatarGroup",
+    "title": "Components/People/AvatarGroup",
+    "description": "Muestra quiénes participan en algo cuando no caben sus nombres: el equipo de una atención o los responsables de una actividad.",
+    "props": [
+      {
+        "name": "avatars",
+        "type": "{ personId, firstName, lastName? }[]",
+        "default": "",
+        "description": "Las personas, todas y en orden de importancia. El componente dibuja los círculos y cuenta el «+N». Obligatoria."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "default": "",
+        "description": "Qué son: «Responsables». No se ve: el componente le añade los nombres. Obligatoria."
+      }
+    ],
+    "examples": {
+      "Default": "<AvatarGroup aria-label=\"Responsables\" avatars={[{\"personId\":\"1040\",\"firstName\":\"Ana\",\"lastName\":\"Ruiz\"},{\"personId\":\"1047\",\"firstName\":\"Marco\",\"lastName\":\"Díaz\"},{\"personId\":\"1054\",\"firstName\":\"Julia\",\"lastName\":\"Peña\"}]} />",
+      "More": "<AvatarGroup aria-label=\"Responsables\" avatars={[{\"personId\":\"1040\",\"firstName\":\"Ana\",\"lastName\":\"Ruiz\"},{\"personId\":\"1047\",\"firstName\":\"Marco\",\"lastName\":\"Díaz\"},{\"personId\":\"1054\",\"firstName\":\"Julia\",\"lastName\":\"Peña\"},{\"personId\":\"1050\",\"firstName\":\"Óscar\",\"lastName\":\"Ñáñez\"},{\"personId\":\"1042\",\"firstName\":\"Claudia Patricia\",\"lastName\":\"Rodríguez Gómez\"},{\"personId\":\"1045\",\"firstName\":\"Juan\",\"lastName\":\"de la Cruz\"}]} />"
+    }
+  },
+  {
     "name": "Badge",
     "title": "Components/Status and feedback/Badge",
     "description": "Marca el estado, la categoría o un dato corto de un registro.",
@@ -134,6 +201,165 @@
       "Sizes": "<Button size=\"sm\">Guardar</Button>\n<Button size=\"md\">Guardar</Button>\n<Button size=\"lg\">Guardar</Button>",
       "Icons": "<Button iconLeft={<Plus />}>Nuevo</Button>\n<Button iconRight={<Plus />}>Nuevo</Button>\n<Button iconLeft={<Plus />} iconRight={<Plus />}>Nuevo</Button>",
       "Disabled": "<Button type=\"primary\" disabled>Guardar</Button>\n<Button type=\"secondary\" disabled>Guardar</Button>\n<Button type=\"tertiary\" disabled>Guardar</Button>\n<Button type=\"quaternary\" disabled>Guardar</Button>\n<Button type=\"destructive\" disabled>Guardar</Button>"
+    }
+  },
+  {
+    "name": "Checkbox",
+    "title": "Components/Form fields/Checkbox",
+    "description": "Marca o desmarca una opción, sola o dentro de un grupo. Se aplica al guardar.",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "",
+        "description": "El texto de la opción. Sin él, `aria-label` o `aria-labelledby` es obligatorio."
+      },
+      {
+        "name": "checked",
+        "type": "boolean",
+        "default": "",
+        "description": "Si está marcada, cuando lo controla la app con `onChange`. Fuera de un grupo."
+      },
+      {
+        "name": "defaultChecked",
+        "type": "boolean",
+        "default": "false",
+        "description": "Si está marcada al abrir, cuando no lo controla la app. Fuera de un grupo."
+      },
+      {
+        "name": "indeterminate",
+        "type": "boolean",
+        "default": "false",
+        "description": "Selección parcial: algunas de las casillas que agrupa están marcadas. Va con `checked={false}`. Fuera de un grupo."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "",
+        "description": "Lo que identifica la opción. Obligatorio dentro de un `CheckboxGroup`."
+      },
+      {
+        "name": "exclusive",
+        "type": "boolean",
+        "default": "false",
+        "description": "Para «Ninguna»: al marcarla se desmarcan las demás, y al revés. Dentro de un grupo."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "No se puede cambiar. Conserva su valor."
+      },
+      {
+        "name": "onChange",
+        "type": "(event: ChangeEvent) => void",
+        "default": "",
+        "description": "El de HTML. El valor nuevo está en `event.target.checked`."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "default": "",
+        "description": "El nombre de una casilla sin texto: «Seleccionar a Ana Ruiz»."
+      },
+      {
+        "name": "aria-labelledby",
+        "type": "string",
+        "default": "",
+        "description": "El `id` del texto que da nombre a una casilla sin `label`."
+      }
+    ],
+    "examples": {
+      "Default": "<Checkbox label=\"Recibir recordatorios\" />",
+      "Checked": "<Checkbox label=\"Recibir recordatorios\" defaultChecked />",
+      "Indeterminate": "<Checkbox label=\"Todos los módulos\" indeterminate checked={false} onChange={() => {}} />",
+      "Disabled": "<Checkbox label=\"Enviar por correo electrónico\" disabled />\n<Checkbox label=\"Enviar por mensaje de texto\" disabled defaultChecked />"
+    }
+  },
+  {
+    "name": "CheckboxGroup",
+    "title": "Components/Form fields/CheckboxGroup",
+    "description": "Reúne varias casillas en un campo con etiqueta y error: se marcan una, varias o ninguna.",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "",
+        "description": "Qué se elige. Siempre visible. Obligatoria."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "default": "",
+        "description": "Las opciones: `Checkbox` con `label` y `value`. Obligatoria."
+      },
+      {
+        "name": "value",
+        "type": "string[]",
+        "default": "",
+        "description": "Las opciones marcadas, cuando las controla la app con `onValueChange`."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string[]",
+        "default": "[]",
+        "description": "Las opciones marcadas al abrir, cuando no las controla la app."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string[]) => void",
+        "default": "",
+        "description": "Recibe la lista nueva."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Obligatorio: añade el asterisco y lo avisa a los lectores de pantalla. La app comprueba si falta la respuesta."
+      },
+      {
+        "name": "info",
+        "type": "string",
+        "default": "",
+        "description": "Explica el grupo en un tooltip, desde un icono junto a la etiqueta."
+      },
+      {
+        "name": "showInfo",
+        "type": "boolean",
+        "default": "true",
+        "description": "Muestra el icono de información. Necesita `info`."
+      },
+      {
+        "name": "validation",
+        "type": "none | error",
+        "default": "none",
+        "description": "Resultado de la validación."
+      },
+      {
+        "name": "helper",
+        "type": "string",
+        "default": "",
+        "description": "El mensaje de error, bajo las opciones. Solo se ve con `validation=\"error\"`."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Deshabilita todas las opciones. El icono de información sigue funcionando."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "automático",
+        "description": "El nombre con el que se envía en un formulario."
+      }
+    ],
+    "examples": {
+      "Default": "<CheckboxGroup label=\"Antecedentes\" info=\"Enfermedades diagnosticadas por un médico.\">\n  <Checkbox label=\"Hipertensión arterial\" value=\"hypertension\" />\n  <Checkbox label=\"Diabetes\" value=\"diabetes\" />\n  <Checkbox label=\"Asma\" value=\"asthma\" />\n</CheckboxGroup>",
+      "Exclusive": "<CheckboxGroup label=\"Antecedentes\" info=\"Enfermedades diagnosticadas por un médico.\" defaultValue={[\"none\"]}>\n  <Checkbox label=\"Hipertensión arterial\" value=\"hypertension\" />\n  <Checkbox label=\"Diabetes\" value=\"diabetes\" />\n  <Checkbox label=\"Asma\" value=\"asthma\" />\n  <Checkbox label=\"Ninguno\" value=\"none\" exclusive />\n</CheckboxGroup>",
+      "Error": "<CheckboxGroup label=\"Antecedentes\" info=\"Enfermedades diagnosticadas por un médico.\" required validation=\"error\" helper=\"Este campo es obligatorio\">\n  <Checkbox label=\"Hipertensión arterial\" value=\"hypertension\" />\n  <Checkbox label=\"Diabetes\" value=\"diabetes\" />\n  <Checkbox label=\"Asma\" value=\"asthma\" />\n</CheckboxGroup>",
+      "Consent": "<CheckboxGroup label=\"Consentimiento informado\" required>\n  <Checkbox label=\"El paciente entendió el procedimiento y lo acepta\" value=\"accepted\" />\n</CheckboxGroup>",
+      "Disabled": "<CheckboxGroup label=\"Antecedentes\" info=\"Enfermedades diagnosticadas por un médico.\" disabled defaultValue={[\"diabetes\"]}>\n  <Checkbox label=\"Hipertensión arterial\" value=\"hypertension\" />\n  <Checkbox label=\"Diabetes\" value=\"diabetes\" />\n  <Checkbox label=\"Asma\" value=\"asthma\" />\n</CheckboxGroup>"
     }
   },
   {
@@ -619,6 +845,276 @@
       "Standalone": "<Text size=\"sm\">\n  <Link href=\"#citas\">Ver todas las citas</Link>\n</Text>",
       "External": "<Link href=\"https://www.w3.org/WAI/WCAG22/quickref/\" external>Guía rápida de WCAG</Link>",
       "OnColor": "<div className=\"rounded-md bg-brand p-4 text-on-brand\">\n  <Text foreground=\"inherit\">Hay una versión nueva. <Link href=\"#novedades\" foreground=\"inherit\">Ver las novedades</Link></Text>\n</div>"
+    }
+  },
+  {
+    "name": "RadioButtonGroup",
+    "title": "Components/Form fields/RadioButtonGroup",
+    "description": "Elige una sola opción entre pocas, de 2 a 6, todas a la vista.",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "",
+        "description": "Qué se elige. Siempre visible. Obligatoria."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "default": "",
+        "description": "Las opciones: `RadioButtonItem`. Obligatoria."
+      },
+      {
+        "name": "value",
+        "type": "string | null",
+        "default": "",
+        "description": "La opción elegida, cuando la controla la app con `onValueChange`. `null` es ninguna."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "default": "",
+        "description": "La opción elegida al abrir, cuando no la controla la app."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "default": "",
+        "description": "Recibe el `value` de la opción elegida."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "Obligatorio: añade el asterisco y lo avisa a los lectores de pantalla. La app comprueba si falta la respuesta."
+      },
+      {
+        "name": "info",
+        "type": "string",
+        "default": "",
+        "description": "Explica el grupo en un tooltip, desde un icono junto a la etiqueta."
+      },
+      {
+        "name": "showInfo",
+        "type": "boolean",
+        "default": "true",
+        "description": "Muestra el icono de información. Necesita `info`."
+      },
+      {
+        "name": "validation",
+        "type": "none | error",
+        "default": "none",
+        "description": "Resultado de la validación."
+      },
+      {
+        "name": "helper",
+        "type": "string",
+        "default": "",
+        "description": "El mensaje de error, bajo las opciones. Solo se ve con `validation=\"error\"`."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Deshabilita todas las opciones. El icono de información sigue funcionando."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "default": "automático",
+        "description": "El nombre con el que se envía en un formulario. Distinto en cada grupo."
+      }
+    ],
+    "examples": {
+      "Default": "<RadioButtonGroup label=\"Modalidad de la cita\" info=\"Define si el paciente recibe una dirección o un enlace.\">\n  <RadioButtonItem label=\"Presencial\" value=\"in-person\" />\n  <RadioButtonItem label=\"Teleconsulta\" value=\"remote\" />\n  <RadioButtonItem label=\"Domiciliaria\" value=\"home\" />\n</RadioButtonGroup>",
+      "Selected": "<RadioButtonGroup label=\"Modalidad de la cita\" info=\"Define si el paciente recibe una dirección o un enlace.\" defaultValue=\"remote\">\n  <RadioButtonItem label=\"Presencial\" value=\"in-person\" />\n  <RadioButtonItem label=\"Teleconsulta\" value=\"remote\" />\n  <RadioButtonItem label=\"Domiciliaria\" value=\"home\" />\n</RadioButtonGroup>",
+      "Error": "<RadioButtonGroup label=\"Modalidad de la cita\" info=\"Define si el paciente recibe una dirección o un enlace.\" required validation=\"error\" helper=\"Este campo es obligatorio\">\n  <RadioButtonItem label=\"Presencial\" value=\"in-person\" />\n  <RadioButtonItem label=\"Teleconsulta\" value=\"remote\" />\n  <RadioButtonItem label=\"Domiciliaria\" value=\"home\" />\n</RadioButtonGroup>",
+      "Disabled": "<RadioButtonGroup label=\"Modalidad de la cita\" info=\"Define si el paciente recibe una dirección o un enlace.\" disabled defaultValue=\"remote\">\n  <RadioButtonItem label=\"Presencial\" value=\"in-person\" />\n  <RadioButtonItem label=\"Teleconsulta\" value=\"remote\" />\n  <RadioButtonItem label=\"Domiciliaria\" value=\"home\" />\n</RadioButtonGroup>",
+      "DisabledItem": "<RadioButtonGroup label=\"Modalidad de la cita\" info=\"Define si el paciente recibe una dirección o un enlace.\" defaultValue=\"in-person\">\n  <RadioButtonItem label=\"Presencial\" value=\"in-person\" />\n  <RadioButtonItem label=\"Teleconsulta\" value=\"remote\" />\n  <RadioButtonItem label=\"Domiciliaria\" value=\"home\" disabled />\n</RadioButtonGroup>"
+    }
+  },
+  {
+    "name": "SegmentedButton",
+    "title": "Components/Actions and navigation/SegmentedButton",
+    "description": "Cambia al instante entre dos o tres vistas del mismo contenido, o entre filtros que se excluyen.",
+    "props": [
+      {
+        "name": "value",
+        "type": "string",
+        "default": "",
+        "description": "El `value` de la opción elegida, si la controla la app. Hace falta esta o `defaultValue`."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "default": "",
+        "description": "La opción inicial, si la app no la controla."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "default": "",
+        "description": "Recibe el `value` de la opción que se elige."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "default": "",
+        "description": "Qué se elige: «Vista de la agenda». No se ve. Obligatoria, salvo con `aria-labelledby`."
+      },
+      {
+        "name": "aria-labelledby",
+        "type": "string",
+        "default": "",
+        "description": "El `id` de un título visible que ya dice qué se elige. Sustituye a `aria-label`."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "default": "",
+        "description": "Dos o tres `SegmentedButtonItem`. Obligatoria."
+      }
+    ],
+    "examples": {
+      "Default": "<SegmentedButton defaultValue=\"week\" aria-label=\"Vista de la agenda\">\n  <SegmentedButtonItem value=\"day\">Día</SegmentedButtonItem>\n  <SegmentedButtonItem value=\"week\">Semana</SegmentedButtonItem>\n  <SegmentedButtonItem value=\"month\">Mes</SegmentedButtonItem>\n</SegmentedButton>",
+      "Icons": "<SegmentedButton defaultValue=\"list\" aria-label=\"Vista de las citas\">\n  <SegmentedButtonItem value=\"list\" iconLeft={<List />}>Lista</SegmentedButtonItem>\n  <SegmentedButtonItem value=\"calendar\" iconLeft={<CalendarDays />}>Calendario</SegmentedButtonItem>\n</SegmentedButton>",
+      "Filter": "<SegmentedButton defaultValue=\"all\" aria-label=\"Citas que se muestran\">\n  <SegmentedButtonItem value=\"all\">Todas</SegmentedButtonItem>\n  <SegmentedButtonItem value=\"confirmed\">Confirmadas</SegmentedButtonItem>\n  <SegmentedButtonItem value=\"waiting\">En espera</SegmentedButtonItem>\n</SegmentedButton>",
+      "FullWidth": "<SegmentedButton defaultValue=\"week\" aria-label=\"Vista de la agenda\" className=\"w-full\">\n  <SegmentedButtonItem value=\"day\">Día</SegmentedButtonItem>\n  <SegmentedButtonItem value=\"week\">Semana</SegmentedButtonItem>\n  <SegmentedButtonItem value=\"month\">Mes</SegmentedButtonItem>\n</SegmentedButton>"
+    }
+  },
+  {
+    "name": "Switch",
+    "title": "Components/Form fields/Switch",
+    "description": "Activa o desactiva una sola cosa, con efecto inmediato y sin pulsar «Guardar».",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "default": "",
+        "description": "Qué se activa. No cambia con el estado. Obligatoria, salvo que haya `aria-label` o `aria-labelledby`."
+      },
+      {
+        "name": "caption",
+        "type": "string",
+        "default": "",
+        "description": "Qué pasa al activarlo, debajo de la etiqueta. Necesita `label`."
+      },
+      {
+        "name": "checked",
+        "type": "boolean",
+        "default": "",
+        "description": "Encendido o apagado, si lo controla la app. Va con `onChange`."
+      },
+      {
+        "name": "defaultChecked",
+        "type": "boolean",
+        "default": "false",
+        "description": "Valor inicial, si no lo controla la app. Solo para lo que no puede fallar al guardarse."
+      },
+      {
+        "name": "onChange",
+        "type": "(event: ChangeEvent<HTMLInputElement>) => void",
+        "default": "",
+        "description": "Avisa del cambio. El valor nuevo es `event.target.checked`."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Deshabilitado: no se puede cambiar ni enfocar."
+      },
+      {
+        "name": "validation",
+        "type": "none | error",
+        "default": "none",
+        "description": "`error`, si el cambio no se guardó. Necesita `label` y `checked`."
+      },
+      {
+        "name": "helper",
+        "type": "string",
+        "default": "",
+        "description": "El mensaje de error, debajo. Solo se ve con `validation=\"error\"`. Necesita `label` y `checked`."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "default": "",
+        "description": "El nombre, si no hay `label` ni un texto al lado que sirva."
+      },
+      {
+        "name": "aria-labelledby",
+        "type": "string",
+        "default": "",
+        "description": "El `id` del texto de al lado que le da nombre, si no hay `label`."
+      }
+    ],
+    "examples": {
+      "Default": "<Switch label=\"Notificaciones por correo\" caption=\"Recibirás un correo por cada cita nueva\" onChange={() => {}} />",
+      "WithoutLabel": "<Text id=\"saturday\" size=\"sm\">Atención los sábados</Text>\n<Switch aria-labelledby=\"saturday\" defaultChecked />",
+      "Several": "<section className=\"flex flex-col gap-4\">\n  <Heading type=\"h3\" as=\"h2\">Avisos de la agenda</Heading>\n  <Switch label=\"Cita nueva\" defaultChecked />\n  <Switch label=\"Cita cancelada\" defaultChecked />\n  <Switch label=\"Paciente en espera\" caption=\"Suena cuando el paciente se registra en recepción\" />\n</section>",
+      "Error": "<Switch label=\"Recordatorios por mensaje de texto\" caption=\"El paciente recibe un mensaje el día anterior a su cita\" checked={false} onChange={() => {}} validation=\"error\" helper=\"No se guardaron los cambios. Intenta de nuevo\" />",
+      "Disabled": "<Switch label=\"Teleconsulta\" caption=\"Pide al administrador que la active en tu sede\" disabled />\n<Switch label=\"Registro de seguridad\" caption=\"Es obligatorio en todas las sedes\" disabled defaultChecked />"
+    }
+  },
+  {
+    "name": "Tabs",
+    "title": "Components/Actions and navigation/Tabs",
+    "description": "Organiza en pestañas secciones de contenido relacionadas y muestra una cada vez, sin salir de la pantalla.",
+    "props": [
+      {
+        "name": "items",
+        "type": "ReactNode",
+        "default": "",
+        "description": "Las pestañas: `TabsItem`. Obligatoria."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "default": "",
+        "description": "Los paneles: un `TabsPanel` por pestaña. Pueden ir dentro de otra caja. Con `type=\"links\"` no se usa."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "default": "",
+        "description": "Qué agrupan las pestañas. Obligatoria, salvo que haya `aria-labelledby`."
+      },
+      {
+        "name": "aria-labelledby",
+        "type": "string",
+        "default": "",
+        "description": "El `id` de un título visible que ya las nombra. Sustituye a `aria-label`."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "default": "",
+        "description": "El `value` de la elegida al entrar. `Tabs` guarda después el cambio."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "default": "",
+        "description": "El `value` de la elegida, si la controla la app. Sustituye a `defaultValue`."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "default": "",
+        "description": "Avisa al elegir otra, con su `value`."
+      },
+      {
+        "name": "type",
+        "type": "panels | links",
+        "default": "panels",
+        "description": "`links` si cada pestaña es una ruta. Cambia el HTML, no el aspecto."
+      }
+    ],
+    "examples": {
+      "Default": "<Tabs aria-label=\"Datos del usuario\" defaultValue=\"general\" items={<TabsItem value=\"general\">General</TabsItem>\n<TabsItem value=\"permisos\">Permisos</TabsItem>\n<TabsItem value=\"historial\">Historial</TabsItem>}>\n  <TabsPanel value=\"general\" className=\"pt-4\">\n    <Text as=\"p\">Laura Méndez, enfermera jefe en la sede El Rosario.</Text>\n  </TabsPanel>\n  <TabsPanel value=\"permisos\" className=\"pt-4\">\n    <Text as=\"p\">Puede ver y editar las agendas de su sede.</Text>\n  </TabsPanel>\n  <TabsPanel value=\"historial\" className=\"pt-4\">\n    <Text as=\"p\">Último ingreso: 06/11/2026, 8:30.</Text>\n  </TabsPanel>\n</Tabs>",
+      "Disabled": "<Tabs aria-label=\"Datos del usuario\" defaultValue=\"general\" items={<TabsItem value=\"general\">General</TabsItem>\n<TabsItem value=\"permisos\">Permisos</TabsItem>\n<TabsItem value=\"historial\" disabled>Historial</TabsItem>}>\n  <TabsPanel value=\"general\" className=\"pt-4\">\n    <Text as=\"p\">El historial aparece después del primer ingreso.</Text>\n  </TabsPanel>\n  <TabsPanel value=\"permisos\" className=\"pt-4\">\n    <Text as=\"p\">Puede ver y editar las agendas de su sede.</Text>\n  </TabsPanel>\n  <TabsPanel value=\"historial\" className=\"pt-4\">\n    <Text as=\"p\">Sin ingresos.</Text>\n  </TabsPanel>\n</Tabs>",
+      "Links": "<Tabs type=\"links\" aria-label=\"Datos del usuario\" items={<TabsItem href=\"#general\" selected>General</TabsItem>\n<TabsItem href=\"#permisos\">Permisos</TabsItem>\n<TabsItem href=\"#historial\">Historial</TabsItem>} />",
+      "Wrapped": "<Tabs aria-label=\"Historia clínica de Claudia Rodríguez\" defaultValue=\"antecedentes\" items={<TabsItem value=\"antecedentes\">Antecedentes</TabsItem>\n<TabsItem value=\"medicamentos\">Medicamentos</TabsItem>\n<TabsItem value=\"vacunas\">Vacunas</TabsItem>\n<TabsItem value=\"resultados\">Resultados</TabsItem>}>\n  <TabsPanel value=\"antecedentes\" className=\"pt-4\">\n    <Text as=\"p\">Hipertensión arterial desde 2019.</Text>\n  </TabsPanel>\n  <TabsPanel value=\"medicamentos\" className=\"pt-4\">\n    <Text as=\"p\">Losartán 50 mg cada 12 horas.</Text>\n  </TabsPanel>\n  <TabsPanel value=\"vacunas\" className=\"pt-4\">\n    <Text as=\"p\">Influenza, 10/08/2026.</Text>\n  </TabsPanel>\n  <TabsPanel value=\"resultados\" className=\"pt-4\">\n    <Text as=\"p\">Aún no hay resultados.</Text>\n  </TabsPanel>\n</Tabs>"
     }
   },
   {

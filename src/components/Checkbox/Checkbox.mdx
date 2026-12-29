@@ -1,0 +1,119 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { RelatedComponents } from "../../docs/Catalog";
+import { DoDont } from "../../docs/DoDont";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { Checkbox } from "./Checkbox";
+import * as CheckboxStories from "./Checkbox.stories";
+
+<Meta of={CheckboxStories} />
+
+<PageHeader title="Checkbox">
+
+Marca o desmarca una opción. Lo marcado se aplica al guardar: para activar algo al instante, usa
+[Switch](?path=/docs/components-form-fields-switch--docs). Varias casillas sobre lo mismo van en un
+[CheckboxGroup](?path=/docs/components-form-fields-checkboxgroup--docs), y para elegir solo una entre pocas,
+[RadioButtonGroup](?path=/docs/components-form-fields-radiobuttongroup--docs).
+
+</PageHeader>
+
+<Canvas of={CheckboxStories.Default} />
+
+## Props
+
+Acepta también los atributos HTML de un `input` y `ref`, que van al control. `className` va al conjunto: úsala solo para colocarlo.
+
+Dentro de un `CheckboxGroup`, lo marcado lo decide el `value` del grupo: `checked`, `defaultChecked` y `name` no hacen nada.
+
+<Controls of={CheckboxStories.Default} />
+
+## Usage
+
+- **Suelta y con texto,** para una decisión de sí o no que se guarda con el formulario: "Recibir recordatorios". Se escribe en positivo, para que
+  marcarla signifique «sí».
+- **Sin texto, solo en tablas,** donde la fila da el contexto. `aria-label` dice qué selecciona: "Seleccionar a Ana Ruiz".
+- **Obligatoria, como un consentimiento:** va en un `CheckboxGroup` con una sola opción. La casilla suelta no tiene `required`, `validation` ni
+  `helper`: el error lo muestra el grupo.
+- **No la marques de antemano,** para que la respuesta sea de la persona y no del formulario. Al editar un registro, muestra lo guardado.
+- **El texto es breve y sin punto final.** No lleva enlaces dentro, porque pulsar el enlace y marcar la casilla se confunden: ponlos debajo.
+
+## Variants
+
+| Variante | Cuándo |
+|---|---|
+| Sin marcar | La opción no se aplica |
+| Marcada | La opción se aplica |
+| Parcial, con `indeterminate` | Solo en la casilla que agrupa a otras, cuando hay algunas marcadas |
+
+### Indeterminate
+
+La selección parcial no es una respuesta: la app la calcula. Con ninguna marcada, la casilla que agrupa está vacía; con algunas, parcial, y con todas,
+marcada. Se pasa `indeterminate` junto con `checked={false}`. Al pulsar una parcial, `onChange` recibe `true` y la app marca todas.
+
+```tsx
+<Checkbox
+  aria-label="Seleccionar todos los pacientes"
+  checked={patients.length > 0 && selected.length === patients.length}
+  indeterminate={selected.length > 0 && selected.length < patients.length}
+  onChange={(event) => setSelected(event.target.checked ? patients.map(({ id }) => id) : [])}
+/>
+```
+
+<Canvas of={CheckboxStories.InTable} />
+
+## Layout
+
+- **Partes:** la caja, de 16 px, y su texto, a 8 px.
+- **Área que se puede pulsar:** la caja y el texto, con 28 px de alto. Acaba donde acaba el texto, para no marcar nada al pulsar en un hueco. Sin texto
+  mide 24 px, más que la caja: deja 4 px libres alrededor.
+- **Ancho:** el de su contenido. Con un texto de varias líneas, la caja queda alineada con la primera.
+
+## States and interactions
+
+| Estado | Qué pasa |
+|---|---|
+| Hover | Cambia el fondo de la caja, también al pasar por el texto |
+| Pressed | Marcada, el fondo cambia un poco más. Sin marcar, se ve como en hover |
+| Focus | Con el teclado, muestra el anillo de foco. Sin marcar ocupa el sitio del borde; marcada va por fuera, porque sobre el fondo de marca no se vería |
+| Disabled | La caja y el texto se atenúan. No se puede cambiar ni enfocar, y conserva su valor |
+| Error | No cambia. El mensaje va en el `CheckboxGroup` |
+| Carga | No tiene. Mientras llegan los datos del formulario, se muestra su [skeleton](?path=/docs/patterns-skeleton-loading--docs) |
+
+<Canvas of={CheckboxStories.Disabled} />
+
+## Edge cases
+
+- **Texto largo:** ocupa varias líneas. No se corta.
+- **Deshabilitada y marcada:** HTML no envía lo deshabilitado con el formulario. La app lo incluye al guardar.
+- **Parcial dentro de un `CheckboxGroup`:** por definir. Por ahora va fuera.
+
+## Motion
+
+El fondo cambia con una transición de color de 150 ms y `ease-out`. El check y el anillo aparecen al momento. Con movimiento reducido, todo es
+inmediato.
+
+## Accessibility
+
+- **Nombre:** el texto de `label` o, sin texto, `aria-label` o `aria-labelledby`. TypeScript avisa si falta.
+- **Teclado:** `Tab` pasa por cada casilla y `Espacio` la marca. `Enter` no la marca: dentro de un formulario, lo envía.
+- **Lector de pantalla:** dice el nombre y si está marcada, sin marcar o parcial.
+
+Lo que vale para toda la app está en [Accessibility](?path=/docs/foundations-accessibility--docs).
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: <Checkbox label="Recibir recordatorios" />,
+    text: "Escribe la opción en positivo.",
+  }}
+  bad={{
+    example: <Checkbox label="No recibir recordatorios" />,
+    text: "No la escribas en negativo: habría que marcarla para decir que no.",
+  }}
+/>
+
+## Related components
+
+<RelatedComponents names="CheckboxGroup, RadioButtonGroup, Switch" />
+
+<PageFooter related={["Guides/UX writing", "Foundations/Accessibility"]} />

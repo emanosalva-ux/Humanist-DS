@@ -1,0 +1,227 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { RelatedComponents } from "../../docs/Catalog";
+import { DoDont } from "../../docs/DoDont";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { Text } from "../Text/Text";
+import { Tabs } from "./Tabs";
+import { TabsItem } from "./TabsItem";
+import { TabsPanel } from "./TabsPanel";
+import * as TabsStories from "./Tabs.stories";
+
+<Meta of={TabsStories} />
+
+<PageHeader title="Tabs">
+
+Organiza en pestañas secciones de contenido relacionadas y muestra una cada vez, sin salir de la pantalla. Para ver el mismo contenido de otra
+forma, como Día, Semana y Mes, usa [SegmentedButton](?path=/docs/components-actions-and-navigation-segmentedbutton--docs).
+
+</PageHeader>
+
+<Canvas of={TabsStories.Default} />
+
+## Props
+
+<Controls of={TabsStories.Default} />
+
+Con `panels` hay que pasar `value` o `defaultValue`: siempre hay una elegida.
+
+Dentro van estas piezas, que también se importan de `humanist/components`:
+
+| Pieza | Prop | Para qué | Por defecto |
+|---|---|---|---|
+| `TabsItem` | `children` | El nombre de la pestaña. Obligatoria | — |
+| | `value` | La une con su `TabsPanel`. Obligatoria con `panels` | — |
+| | `disabled` | No se puede elegir. Solo con `panels` | `false` |
+| | `as` | Solo con `links`: `a` con `href`, o el enlace del router | `a` |
+| | `selected` | Solo con `links`: es la ruta actual. Con `panels` lo sabe `Tabs` | `false` |
+| `TabsPanel` | `value` | El de su pestaña. Obligatoria | — |
+| | `children` | El contenido | — |
+
+Las tres aceptan `ref`, `className` (solo para colocar) y los atributos HTML de su etiqueta. Los `id` y los roles los pone `Tabs`.
+
+## Usage
+
+- **Pon las pestañas en `items` y un panel por cada una,** unidos por su `value`:
+
+```tsx
+<Tabs
+  aria-label="Datos del usuario"
+  defaultValue="general"
+  items={
+    <>
+      <TabsItem value="general">General</TabsItem>
+      <TabsItem value="permisos">Permisos</TabsItem>
+    </>
+  }
+>
+  <TabsPanel value="general" className="pt-4">…</TabsPanel>
+  <TabsPanel value="permisos" className="pt-4">…</TabsPanel>
+</Tabs>
+```
+
+- **Dos o más pestañas,** del mismo nivel. Con una sola, usa un título. Cuántas como máximo: Por definir.
+- **La primera es la que más se consulta,** porque lo demás queda oculto.
+- **Textos de una o dos palabras,** en estilo oración: "General", "Gestionar personal". Un sustantivo dice qué hay dentro.
+- **Nada imprescindible solo en una pestaña cerrada.** Si hace falta leer todo o comparar secciones, ponlas una debajo de otra con su título.
+- **Un proceso con pasos en orden no lleva pestañas:** dejan saltar de una a otra.
+- **Un formulario que se envía entero no se reparte en pestañas:** los campos de una pestaña que no se abrió no existen todavía, así que ni se
+  envían ni pueden mostrar su error. Cada panel guarda lo suyo.
+- **Cambiar de pestaña no guarda ni envía nada.** Es la persona quien cambia; un botón "Siguiente" no mueve las pestañas.
+- **No pongas pestañas dentro de pestañas.** Dentro de un panel, `SegmentedButton` cambia la vista.
+- **Sin permiso para una sección, mejor no mostrar su pestaña.** `disabled` es para lo que estará disponible después, y la pantalla dice por qué.
+
+### Tabs o SegmentedButton
+
+| | `Tabs` | `SegmentedButton` |
+|---|---|---|
+| Qué cambia | La sección: cada una tiene contenido distinto | La vista o el filtro del mismo contenido |
+| Cuántas | 2 o más | 2 o 3 |
+| Dónde va | Encima de todo lo que cambia, a lo ancho | Junto al contenido que afecta |
+| Ejemplo | General, Permisos, Historial | Día, Semana, Mes |
+
+## Variants
+
+### Panels
+
+Cambia el contenido sin cambiar de página. Es la versión por defecto. Para guardar la elegida en la dirección (`?seccion=permisos`), usa `value` y
+`onValueChange`.
+
+### Links
+
+Cada pestaña abre su propia ruta (`/usuarios/12/permisos`). Son enlaces de verdad: funcionan "Atrás" y abrir en otra pestaña del navegador. No
+llevan `TabsPanel`, porque el contenido es el de cada ruta.
+
+<Canvas of={TabsStories.Links} />
+
+Pasa en `as` el componente de enlace de tu router, y en `selected`, cuál es la ruta actual:
+
+```tsx
+import { Link as RouterLink } from "react-router";
+import { Tabs, TabsItem } from "humanist/components";
+
+<Tabs type="links" aria-label="Datos del usuario" items={
+  <>
+    <TabsItem as={RouterLink} to="/usuarios/12" selected>General</TabsItem>
+    <TabsItem as={RouterLink} to="/usuarios/12/permisos">Permisos</TabsItem>
+  </>
+} />
+```
+
+### Disabled
+
+<Canvas of={TabsStories.Disabled} />
+
+## Layout
+
+- **Ancho:** la lista ocupa todo el disponible, con una línea de 1 px debajo. Cada pestaña mide lo que su texto, más 16 px a cada lado, y van
+  sin espacio entre ellas.
+- **Alto:** 36 px con una línea de texto. Crece con el zoom y con el texto.
+- **Pestaña elegida:** su línea es de 2 px y de color de marca. Va dentro de los 36 px, así que al elegir no se mueve nada.
+- **Panel:** todo el ancho y sin espacio propio, porque una tabla o una lista pueden ir pegadas. La separación la pone la pantalla: `pt-4` en
+  `TabsPanel`.
+- **Fondo:** no tiene. Vale sobre `bg-primary`, `bg-surface` y `bg-raised`. No la pongas sobre `bg-secondary`: el color de la elegida no está previsto ahí.
+
+## States and interactions
+
+| Estado | Qué pasa |
+|---|---|
+| Elegida | Se ve su panel. Pulsarla otra vez no hace nada |
+| Hover y pressed | El texto y la línea se oscurecen; en dark, se aclaran. La elegida y la deshabilitada no cambian. Se elige al soltar |
+| Focus | Muestra el anillo de foco. La línea sigue, porque dice cuál está elegida |
+| Disabled | El texto se atenúa y la línea se conserva. No se puede pulsar y las flechas la saltan |
+
+- **Las flechas solo mueven el foco;** `Enter` o `Espacio` eligen. Los paneles suelen pedir datos, y así no se piden los de las pestañas por las
+  que se pasa. Un clic elige directamente.
+- **El contenido de un panel se monta la primera vez que se abre** y después solo se oculta. Así no se piden todos los datos al entrar, ni se
+  pierde lo escrito al cambiar. A cambio, sus datos no se vuelven a pedir solos.
+- **Carga:** la pestaña cambia al momento y el panel muestra su [skeleton](?path=/docs/patterns-skeleton-loading--docs).
+
+## Responsive behavior
+
+Si no caben, pasan a otra línea y se ven todas. No hay scroll horizontal ni menú "Más", porque esconderían opciones.
+
+<Canvas of={TabsStories.Wrapped} />
+
+## Edge cases
+
+- **Texto largo:** no se corta. Si una sola pestaña no cabe, salta de línea dentro.
+- **Panel vacío:** se muestra igual, con su estado vacío. La pestaña no desaparece.
+- **Falla la carga de un panel:** el error va dentro de ese panel. Las demás pestañas siguen funcionando.
+- **El `value` no coincide con ninguna pestaña, o la elegida se deshabilita:** no se elige otra sola. `Tab` entra en la primera habilitada y, en
+  desarrollo, la consola lo avisa.
+
+## Motion
+
+El color del texto y de la línea cambia en 150 ms con `ease-out`. La línea no se desliza y el panel cambia al momento. Con movimiento reducido,
+todo es inmediato.
+
+## Accessibility
+
+- **Nombre del grupo:** `aria-label` dice qué agrupan las pestañas: "Datos del usuario". Si ya hay un título visible, usa `aria-labelledby`
+  con su `id`.
+- **El lector de pantalla dice** el nombre de la pestaña, si está elegida y su posición: "General, pestaña, seleccionada, 1 de 3". Las palabras cambian
+  según el lector.
+- **Con `links`** es una navegación con una lista de enlaces, y el actual se anuncia como la página actual. No se anuncian como pestañas, porque
+  prometerían un panel que no existe.
+- **El panel recibe el foco,** para llegar a él aunque solo tenga texto.
+- **No depende del color:** la elegida tiene una línea más gruesa, que también se ve en el contraste alto de Windows.
+
+| Tecla | Qué hace |
+|---|---|
+| `Tab` | Entra en la pestaña elegida. Otra vez, pasa al panel |
+| `←` `→` | Mueve el foco a la anterior o a la siguiente, y da la vuelta al llegar al final |
+| `Inicio` `Fin` | Mueve el foco a la primera o a la última |
+| `Enter`, `Espacio` | Elige la que tiene el foco |
+
+Con `links` no hay flechas: `Tab` va de enlace en enlace y `Enter` abre.
+
+Lo que vale para toda la app está en [Accessibility](?path=/docs/foundations-accessibility--docs).
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: (
+      <Tabs
+        aria-label="Datos del paciente"
+        defaultValue="contacto"
+        items={
+          <>
+            <TabsItem value="contacto">Contacto</TabsItem>
+            <TabsItem value="acudiente">Acudiente</TabsItem>
+          </>
+        }
+      >
+        <TabsPanel value="contacto" className="pt-4"><Text size="sm">Cali, barrio El Rosario</Text></TabsPanel>
+        <TabsPanel value="acudiente" className="pt-4"><Text size="sm">Marta Ruiz, madre</Text></TabsPanel>
+      </Tabs>
+    ),
+    text: "Separa secciones distintas y nómbralas con un sustantivo corto.",
+  }}
+  bad={{
+    example: (
+      <Tabs
+        aria-label="Pasos del registro"
+        defaultValue="uno"
+        items={
+          <>
+            <TabsItem value="uno">Paso 1</TabsItem>
+            <TabsItem value="dos">Paso 2</TabsItem>
+            <TabsItem value="tres">Paso 3</TabsItem>
+          </>
+        }
+      >
+        <TabsPanel value="uno" className="pt-4"><Text size="sm">Escribe los datos</Text></TabsPanel>
+        <TabsPanel value="dos" className="pt-4"><Text size="sm">Elige la sede</Text></TabsPanel>
+        <TabsPanel value="tres" className="pt-4"><Text size="sm">Confirma el registro</Text></TabsPanel>
+      </Tabs>
+    ),
+    text: "No las uses para un proceso en orden: dejan saltarse pasos y el nombre no dice qué hay dentro.",
+  }}
+/>
+
+## Related components
+
+<RelatedComponents names="SegmentedButton, Link, Divider, Heading" />
+
+<PageFooter related={["Patterns/Skeleton loading", "Foundations/Accessibility", "Guides/UX writing"]} />

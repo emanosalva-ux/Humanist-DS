@@ -33,7 +33,8 @@ Acepta también los atributos HTML de un `input` y `ref`, que van al control. `c
 - **`helper` es solo el mensaje de error:** qué pasó y cómo corregirlo. Sin `validation="error"` no se ve.
 - **El campo se entiende sin abrir el tooltip:** la etiqueta dice qué es y el placeholder da un ejemplo.
 - **Si la respuesta sale de una lista conocida, no la pidas como texto libre:** se cuelan errores y el mismo dato queda escrito de varias formas.
-  Por definir: el componente para elegir de una lista aún no existe.
+  Con pocas opciones, usa [RadioButtonGroup](?path=/docs/components-form-fields-radiobuttongroup--docs) o
+  [CheckboxGroup](?path=/docs/components-form-fields-checkboxgroup--docs). Por definir: el componente para una lista larga aún no existe.
 - **La validación la hace la app.** `required` pone el asterisco y lo avisa a los lectores de pantalla, pero no impide enviar el formulario.
 - **Muestra el error al salir del campo o al enviar,** no mientras se escribe: el dato aún no está completo.
 - **Para un número, usa `inputMode`:** `numeric` para enteros y `decimal` si lleva coma. No hay `type="number"`, porque la rueda del

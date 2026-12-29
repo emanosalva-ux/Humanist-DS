@@ -1,0 +1,188 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { RelatedComponents } from "../../docs/Catalog";
+import { DoDont } from "../../docs/DoDont";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { SegmentedButton } from "./SegmentedButton";
+import { SegmentedButtonItem } from "./SegmentedButtonItem";
+import * as SegmentedButtonStories from "./SegmentedButton.stories";
+
+<Meta of={SegmentedButtonStories} />
+
+<PageHeader title="SegmentedButton">
+
+Cambia al instante entre dos o tres vistas del mismo contenido, o entre filtros que se excluyen, como «Día», «Semana» y «Mes» en la agenda. Siempre
+hay una opción elegida. Si cada opción lleva a un contenido distinto, usa
+[Tabs](?path=/docs/components-actions-and-navigation-tabs--docs); si es un dato que se guarda en un formulario,
+[RadioButtonGroup](?path=/docs/components-form-fields-radiobuttongroup--docs).
+
+</PageHeader>
+
+<Canvas of={SegmentedButtonStories.Default} />
+
+## Props
+
+Acepta también los atributos HTML de un `div` y `ref`. `className` sirve solo para colocar el conjunto (márgenes, ancho), no para cambiar su color o
+su tamaño.
+
+<Controls of={SegmentedButtonStories.Default} />
+
+Dentro van las opciones, que también se importan de `humanist/components`:
+
+| Pieza | Prop | Para qué | Por defecto |
+|---|---|---|---|
+| `SegmentedButtonItem` | `value` | Identifica la opción. Obligatoria | — |
+| | `children` | El texto que se ve. Obligatoria | — |
+| | `iconLeft` | Icono de Lucide antes del texto | — |
+
+La opción no dice si está elegida: lo dice el `value` del grupo, y así nunca hay dos.
+
+## Usage
+
+- **Pasa la opción inicial en `defaultValue`,** o `value` y `onValueChange` si la controla la app:
+
+```tsx
+<SegmentedButton value={view} onValueChange={setView} aria-label="Vista de la agenda">
+  <SegmentedButtonItem value="day">Día</SegmentedButtonItem>
+  <SegmentedButtonItem value="week">Semana</SegmentedButtonItem>
+  <SegmentedButtonItem value="month">Mes</SegmentedButtonItem>
+</SegmentedButton>
+```
+
+- **Dos o tres opciones, de una o dos palabras.** Con más no se comparan de un vistazo ni caben en un móvil: hace falta un desplegable. Por definir: ese componente aún no existe.
+- **Nombra la vista, no la acción:** "Semana", no "Ver semana". Para ejecutar algo está [Button](?path=/docs/components-actions-and-navigation-button--docs).
+- **Empieza con la opción más usada ya elegida.** Si es un filtro, una de las opciones muestra todo: "Todas".
+- **El cambio se aplica al momento,** sin un botón de guardar.
+- **Icono en todas las opciones o en ninguna,** y solo si es exacto. Nunca sin texto. La regla está en
+  [Icon](?path=/docs/components-text-and-icons-icon--docs).
+- **Va encima del contenido que cambia,** sobre `bg-primary` o `bg-raised`. Sobre `bg-surface` el contenedor no se distingue: es del mismo color.
+
+| Hace falta… | Componente | Por qué |
+|---|---|---|
+| Ver lo mismo de otra forma | `SegmentedButton` | El contenido es el mismo; cambia cómo se presenta o cuánto se ve |
+| Ir a otra sección, con su propio contenido | [Tabs](?path=/docs/components-actions-and-navigation-tabs--docs) | Cada pestaña tiene su panel, y el lector de pantalla los une |
+| Recoger un dato que se envía | [RadioButtonGroup](?path=/docs/components-form-fields-radiobuttongroup--docs) | Tiene etiqueta visible, error y obligatorio |
+| Activar o desactivar algo | [Switch](?path=/docs/components-form-fields-switch--docs) | Es sí o no, no dos vistas |
+
+<Canvas of={SegmentedButtonStories.Controlled} />
+
+<Canvas of={SegmentedButtonStories.Filter} />
+
+<Canvas of={SegmentedButtonStories.Icons} />
+
+## Layout
+
+Un contenedor con las opciones en fila. En cada una, el icono y el texto, centrados.
+
+- **Alto:** 28 px cada opción y 36 el conjunto, como un `Button` `md`. No es fijo: crece con el texto.
+- **Ancho:** el del contenido, y cada opción mide lo que su texto. Con `className="w-full"` se reparten el espacio que sobra.
+- **Separación:** 4 px entre las opciones y hasta el borde del contenedor.
+- **Icono:** 20 px, a 4 px del texto. Toma su color.
+
+<Canvas of={SegmentedButtonStories.FullWidth} />
+
+## States and interactions
+
+| Estado | Qué pasa |
+|---|---|
+| Sin elegir | Texto e icono suaves, sin fondo |
+| Hover | Cambia el fondo. La elegida no cambia: pulsarla no hace nada |
+| Pressed | Sigue el fondo de hover y el texto contrasta más |
+| Elegida | Fondo de página, sombra pequeña, texto principal y borde de marca. El borde la distingue: el fondo solo casi no se nota |
+| Focus | Muestra el anillo de foco alrededor de la opción al llegar con el teclado. En la elegida ocupa el sitio del borde |
+
+Ninguna opción se deshabilita: si una vista no se puede usar, no la muestres.
+
+## Responsive behavior
+
+- **Por debajo de 412 px,** el espacio a los lados de cada texto baja de 16 a 8 px.
+- **Si aun así no caben,** el texto pasa a dos líneas y todas las opciones crecen a la vez. No se corta, no hay scroll ni una segunda fila.
+- **En móvil, usa `className="w-full"`:** las opciones son más fáciles de pulsar.
+
+## Edge cases
+
+- **Una palabra muy larga** se parte antes que salirse. Mejor una más corta.
+- **Vista que tarda:** la opción cambia al momento y el contenido muestra su [skeleton](?path=/docs/patterns-skeleton-loading--docs). Si se cambia
+  otra vez antes de terminar, la app descarta la respuesta anterior.
+- **Vista vacía o con error:** se ve en el contenido. La opción sigue elegida.
+- **Un `value` que no coincide con ninguna opción:** no se ve ninguna elegida. Es un error de la app.
+- **Una sola opción:** no lo muestres, no hay nada que elegir.
+- **Dentro de un formulario:** no se envía con él, `Enter` no lo manda y restablecerlo no cambia la opción.
+
+## Motion
+
+El fondo y el texto cambian con una transición de 150 ms y `ease-out`. La sombra y el borde cambian al momento, y el fondo no se desliza de una opción a
+otra. Con movimiento reducido, todo es inmediato.
+
+## Accessibility
+
+- **Nombre:** `aria-label` dice qué se elige: "Vista de la agenda". Si ya hay un título visible que lo dice, usa `aria-labelledby` con su `id`.
+- **Es un grupo de radios,** también cuando cambia de vista. Se oye el nombre del grupo, la opción, si está elegida y su posición. Las palabras cambian
+  con cada lector de pantalla. El icono no se lee.
+- **Al cambiar,** el foco se queda en la opción. El título del contenido debe decir qué se ve ahora; no muevas el foco a él.
+- **Elegir no abre otra página** ni un `overlay` (WCAG 3.2.2): con las flechas pasaría sin querer.
+
+| Tecla | Qué hace |
+|---|---|
+| `Tab` | Entra en la opción elegida, sin cambiarla, y sale del grupo |
+| Flechas | Pasan a la opción siguiente o a la anterior y la eligen. De la última se vuelve a la primera |
+| `Espacio` | Elige la opción enfocada, si no hay ninguna elegida |
+
+Lo que vale para toda la app está en [Accessibility](?path=/docs/foundations-accessibility--docs).
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: (
+      <div className="flex justify-center rounded-md bg-primary p-4">
+        <SegmentedButton defaultValue="week" aria-label="Vista de la agenda">
+          <SegmentedButtonItem value="day">Día</SegmentedButtonItem>
+          <SegmentedButtonItem value="week">Semana</SegmentedButtonItem>
+        </SegmentedButton>
+      </div>
+    ),
+    text: "Nombra cada vista con un sustantivo corto.",
+  }}
+  bad={{
+    example: (
+      <div className="flex justify-center rounded-md bg-primary p-4">
+        <SegmentedButton defaultValue="export" aria-label="Acciones de la agenda">
+          <SegmentedButtonItem value="export">Exportar</SegmentedButtonItem>
+          <SegmentedButtonItem value="print">Imprimir</SegmentedButtonItem>
+        </SegmentedButton>
+      </div>
+    ),
+    text: "No pongas acciones: para eso están los botones.",
+  }}
+/>
+
+<DoDont
+  good={{
+    example: (
+      <div className="flex justify-center rounded-md bg-primary p-4">
+        <SegmentedButton defaultValue="all" aria-label="Citas que se muestran">
+          <SegmentedButtonItem value="all">Todas</SegmentedButtonItem>
+          <SegmentedButtonItem value="waiting">En espera</SegmentedButtonItem>
+        </SegmentedButton>
+      </div>
+    ),
+    text: "En un filtro, deja una opción que lo muestre todo.",
+  }}
+  bad={{
+    example: (
+      <div className="flex justify-center rounded-md bg-primary p-4">
+        <SegmentedButton defaultValue="history" aria-label="Secciones del paciente">
+          <SegmentedButtonItem value="history">Antecedentes</SegmentedButtonItem>
+          <SegmentedButtonItem value="orders">Órdenes</SegmentedButtonItem>
+        </SegmentedButton>
+      </div>
+    ),
+    text: "No lo uses para ir a contenidos distintos: eso son pestañas.",
+  }}
+/>
+
+## Related components
+
+<RelatedComponents names="Button, RadioButtonGroup, Switch, Tabs" />
+
+<PageFooter related={["Foundations/Accessibility", "Guides/UX writing", "Patterns/Skeleton loading"]} />

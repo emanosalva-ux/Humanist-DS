@@ -1,0 +1,120 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { RelatedComponents } from "../../docs/Catalog";
+import { DoDont } from "../../docs/DoDont";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { Text } from "../Text/Text";
+import { AvatarGroup } from "./AvatarGroup";
+import * as AvatarGroupStories from "./AvatarGroup.stories";
+
+<Meta of={AvatarGroupStories} />
+
+<PageHeader title="AvatarGroup">
+
+Muestra quiénes participan en algo cuando no caben sus nombres: el equipo de una atención o los responsables de una actividad. Para una
+persona, usa [Avatar](?path=/docs/components-people-avatar--docs). Si hay que reconocer o elegir a cada una, pon una lista con sus nombres.
+
+</PageHeader>
+
+<Canvas of={AvatarGroupStories.Default} />
+
+## Props
+
+Acepta también los atributos HTML de un `span` y `ref`. `className` sirve para colocarlo, no para cambiar su aspecto.
+
+<Controls of={AvatarGroupStories.Default} />
+
+## Usage
+
+- **Pasa todas las personas, no solo las que se ven.** De ahí salen el «+N» y los nombres.
+- **Ponlas en orden de importancia:** solo se ven las primeras.
+- **Usa el mismo `personId` que en `Avatar`:** así cada persona conserva su color.
+- **Un `aria-label` distinto en cada grupo** si hay varios en la pantalla: «Responsables de la vacunación», no «Responsables» en todos.
+- **Si pasan de unas diez personas, usa una lista.** El tooltip muestra todos los nombres y sería demasiado largo.
+- **No responde al clic.** Para abrir la lista completa, va dentro de un botón.
+
+## Layout
+
+- **Cuatro círculos como máximo.** Hasta cuatro personas se ven todas. Con cinco o más, tres y «+N»: seis personas son tres y «+3».
+- **Una sola inicial por persona,** porque cada círculo tapa parte del anterior y dos letras se cortarían.
+- **Cada círculo mide 36 px** con el borde que lo separa del siguiente, y se superponen 12 px. Es la única superposición del sistema. Cuatro
+  círculos ocupan 108 px.
+- **Cada uno queda encima del anterior,** así el «+N» se lee entero.
+
+<Canvas of={AvatarGroupStories.More} />
+
+## States and interactions
+
+| Estado | Qué pasa |
+|---|---|
+| Hover o toque | Sale un solo tooltip para todo el grupo, con los nombres completos en orden, también los del «+N» |
+| Focus | El grupo es una sola parada de `Tab`, con un anillo alrededor, y muestra el mismo tooltip |
+| Carga | No tiene. La pantalla pone círculos en su lugar, como explica [Skeleton loading](?path=/docs/patterns-skeleton-loading--docs) |
+
+## Responsive behavior
+
+Mide lo mismo en cualquier pantalla y no salta de línea. En móvil, el tooltip se abre al tocar. Dentro de un botón no: el toque
+hace la acción del botón, y los nombres tienen que verse en lo que abre.
+
+## Edge cases
+
+- **Lista vacía:** no se muestra nada.
+- **Una sola persona:** un círculo, sin «+N».
+- **Persona sin nombre:** no se dibuja ni se cuenta.
+- **«+100» o más:** cabe, aunque un grupo así pide una lista.
+- **Dos vecinos del mismo color:** los separa el borde.
+
+## Accessibility
+
+- **Se lee como una sola cosa:** el `aria-label` y todos los nombres, «Responsables: Ana Ruiz, Marco Díaz y Julia Peña». Los círculos y el «+N» no
+  se leen aparte.
+- **Dentro de un botón:** el tooltip sale con el foco del botón, y los nombres forman parte del suyo. Añade qué abre con un texto que solo lee el
+  lector de pantalla, no con un `aria-label`, que borraría los nombres:
+
+```tsx
+<button type="button" onClick={openTeam}>
+  <span className="sr-only">Ver todos.</span>
+  <AvatarGroup aria-label="Equipo de la atención" avatars={team} />
+</button>
+```
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: (
+      <AvatarGroup
+        aria-label="Equipo de la atención"
+        avatars={[
+          { personId: "1040", firstName: "Ana", lastName: "Ruiz" },
+          { personId: "1047", firstName: "Marco", lastName: "Díaz" },
+          { personId: "1054", firstName: "Julia", lastName: "Peña" },
+          { personId: "1050", firstName: "Óscar", lastName: "Ñáñez" },
+          { personId: "1042", firstName: "Claudia", lastName: "Rodríguez" },
+        ]}
+      />
+    ),
+    text: "Pasa a todas las personas: el «+N» se cuenta solo y el tooltip las nombra.",
+  }}
+  bad={{
+    example: (
+      <div className="flex items-center gap-2">
+        <AvatarGroup
+          aria-label="Equipo de la atención, incompleto"
+          avatars={[
+            { personId: "1040", firstName: "Ana", lastName: "Ruiz" },
+            { personId: "1047", firstName: "Marco", lastName: "Díaz" },
+            { personId: "1054", firstName: "Julia", lastName: "Peña" },
+          ]}
+        />
+        <Text>+2</Text>
+      </div>
+    ),
+    text: "No cuentes aparte a las que faltan: nadie puede saber quiénes son.",
+  }}
+/>
+
+## Related components
+
+<RelatedComponents names="Avatar, Badge, Tooltip" />
+
+<PageFooter related={["Foundations/Accessibility", "Patterns/Skeleton loading"]} />

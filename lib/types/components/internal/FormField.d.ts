@@ -38,6 +38,16 @@ export declare function useField({ id: ownId, required, helper, invalid, readOnl
         id: string;
     };
 };
+/** La fila de la etiqueta: el texto (`children`), el asterisco y el icono de información. `as="span"` dentro de un `legend`, que no admite un `div`. */
+export declare function FieldHeader({ as: Tag, label, required, info, showInfo, children }: Pick<FieldProps, "label" | "required" | "info" | "showInfo"> & {
+    as?: "div" | "span";
+    children: ReactNode;
+}): import("react").JSX.Element;
+/** El mensaje de error. El contenedor siempre está en la página: así se anuncia el mensaje que aparece después. */
+export declare function FieldMessage({ id, children }: {
+    id: string;
+    children?: ReactNode;
+}): import("react").JSX.Element;
 /** La etiqueta arriba, el control y el mensaje debajo. `aside`: lo que va a la derecha del mensaje, como un contador. */
 export declare function FormField({ controlId, helperId, label, required, info, showInfo, helper, aside, invalid, readOnly, className, style, children }: {
     controlId: string;

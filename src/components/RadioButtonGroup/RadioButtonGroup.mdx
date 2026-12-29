@@ -1,0 +1,139 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { RelatedComponents } from "../../docs/Catalog";
+import { DoDont } from "../../docs/DoDont";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { RadioButtonGroup } from "./RadioButtonGroup";
+import { RadioButtonItem } from "./RadioButtonItem";
+import * as RadioButtonGroupStories from "./RadioButtonGroup.stories";
+
+<Meta of={RadioButtonGroupStories} />
+
+<PageHeader title="RadioButtonGroup">
+
+Elige una sola opción entre pocas, de 2 a 6, todas a la vista. Para elegir varias, usa
+[CheckboxGroup](?path=/docs/components-form-fields-checkboxgroup--docs), y para cambiar de vista,
+[SegmentedButton](?path=/docs/components-actions-and-navigation-segmentedbutton--docs). Con muchas opciones o poco espacio hace falta un desplegable. Por
+definir: ese componente aún no existe.
+
+</PageHeader>
+
+<Canvas of={RadioButtonGroupStories.Default} />
+
+## Props
+
+Acepta también los atributos HTML de un `fieldset` y `ref`. `className` solo sirve para colocarlo. No hay `readOnly`: una respuesta que solo se consulta se
+muestra como texto.
+
+<Controls of={RadioButtonGroupStories.Default} />
+
+Dentro van las opciones, que también se importan de `humanist/components`:
+
+| Pieza | Prop | Para qué | Por defecto |
+|---|---|---|---|
+| `RadioButtonItem` | `label` | El texto de la opción. Obligatoria | — |
+| | `value` | Lo que recibe la app al elegirla. Obligatoria | — |
+| | `disabled` | No se puede elegir. Si ya estaba elegida, lo sigue estando | `false` |
+
+`RadioButtonItem` acepta los atributos HTML de un `input` y `ref`, que van al control. No tiene `checked`: lo elegido lo decide el `value` del grupo, y así
+nunca hay dos.
+
+## Usage
+
+- **Con `defaultValue`, lo elegido lo guarda el grupo; con `value` y `onValueChange`, la app.** `value={null}` es ninguna:
+
+```tsx
+<RadioButtonGroup label="Modalidad de la cita" value={mode} onValueChange={setMode}>
+  <RadioButtonItem label="Presencial" value="in-person" />
+  <RadioButtonItem label="Teleconsulta" value="remote" />
+</RadioButtonGroup>
+```
+
+- **Las opciones se excluyen** y cubren todas las respuestas posibles.
+- **Una vez elegida una, no se puede volver a dejar vacío.** Si la persona puede no saber o no aplica, ponlo como opción: "No aplica", al final.
+- **El orden tiene un sentido:** de menor a mayor, por frecuencia o alfabético. Una lista no cambia de orden entre pantallas.
+- **Para un sí o no que se aplica al guardar,** usa una casilla suelta si dejarla vacía significa "no", y dos opciones ("Sí" y "No") si hay que saber que se
+  respondió.
+- **Elegir no hace nada más:** no envía el formulario ni lleva a otra pantalla, porque las flechas del teclado eligen al moverse.
+- **Nada elegido al abrir un registro nuevo,** para que la respuesta sea de la persona y no del formulario. Al editar, muestra lo guardado.
+- **La validación la hace la app.** `required` pone el asterisco y lo avisa a los lectores de pantalla, pero no impide enviar. Si falta la respuesta, el
+  mensaje es `copy.error.required`, de [Copy](?path=/docs/foundations-copy--docs).
+- **Al enviar con errores,** la app lleva el foco a la primera opción que se pueda usar, con el `ref` de `RadioButtonItem`.
+
+## Layout
+
+- Etiqueta, asterisco e icono de información arriba, en ese orden; debajo las opciones y, con error, el mensaje de `helper`. Hay 8 px entre cada uno.
+- **Las opciones van siempre en vertical.** Entre textos se ven 8 px, repartidos entre las dos opciones: cada una se puede pulsar en 28 px de alto, en el
+  círculo o en su texto.
+- **Cada opción:** el círculo, de 16 px, y el texto, a 8 px. Con varias líneas, el círculo queda alineado con la primera.
+- **Ancho:** todo el disponible. Limítalo en quien lo contiene o con `className`.
+
+## States and interactions
+
+| Estado | Qué pasa |
+|---|---|
+| Elegida | Aparece el punto. El fondo no cambia |
+| Hover y pressed | Cambia el fondo del círculo, también al pasar por el texto |
+| Focus | Con el teclado, muestra el anillo de foco, que ocupa el sitio del borde |
+| Disabled | El círculo y el texto se atenúan. Con el grupo entero deshabilitado, la etiqueta no cambia y el icono de información sigue funcionando |
+| Error | Con `validation="error"` aparece el mensaje de `helper`. Los círculos no cambian de color |
+| Carga | No tiene. Mientras llegan los datos del formulario, se muestra su [skeleton](?path=/docs/patterns-skeleton-loading--docs) |
+
+<Canvas of={RadioButtonGroupStories.Error} />
+
+<Canvas of={RadioButtonGroupStories.Disabled} />
+
+<Canvas of={RadioButtonGroupStories.DisabledItem} />
+
+## Edge cases
+
+- **Texto largo:** ocupa varias líneas. No se corta.
+- **`value` que no está entre las opciones:** ninguna sale elegida. La app decide cómo mostrar un dato antiguo.
+- **La opción elegida está deshabilitada:** se conserva, pero HTML no envía lo deshabilitado. La app la incluye al guardar.
+- **Una sola opción:** no es un `RadioButtonGroup`. Usa una casilla.
+- **Dos grupos con el mismo `name`:** el navegador los trata como uno, y elegir en uno desmarca el otro. Dales nombres distintos, o ninguno.
+- **Reset del formulario:** el grupo vuelve a `defaultValue`. Con `value`, lo cambia la app.
+
+## Motion
+
+El fondo del círculo cambia con una transición de color de 150 ms y `ease-out`. El punto y el anillo aparecen al momento. Con movimiento reducido, todo es
+inmediato.
+
+## Accessibility
+
+- **Nombre:** la etiqueta del grupo y, en cada opción, su texto.
+- **Teclado:** `Tab` entra por la opción elegida, o por la primera si no hay ninguna, y otro `Tab` sale del grupo. Las flechas pasan a otra opción y la eligen,
+  sin parar en las deshabilitadas. `Espacio` elige la que tiene el foco.
+- **Lector de pantalla:** dice si el grupo es obligatorio y si tiene un error. El asterisco no se lee.
+- **Mensaje de error:** se anuncia al aparecer, sin mover el foco, y describe al grupo.
+
+Lo que vale para toda la app está en [Accessibility](?path=/docs/foundations-accessibility--docs).
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: (
+      <RadioButtonGroup label="¿Está en embarazo?">
+        <RadioButtonItem label="Sí" value="yes" />
+        <RadioButtonItem label="No" value="no" />
+        <RadioButtonItem label="No sabe" value="unknown" />
+      </RadioButtonGroup>
+    ),
+    text: "Cubre todas las respuestas: una vez elegida una, no se puede dejar vacío.",
+  }}
+  bad={{
+    example: (
+      <RadioButtonGroup label="¿Está en embarazo?">
+        <RadioButtonItem label="Sí" value="yes" />
+        <RadioButtonItem label="No" value="no" />
+      </RadioButtonGroup>
+    ),
+    text: "No obligues a elegir una respuesta que la persona no sabe.",
+  }}
+/>
+
+## Related components
+
+<RelatedComponents names="CheckboxGroup, Checkbox, SegmentedButton" />
+
+<PageFooter related={["Guides/UX writing", "Foundations/Copy", "Foundations/Accessibility"]} />

@@ -143,72 +143,72 @@
     },
     "green": {
       "$value": "{color.green.600}",
-      "$description": "Fondo fuerte de la categoría green, sin significado de estado. El texto encima es text-on-green",
+      "$description": "Fondo fuerte de la categoría green, sin significado de estado. El texto encima es text-on-green. Ej.: avatar",
       "$extensions": { "group": "category" }
     },
     "orange": {
       "$value": "{color.orange.400}",
-      "$description": "Fondo fuerte de la categoría orange, sin significado de estado. El texto encima es text-on-orange",
+      "$description": "Fondo fuerte de la categoría orange, sin significado de estado. El texto encima es text-on-orange. Ej.: avatar",
       "$extensions": { "group": "category" }
     },
     "gray": {
       "$value": "{color.neutral.600}",
-      "$description": "Fondo fuerte de la categoría gray, sin significado de estado. El texto encima es text-on-gray",
+      "$description": "Fondo fuerte de la categoría gray, sin significado de estado. El texto encima es text-on-gray. Ej.: avatar",
       "$extensions": { "group": "category" }
     },
     "red": {
       "$value": "{color.red.600}",
-      "$description": "Fondo fuerte de la categoría red, sin significado de estado. El texto encima es text-on-red",
+      "$description": "Fondo fuerte de la categoría red, sin significado de estado. El texto encima es text-on-red. Ej.: avatar",
       "$extensions": { "group": "category" }
     },
     "purple": {
       "$value": "{color.purple.700}",
-      "$description": "Fondo fuerte de la categoría purple, sin significado de estado. El texto encima es text-on-purple",
+      "$description": "Fondo fuerte de la categoría purple, sin significado de estado. El texto encima es text-on-purple. Ej.: avatar",
       "$extensions": { "group": "category" }
     },
     "blue": {
       "$value": "{color.blue.600}",
-      "$description": "Fondo fuerte de la categoría blue, sin significado de estado. El texto encima es text-on-blue",
+      "$description": "Fondo fuerte de la categoría blue, sin significado de estado. El texto encima es text-on-blue. Ej.: avatar",
       "$extensions": { "group": "category" }
     },
     "yellow": {
       "$value": "{color.yellow.700}",
-      "$description": "Fondo fuerte de la categoría yellow, sin significado de estado. El texto encima es text-on-yellow",
+      "$description": "Fondo fuerte de la categoría yellow, sin significado de estado. El texto encima es text-on-yellow. Ej.: avatar",
       "$extensions": { "group": "category" }
     },
     "green-subtle": {
       "$value": "{color.green.100}",
-      "$description": "Fondo suave de la categoría green, sin significado de estado. Ej.: badge, tag, avatar",
+      "$description": "Fondo suave de la categoría green, sin significado de estado. Ej.: badge, tag",
       "$extensions": { "group": "category" }
     },
     "orange-subtle": {
       "$value": "{color.orange.100}",
-      "$description": "Fondo suave de la categoría orange, sin significado de estado. Ej.: badge, tag, avatar",
+      "$description": "Fondo suave de la categoría orange, sin significado de estado. Ej.: badge, tag",
       "$extensions": { "group": "category" }
     },
     "gray-subtle": {
       "$value": "{color.neutral.100}",
-      "$description": "Fondo suave de la categoría gray, sin significado de estado. Ej.: badge, tag, avatar",
+      "$description": "Fondo suave de la categoría gray, sin significado de estado. Ej.: badge, tag",
       "$extensions": { "group": "category" }
     },
     "red-subtle": {
       "$value": "{color.red.100}",
-      "$description": "Fondo suave de la categoría red, sin significado de estado. Ej.: badge, tag, avatar",
+      "$description": "Fondo suave de la categoría red, sin significado de estado. Ej.: badge, tag",
       "$extensions": { "group": "category" }
     },
     "purple-subtle": {
       "$value": "{color.purple.100}",
-      "$description": "Fondo suave de la categoría purple, sin significado de estado. Ej.: badge, tag, avatar",
+      "$description": "Fondo suave de la categoría purple, sin significado de estado. Ej.: badge, tag",
       "$extensions": { "group": "category" }
     },
     "blue-subtle": {
       "$value": "{color.blue.100}",
-      "$description": "Fondo suave de la categoría blue, sin significado de estado. Ej.: badge, tag, avatar",
+      "$description": "Fondo suave de la categoría blue, sin significado de estado. Ej.: badge, tag",
       "$extensions": { "group": "category" }
     },
     "yellow-subtle": {
       "$value": "{color.yellow.50}",
-      "$description": "Fondo suave de la categoría yellow, sin significado de estado. Ej.: badge, tag, avatar",
+      "$description": "Fondo suave de la categoría yellow, sin significado de estado. Ej.: badge, tag",
       "$extensions": { "group": "category" }
     }
   }

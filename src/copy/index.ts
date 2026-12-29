@@ -22,6 +22,9 @@ export const copy = {
     saving: "Guardando…",
     saved: "Guardado",
   },
+  field: {
+    required: "obligatorio",
+  },
   error: {
     required: "Este campo es obligatorio",
     loadFailed: "No se pudo cargar la información. Intenta de nuevo",

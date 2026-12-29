@@ -1,0 +1,128 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { RelatedComponents } from "../../docs/Catalog";
+import { DoDont } from "../../docs/DoDont";
+import { PageFooter, PageHeader } from "../../docs/PageFrame";
+import { Checkbox } from "../Checkbox/Checkbox";
+import { CheckboxGroup } from "./CheckboxGroup";
+import * as CheckboxGroupStories from "./CheckboxGroup.stories";
+
+<Meta of={CheckboxGroupStories} />
+
+<PageHeader title="CheckboxGroup">
+
+Reúne varias casillas en un campo: se puede marcar una, varias o ninguna. Para elegir solo una entre pocas, usa
+[RadioButtonGroup](?path=/docs/components-form-fields-radiobuttongroup--docs). Una decisión suelta de sí o no es un
+[Checkbox](?path=/docs/components-form-fields-checkbox--docs) sin grupo.
+
+</PageHeader>
+
+<Canvas of={CheckboxGroupStories.Default} />
+
+## Props
+
+Acepta también los atributos HTML de un `fieldset` y `ref`. `className` solo sirve para colocarlo. No hay `readOnly`: una respuesta que solo se consulta se
+muestra como texto.
+
+<Controls of={CheckboxGroupStories.Default} />
+
+Las opciones son [Checkbox](?path=/docs/components-form-fields-checkbox--docs) con `label` y `value`.
+
+## Usage
+
+- **El valor es la lista de lo marcado,** en el orden en que se marcó. Con `defaultValue` lo guarda el grupo; con `value` y `onValueChange`, la app:
+
+```tsx
+<CheckboxGroup label="Antecedentes" value={history} onValueChange={setHistory}>
+  <Checkbox label="Hipertensión arterial" value="hypertension" />
+  <Checkbox label="Diabetes" value="diabetes" />
+  <Checkbox label="Ninguno" value="none" exclusive />
+</CheckboxGroup>
+```
+
+- **La etiqueta dice qué se elige:** "Antecedentes". `info` la explica en un tooltip.
+- **Nada marcado al abrir un registro nuevo,** para que la respuesta sea de la persona y no del formulario. Al editar, muestra lo guardado.
+- **La validación la hace la app.** `required` pone el asterisco y lo avisa a los lectores de pantalla, pero no impide enviar. Si falta la respuesta, el
+  mensaje es `copy.error.required`, de [Copy](?path=/docs/foundations-copy--docs).
+- **Al enviar con errores,** la app lleva el foco a la primera opción que se pueda usar. El `ref` de cada `Checkbox` va a su control.
+
+### «Ninguna», con `exclusive`
+
+Va al final. Al marcarla se desmarcan las demás, y al marcar otra se desmarca ella. No es lo mismo que dejar todo vacío: "Ninguna" es una respuesta, y vacío es
+que no se ha respondido. En antecedentes o alergias esa diferencia importa.
+
+<Canvas of={CheckboxGroupStories.Exclusive} />
+
+### Una sola casilla obligatoria
+
+Un consentimiento va en un grupo con una opción: así tiene etiqueta y mensaje de error.
+
+<Canvas of={CheckboxGroupStories.Consent} />
+
+## Layout
+
+- Etiqueta, asterisco e icono de información arriba, en ese orden; debajo las opciones y, con error, el mensaje de `helper`. Hay 8 px entre cada uno.
+- **Las opciones van siempre en vertical.** Entre textos se ven 8 px, repartidos entre las dos opciones: cada una se puede pulsar en 28 px de alto.
+- **Ancho:** todo el disponible. Limítalo en quien lo contiene o con `className`.
+
+## States and interactions
+
+| Estado | Qué pasa |
+|---|---|
+| Error | Con `validation="error"` aparece el mensaje de `helper`. Las casillas no cambian de color |
+| Disabled | Se deshabilitan todas las opciones. La etiqueta no cambia y el icono de información sigue funcionando |
+| Carga | No tiene. Mientras llegan los datos del formulario, se muestra su [skeleton](?path=/docs/patterns-skeleton-loading--docs) |
+
+Los de cada casilla están en [Checkbox](?path=/docs/components-form-fields-checkbox--docs).
+
+<Canvas of={CheckboxGroupStories.Error} />
+
+<Canvas of={CheckboxGroupStories.Disabled} />
+
+## Edge cases
+
+- **Texto largo:** ocupa varias líneas. No se corta.
+- **"Ninguna" con una opción deshabilitada y marcada:** la deshabilitada no se desmarca, y las dos se contradirían. La app deshabilita también "Ninguna".
+- **Un valor guardado que ya no está entre las opciones:** el grupo lo conserva. La app lo muestra como una opción más, deshabilitada, y deshabilita "Ninguna"
+  mientras esté: oculto, se podría guardar "Ninguna" junto a un antecedente que nadie ve.
+- **Opciones deshabilitadas en un formulario:** HTML no las envía aunque estén marcadas. La app las incluye al guardar.
+- **Reset del formulario:** el grupo vuelve a `defaultValue`. Con `value`, lo cambia la app.
+- **Muchas opciones:** por definir hasta cuántas caben antes de usar otro componente.
+
+## Accessibility
+
+- **Nombre:** la etiqueta. Con `required`, se le añade «obligatorio», que no se ve: un grupo de casillas no tiene otra forma de avisarlo, y ponerlo en cada una
+  diría que hay que marcarlas todas.
+- **Teclado:** `Tab` pasa por cada casilla y `Espacio` la marca.
+- **Mensaje de error:** se anuncia al aparecer, sin mover el foco, y describe al grupo.
+- **"Ninguna":** el lector de pantalla no avisa de que las demás se desmarcaron. Por definir, cuando se pruebe con uno.
+
+Lo que vale para toda la app está en [Accessibility](?path=/docs/foundations-accessibility--docs).
+
+## Do's and don'ts
+
+<DoDont
+  good={{
+    example: (
+      <CheckboxGroup label="Alergias">
+        <Checkbox label="Penicilina" value="penicillin" />
+        <Checkbox label="Ninguna" value="none" exclusive />
+      </CheckboxGroup>
+    ),
+    text: "Ofrece «Ninguna» cuando importe saber que se preguntó.",
+  }}
+  bad={{
+    example: (
+      <CheckboxGroup label="Alergias (déjalo vacío si no tiene)">
+        <Checkbox label="Penicilina" value="penicillin" />
+        <Checkbox label="Látex" value="latex" />
+      </CheckboxGroup>
+    ),
+    text: "No uses el vacío como respuesta: no se distingue de una pregunta sin responder.",
+  }}
+/>
+
+## Related components
+
+<RelatedComponents names="Checkbox, RadioButtonGroup, Switch" />
+
+<PageFooter related={["Guides/UX writing", "Foundations/Copy", "Foundations/Accessibility"]} />

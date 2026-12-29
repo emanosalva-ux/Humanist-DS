@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { MONO_SIZES, TYPE_VARIANTS, variantClasses } from "../tokens/type-variants";
 import { model } from "../tokens/load-theme.node";
 import { FOREGROUND_CLASSES } from "./internal/foreground";
-import { Badge, BadgeFilter, Button, Heading, Icon, IconButton, InputField, InputFieldOptions, InputOtp, Link, Text, TextArea, TextMono, Tooltip } from "./index";
+import { Avatar, AvatarGroup, Badge, BadgeFilter, Button, Checkbox, CheckboxGroup, Heading, Icon, IconButton, InputField, InputFieldOptions, InputOtp, Link, RadioButtonGroup, RadioButtonItem, SegmentedButton, SegmentedButtonItem, Switch, Tabs, TabsItem, TabsPanel, Text, TextArea, TextMono, Tooltip } from "./index";
 
 const html = (component: unknown, props: object = {}) =>
   renderToStaticMarkup(createElement(component as React.FC, props, "Texto"));
@@ -267,6 +267,58 @@ describe("campos de formulario", () => {
       expect(out.match(/data-digit/g)).toHaveLength(6);
       expect(out.match(/>–</g) ?? []).toHaveLength(separators);
       expect(control(out)).toContain('value="123456"');
+    }
+  });
+});
+
+// El comportamiento (teclado, formularios, foco) se prueba en las stories; aquí, el HTML que sale del servidor.
+describe("grupo 1: HTML inicial", () => {
+  const render = (element: React.ReactNode) => renderToStaticMarkup(element);
+
+  it("Avatar es decorativo, salvo con showTooltip", () => {
+    const person = { personId: 7, firstName: "Ana", lastName: "Ruiz" };
+    expect(render(createElement(Avatar, person))).toContain('aria-hidden="true"');
+    expect(render(createElement(Avatar, { ...person, showTooltip: true }))).toMatch(/role="img"[^>]*aria-label="Ana Ruiz"|aria-label="Ana Ruiz"[^>]*role="img"/);
+  });
+
+  it("AvatarGroup dibuja cuatro círculos como máximo y nombra a todas las personas", () => {
+    const avatars = ["Ana", "Marco", "Julia", "Luis", "Eva", "Sol"].map((firstName, personId) => ({ personId, firstName }));
+    const out = render(createElement(AvatarGroup, { "aria-label": "Responsables", avatars }));
+    expect(out).toContain("+3");
+    expect(out).toContain('aria-label="Responsables: Ana, Marco, Julia, Luis, Eva y Sol"');
+  });
+
+  it("CheckboxGroup y RadioButtonGroup son un fieldset con su etiqueta; lo elegido sale marcado", () => {
+    const boxes = render(createElement(CheckboxGroup, { label: "Antecedentes", defaultValue: ["asma"] } as never, createElement(Checkbox, { value: "asma", label: "Asma" }), createElement(Checkbox, { value: "vih", label: "VIH" })));
+    const radios = render(createElement(RadioButtonGroup, { label: "Modalidad", defaultValue: "a" } as never, createElement(RadioButtonItem, { value: "a", label: "Presencial" }), createElement(RadioButtonItem, { value: "b", label: "Virtual" })));
+    for (const out of [boxes, radios]) {
+      expect(out).toMatch(/^<fieldset/);
+      expect(out).toContain("<legend");
+      expect(out.match(/checked=""/g)).toHaveLength(1);
+    }
+    expect(radios).toContain('role="radiogroup"');
+  });
+
+  it("Switch es un checkbox con role switch", () => {
+    expect(render(createElement(Switch, { label: "Recordatorios" }))).toMatch(/<input[^>]*role="switch"/);
+  });
+
+  it("SegmentedButton no participa en el formulario que lo contiene", () => {
+    const out = render(createElement(SegmentedButton, { "aria-label": "Vista", defaultValue: "dia" } as never, createElement(SegmentedButtonItem, { value: "dia" } as never, "Día"), createElement(SegmentedButtonItem, { value: "mes" } as never, "Mes")));
+    expect(out).toContain('role="radiogroup"');
+    expect(out.match(/form=""/g)).toHaveLength(2);
+    expect(new Set([...out.matchAll(/ name="([^"]+)"/g)].map((m) => m[1])).size).toBe(1);
+  });
+
+  it("Tabs une cada pestaña con su panel y solo pinta el elegido", () => {
+    const out = render(createElement(Tabs, { "aria-label": "Datos", defaultValue: "a b", items: [createElement(TabsItem, { key: 1, value: "a b" } as never, "Uno"), createElement(TabsItem, { key: 2, value: "c" } as never, "Dos")] } as never, createElement(TabsPanel, { value: "a b" } as never, "Panel uno"), createElement(TabsPanel, { value: "c" } as never, "Panel dos")));
+    expect(out).toContain("Panel uno");
+    expect(out).not.toContain("Panel dos");
+    const controls = [...out.matchAll(/aria-controls="([^"]+)"/g)].map((m) => m[1]!);
+    expect(controls).toHaveLength(2);
+    for (const id of controls) {
+      expect(id).not.toContain(" ");
+      expect(out).toContain(`id="${id}"`);
     }
   });
 });

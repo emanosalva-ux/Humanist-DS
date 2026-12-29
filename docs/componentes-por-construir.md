@@ -9,13 +9,10 @@ Las que ya están en otra página no se repiten: los textos están en [Copy](../
 [Componentes](componentes.md#foco-y-contraste).
 
 - [Qué componente usar](#qué-componente-usar)
-- [Avatar](#avatar)
 - [Charts](#charts)
-- [Checkbox y radio button](#checkbox-y-radio-button)
 - [Empty state](#empty-state)
 - [Pagination](#pagination)
 - [Search](#search)
-- [Segmented button](#segmented-button)
 - [Sidebar rail](#sidebar-rail)
 - [Split button](#split-button)
 - [Table](#table)
@@ -24,45 +21,24 @@ Las que ya están en otra página no se repiten: los textos están en [Copy](../
 
 | Hace falta… | Componente |
 |---|---|
-| Elegir una opción entre pocas (de 2 a 6), todas a la vista | Radio button |
-| Elegir varias opciones, una o ninguna | Checkbox |
+| Elegir una opción entre pocas (de 2 a 6), todas a la vista | [`RadioButtonGroup`](../src/components/RadioButtonGroup/RadioButtonGroup.mdx), ya construido |
+| Elegir varias opciones, una o ninguna | [`CheckboxGroup`](../src/components/CheckboxGroup/CheckboxGroup.mdx), ya construido |
 | Elegir entre muchas opciones, o con poco espacio | Desplegable |
-| Activar o desactivar algo al instante | Switch |
-| Cambiar entre 2 o 3 vistas del mismo contenido | Segmented button |
-| Cambiar entre secciones de contenido extensas | Pestañas |
+| Activar o desactivar algo al instante | [`Switch`](../src/components/Switch/Switch.mdx), ya construido |
+| Cambiar entre 2 o 3 vistas del mismo contenido | [`SegmentedButton`](../src/components/SegmentedButton/SegmentedButton.mdx), ya construido |
+| Cambiar entre secciones de contenido extensas | [`Tabs`](../src/components/Tabs/Tabs.mdx), ya construido |
 | Reunir las acciones secundarias de un elemento | [`ContextualMenu`](../src/components/ContextualMenu/ContextualMenu.mdx), ya construido |
 | Encontrar un elemento escribiendo parte de su nombre | Search |
+| Mostrar quién es una persona | [`Avatar`](../src/components/Avatar/Avatar.mdx), ya construido |
 | Mostrar un estado o una categoría | [`Badge`](../src/components/Badge/Badge.mdx), ya construido |
 | Mostrar un filtro aplicado y poder quitarlo | [`BadgeFilter`](../src/components/BadgeFilter/BadgeFilter.mdx), ya construido |
 | Decir que no hay nada que mostrar | Empty state |
-
-## Avatar
-
-Identifica a una persona en poco espacio: el responsable de una cita, el autor de una nota o quien tiene la sesión abierta.
-
-- Una o dos iniciales, en mayúscula y sin puntos: "JP".
-- El color sale del identificador de la persona, así que es el mismo en todas las pantallas. No se elige a mano.
-- No es el único dato: el nombre va al lado o en un [`Tooltip`](../src/components/Tooltip/Tooltip.mdx).
-- **Grupo:** cuatro círculos como máximo. Con más de cuatro personas, tres avatares y "+N" con las que faltan.
-- No es interactivo. Si abre algo, va dentro de un elemento que sí lo sea.
-- No indica estados ni categorías: eso es un badge.
 
 ## Charts
 
 - El nombre o el valor va junto a cada serie. Si no cabe, una leyenda y un patrón o una línea discontinua.
 - Los datos se dan también en texto: un `aria-label` con el resumen o una tabla.
 - Destacar un elemento funciona igual con mouse, teclado y toque.
-
-## Checkbox y radio button
-
-- Las opciones van en vertical, y el grupo lleva una etiqueta que dice qué se elige: "Antecedentes", "Modalidad de la cita".
-- El texto de cada opción es breve y sin punto final. Si es largo, ocupa varias líneas.
-- Se puede pulsar el control o su texto.
-- Una opción deshabilitada conserva su valor.
-- **Checkbox sin texto:** solo en tablas, donde la fila da el contexto. Necesita un nombre accesible.
-- **Selección parcial:** solo en una casilla que agrupa a otras. No es un tercer valor de respuesta. Al pulsarla, se marcan todas.
-- **Opción "Ninguna":** va al final y desmarca las demás.
-- **Error:** se muestra con el texto de ayuda del grupo, no cambiando el color de cada control. Vale para los dos.
 
 ## Empty state
 
@@ -92,13 +68,6 @@ Ocupa el lugar del contenido cuando no hay nada que mostrar, y dice por qué.
 - Sin resultados lo dice, con el texto de [Copy](../src/stories/foundations/Copy.mdx).
 - El placeholder es "Buscar", y puede concretar: "Buscar paciente".
 - No es un campo de formulario: no tiene validación.
-
-## Segmented button
-
-- Dos o tres opciones, con textos de una o dos palabras. El texto no se corta.
-- Siempre hay una elegida.
-- El icono acompaña al texto y no lo sustituye.
-- No ejecuta acciones: para eso está `Button`.
 
 ## Sidebar rail
 
