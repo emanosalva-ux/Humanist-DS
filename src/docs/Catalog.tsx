@@ -2,6 +2,7 @@ import { Component, type ReactNode, useId, useMemo, useState } from "react";
 import { composeStory } from "@storybook/react-vite";
 import { Heading } from "../components/Heading/Heading";
 import { type CatalogItem, type CsfModule, catalogItems, groupCatalog, searchCatalog } from "./component-catalog";
+import { navigateOnClick } from "./navigate";
 
 // Todas las stories del proyecto; catalogItems se queda con las de Components/.
 const modules = import.meta.glob<CsfModule>("../**/*.stories.tsx", { eager: true });
@@ -74,11 +75,7 @@ function CatalogCard({ item }: { item: CatalogItem }) {
       <h3 className="mt-3 text-base font-bold">
         <a
           href={item.href}
-          // La página vive en un iframe: se navega en la ventana de Storybook, como los enlaces del MDX.
-          onClick={(e) => {
-            e.preventDefault();
-            window.top!.location.search = item.href.replace(/^\?/, "");
-          }}
+          onClick={navigateOnClick}
           className="rounded-2xs text-link no-underline hover:underline focus-visible:outline-2 focus-visible:outline-focus"
         >
           {item.name}

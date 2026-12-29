@@ -5,6 +5,7 @@
  */
 import { type ReactNode, useLayoutEffect, useRef } from "react";
 import { Text } from "../components/Text/Text";
+import { navigateOnClick } from "./navigate";
 import { SECTIONS } from "./sections";
 import { docsHref } from "./storybook-id";
 import { pageById, pageName, pageSection } from "./pages";
@@ -36,10 +37,7 @@ function PageLink({ title, className, children }: { title: string; className?: s
   return (
     <a
       href={href}
-      onClick={(e) => {
-        e.preventDefault();
-        window.top!.location.search = href.replace(/^\?/, "");
-      }}
+      onClick={navigateOnClick}
       className={className}
     >
       {children}

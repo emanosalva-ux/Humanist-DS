@@ -2,6 +2,7 @@ import { Info } from "lucide-react";
 import type { ReactNode } from "react";
 import { Icon } from "../components/Icon/Icon";
 import { Text } from "../components/Text/Text";
+import { navigateOnClick } from "./navigate";
 import { SECTIONS } from "./sections";
 
 /** Aviso destacado: fondo neutro, sin borde, con el icono `info` de Lucide a la izquierda. */
@@ -40,11 +41,7 @@ export function SectionCard({ title, href, children }: { title: string; href?: s
   return href ? (
     <a
       href={href}
-      // La página vive en un iframe: se navega en la ventana de Storybook, como los enlaces del MDX.
-      onClick={(e) => {
-        e.preventDefault();
-        window.top!.location.search = href.replace(/^\?/, "");
-      }}
+      onClick={navigateOnClick}
       className={`${base} transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none`}
     >
       {body}
