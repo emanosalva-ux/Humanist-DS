@@ -7,6 +7,11 @@ cambio en el mensaje del commit: el historial queda en git.
 
 ## Por decidir
 
+- [ ] **Patrones de estados:** solo existe Skeleton loading. Faltan vacío, error al cargar, sin permiso, al guardar y éxito. Hasta definirlos, las skills paran en
+      cada pantalla que los necesite y piden reportarlos.
+- [ ] **Skills de frontend:** el equipo de frontend tiene que revisarlas y mejorarlas para su forma de trabajar: `humanist-build-screen`,
+      `humanist-paper-to-code` y `humanist-review-code`. Incluye decidir cómo manejan la conexión con backend. Hasta entonces, no la hacen: la pantalla recibe
+      los datos y las acciones por props.
 - [ ] **Terminology, fuera de Storybook:** la manejan los analistas de negocio. Hay que quitar la página y hacer que la skill `humanist`
       consulte la terminología de cada módulo en un repositorio aparte. Hasta entonces, la página y la skill siguen como están.
       - Falta saber cuál es el repositorio, cómo lo lee la skill y qué hace si no tiene acceso o falta el módulo.

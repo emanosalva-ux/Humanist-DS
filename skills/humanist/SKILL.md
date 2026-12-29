@@ -95,6 +95,20 @@ Lee `get_doc` con `id: "contributing"` y responde a la persona, sin escribir có
 - **Los iconos son los de Lucide,** sin cambiar su trazo. Pon uno solo si es exacto para la acción; si dudas, o si el diseño no lo lleva, no
   pongas ninguno.
 
+## 6. Estados de una pantalla
+
+Una pantalla también carga, puede llegar vacía y puede fallar. Para cada estado distinto del normal, busca en `list_docs` una página de `Patterns/` que lo cubra y léela.
+
+- **Si hay un patrón, úsalo.** No lo dibujes en Paper ni lo describas otra vez: basta con nombrarlo. Al programar se añade siempre, aunque el diseño no lo enseñe.
+  Si el patrón nombra un componente que no existe, es una carencia: vale el paso 3.
+- **Si no hay un patrón, para.** Bloquea la pantalla: no la dibujes ni la programes, y no resuelvas el estado solo para ella, aunque los componentes basten o haya un texto en
+  Copy. Reúne todos los estados sin patrón y pide a la persona que los reporte. Redacta tú cada reporte:
+  - **A diseño,** si se sabe qué pasa, pero no cómo se muestra. Es un patrón que falta en Humanist: usa el formato del paso 3.
+  - **A los analistas,** si las historias no dicen qué pasa o si puede ocurrir. Va en un reporte de preguntas de su épica, como explica `humanist-ux-flow`.
+- **Sigue cuando haya respuesta:** el patrón ya existe, los analistas confirman que ese estado no ocurre, o la persona te dice que no se cubre por ahora. No propongas tú esto
+  último.
+- **Si existe `docs/ux/<funcionalidad>.md`,** anota en él cómo queda cada estado y no vuelvas a preguntar por lo que ya está resuelto.
+
 ## Al terminar
 
 Di qué has usado, qué falta por reportar, qué no has podido comprobar y qué skill puede seguir.

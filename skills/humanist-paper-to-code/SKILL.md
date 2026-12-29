@@ -22,4 +22,5 @@ Lo que exporta Paper es la referencia de cómo se ve, no el código que se entre
   para, como en el paso 3 de `humanist`, y di qué capa es, qué valor lleva y qué clase propones.
 - **Si el diseño no cumple una regla,** sigue la regla y di qué cambiaste respecto al diseño y por qué.
 
-El diseño enseña solo el estado normal. Los demás los pide `humanist-build-screen`.
+**Los estados que no están en el diseño también se programan.** Súmalos con «Reúne los estados», de `humanist-build-screen`: los que cubre un patrón, sin preguntar; si alguno no tiene
+patrón, para antes de escribir código y pide que se reporte.

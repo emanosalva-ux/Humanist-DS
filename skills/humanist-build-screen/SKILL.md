@@ -5,7 +5,7 @@ description: Programa interfaz en React con los componentes y las clases de Huma
 
 # Programar una pantalla
 
-Antes, carga la skill `humanist` y haz sus pasos 1 a 4. El paso 5 también vale aquí. No escribas código hasta tenerlos.
+Antes, carga la skill `humanist` y haz sus pasos 1 a 4. Los pasos 5 y 6 también valen aquí. No escribas código hasta tenerlos.
 
 ## 1. Trabaja en una rama aparte
 
@@ -15,10 +15,16 @@ Antes, carga la skill `humanist` y haz sus pasos 1 a 4. El paso 5 también vale 
 
 ## 2. Reúne los estados
 
-Una pantalla no es solo su estado normal. Mira si hay un archivo en `docs/ux/` para esta funcionalidad y programa todos los estados y criterios que diga.
+Una pantalla no es solo su estado normal. Haz la lista de los que puede tener: mientras carga, sin datos, con error, sin permiso y al guardar. Si hay un archivo en
+`docs/ux/` para esta funcionalidad, parte de sus estados y criterios.
 
-Si no lo hay, di qué pasa en cada caso que la pantalla pueda tener: mientras carga, sin datos, con error, sin permiso y al guardar. Pregunta lo que
-no puedas deducir. Una pieza que necesite un estado también cuenta en el inventario: si no existe, es una carencia.
+Resuelve cada uno con el paso 6 de `humanist`:
+
+- **Lo cubre un patrón:** prográmalo siguiendo su página, aunque nadie lo haya pedido ni dibujado.
+- **No lo cubre ninguno:** para antes de escribir código y pide que se reporte a diseño o a los analistas.
+- **La persona decidió no cubrirlo por ahora:** no lo programes y dilo al entregar.
+
+Si un reporte de preguntas enlazado en ese archivo sigue Pendiente y afecta a lo que vas a programar, dilo y pregunta antes de seguir.
 
 ## 3. Deja la pantalla lista para conectar
 
@@ -27,8 +33,6 @@ La conexión con backend la hace otro equipo (ver «Solo la interfaz» en `human
 - **La pantalla recibe por props** los datos, el estado (cargando, error, vacío) y las acciones, como `onSave`. Define sus tipos.
 - **Los datos de ejemplo son inventados** y van en un archivo aparte, para que se puedan quitar sin tocar la pantalla. No simules una API.
 - **Si la pantalla ya está conectada,** no cambies esa conexión. Si tu cambio necesita un dato o una acción que no llega, dilo.
-
-Al entregar, enumera qué tiene que conectar backend: cada dato, cada acción y qué debe pasar si falla.
 
 ## 4. Escribe
 

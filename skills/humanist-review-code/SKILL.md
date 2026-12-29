@@ -29,7 +29,9 @@ Lee con `get_doc` la página de cada componente que use el código, `foundations
 - [ ] Ningún componente tiene cambiados el color o el tamaño con `className`.
 - [ ] Se cumple lo que Usage, States and interactions y Accessibility de cada componente dejan en manos de la app: a dónde va el foco al quitar algo, qué se
       ve mientras una acción tarda, qué pasa si falla.
-- [ ] Están todos los estados y criterios de `docs/ux/<funcionalidad>.md`, si existe.
+- [ ] Están los estados que la pantalla puede tener: los que cubre un patrón lo siguen completo, y ninguno está resuelto solo para esta pantalla. Los que faltan
+      están reportados o la persona decidió no cubrirlos.
+- [ ] Se cumplen los criterios de `docs/ux/<funcionalidad>.md`, si existe.
 - [ ] Ninguna pieza que falta en Humanist está construida o simulada sin que la persona lo aprobara.
 - [ ] Una pantalla nueva recibe los datos y las acciones por props, y el cambio no añade ni modifica conexiones con backend.
 - [ ] Los textos coinciden con UX writing, Terminology y Copy.

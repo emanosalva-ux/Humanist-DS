@@ -5,7 +5,7 @@ description: Diseña pantallas en Paper con instancias de los componentes de Hum
 
 # Diseñar una pantalla en Paper
 
-Antes, carga la skill `humanist`, haz sus pasos 1 a 4 y lee su `paper.md`. El paso 5 también vale aquí. No dibujes nada hasta tenerlos.
+Antes, carga la skill `humanist`, haz sus pasos 1 a 4 y lee su `paper.md`. Los pasos 5 y 6 también valen aquí. No dibujes nada hasta tenerlos.
 
 En Paper se diseña con **instancias** de los componentes de Humanist. Cada componente del archivo es una versión del código, reescrita para Paper y
 enlazada a él. Lee también la guía `components/using` de Paper.
@@ -14,8 +14,9 @@ enlazada a él. Lee también la guía `components/using` de Paper.
 
 - **Si existe `docs/ux/<funcionalidad>.md`,** es el encargo: sigue sus pantallas y sus textos. Si la funcionalidad es nueva, tiene varias pantallas y
   no hay archivo, propón hacer antes `humanist-ux-flow`. Para una sola pantalla o un cambio, sigue sin él.
-- **Dibuja solo el estado normal de cada pantalla,** con datos inventados, nunca de pacientes reales. Los de carga, vacío y error van escritos en ese archivo. Dibuja
-  otro estado solo si te lo piden.
+- **Dibuja el estado normal de cada pantalla,** con datos inventados, nunca de pacientes reales.
+- **Los demás estados siguen el paso 6 de `humanist`:** si un patrón lo cubre, no lo dibujes; si no, para antes de dibujar la pantalla y pide que se reporte.
+  Lo que solo usa un estado que no se dibuja, como el Skeleton de la carga, no te hace parar aquí: di al terminar que falta.
 
 ## 2. Busca cada pieza en este orden
 
@@ -51,5 +52,5 @@ Haz la captura y repasa:
 - [ ] Cada icono tiene el color de su texto.
 - [ ] Los textos siguen UX writing, Terminology y Copy.
 
-Avisa a Paper de que has terminado, como pide su guía. Al responder, di qué pantallas has dibujado y qué estados quedan solo por escrito, y propón
+Avisa a Paper de que has terminado, como pide su guía. Al responder, di qué pantallas has dibujado y qué estados no están dibujados y cómo se resuelve cada uno, y propón
 `humanist-paper-to-code` para cuando se apruebe el diseño.

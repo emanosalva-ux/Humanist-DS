@@ -34,7 +34,9 @@ reglas para combinar componentes y clases, no una pieza que se importa.
 
 ## Si no hay un patrón
 
-- **Si los componentes que existen bastan,** resuélvelo con ellos y di al entregar que no había un patrón.
+- **Si es un estado de la pantalla,** como vacío, error o sin permiso, no lo resuelvas solo para ella, porque suele ser igual en todas: para y pide que se reporte a diseño, o a los analistas si no
+  está claro qué debe pasar.
+- **En los demás casos, si los componentes que existen bastan,** resuélvelo con ellos y di al entregar que no había un patrón.
 - **Si la situación se va a repetir en otras pantallas,** propón reportarla como explica [Contributing](?path=/docs/contributing--docs).
 
 <PageFooter related={["Components/Introduction", "Foundations/Accessibility"]} />

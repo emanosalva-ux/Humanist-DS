@@ -166,18 +166,31 @@ En Claude Code también puedes llamarlas por su nombre, como `/humanist-ux-flow`
 
 1. **Definir:** `humanist-ux-flow` guarda los flujos, las pantallas, los estados y los criterios en `docs/ux/<funcionalidad>.md`, dentro de tu app, y espera tu
    visto bueno. Si tienes Eywa conectado, lee de ahí las historias de usuario; si no, parte de lo que le cuentes.
-2. **Diseñar:** `humanist-paper-screen` dibuja en Paper el estado normal de cada pantalla. Los de carga, vacío y error quedan escritos en ese archivo.
-3. **Programar:** `humanist-paper-to-code` lleva el diseño al código, con todos sus estados. Trabaja en una rama aparte, nunca en la principal.
+2. **Diseñar:** `humanist-paper-screen` dibuja en Paper el estado normal de cada pantalla.
+3. **Programar:** `humanist-paper-to-code` lleva el diseño al código y le suma los estados que no están dibujados. Trabaja en una rama aparte, nunca en la principal.
 4. **Revisar:** `humanist-review-code` ejecuta `npx humanist-check` y las comprobaciones de tu app, y después mira lo que esas no ven: si cada clase y cada
    componente son los adecuados.
 
 Puedes empezar por cualquier paso: para un cambio pequeño en el código basta con `humanist-build-screen`. Las skills de Paper necesitan su servidor MCP
 conectado.
 
+### Estados de una pantalla
+
+Una pantalla también carga, puede llegar vacía o puede fallar. Las skills miran si hay un [patrón](?path=/docs/patterns-introduction--docs) para cada estado:
+
+- **Si lo hay,** no se dibuja en Paper: el agente lo añade al programar, sin que lo pidas.
+- **Si no lo hay,** la pantalla queda bloqueada: el agente para y te da el reporte redactado, para diseño si falta decidir cómo se muestra, o para los analistas si las historias no
+  dicen qué pasa. No lo resuelve solo para esa pantalla.
+
+### Reportes de preguntas
+
+Lo que las historias no aclaran va en un reporte aparte, en `docs/ux/preguntas/<épica>/`. Cada reporte es un archivo nuevo y es de una sola épica. Dale las respuestas al agente en
+el chat: las anota, actualiza el flujo y marca el reporte como completado cuando no queda ninguna pendiente.
+
 ### Qué no hacen
 
 Las skills llegan hasta la interfaz: **no hacen las conexiones con backend**, como llamadas a una API, autenticación o bases de datos. La pantalla queda lista para
-conectarse, con sus datos y acciones por props, y el agente entrega la lista de lo que el equipo de backend tiene que conectar.
+conectarse, con sus datos y acciones por props.
 
 ## Cuando falta un token o un componente
 

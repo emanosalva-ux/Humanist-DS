@@ -171,7 +171,8 @@ describe("skills", () => {
   const read = (name: string) => readFileSync(join(ROOT, "skills", name, "SKILL.md"), "utf8");
   const skill = read("humanist");
   const paper = readFileSync(join(ROOT, "skills/humanist/paper.md"), "utf8");
-  const all = [...names.map(read), paper].join("\n");
+  const files = readdirSync(join(ROOT, "skills"), { recursive: true, encoding: "utf8" }).filter((p) => p.endsWith(".md"));
+  const all = files.map((p) => readFileSync(join(ROOT, "skills", p), "utf8")).join("\n");
 
   it("cada una se llama como su carpeta y dice cuándo se usa y cuándo no", () => {
     for (const name of names) {
@@ -181,6 +182,12 @@ describe("skills", () => {
       expect(description, name).toMatch(/Úsala .*No la uses /);
       expect(description.length, name).toBeLessThanOrEqual(1024);
     }
+  });
+
+  it("los archivos de apoyo que nombran existen", () => {
+    for (const name of names)
+      for (const [, path] of read(name).matchAll(/`(references\/[\w-]+\.md)`/g)) expect(readdirSync(join(ROOT, "skills", name, "references")), name).toContain(path!.split("/")[1]);
+    expect(read("humanist-ux-flow")).toContain("`references/");
   });
 
   it("la base y AI agents las nombran todas, y ninguna nombra una que no existe", () => {
