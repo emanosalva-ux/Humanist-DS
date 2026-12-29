@@ -40,8 +40,14 @@ Con capas sueltas se hacen solo las cajas que ordenan el contenido. Un botón, u
   todo lo que lo usa. Un token cambiado en Paper tampoco cambia el código: es una propuesta.
 - **Textos:** `Heading`, `Text` y `TextMono`, que ya traen el tamaño, el alto de línea, el peso y el interletrado. Comprueba que Paper tiene
   Manrope y JetBrains Mono.
-- **Iconos:** el SVG de Lucide, sin redibujarlo, con su nombre en la capa (`layer-name="Plus"`). El trazo mide 1,5 px ya dibujado: con el `viewBox` de 24,
-  `strokeWidth` es 2.25 en un icono de 16 px, 1.8 en uno de 20 y 1.5 en uno de 24. Paper no hereda el color: pon en `stroke` el token del texto que acompaña, y cámbialo si cambias el `type` del botón.
+- **Iconos:** si el archivo tiene el componente `Icon`, úsalo siempre. Lleva todos los de Lucide y se eligen escribiendo su nombre en lucide.dev:
+  `<Icon icon="Printer" size="sm" foreground="caption" />`. `sm`, `md` y `lg` miden 16, 20 y 24 px. Dentro de un botón, el nombre va en su prop:
+  `iconLeft="Printer"`. El color lo pone el `type` del botón. Un cuadro de puntos avisa de que ese nombre no existe. No leas el código de `Icon`:
+  ocupa unos 350 KB.
+- **Si el archivo no tiene `Icon`,** dilo: se consigue duplicando un archivo de Paper que ya lo tenga. Mientras tanto, usa el SVG de Lucide, sin redibujarlo
+  (en un botón, dentro de su slot de icono, si lo tiene; si no, pregunta),
+  con su nombre en la capa (`layer-name="Plus"`). El trazo mide 1,5 px ya dibujado: con el `viewBox` de 24, `strokeWidth` es 2.25 en un icono de
+  16 px, 1.8 en uno de 20 y 1.5 en uno de 24. Paper no hereda el color: pon en `stroke` el token del texto que acompaña.
 
 Antes de entregar, haz una captura y repasa: cada valor sale de `list_tokens`, cada pieza es una instancia, cada icono tiene el color de su texto y los textos siguen las guías.
 
@@ -53,7 +59,9 @@ Lee antes la guía `components/creating` de Paper.
    cada clase de `list_tokens`.
 2. **Créalo** con `write_jsx_component`, con el nombre, las props, las opciones y los valores por defecto del código. Trae antes los que lleva
    dentro. El texto de cualquier componente es una instancia de `Text`. Eso vale solo
-   en Paper: en el código, un `Button` no lleva un `Text` dentro.
+   en Paper: en el código, un `Button` no lleva un `Text` dentro. Si lleva un icono y el archivo tiene `Icon`, su prop es el nombre (`string`, vacío si no hay
+   icono) y dentro va `{iconLeft && <Icon icon={iconLeft} size="md" style={{ color }} />}`, con el tamaño del código y el color de su variante. `style` es solo
+   para eso: admite colores que `foreground` no tiene, como el del texto sobre `primary`.
 3. **Enlázalo** con `set_component_link`: `exportName` con su nombre, `importSource: "humanist/components"` y la versión instalada.
 4. **Compruébalo** en un marco aparte, con una instancia de cada variante y una sola captura. Prueba también a cambiar una prop.
 
@@ -72,7 +80,8 @@ Lo que exporta Paper es la referencia de cómo se ve, no el código que se entre
   ningún `var(--…)`, ni en `style` ni dentro de una clase (`bg-(--background-surface)`).
 - **Cada medida, a su paso de la escala.** `gap: 24px` es `gap-6`. El tamaño, el peso y el interletrado de un texto los pone el componente.
 - **Cada instancia, a su componente,** con las mismas props. `state` no pasa al código: esos estados los pone el componente. El icono se importa de
-  `lucide-react` por el nombre de su capa, sin color ni trazo.
+  `lucide-react`, sin ponerle color ni trazo: `iconLeft="Printer"` es `iconLeft={<Printer />}`, y `<Icon icon="Printer" />` es `<Icon icon={<Printer />} />`, con el mismo `size` y `foreground`. Si es
+  un SVG suelto, su nombre es el de la capa.
 - **Cada capa suelta con nombre de componente, a ese componente.** Si una capa no tiene nombre pero es un botón, un título, un enlace o un texto, usa
   también el componente. Elige sus props por lo que se ve y por su página.
 - **Un valor que no es de Humanist es una carencia,** aunque se parezca a uno que sí existe. No lo cambies por el más cercano por tu cuenta:

@@ -9,7 +9,7 @@ Los cambios relevantes de Humanist, de lo más reciente a lo más antiguo. Cada 
 - **`text-secondary`:** es más claro en dark, para que se lea mejor.
 - **`bg-surface-hover`:** color nuevo para el hover de lo que tiene `bg-surface` en reposo, como una card pulsable.
 - **Documentación:** AI agents incluye el comando para copiar la skill `humanist`, y Getting started recuerda ejecutarlo al actualizar.
-- **Skill `humanist`:** en Paper se diseña con instancias de los componentes. Si uno no está en el archivo, el agente lo trae del código en vez de dibujarlo a mano.
+- **Skill `humanist`:** en Paper se diseña con instancias de los componentes. Si uno no está en el archivo, el agente lo trae del código en vez de dibujarlo a mano. Los iconos se eligen por su nombre de Lucide.
 - **Controles de icono:** en Badge, Button, Icon e IconButton se puede elegir cualquier icono de Lucide, y «Show code» lo escribe con su import.
 
 ## [0.6.0](https://github.com/emanosalva-ux/Humanist-DS/releases/tag/v0.6.0) · 27 de diciembre de 2026
