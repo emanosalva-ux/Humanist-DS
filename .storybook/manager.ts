@@ -37,4 +37,12 @@ addons.register("humanist/manager-theme", (api) => {
   };
   api.on("setGlobals", apply);
   api.on("globalsUpdated", apply);
+
+  // El logo lleva a Welcome sin recargar: al recargar se perdería el modo elegido. Con Ctrl, Cmd o Mayús se abre aparte, como cualquier enlace.
+  document.addEventListener("click", (e) => {
+    const href = (e.target as Element).closest("a")?.getAttribute("href");
+    if (!href || href !== themes.light.brandUrl || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    api.navigateUrl(href, {});
+  });
 });

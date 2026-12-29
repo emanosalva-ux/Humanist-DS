@@ -9,6 +9,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseTheme, lengthToPx, scaleStep, type Mode } from "../src/tokens/parse-theme";
 import { resolveColor } from "../src/tokens/color";
+import { docsHref } from "../src/docs/storybook-id";
 
 const source = readFileSync(fileURLToPath(new URL("../src/styles/theme.css", import.meta.url)), "utf8");
 const model = parseTheme(source);
@@ -69,7 +70,7 @@ function themeFor(mode: Mode) {
     brandTitle:
       `<span role="img" aria-label="Humanist" style="display:block;height:${px("--spacing-6")}px;aspect-ratio:550/96;` +
       `background:${c("foreground-default")};mask:url(./logo.webp) left center/contain no-repeat"></span>`,
-    brandUrl: "./",
+    brandUrl: docsHref("Welcome"),
     brandTarget: "_self",
   };
 }
