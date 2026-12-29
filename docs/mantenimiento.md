@@ -14,7 +14,7 @@ Lo que conviene revisar cada cierto tiempo, además de lo que ya comprueban los 
 
 - **[Adopción](adopcion.md):** qué apps siguen en una versión antigua y por qué.
 - **Prueba en una app:** instalar la versión en una app y comprobar que las clases y los componentes funcionan.
-- **Skill `humanist`:** pedir a un agente una pantalla y mirar si usa solo lo que existe. También tras varios cambios de tokens,
+- **Skills de `skills/`:** pedir a un agente una pantalla y mirar si carga la que toca y usa solo lo que existe. También tras varios cambios de tokens,
   componentes o reglas.
 
 ## Cada tres meses

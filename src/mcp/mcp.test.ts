@@ -166,29 +166,53 @@ describe("herramientas", () => {
   });
 });
 
-describe("skill", () => {
-  const skill = readFileSync(join(ROOT, "skills/humanist/SKILL.md"), "utf8");
+describe("skills", () => {
+  const names = readdirSync(join(ROOT, "skills"));
+  const read = (name: string) => readFileSync(join(ROOT, "skills", name, "SKILL.md"), "utf8");
+  const skill = read("humanist");
+  const paper = readFileSync(join(ROOT, "skills/humanist/paper.md"), "utf8");
+  const all = [...names.map(read), paper].join("\n");
+
+  it("cada una se llama como su carpeta y dice cuándo se usa y cuándo no", () => {
+    for (const name of names) {
+      const header = read(name).split(/^---\r?$/m)[1]!;
+      expect(header.match(/^name: (.+?)\r?$/m)?.[1]).toBe(name);
+      const description = header.match(/^description: (.+?)\r?$/m)![1]!;
+      expect(description, name).toMatch(/Úsala .*No la uses /);
+      expect(description.length, name).toBeLessThanOrEqual(1024);
+    }
+  });
+
+  it("la base y AI agents las nombran todas, y ninguna nombra una que no existe", () => {
+    const page = readFileSync(join(ROOT, "src/stories/AIAgents.mdx"), "utf8");
+    for (const name of names) {
+      expect(page, name).toContain(`| \`${name}\` |`);
+      if (name !== "humanist") expect(skill, name).toContain(`| \`${name}\` |`);
+      if (name !== "humanist") expect(read(name), name).toContain("`humanist`");
+    }
+    const named = [...(all + page).matchAll(/`\/?(humanist-[a-z-]+)`/g)].map((m) => m[1]!).filter((n) => n !== "humanist-check");
+    for (const name of named) expect(names, name).toContain(name);
+  });
 
   it("solo nombra herramientas y páginas que existen", () => {
     const tools = [...skill.matchAll(/`((?:list|get|check)_\w+)`/g)].map((m) => m[1]);
     expect(new Set(tools)).toEqual(new Set(TOOLS.map((t) => t.name)));
     const ids = new Set(listDocs(ROOT).map((p) => p.id));
-    const named = [...skill.matchAll(/`((?:foundations|guides|components|reference)-[a-z-]+)`|id: "([a-z-]+)"/g)].map((m) => m[1] ?? m[2]!);
+    const named = [...all.matchAll(/`((?:foundations|guides|components|patterns|reference)-[a-z-]+)`|id: "([a-z-]+)"/g)].map((m) => m[1] ?? m[2]!);
     expect(named.length).toBeGreaterThan(3);
     for (const id of named) expect(ids.has(id), id).toBe(true);
   });
 
   it("en Paper, el código de los componentes está donde dice", () => {
-    const paper = readFileSync(join(ROOT, "skills/humanist/paper.md"), "utf8");
-    expect(skill).toContain("`paper.md`");
-    const lib = paper.match(/node_modules\/humanist\/(lib\/[\w.]+)/)![1]!;
+    for (const name of names.filter((n) => n.includes("-paper-"))) expect(read(name), name).toContain("`paper.md`");
+    const lib = read("humanist-paper-component").match(/node_modules\/humanist\/(lib\/[\w.]+)/)![1]!;
     expect(readFileSync(join(ROOT, lib), "utf8")).toContain("function Button(");
   });
 
   it("la sección que manda leer existe", () => {
     const page = readFileSync(join(ROOT, "src/stories/AIAgents.mdx"), "utf8");
-    // También las nombra el mensaje de «Desde el chat».
-    for (const title of ["## Instalación", "### A mano", "## Skill", "## En las reglas de tu proyecto"]) expect(page.split(/\r?\n/), title).toContain(title);
+    // También las nombra el mensaje de «Instalación desde el chat».
+    for (const title of ["## Instalación desde el chat", "## Instalación manual", "### 2. Conectar el servidor", "### 3. Copiar las skills"]) expect(page.split(/\r?\n/), title).toContain(title);
     const start = readFileSync(join(ROOT, "src/stories/GettingStarted.mdx"), "utf8").split(/\r?\n/);
     for (const title of ["### 1. Instalar", "### 2. Importar"]) expect(start, title).toContain(title);
   });

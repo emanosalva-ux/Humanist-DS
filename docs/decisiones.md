@@ -12,6 +12,7 @@ nueva que diga cuál sustituye; la anterior no se borra.
 
 | Fecha | Decisión | Por qué | Dónde está la regla |
 |---|---|---|---|
+| 29/12/2026 | La skill `humanist` se divide en siete: una base común y seis por tarea, de diseño y de frontend. Se copian todas juntas en la app, sin plugin | Cada agente carga solo lo que necesita. Copiadas, las recibe todo el equipo con el repositorio y sirven también en Codex; un plugin lo instala cada persona | [AI agents](../src/stories/AIAgents.mdx) |
 | 28/12/2026 | El color de `Avatar` sale del identificador de la persona, entre seis colores. El gris queda para el «+N» de `AvatarGroup` | La misma persona se reconoce en todas las pantallas. Quitar un color después cambiaría el de casi todas | [Avatar](../src/components/Avatar/Avatar.mdx) |
 | 28/12/2026 | Hay un grupo de componentes más, People. Amplía la lista del 27/12 | `Avatar` no es un estado, un texto ni un icono | [Componentes](componentes.md#documentación-del-componente) |
 | 28/12/2026 | `AvatarGroup` recibe una lista de datos, no elementos `Avatar` | El tamaño, las iniciales, el «+N» y los nombres salen siempre bien | [AvatarGroup](../src/components/AvatarGroup/AvatarGroup.mdx) |

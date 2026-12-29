@@ -8,8 +8,8 @@ Los cambios relevantes de Humanist, de lo más reciente a lo más antiguo. Cada 
 - **Textos:** `copy.field.required`, para que el lector de pantalla diga que un grupo de casillas es obligatorio.
 - **`text-secondary`:** es más claro en dark, para que se lea mejor.
 - **`bg-surface-hover`:** color nuevo para el hover de lo que tiene `bg-surface` en reposo, como una card pulsable.
-- **Documentación:** AI agents incluye el comando para copiar la skill `humanist`, y Getting started recuerda ejecutarlo al actualizar.
-- **Skill `humanist`:** en Paper se diseña con instancias de los componentes. Si uno no está en el archivo, el agente lo trae del código en vez de dibujarlo a mano. Los iconos se eligen por su nombre de Lucide.
+- **Skills:** la skill `humanist` se divide en siete: la base común y seis por tarea, para definir flujos, diseñar en Paper, programar y revisar código. No hacen las conexiones con backend. Se copian todas juntas; AI agents explica cuándo se usa cada una y trae el comando, y Getting started recuerda ejecutarlo al actualizar.
+- **Skills de Paper:** se diseña con instancias de los componentes. Si uno no está en el archivo, el agente lo trae del código en vez de dibujarlo a mano. Los iconos se eligen por su nombre de Lucide.
 - **Controles de icono:** en Badge, Button, Icon e IconButton se puede elegir cualquier icono de Lucide, y «Show code» lo escribe con su import.
 
 ## [0.6.0](https://github.com/emanosalva-ux/Humanist-DS/releases/tag/v0.6.0) · 27 de diciembre de 2026

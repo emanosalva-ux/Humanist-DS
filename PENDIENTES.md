@@ -25,6 +25,11 @@ cambio en el mensaje del commit: el historial queda en git.
 - [ ] **Periodo del dashboard** (Semestral, Anual, Bienal, Trienal, Cuatrienal): si son pestañas o un filtro. Se decide al llegar a esa pantalla.
 - [ ] **Avatar con foto:** falta saber de dónde salen las fotos y si se pueden mostrar las de pacientes. Se añadiría con `src`.
 
+## Por probar
+
+- [ ] **Skills de diseño y frontend:** probarlas con encargos reales: un flujo desde Eywa, una pantalla en Paper, pasarla a código en una rama y
+      revisarla.
+
 ## Componentes por construir
 
 - [ ] **Skeleton:** `Skeleton`, `SkeletonText`, `SkeletonGroup` y `useSkeleton`, según Patterns/Skeleton loading (especificación y tests).

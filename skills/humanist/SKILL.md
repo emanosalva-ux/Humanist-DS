@@ -1,17 +1,37 @@
 ---
 name: humanist
-description: Proceso obligatorio para diseñar interfaces con Humanist usando solo sus clases y componentes. Úsala antes de diseñar, programar, cambiar o revisar cualquier pantalla, componente, estilo o texto de interfaz en una app que tenga `humanist`, en código o en una herramienta de diseño como Paper.
+description: Base obligatoria para cualquier tarea de interfaz en una app que tenga `humanist`. Úsala siempre primero, antes de diseñar, programar, cambiar o revisar una pantalla, un componente, un estilo o un texto de interfaz, en código o en Paper, y también para preguntas sobre Humanist. Indica qué otra skill `humanist-…` corresponde a la tarea. No la uses si la tarea no toca la interfaz.
 ---
 
 # Humanist
 
-Diseñas solo con lo que ya existe en Humanist: sus clases y sus componentes. Si falta algo, no lo construyes: lo
-dices y propones reportarlo.
+Humanist es el sistema de diseño de la app: clases de Tailwind, componentes de React, textos y reglas de uso. Diseñas y programas solo con
+lo que ya existe en él. Si falta algo, no lo construyes: lo dices y propones reportarlo.
 
-Sigue los pasos en orden. No escribas código de interfaz ni dibujes nada antes del paso 5.
+Aquí está lo común a todas las tareas. Cada tarea tiene además su propia skill.
 
-**Solo si usas Paper,** para diseñar en él o para pasar a código un diseño suyo, lee antes `paper.md`, en esta misma carpeta. Si no, no lo
-necesitas.
+## Qué skill usar
+
+Elige la de tu tarea y cárgala antes de seguir. Ella dice qué pasos de esta página se hacen.
+
+| Te piden | Skill |
+|---|---|
+| Definir una funcionalidad o un flujo nuevo, o partir de una historia de usuario | `humanist-ux-flow` |
+| Diseñar o cambiar una pantalla en Paper | `humanist-paper-screen` |
+| Llevar a Paper un componente que ya existe en el código, o actualizarlo allí | `humanist-paper-component` |
+| Programar una pantalla que está diseñada en Paper | `humanist-paper-to-code` |
+| Programar o cambiar interfaz sin un diseño en Paper | `humanist-build-screen` |
+| Revisar código de interfaz | `humanist-review-code` |
+
+- **Si la tarea tiene varias partes,** haz una cada vez, en el orden de la tabla. Entre una y otra, enseña el resultado y espera el visto bueno.
+- **Si es solo una pregunta sobre Humanist,** haz el paso 1 y responde con lo que diga el servidor. No necesitas otra skill.
+- **Si la skill que toca no está instalada, para y dilo.** Se copian todas juntas, como explica «3. Copiar las skills» en
+  `node_modules/humanist/src/stories/AIAgents.mdx`.
+
+## Solo la interfaz
+
+**Las conexiones con backend no nos corresponden.** No escribas ni cambies llamadas a una API, consultas, autenticación, permisos del servidor ni bases de
+datos, en ninguna de estas skills. Si te lo piden, di que lo hace el equipo de backend, haz la parte de interfaz y anota qué datos y acciones necesita.
 
 ## 1. Comprueba el servidor MCP
 
@@ -23,7 +43,7 @@ te lo pidan con prisa. Guía a la persona para conectarlo:
 
 1. Di que el servidor no está conectado y que hace falta para continuar.
 2. Comprueba que `humanist` está instalado. Si no lo está, empieza por ahí.
-3. Lee «A mano», en la sección «Instalación» de `node_modules/humanist/src/stories/AIAgents.mdx`, el único archivo del paquete que
+3. Lee «2. Conectar el servidor», en la sección «Instalación manual» de `node_modules/humanist/src/stories/AIAgents.mdx`, el único archivo del paquete que
    puedes leer sin el servidor, y enseña el bloque que corresponde a su herramienta y en qué archivo va.
 4. Ofrece escribir ese archivo tú. Hazlo solo si la persona acepta.
 5. Pide que reinicie la sesión y apruebe el servidor. Al volver, empieza de nuevo por este paso.
@@ -47,11 +67,11 @@ como piezas.
 Un componente que no existe es una carencia, aunque puedas hacerlo con HTML y clases del sistema. No lo construyas, no
 lo sustituyas por otro parecido y no uses una solución del navegador como `window.confirm`.
 
-**Basta con que falte una pieza para parar.** Tu respuesta termina aquí: no crees ni cambies archivos, no dejes huecos y no
-hagas la parte posible por tu cuenta. Avisar al final, con el código ya escrito, no sirve. Cuenta también lo que exige
+Vale para diseñar en Paper y para programar. **Basta con que falte una pieza para parar.** Tu respuesta termina aquí: no crees ni cambies
+archivos, no dibujes, no dejes huecos y no hagas la parte posible por tu cuenta. Avisar al final, con el trabajo ya hecho, no sirve. Cuenta también lo que exige
 una acción: eliminar necesita una confirmación, y editar o agregar, un formulario, salvo que solo te pidan el botón.
 
-Lee `get_doc` con `id: "contributing"` y responde a la persona, sin escribir código todavía:
+Lee `get_doc` con `id: "contributing"` y responde a la persona, sin escribir código ni dibujar todavía:
 
 1. Una tabla con cada pieza y si existe o falta.
 2. Una propuesta de reporte por cada carencia, redactada como pide esa página, para que la persona la revise y la envíe.
@@ -65,32 +85,16 @@ Lee `get_doc` con `id: "contributing"` y responde a la persona, sin escribir có
 - Siempre: `foundations-accessibility`, `guides-ux-writing`, `guides-terminology` y `foundations-copy`.
 - La página de Foundations de cada grupo de clases que uses: colores, radio, tamaños, sombras…
 
-## 5. Escribe
+## 5. Textos e iconos
 
-- **Si hay un componente, úsalo.** Un botón es `Button` o `IconButton`; un título, `Heading`; un enlace, `Link`; un texto, `Text`; un icono suelto, `Icon`. No los
-  rehagas con HTML ni les cambies el color o el tamaño con `className`.
-- **Los componentes se importan de `humanist/components`.** `humanist` a secas es el CSS.
-- **Los textos que están en `copy` se importan de `humanist/copy`,** no se escriben a mano. La lista está en `foundations-copy`: busca por
-  lo que significa y no por la palabra, porque el que te piden puede estar con otro nombre.
+- **Si el texto que necesitas está en `foundations-copy`, usa ese.** Busca por lo que significa y no por la palabra, porque el que te piden puede
+  estar con otro nombre.
 - **Si la persona usa una palabra que Terminology cambia por otra,** escribe la de Terminology y dilo al terminar.
 - **Los textos de los ejemplos de una página son solo ejemplos.** No los copies como si fueran ciertos en tu pantalla, ni añadas ayudas (`info`) o
   datos que nadie te pidió. Si te piden una explicación clínica, escríbela y di al terminar que alguien del área la revise.
-- **Los iconos se importan de `lucide-react`,** sin cambiar su trazo, y van en `Icon` o en la prop de un componente. No dibujes un SVG ni uses otra librería.
-  Pon uno solo si es exacto para la acción; si dudas, o si el diseño no lo lleva, no pongas ninguno.
-- **Usa solo clases que hayas visto en una respuesta del servidor.** Los números de Tailwind que conoces pueden no
-  existir aquí o medir otra cosa, y una clase que no existe no da error: simplemente no hace nada.
+- **Los iconos son los de Lucide,** sin cambiar su trazo. Pon uno solo si es exacto para la acción; si dudas, o si el diseño no lo lleva, no
+  pongas ninguno.
 
-## 6. Comprueba el código antes de entregarlo
+## Al terminar
 
-Repasa el código que has escrito y corrige lo que no cumpla:
-
-- [ ] `check_classes`, con todo el código que has escrito, no encuentra ninguna clase que no sea de Humanist. Corrige lo que diga y
-      vuelve a pasarla.
-- [ ] Cada clase es la adecuada para su función según `list_tokens`: que exista no quiere decir que sea la correcta.
-- [ ] No queda ningún `<button>`, `<a>`, `<h1>`–`<h6>` ni texto suelto que debiera ser un componente.
-- [ ] Has vuelto a leer Usage, States and interactions y Accessibility de cada componente que usaste, y has hecho lo que dejan en manos de la app:
-      a dónde va el foco al quitar algo, qué se ve mientras una acción tarda, qué pasa si falla.
-- [ ] No has construido ni simulado ninguna pieza que faltaba sin que la persona lo aprobara.
-- [ ] Los textos coinciden con UX writing, Terminology y Copy.
-
-Al terminar, di qué has usado, qué falta por reportar y qué no has podido comprobar.
+Di qué has usado, qué falta por reportar, qué no has podido comprobar y qué skill puede seguir.
