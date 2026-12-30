@@ -2,13 +2,14 @@
 
 Los cambios relevantes de Humanist, de lo más reciente a lo más antiguo. Cada versión enlaza a sus notas en GitHub Releases; el detalle completo está en el historial de git.
 
-## Sin publicar
+## [0.8.0](https://github.com/emanosalva-ux/Humanist-DS/releases/tag/v0.8.0) · 30 de diciembre de 2026
 
+Switch con un aspecto más limpio y una regla nueva para los botones mientras una acción se ejecuta.
+
+- **Switch:** el círculo es siempre blanco y la pista no lleva borde. Deshabilitado, el texto ya no se atenúa.
 - **Avatar:** muestra una sola letra en todos los tamaños, la inicial de los nombres.
-- **`bg-orange` y `text-on-orange`:** en light, el fondo es más oscuro y el texto pasa a ser claro, como en los demás colores.
-- **`bg-track`:** color nuevo para la pista de un control apagado.
-- **Button e IconButton:** mientras la acción se ejecuta, el botón se deshabilita con `disabled`. Antes la guía pedía no hacerlo.
-- **Switch:** el círculo es siempre blanco y no lleva sombra. La pista no tiene borde y, apagada, es más oscura. Deshabilitado, el texto ya no se atenúa. Ya no cambia al pasar el mouse.
+- **Colores:** `bg-track`, para la pista de un control apagado. En light, `bg-orange` es más oscuro y `text-on-orange` pasa a ser claro.
+- **Button e IconButton:** mientras la acción se ejecuta, el botón se deshabilita con `disabled`.
 
 ## [0.7.0](https://github.com/emanosalva-ux/Humanist-DS/releases/tag/v0.7.0) · 29 de diciembre de 2026
 
