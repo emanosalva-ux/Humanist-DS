@@ -24,14 +24,12 @@ const syncTheme = (payload?: { globals?: { theme?: string } }) => {
 document.documentElement.dataset.theme = MODES[SYSTEM];
 
 /**
- * Las apps cambian de modo solo la página entera. La documentación necesita además enseñar una parte
- * en un modo fijo (los bloques de código y las muestras de sombras): `data-docs-mode`, que solo existe aquí.
+ * Las apps cambian de modo solo la página entera. Los bloques de código de la documentación necesitan además
+ * verse siempre en dark: `data-docs-mode`, que solo existe aquí.
  */
-const docsModes = document.createElement("style");
-docsModes.textContent = (["light", "dark"] as const)
-  .map((mode) => `[data-docs-mode="${mode}"] { color-scheme: ${mode}; ${model.tokens.map((t) => `${t.cssVar}: ${t[mode]};`).join(" ")} }`)
-  .join("\n");
-document.head.append(docsModes);
+const docsDark = document.createElement("style");
+docsDark.textContent = `[data-docs-mode="dark"] { color-scheme: dark; ${model.tokens.map((t) => `${t.cssVar}: ${t.dark};`).join(" ")} }`;
+document.head.append(docsDark);
 
 const channel = addons.getChannel();
 channel.on("setGlobals", syncTheme);

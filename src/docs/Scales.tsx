@@ -27,23 +27,15 @@ export function RadiiScale() {
 
 /* ── Sombras ─────────────────────────────────────────────────────────────── */
 
+/** Una muestra de cada sombra, en el modo elegido en la barra de Storybook. */
 export function ShadowScale() {
   return (
-    <div className="sb-unstyled my-4 grid gap-4 md:grid-cols-2">
-      {(["light", "dark"] as const).map((mode) => (
-        <div key={mode} data-docs-mode={mode} className="rounded-md bg-primary p-6">
-          <p className="mb-4 text-xs font-bold text-secondary">{mode === "light" ? "Light" : "Dark"}</p>
-          <div className="flex flex-wrap gap-6">
-            {model.shadows.map((s) => (
-              <figure key={s.name} className="m-0 w-28">
-                <div className="h-20 w-28 rounded-md bg-raised" style={{ boxShadow: s.value }} />
-                <figcaption className="mt-3 text-xs">
-                  <div className="font-bold text-default">shadow-{s.name}</div>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
+    <div className="sb-unstyled my-6 flex flex-wrap gap-8">
+      {model.shadows.map((s) => (
+        <figure key={s.name} className="m-0 w-28">
+          <div className="h-20 w-28 rounded-md bg-raised" style={{ boxShadow: s.value }} />
+          <figcaption className="mt-4 text-xs font-bold text-default">shadow-{s.name}</figcaption>
+        </figure>
       ))}
     </div>
   );
