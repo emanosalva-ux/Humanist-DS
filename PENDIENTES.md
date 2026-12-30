@@ -20,7 +20,7 @@ cambio en el mensaje del commit: el historial queda en git.
 
 - [ ] **Badge, color de cada estado:** de Registro están definidos Activo e Inactivo. Falta «Por vencer», que tampoco está en Terminology, y los demás contextos de Guides/Terminology: flujo de trabajo, cita, actividad
       o brecha, meta, nota clínica y resultado de una acción. Van en la tabla de su página.
-- [ ] **Estado de carga de una acción** (guardar, enviar): se muestra en la pantalla y no en el botón. Falta diseñar cómo es y dónde va.
+- [ ] **Estado de carga de una acción** (guardar, enviar): el botón se deshabilita y la carga se muestra en la pantalla. Falta diseñar cómo es y dónde va.
 - [ ] **InputField, elegir de una lista larga:** al construir Select, enlazarlo donde está «por definir»: InputField, RadioButtonGroup y
       SegmentedButton.
 - [ ] **Divider, `md` y `lg`:** cuándo se usa cada uno. En su página están «por definir».

@@ -12,6 +12,7 @@ nueva que diga cuál sustituye; la anterior no se borra.
 
 | Fecha | Decisión | Por qué | Dónde está la regla |
 |---|---|---|---|
+| 30/12/2026 | Mientras una acción se ejecuta, el botón se deshabilita y la carga se muestra en la pantalla. Sustituye a la del 27/12/2026, que no lo deshabilitaba | Evita que la acción se repita al volver a pulsar. El estado de carga en la pantalla dice qué está pasando | [Button](../src/components/Button/Button.mdx) |
 | 29/12/2026 | El sistema se construye con atomic design. El nivel ordena el trabajo, pero no va en nombres, carpetas ni Storybook | Un cambio en una pieza llega a todo lo que la usa. Storybook agrupa por función porque quien busca un componente sabe para qué lo quiere, no su nivel | [Componentes](componentes.md#atomic-design) |
 | 29/12/2026 | `Avatar` muestra una sola letra en todos los tamaños, la de los nombres | Es igual en `xs`, en los demás tamaños y en `AvatarGroup`. El nombre va al lado, así que no hacen falta dos | [Avatar](../src/components/Avatar/Avatar.mdx) |
 | 29/12/2026 | Los estados que cubre un patrón no se dibujan en Paper: se añaden al programar. Si no hay patrón, la pantalla se bloquea y se reporta a diseño o a los analistas | Son casi iguales en todas las pantallas. Resueltos en cada una, acabarían siendo distintos | [Patterns](../src/stories/patterns/Introduction.mdx) |

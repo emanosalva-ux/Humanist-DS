@@ -59,7 +59,7 @@ Los mismos que en [Button](?path=/docs/components-actions-and-navigation-button-
 | Pressed | El fondo cambia un paso más mientras se pulsa |
 | Focus | Muestra el anillo de foco, y el nombre en un tooltip, solo al llegar con el teclado |
 | Disabled | Se atenúa y no se puede pulsar ni enfocar |
-| Carga | No tiene. La carga se muestra en la pantalla, como en [Button](?path=/docs/components-actions-and-navigation-button--docs) |
+| Carga | Se deshabilita con `disabled` hasta que la acción termina, como en [Button](?path=/docs/components-actions-and-navigation-button--docs) |
 
 <Canvas of={IconButtonStories.Disabled} />
 
@@ -71,7 +71,7 @@ Mide lo mismo en cualquier pantalla. Donde se use con el dedo, `lg` es más fác
 
 - **Necesita una explicación:** ponlo como `trigger` de un [Tooltip](?path=/docs/components-status-and-feedback-tooltip--docs). Sale solo ese, así que
   pon el nombre en su `title`.
-- **Conexión lenta:** sin un estado de carga, parece que no pasó nada y se vuelve a pulsar.
+- **Conexión lenta:** el botón sigue deshabilitado hasta que la acción termina o falla. Sin un estado de carga en la pantalla, parece que no pasó nada.
 - **Sin `aria-label`:** TypeScript da error, porque el botón no tendría nombre.
 
 ## Motion

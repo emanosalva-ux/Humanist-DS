@@ -29,9 +29,10 @@ Acepta también los atributos HTML de un botón, `ref` y `className`. Usa `class
 - **Al lado de un `primary` va siempre un `tertiary`.** Así la acción principal se reconoce de un vistazo.
 - **Confirma antes de borrar algo que no se puede deshacer.** Cómo se escribe está en la
   regla 6 de [UX writing](?path=/docs/guides-ux-writing--docs).
-- **Si la acción tarda, muestra un estado de carga en la pantalla,** mejor que deshabilitar el botón: un botón apagado no dice qué está
-  pasando. Mientras se ve, la app no repite la acción si se vuelve a pulsar. Cómo es ese estado está por definir; el de los datos que
-  llegan es [Skeleton loading](?path=/docs/patterns-skeleton-loading--docs).
+- **Mientras la acción se ejecuta, deshabilita el botón** con `disabled`: así no se repite si se vuelve a pulsar. Al terminar o fallar, se
+  habilita otra vez.
+- **Si tarda, muestra también un estado de carga en la pantalla:** un botón deshabilitado no dice qué está pasando. Cómo es ese estado está
+  por definir; el de los datos que llegan es [Skeleton loading](?path=/docs/patterns-skeleton-loading--docs).
 - **Pon un icono solo si hay uno exacto para la acción,** como explica [Icon](?path=/docs/components-text-and-icons-icon--docs).
 - Los textos de las acciones comunes están en [Copy](?path=/docs/foundations-copy--docs). Los demás siguen la regla 3 de
   [UX writing](?path=/docs/guides-ux-writing--docs).
@@ -87,14 +88,14 @@ Acepta también los atributos HTML de un botón, `ref` y `className`. Usa `class
 | Pressed | El fondo cambia un paso más mientras se pulsa |
 | Focus | Muestra el anillo de foco, solo al llegar con el teclado |
 | Disabled | Se atenúa y no se puede pulsar ni enfocar |
-| Carga | No tiene. La carga se muestra en la pantalla, como explica Usage |
+| Carga | Se deshabilita con `disabled` hasta que la acción termina. La carga se muestra en la pantalla, como explica Usage |
 
 <Canvas of={ButtonStories.Disabled} />
 
 ## Edge cases
 
 - **Texto largo:** no salta de línea ni se corta, y el botón crece con él. Por eso tiene que ser corto, también en otro idioma.
-- **Conexión lenta:** sin un estado de carga, parece que no pasó nada y se vuelve a pulsar.
+- **Conexión lenta:** el botón sigue deshabilitado hasta que la acción termina o falla. Sin un estado de carga en la pantalla, parece que no pasó nada.
 - **Sin texto:** no lo uses así. Para un icono solo está [IconButton](?path=/docs/components-actions-and-navigation-iconbutton--docs).
 
 ## Motion
